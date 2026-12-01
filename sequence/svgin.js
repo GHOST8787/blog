@@ -58,6 +58,9 @@ export function parseSVG(text) {
         } catch { /* 嵌的資料壞了就當一般 SVG 處理 */ }
     }
 
+    /* 1b. Mercat 匯出的：每個元件都用 data-role 標了身分，照標籤讀，不猜形狀 */
+    if (svg.querySelector('[data-mercat-style]')) return parseMercat(svg);
+
     /* 2. 反推 */
     const vb = (svg.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
     const W = vb.length === 4 ? vb[2] : num(svg, 'width') || 800;
@@ -254,6 +257,161 @@ export function parseSVG(text) {
             phases: out.filter((r) => r.kind === 'phase').length,
             dashed: out.filter((r) => r.tone === 'dash').length,
             legend: legend.length,
+            unknown,
+            leftovers,
+        },
+    };
+}
+
+/* ── Mercat ──────────────────────────────────
+   它匯出的 SVG 每個元件都包在一個標了身分的 <g> 裡：
+     data-role="actor"       參與者（頂端那排；底部重畫的那排沒有 data-role，略過）
+                             class 有 m-node--actor＝小人圖示，其他＝方框
+     data-role="connector"   訊息，<path> 從起點畫到終點；繞回同一條線的是自呼叫
+                             class 有 m-edge--dashed＝虛線（回傳）
+     data-role="annotation"  Note，外框跨過哪幾條 lifeline 就是 over 哪幾個
+     data-role="group"       alt／loop 這類區塊，框住的訊息就是區塊範圍
+     .seq-number             訊息前的自動編號＝autonumber */
+const cls = (el) => el.getAttribute('class') || '';
+const txt = (el) => (el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : '');
+
+function boundsOf(el) {
+    if (!el) return null;
+    if (el.tagName.toLowerCase() === 'rect') {
+        const x = num(el, 'x'), y = num(el, 'y');
+        return { x0: x, x1: x + num(el, 'width'), y0: y, y1: y + num(el, 'height') };
+    }
+    const v = (el.getAttribute('points') || '').split(/[\s,]+/).filter(Boolean).map(Number);
+    if (v.length < 4) return null;
+    const xs = v.filter((_, i) => i % 2 === 0), ys = v.filter((_, i) => i % 2 === 1);
+    return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+}
+
+function parseMercat(svg) {
+    const unknown = [];
+    const KNOWN = ['actor', 'connector', 'annotation', 'group'];
+    svg.querySelectorAll('[data-role]').forEach((g) => {
+        const role = g.getAttribute('data-role');
+        if (!KNOWN.includes(role)) unknown.push({ what: role, why: 'Mercat 的這種元件工具還不認得', at: g.id || txt(g).slice(0, 40) });
+    });
+
+    /* 參與者：照水平位置由左到右排 */
+    const centerX = (g) => {
+        const c = g.querySelector('circle');
+        if (c) return num(c, 'cx');
+        const b = boundsOf(g.querySelector('rect'));
+        if (b) return (b.x0 + b.x1) / 2;
+        const t = g.querySelector('text');
+        return t ? num(t, 'x') : NaN;
+    };
+    const actors = [...svg.querySelectorAll('[data-role="actor"]')]
+        .map((g) => ({ g, x: centerX(g) })).filter((a) => !Number.isNaN(a.x))
+        .sort((a, b) => a.x - b.x);
+    if (!actors.length) throw { msg: 'svgNoLifelines', detail: ['Mercat：找不到任何參與者（data-role="actor"）'] };
+    const ids = new Set();
+    const parts = actors.map((a, i) => {
+        // Mercat 的 id 長這樣：xxx__node__PM，後半段就是原本寫圖時的代號，能當 Mermaid 代號就沿用
+        const raw = (a.g.id || '').split('__node__')[1] || '';
+        let id = /^[A-Za-z_]\w*$/.test(raw) ? raw : String.fromCharCode(65 + i);
+        while (ids.has(id)) id += '_';
+        ids.add(id);
+        return { id, name: txt(a.g.querySelector('text')) || id,
+                 kind: /\bm-node--actor\b/.test(cls(a.g)) ? 'actor' : 'object' };
+    });
+    const laneX = actors.map((a) => a.x);
+    const laneOf = (x) => {
+        let best = -1, bd = Infinity;
+        laneX.forEach((lx, i) => { const d = Math.abs(lx - x); if (d < bd) { bd = d; best = i; } });
+        return bd <= 40 ? best : -1;
+    };
+
+    const rows = [];
+
+    /* 訊息與自呼叫 */
+    svg.querySelectorAll('[data-role="connector"]').forEach((g) => {
+        const label = txt(g.querySelector('.m-edge-label text'));
+        const p = g.querySelector(':scope > path') || g.querySelector('path');
+        const pts = p ? absPoints(p.getAttribute('d') || '') : null;
+        if (!pts) { unknown.push({ what: 'connector', why: '線條路徑讀不懂', at: label || g.id }); return; }
+        const s = pts[0], e = pts[pts.length - 1];
+        const a = laneOf(s.x), b = laneOf(e.x);
+        if (a < 0 || b < 0) { unknown.push({ what: 'connector', why: '兩端對不到任何參與者', at: label || g.id }); return; }
+        // Mercat 的虛線就是 Mermaid 的 -->>（回傳）；記住原本的箭頭，匯出 Mermaid 時照寫
+        const dash = /\bm-edge--dashed\b/.test(cls(g));
+        const type = dash ? 'return' : 'sync';
+        rows.push({ y: s.y, r: { id: nid('r'), kind: 'msg', from: parts[a].id, to: parts[b].id,
+            type, tone: 'solid', text: label || '（未命名）', mm: dash ? '-->>' : '->>', mmType: type } });
+    });
+
+    /* Note：外框蓋到幾條 lifeline 就是 over 那幾個；一條都沒蓋到，就看在最近那條的左邊還右邊 */
+    svg.querySelectorAll('[data-role="annotation"]').forEach((g) => {
+        const b = boundsOf(g.querySelector('.m-shape'));
+        const text = txt(g.querySelector('text'));
+        if (!b) { unknown.push({ what: 'annotation', why: '找不到 Note 的外框', at: text || g.id }); return; }
+        const r = { id: nid('r'), kind: 'note', tone: 'solid', text: text || '（未命名）' };
+        const over = laneX.map((x, i) => (x >= b.x0 && x <= b.x1 ? i : -1)).filter((i) => i >= 0);
+        if (over.length) {
+            r.pos = 'over';
+            r.at = parts[over[0]].id;
+            if (over.length > 1) r.at2 = parts[over[over.length - 1]].id;
+        } else {
+            const mid = (b.x0 + b.x1) / 2;
+            let i = 0;
+            laneX.forEach((x, k) => { if (Math.abs(x - mid) < Math.abs(laneX[i] - mid)) i = k; });
+            r.at = parts[i].id;
+            if (mid < laneX[i]) r.pos = 'left';
+        }
+        rows.push({ y: b.y0, r });
+    });
+
+    rows.sort((a, b) => a.y - b.y);
+    const out = rows.map((o) => o.r);
+    if (!out.length) throw { msg: 'svgNoRows', detail: [`Mercat：找到 ${parts.length} 個參與者，但沒有任何訊息或 Note`] };
+
+    /* 區塊：框住的那幾列。框上有寫「loop 每天」這種標題就照用，沒寫就當 opt（一般的框） */
+    const blocks = [];
+    svg.querySelectorAll('[data-role="group"]').forEach((g) => {
+        const b = boundsOf(g.querySelector('rect'));
+        if (!b) { unknown.push({ what: 'group', why: '找不到區塊的外框', at: g.id }); return; }
+        const inside = rows.map((o, i) => (o.y >= b.y0 && o.y <= b.y1 ? i : -1)).filter((i) => i >= 0);
+        if (!inside.length) { unknown.push({ what: 'group', why: '區塊框裡沒有任何訊息', at: g.id }); return; }
+        const head = txt(g.querySelector('text'));
+        const m = head.match(/^\[?(loop|alt|opt|par|break|critical)\]?\s*(.*)$/i);
+        blocks.push({ id: nid('b'), kind: m ? m[1].toLowerCase() : 'opt', label: m ? m[2].trim() : head,
+                      from: inside[0], to: inside[inside.length - 1], elses: [] });
+    });
+
+    /* 自動編號：有編號就開 autonumber；前兩個是數字的話連起始值與間隔一起帶過來 */
+    const nums = [...svg.querySelectorAll('.seq-number')].map(txt);
+    const autonumber = nums.length > 0;
+    let autoCfg = null;
+    const n0 = /^\d+$/.test(nums[0] || '') ? +nums[0] : NaN;
+    const n1 = /^\d+$/.test(nums[1] || '') ? +nums[1] : NaN;
+    if (Number.isFinite(n0)) {
+        const step = Number.isFinite(n1) ? n1 - n0 : 1;
+        if (n0 !== 1 || step !== 1) autoCfg = { start: n0, step, fmt: '' };
+    }
+
+    /* 沒歸到任何元件的文字（底部重畫的參與者名字不算） */
+    const leftovers = [...svg.querySelectorAll('text')]
+        .filter((t) => !t.closest('[data-role]') && !t.closest('.seq-actor') && txt(t))
+        .map(txt);
+
+    return {
+        diagram: { parts, rows: out, blocks, autonumber, autoCfg },
+        report: {
+            native: false,
+            source: 'mercat',
+            lifelines: laneX.length,
+            parts: parts.length,
+            msgs: out.filter((r) => r.kind === 'msg' && r.from !== r.to).length,
+            selfs: out.filter((r) => r.kind === 'msg' && r.from === r.to).length,
+            notes: out.filter((r) => r.kind === 'note').length,
+            phases: 0,
+            blocks: blocks.length,
+            dashed: out.filter((r) => r.type === 'return').length,
+            autonumber,
+            legend: 0,
             unknown,
             leftovers,
         },
