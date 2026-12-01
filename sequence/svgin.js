@@ -18,6 +18,28 @@ import { nid } from './state.js';
 const num = (el, a) => parseFloat(el.getAttribute(a) || '0');
 const near = (a, b, t) => Math.abs(a - b) <= t;
 
+/* 虛線：屬性直接寫的，或像 Mercat 那樣只在外層 class 標 dashed、樣式寫在 <style> 裡的 */
+const isDash = (el) => !!el.getAttribute('stroke-dasharray') || !!el.closest('[class*="dash"]');
+
+/* 只用絕對座標 M/L/H/V/A 畫的 path，回傳它依序經過的點；有其他指令（相對座標、曲線）回 null */
+function absPoints(d) {
+    const toks = d.match(/[A-Za-z]|-?\d*\.?\d+(?:e[-+]?\d+)?/g) || [];
+    const pts = [];
+    let cmd = '', i = 0, x = 0, y = 0;
+    const n = () => parseFloat(toks[i++]);
+    while (i < toks.length) {
+        if (/[A-Za-z]/.test(toks[i])) cmd = toks[i++];
+        if (!/^[MLHVA]$/.test(cmd)) return null;
+        if (cmd === 'M' || cmd === 'L') { x = n(); y = n(); }
+        else if (cmd === 'H') x = n();
+        else if (cmd === 'V') y = n();
+        else { i += 5; x = n(); y = n(); }      // A rx ry rot large sweep x y，只要終點
+        if (Number.isNaN(x) || Number.isNaN(y)) return null;
+        pts.push({ x, y });
+    }
+    return pts.length >= 2 ? pts : null;
+}
+
 export function parseSVG(text) {
     const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
     const bad = doc.querySelector('parsererror');
@@ -61,7 +83,6 @@ export function parseSVG(text) {
     }
     vertical.forEach((l) => used.add(l));
     const laneX = [...new Set(vertical.map((l) => Math.round(num(l, 'x1'))))].sort((a, b) => a - b);
-    const laneTop = Math.min(...vertical.map((l) => Math.min(num(l, 'y1'), num(l, 'y2'))));
     const laneBottom = Math.max(...vertical.map((l) => Math.max(num(l, 'y1'), num(l, 'y2'))));
     const laneOf = (x) => {
         let best = 0, bd = Infinity;
@@ -71,6 +92,9 @@ export function parseSVG(text) {
 
     /* ── 底部圖例：lifeline 畫完以後的那一區，文字連同左邊的樣本線一起收進 legend ── */
     const legend = [];
+    // 置中對齊在某條 lifeline 正下方的，是底部重複畫一次的參與者框（Mercat 這類工具會畫），不算圖例
+    texts.filter((t) => !t.taken && t.y > laneBottom + 10 && t.anchor === 'middle' &&
+        laneX.some((x) => near(t.x, x, 2))).forEach((t) => { t.taken = true; });
     texts.filter((t) => !t.taken && t.y > laneBottom + 10).forEach((t) => {
         t.taken = true;
         const cands = lines.filter((l) => !used.has(l) &&
@@ -87,11 +111,14 @@ export function parseSVG(text) {
 
     /* ── 參與者：lifeline 頂端以上、中心對齊的方框 ── */
     const parts = laneX.map((x, i) => {
+        // 每條 lifeline 起點各自不同（參與者框高矮不一時），看自己那條的頂端，不看全圖最高的那條
+        const top = Math.min(...vertical.filter((l) => near(num(l, 'x1'), x, 1))
+            .map((l) => Math.min(num(l, 'y1'), num(l, 'y2'))));
         const box = rects.find((r) => !used.has(r) &&
             near(num(r, 'x') + num(r, 'width') / 2, x, 24) &&
-            num(r, 'y') + num(r, 'height') <= laneTop + 8 && num(r, 'width') < W * 0.5);
+            num(r, 'y') + num(r, 'height') <= top + 8 && num(r, 'width') < W * 0.5);
         if (box) used.add(box);
-        const label = texts.find((t) => !t.taken && near(t.x, x, 60) && t.y <= laneTop + 10);
+        const label = texts.find((t) => !t.taken && near(t.x, x, 60) && t.y <= top + 10);
         if (label) label.taken = true;
         return { id: String.fromCharCode(65 + i), name: label ? label.s : `參與者 ${i + 1}`, kind: 'object' };
     });
@@ -111,7 +138,7 @@ export function parseSVG(text) {
             return;
         }
         used.add(l);
-        const dash = !!l.getAttribute('stroke-dasharray');
+        const dash = isDash(l);
         rows.push({ y: y1, r: {
             id: nid('r'), kind: 'msg', from: parts[a].id, to: parts[b].id,
             type: dash ? 'return' : 'sync', tone: dash ? 'dash' : 'solid',
@@ -123,6 +150,42 @@ export function parseSVG(text) {
     paths.forEach((p) => {
         if (used.has(p) || p.closest('marker') || p.closest('defs')) return;
         const d = (p.getAttribute('d') || '').trim();
+        const tone = isDash(p) ? 'dash' : 'solid';
+
+        /* 絕對座標畫的訊息（Mercat 這類工具用 path 不用 line）：
+           兩點水平＝一般訊息；從某條 lifeline 出去、繞小圈回到同一條＝自呼叫 */
+        const pts = absPoints(d);
+        if (pts) {
+            const s = pts[0], e = pts[pts.length - 1];
+            if (pts.length === 2 && near(s.y, e.y, 3) && Math.abs(e.x - s.x) >= 20) {
+                const a = laneOf(s.x), b = laneOf(e.x);
+                if (a >= 0 && b >= 0 && a !== b) {
+                    used.add(p);
+                    rows.push({ y: s.y, r: {
+                        id: nid('r'), kind: 'msg', from: parts[a].id, to: parts[b].id,
+                        type: tone === 'dash' ? 'return' : 'sync', tone,
+                        text: pickText(texts, Math.min(s.x, e.x), Math.max(s.x, e.x), s.y),
+                    } });
+                    return;
+                }
+            }
+            const lane = laneOf(s.x);
+            const span = Math.max(...pts.map((q) => Math.abs(q.x - s.x)));
+            if (pts.length >= 3 && lane >= 0 && laneOf(e.x) === lane && near(e.x, s.x, 4) &&
+                e.y > s.y && span >= 8 && span < 90) {
+                used.add(p);
+                const dir = pts.some((q) => q.x > s.x + 4) ? 1 : -1;
+                const t = texts.find((t) => !t.taken && t.y >= s.y - 26 && t.y <= e.y + 10 &&
+                    (dir > 0 ? t.x > s.x : t.x < s.x) && Math.abs(t.x - s.x) < 320);
+                if (t) t.taken = true;
+                rows.push({ y: s.y + 8, r: {
+                    id: nid('r'), kind: 'msg', from: parts[lane].id, to: parts[lane].id,
+                    type: 'self', tone, text: t ? t.s : '（未命名）',
+                } });
+                return;
+            }
+        }
+
         const m = d.match(/^M\s*([\d.]+)[, ]\s*([\d.]+)\s*h\s*(-?[\d.]+)/i);
         if (m && /[vV]/.test(d) && Math.abs(parseFloat(m[3])) < 90) {
             const x = parseFloat(m[1]), y = parseFloat(m[2]), dir = parseFloat(m[3]) > 0 ? 1 : -1;
