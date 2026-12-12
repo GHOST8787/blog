@@ -116,6 +116,29 @@
         .pdf-btn:disabled{
             opacity:.4; cursor:not-allowed;
         }
+        /* 列印提示：Chrome 的「另存為 PDF」會保留可點連結，「Microsoft Print to PDF」會把連結全拿掉 */
+        .pdf-wrap{ position:relative; display:inline-block; }
+        .pdf-tip{
+            display:none; position:absolute; top:calc(100% + 10px); right:0; z-index:30;
+            width:max-content; max-width:min(300px, calc(100vw - 48px));
+            background:rgb(var(--c-ink)); color:rgb(var(--c-ink-inv));
+            padding:10px 14px; border-radius:10px;
+            font-size:12px; line-height:1.7; text-align:left;
+            box-shadow:0 8px 24px rgb(0 0 0/.35);
+        }
+        .pdf-tip::before{
+            content:""; position:absolute; bottom:100%; right:24px;
+            border:6px solid transparent; border-bottom-color:rgb(var(--c-ink));
+        }
+        .pdf-tip b{ display:block; margin-bottom:4px; }
+        .pdf-tip .ok{ color:#16a34a; font-weight:700; }
+        .pdf-tip .ng{ color:#dc2626; font-weight:700; }
+        .pdf-wrap.is-printable:hover .pdf-tip,
+        .pdf-wrap.is-printable:focus-within .pdf-tip{ display:block; }
+        @media (max-width:640px){
+            .pdf-tip{ right:auto; left:0; }
+            .pdf-tip::before{ right:auto; left:24px; }
+        }
         .resume-company{
             font-size:1.8rem; font-weight:800;
             color:rgb(var(--c-ink));
@@ -416,9 +439,16 @@
                         <span id="view-badge" class="resume-badge">#000</span>
                         <span id="view-date" class="resume-date">—</span>
                     </div>
-                    <button id="pdf-download-btn" class="pdf-btn" disabled>
-                        <i class="fas fa-file-pdf"></i> 下載 PDF
-                    </button>
+                    <span id="pdf-wrap" class="pdf-wrap">
+                        <button id="pdf-download-btn" class="pdf-btn" disabled aria-describedby="pdf-tip">
+                            <i class="fas fa-file-pdf"></i> 下載 PDF
+                        </button>
+                        <span id="pdf-tip" class="pdf-tip" role="tooltip">
+                            <b>列印視窗的「目的地」請選：</b>
+                            <span class="ok">✓</span> 另存為 PDF（連結可以點）<br>
+                            <span class="ng">✗</span> Microsoft Print to PDF（連結會失效）
+                        </span>
+                    </span>
                 </div>
                 <h1 id="view-company" class="resume-company">—</h1>
                 <div id="view-body" class="resume-body"></div>
