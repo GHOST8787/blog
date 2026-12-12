@@ -281,7 +281,8 @@ function showView(payload) {
         };
     } else if (payload.printable) {
         $pdfBtn.disabled = false;
-        $pdfBtn.title = '開啟列印對話框，可另存為 PDF';
+        $pdfBtn.removeAttribute('title'); // 改用 .pdf-tip 提示，避免原生 title 疊在上面
+        document.getElementById('pdf-wrap')?.classList.add('is-printable');
         $pdfBtn.innerHTML = '<i class="fas fa-print"></i> 列印 / 另存 PDF';
         $pdfBtn.onclick = () => window.print();
     } else {
