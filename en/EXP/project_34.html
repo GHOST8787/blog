@@ -75,7 +75,7 @@
             </p>
 
             <!-- ===== Symptom ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Symptom
             </h3>
 
@@ -88,7 +88,7 @@
             </p>
 
             <!-- ===== Troubleshooting ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> How I narrowed it down
             </h3>
 
@@ -96,37 +96,37 @@
                 LINE's update log already showed the latest version, 26.6.0.4004, so updating led nowhere. From there I went down one layer at a time, and each result decided what to check next.
             </p>
 
-            <div class="overflow-x-auto my-8 pb-2">
-                <div class="flex items-stretch gap-2" style="min-width:830px">
-                    <div class="bg-white/5 rounded-xl border border-white/10 p-4 shrink-0" style="width:140px">
+            <div class="my-8">
+                <div class="flex flex-col gap-2">
+                    <div class="bg-white/5 rounded-xl border border-white/10 p-4">
                         <div class="text-xs font-mono text-accent-purple mb-2">01</div>
                         <div class="text-sm text-white font-bold mb-2">Can it reach the server?</div>
                         <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">Saw</span> gw.line.naver.jp connected over IPv4 after 106 s. DNS listed IPv6 addresses first.</div>
                         <div class="text-xs text-accent-purple leading-relaxed mt-2"><span class="font-mono">So</span> The server is up; the problem is delay. Check whether the whole network is slow.</div>
                     </div>
-                    <i class="fas fa-arrow-right text-accent-purple self-center shrink-0"></i>
-                    <div class="bg-white/5 rounded-xl border border-white/10 p-4 shrink-0" style="width:140px">
+                    <i class="fas fa-arrow-down text-accent-purple self-center"></i>
+                    <div class="bg-white/5 rounded-xl border border-white/10 p-4">
                         <div class="text-xs font-mono text-accent-purple mb-2">02</div>
                         <div class="text-sm text-white font-bold mb-2">Is the network slow?</div>
                         <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">Saw</span> Gateway and public DNS answered instantly; web and video worked.</div>
                         <div class="text-xs text-accent-purple leading-relaxed mt-2"><span class="font-mono">So</span> IPv4 is fine. IPv4 won in the end, so the 106 s went to the IPv6 tries before it.</div>
                     </div>
-                    <i class="fas fa-arrow-right text-accent-purple self-center shrink-0"></i>
-                    <div class="bg-white/5 rounded-xl border border-white/10 p-4 shrink-0" style="width:140px">
+                    <i class="fas fa-arrow-down text-accent-purple self-center"></i>
+                    <div class="bg-white/5 rounded-xl border border-white/10 p-4">
                         <div class="text-xs font-mono text-accent-purple mb-2">03</div>
                         <div class="text-sm text-white font-bold mb-2">Does IPv6 work?</div>
                         <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">Saw</span> Two IPv6 addresses and a default route, so the OS tries IPv6 first. curl forced to IPv6 timed out at 15 s.</div>
                         <div class="text-xs text-accent-purple leading-relaxed mt-2"><span class="font-mono">So</span> The 106 s is IPv6 timing out. Next: LINE's side or mine?</div>
                     </div>
-                    <i class="fas fa-arrow-right text-accent-purple self-center shrink-0"></i>
-                    <div class="bg-white/5 rounded-xl border border-white/10 p-4 shrink-0" style="width:140px">
+                    <i class="fas fa-arrow-down text-accent-purple self-center"></i>
+                    <div class="bg-white/5 rounded-xl border border-white/10 p-4">
                         <div class="text-xs font-mono text-accent-purple mb-2">04</div>
                         <div class="text-sm text-white font-bold mb-2">LINE's side or mine?</div>
                         <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">Saw</span> Google and Cloudflare (by IP, skipping DNS) also failed over IPv6.</div>
                         <div class="text-xs text-accent-purple leading-relaxed mt-2"><span class="font-mono">So</span> Big sites don't all fail at once; the hotspot's IPv6 is broken. Stop using it.</div>
                     </div>
-                    <i class="fas fa-arrow-right text-accent-purple self-center shrink-0"></i>
-                    <div class="bg-white/5 rounded-xl border border-white/10 p-4 shrink-0" style="width:140px">
+                    <i class="fas fa-arrow-down text-accent-purple self-center"></i>
+                    <div class="bg-white/5 rounded-xl border border-white/10 p-4">
                         <div class="text-xs font-mono text-accent-purple mb-2">05</div>
                         <div class="text-sm text-white font-bold mb-2">How to confirm the fix</div>
                         <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">Saw</span> IPv6 off, step 1 rerun: 106 s down to 1.2 s, LINE all on IPv4, speed normal.</div>
@@ -136,7 +136,7 @@
             </div>
 
             <!-- ===== IPv4 and IPv6 ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> IPv4 and IPv6
             </h3>
 
@@ -183,7 +183,7 @@
             </div>
 
             <!-- ===== Root cause ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Root cause: IPv6 with an address and no way out
             </h3>
 
@@ -205,7 +205,7 @@
             </p>
 
             <!-- ===== Three commands ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Three commands to check it yourself
             </h3>
 
@@ -239,7 +239,7 @@ curl.exe -4 -m 15 -s -o NUL -w "%{time_connect}`n" https://www.google.com</code>
             </p>
 
             <!-- ===== Fix ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> The fix and its cost
             </h3>
 
@@ -275,7 +275,7 @@ New-ItemProperty -Path $key -Name DisabledComponents `
             </p>
 
             <!-- ===== Result ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Result
             </h3>
 
@@ -303,7 +303,7 @@ New-ItemProperty -Path $key -Name DisabledComponents `
             </p>
 
             <!-- ===== After the fix ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-8" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> After the fix
             </h3>
 
@@ -323,7 +323,7 @@ New-ItemProperty -Path $key -Name DisabledComponents `
                 Next time a speed test looks fine but part of some program stalls, consider measuring how long its domain takes over IPv4 and over IPv6. It's much faster than reinstalling the program.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+            <h3 id="sec-9" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
@@ -366,7 +366,20 @@ New-ItemProperty -Path $key -Name DisabledComponents `
             <div class="ar-meta"><span class="ar-k">Field</span><span class="ar-v">Engineering</span></div>
             <div class="ar-meta"><span class="ar-k">Reading time</span><span class="ar-v">6 min</span></div>
             <div class="ar-meta"><span class="ar-k">Share</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="Copied">Copy link</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">Contents</span><ol class="ar-toc"><li><a href="#sec-1">Symptom</a></li><li><a href="#sec-2">How I narrowed it down</a></li><li><a href="#sec-3">IPv4 and IPv6</a></li><li><a href="#sec-4">Root cause: IPv6 with an address and no way out</a></li><li><a href="#sec-5">Three commands to check it yourself</a></li><li><a href="#sec-6">The fix and its cost</a></li><li><a href="#sec-7">Result</a></li><li><a href="#sec-8">After the fix</a></li><li><a href="#sec-9">Links</a></li></ol></div>
         </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_33.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; Previous
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                View all projects
+            </a>
+            <a href="#" class="text-gray-500 hover:text-white transition-colors text-sm font-mono opacity-50 cursor-not-allowed">
+                Next &rarr;
+            </a>
         </div>
 
         <section class="ar-related">
@@ -389,18 +402,6 @@ New-ItemProperty -Path $key -Name DisabledComponents `
                 </a>
             </div>
         </section>
-
-        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
-            <a href="project_33.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
-                &larr; Previous
-            </a>
-            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
-                View all projects
-            </a>
-            <a href="#" class="text-gray-500 hover:text-white transition-colors text-sm font-mono opacity-50 cursor-not-allowed">
-                Next &rarr;
-            </a>
-        </div>
 
     </main>
     <div id="footer-placeholder"></div>

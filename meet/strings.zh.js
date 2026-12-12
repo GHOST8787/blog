@@ -76,7 +76,7 @@ export const T = {
     votingClosed: '這場會議已經結束收票。',
     lockedDone: '發起人已經定案，這場不再收票。',
     deadlinePassed: '已經過了投票截止時間。',
-    confirmDelete: '刪除這場會議與所有回覆，確定？',
+    holdDelete: '按住刪除',
     noPolls: '尚未建立任何會議。',
     submitBtn: '送出',
     resubmitBtn: '更新我的回覆',

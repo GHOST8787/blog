@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth ar-serif">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -75,7 +75,7 @@
 
     <div id="navbar-placeholder"></div>
 
-    <main class="relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-24">
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
 
         <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
             <a href="../articles.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
@@ -90,6 +90,7 @@
                 AI Looks Real Because It Looks Like the Past<br>
                 <span class="text-gradient text-2xl md:text-4xl">New Things Only Appear in Execution</span>
             </h1>
+            <p class="ar-standfirst">This post explains why AI output looks real, starting from where its probabilities come from, and why new things only appear in execution.</p>
 
             <div class="flex flex-wrap gap-3 mb-6">
                 <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">Thinking</span>
@@ -103,7 +104,8 @@
             </div>
         </header>
 
-        <article class="a-indent prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+        <div class="ar-grid">
+        <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
 
             <p class="text-xl text-gray-400 font-light mb-8 leading-relaxed">
                 AI output looks real. Every sentence it produces comes out of probability, and that probability comes from how people have spoken, written, and acted in the past. <strong class="text-white">What AI is best at giving you is the past.</strong>
@@ -176,7 +178,7 @@
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">The thinking structure behind this piece</figcaption>
             </figure>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> AI Gives You the Past
             </h3>
 
@@ -212,7 +214,7 @@
                 See AI as compressed human experience and it resembles a modern elixir: swallow it and you get what others took years to build. What sits inside the elixir is still <strong class="text-white">what has already happened</strong>.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> New Things Only Appear in Execution
             </h3>
 
@@ -244,7 +246,7 @@
                 AI can quickly compress "heard it" and part of "seen it" for you, but "done it" is hard to hand over: the real details only show up after you hit the problem and deal with it yourself. That part still has to be paid for in time.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> The People Who Stay
             </h3>
 
@@ -296,7 +298,7 @@
                 New things only appear in execution. And the people who stay are <strong class="text-white">the ones who can use AI to get the past quickly and are still willing to walk into the unknown themselves.</strong>
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
@@ -322,6 +324,15 @@
 
         </article>
 
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">Type</span><span class="ar-v">Article</span></div>
+            <div class="ar-meta"><span class="ar-k">Field</span><span class="ar-v">Thinking</span></div>
+            <div class="ar-meta"><span class="ar-k">Reading time</span><span class="ar-v">5 min</span></div>
+            <div class="ar-meta"><span class="ar-k">Share</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="Copied">Copy link</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">Contents</span><ol class="ar-toc"><li><a href="#sec-1">AI Gives You the Past</a></li><li><a href="#sec-2">New Things Only Appear in Execution</a></li><li><a href="#sec-3">The People Who Stay</a></li><li><a href="#sec-4">Links</a></li></ol></div>
+        </aside>
+        </div>
+
         <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
             <a href="article_16.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
                 &larr; Prev Article
@@ -329,11 +340,31 @@
             <a href="../articles.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
                 View All Articles
             </a>
-            <a href="#" class="text-gray-500 text-sm font-mono opacity-50 cursor-not-allowed" aria-disabled="true">
+            <a href="article_18.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
                 Next Article &rarr;
             </a>
         </div>
 
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Related</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="article_16.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.10.25</span></div>
+                    <h4>Following Is Voluntary: Two Talks by Simon Sinek</h4>
+                    <p>Simon Sinek has two talks that get shared a lot.</p>
+                </a>
+                <a class="ar-card" href="article_15.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.10.23</span></div>
+                    <h4>Three Variables of Happiness: 18 Rules for Ages 20–25</h4>
+                    <p>On his 27th birthday, the YouTuber 本子在隔壁 Benzi posted a 19-minute video that turns happiness into a formula: happiness = doing what you like + earning a decent amount of money + good relationships , then breaks it down into 18 rules.</p>
+                </a>
+                <a class="ar-card" href="article_14.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.07.09</span></div>
+                    <h4>The Structure of Well-being: Six Independent Dimensions, Each Running on Its Own</h4>
+                    <p>&quot;Feeling happy&quot; tends to get treated as a single whole, as though one switch governs it and flipping that switch turns everything on.</p>
+                </a>
+            </div>
+        </section>
     </main>
 
     <div id="footer-placeholder"></div>

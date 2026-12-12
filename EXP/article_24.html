@@ -1,9 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="scroll-smooth">
+<html lang="zh-TW" class="scroll-smooth ar-serif">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EXP / NA_07 | GHOST.ouo</title>
+    <title>EXP / A24 | GHOST.ouo</title>
+    <link rel="canonical" href="https://ghost8787.github.io/blog/EXP/article_24.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_24.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_24.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_24.html">
 
     <link rel="icon" type="image/png" href="../PNG/pixelS2.png">
     <link rel="apple-touch-icon" href="../PNG/pixelS2.png">
@@ -21,6 +25,7 @@
     <!-- 預編譯的 Tailwind。原本是 cdn.tailwindcss.com 的同步 script，
          會卡住 HTML 解析約 600ms。改檔後要跑 pnpm run build:css 重新產生。 -->
     <link rel="stylesheet" href="../tw.css">
+
 </head>
 
 <body class="font-sans selection:bg-accent-purple/30 selection:text-white bg-bg">
@@ -32,21 +37,22 @@
 
     <div id="navbar-placeholder"></div>
 
-    <main class="relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-24">
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
 
         <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
             <a href="../articles.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
                 <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
-                返回文章列表
+                BACK TO ARTICLES
             </a>
-            <span class="opacity-50">EXP / NA_07 (draft)</span>
+            <span class="opacity-50">EXP / A24</span>
         </div>
 
         <header class="mb-12 border-b border-white/10 pb-12">
             <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
                 論壇觀察（下）：<br>
-                <span class="text-gradient text-2xl md:text-4xl">社群還是個人網站？</span>
+                <span class="text-gradient text-2xl md:text-4xl">掛社群的招牌，用個人網站的規則</span>
             </h1>
+            <p class="ar-standfirst">這篇接續上一篇，看完站長自白和留言後，談社群和個人網站之間的界線。</p>
 
             <div class="flex flex-wrap gap-3 mb-6">
                 <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">Thinking</span>
@@ -60,13 +66,14 @@
             </div>
         </header>
 
+        <div class="ar-grid">
         <article class="a-indent prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
 
             <p class="text-xl text-gray-400 font-light mb-8 leading-relaxed">
-                那個用問卷告別的論壇後來補上了站長的自白和幾百則留言。重看後，我收回了部分法律相關的質疑，其他問題依然存在——法律能限定他不能說什麼，無法解釋他選擇的收場方式。說到底，這是一個自稱社群的地方，到底算社群，還是個人網站。
+                那個用問卷告別的論壇後來補上了站長的自白和幾百則留言。重看後，我收回了部分法律相關的質疑，其他問題依然存在。法律能限定他不能說什麼，無法解釋他選擇的收場方式。說到底，這是一個自稱社群的地方，到底算社群，還是個人網站。
             </p>
             <figure class="my-10 mx-auto">
-                <img src="../PNG/NA_07.1.webp"
+                <img src="../PNG/article_24.1.webp"
                      alt="霧中岔路，一邊通往村落一邊通往孤屋"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">
@@ -76,10 +83,10 @@
 
 
             <p>
-                <a href="NA_06.html" class="text-accent-purple hover:text-white transition-colors">上一篇</a>寫完後不久，我再次點開那頁。原本的八個問題仍在，但底下新增了一段站長的自白，談法律、十年經營、經費，以及訂閱者的退費安排；再往下，是幾百則湧入的留言。那頁從一份問卷，長成了一個更完整的東西。
+                <a href="article_23.html" class="text-accent-purple hover:text-white transition-colors">上一篇</a>寫完後不久，我再次點開那頁。原本的八個問題仍在，但底下新增了一段站長的自白，談法律、十年經營、經費，以及訂閱者的退費安排；再往下，是幾百則湧入的留言。那頁從一份問卷，長成了一個更完整的東西。
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 先講我收回的那一塊
             </h3>
 
@@ -96,10 +103,10 @@
             </p>
 
             <p>
-                如果這層屬實，那我原本那套「為什麼不乾脆說清楚」的質問，就有一塊落空了。關於設計為什麼迂迴、細節為什麼不能攤開——這部分我接受，不再算進去。
+                如果這層屬實，那我原本那套「為什麼不乾脆說清楚」的質問，就有一塊落空了。關於設計為什麼迂迴、細節為什麼不能攤開，這部分我接受，不再算進去。
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 法律管得了能說什麼，管不了收場的方式
             </h3>
 
@@ -119,7 +126,7 @@
                 能不能講細節，受限於法律；要用什麼態度面對使用者，是自己的選擇。前者我不追，後者跟法律無關。
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 平常掛社群，出事退回個人網站
             </h3>
 
@@ -132,11 +139,11 @@
             </p>
 
             <p>
-                這句話本身沒有錯，平台本來就有最終決定權。問題在它和過去十年塑造的社群形象之間的落差——平常強調的是社群，出事時退回的是個人網站的邏輯。
+                這句話本身沒有錯，平台本來就有最終決定權。問題在它和過去十年塑造的社群形象之間的落差：平常強調的是社群，出事時退回的是個人網站的邏輯。
             </p>
 
             <p>
-                說白一點，這就有點既要又要：既要社群帶來的信任與認同，又要保留個人網站那種自己說了算的自由。這兩個其實很難同時要。要嘛承擔社群該有的溝通，要嘛公開講明這是個人空間、讓大家重新調整期待。但不能掛著一種招牌，用另一種規則。
+                這就有點既要又要：既要社群帶來的信任與認同，又要保留個人網站那種自己說了算的自由。這兩個其實很難同時要。要嘛承擔社群該有的溝通，要嘛公開講明這是個人空間、讓大家重新調整期待。但不能掛著一種招牌，用另一種規則。
             </p>
 
             <p>
@@ -151,7 +158,7 @@
                 使用者未必反對由站長做決定，但不見得能接受用公司管理的邏輯來理解這層關係。
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 告知不會在別人身上長出責任
             </h3>
 
@@ -161,7 +168,7 @@
 
             <blockquote class="not-italic border-l-4 border-accent-purple/50 bg-white/5 pl-5 pr-4 py-4 rounded-r-xl my-8">
                 <p class="text-gray-200 m-0 leading-relaxed">「這個社群會不會回來、能撐多久，有一部分現在也在你的手上，而且你知道了。」</p>
-                <span class="text-[11px] font-mono text-gray-500 mt-3 inline-block">— 站長的告別長文</span>
+                <span class="text-[11px] font-mono text-gray-500 mt-3 inline-block">— 站長的告別長文（大意，原文沒有留存）</span>
             </blockquote>
 
             <p>
@@ -169,10 +176,10 @@
             </p>
 
             <p>
-                這也是另一種既要又要：既要大家一起扛，又不肯把話講明。真要使用者承擔，直接提出來就好——會員制、訂閱、募資，講清楚，願意的人支持，不願意的人自由離開。把它包成「現在也在你手上，而且你知道了」，等於用一句話，完成了一次沒有對方點頭的責任分攤。
+                這裡也一樣：希望大家一起扛，又不肯把話講明。真要使用者承擔，直接提出來就好：會員制、訂閱、募資，講清楚，願意的人支持，不願意的人自由離開。把它包成「現在也在你手上，而且你知道了」，等於用一句話，完成了一次沒有對方點頭的責任分攤。
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 留言區比站方以為的成熟
             </h3>
 
@@ -185,10 +192,10 @@
             </p>
 
             <p>
-                而在所有意見裡，最一致、跨越所有立場的訴求只有一個——希望能備份自己的文章。這件事不涉及法律，門檻也不高，但到現在仍然沒有得到明確回應。一個真正屬於使用者、又零風險的需求被晾著，一份替使用者設想好的反思問卷卻擺在最前面。這樣的排序本身已透露出一些問題。
+                而在所有意見裡，最一致、跨越所有立場的訴求只有一個：希望能備份自己的文章。這件事不涉及法律，門檻也不高，但到現在仍然沒有得到明確回應。一個真正屬於使用者、又零風險的需求被晾著，一份替使用者設想好的反思問卷卻擺在最前面。這樣的排序本身已透露出一些問題。
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 我願付費，只是沒被說服
             </h3>
 
@@ -201,19 +208,11 @@
             </p>
 
             <p>
-                這次事件未演變成更大的衝突，並不意味做法毫無問題。更可能的原因是，這個社群規模不大，而且很多人對它有長期累積的情感與認同，願意給予較高的理解與包容。
+                這次事件沒有演變成更大的衝突，比較可能的原因是，這個社群規模不大，而且很多人對它有長期累積的情感與認同，願意給予較高的理解與包容。
             </p>
 
             <p>
-                但如果同樣的事情發生在一個更大、受眾沒有這層情感的平台，第一個被質疑的，恐怕會直接落到兩個更根本的問題上：
-            </p>
-
-            <p class="text-white font-medium text-lg">
-                這個地方，究竟是社群，還是個人網站？
-            </p>
-
-            <p class="text-white font-medium text-lg">
-                以及，平台和使用者之間的責任界線，到底該畫在哪裡？
+                但如果同樣的事情發生在一個更大、受眾沒有這層情感的平台，第一個被質疑的，恐怕會直接落到兩個更根本的問題上：這個地方究竟是社群還是個人網站，以及平台和使用者之間的責任界線該畫在哪裡。
             </p>
 
             <div class="p-6 rounded-2xl border border-white/10 bg-surface mt-12">
@@ -221,25 +220,56 @@
                     <i class="fas fa-book-open text-accent-purple"></i> 附註
                 </h4>
                 <p class="text-sm text-gray-400 leading-relaxed m-0">
-                    這篇接續前一篇，繼續談那個匿名論壇暫停的這件事。不點名平台、不針對經營者個人，只討論這種做法本身。文中站長的引文，取自他公開的告別長文與留言頁面。
+                    這篇接續前一篇，繼續談那個匿名論壇暫停的這件事。不點名平台、不針對經營者個人，只討論這種做法本身。文中站長的話取自他公開的告別長文與留言頁面；原文沒有留存，引號內是我閱讀時記下的大意。
                 </p>
             </div>
 
         </article>
 
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">類型</span><span class="ar-v">文章</span></div>
+            <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">Thinking</span></div>
+            <div class="ar-meta"><span class="ar-k">閱讀時間</span><span class="ar-v">約 4 分鐘</span></div>
+            <div class="ar-meta"><span class="ar-k">分享</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="已複製">複製連結</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">先講我收回的那一塊</a></li><li><a href="#sec-2">法律管得了能說什麼，管不了收場的方式</a></li><li><a href="#sec-3">平常掛社群，出事退回個人網站</a></li><li><a href="#sec-4">告知不會在別人身上長出責任</a></li><li><a href="#sec-5">留言區比站方以為的成熟</a></li><li><a href="#sec-6">我願付費，只是沒被說服</a></li></ol></div>
+        </aside>
+        </div>
+
         <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
-            <a href="NA_06.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+            <a href="article_23.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
                 &larr; 上一篇
             </a>
             <a href="../articles.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
                 查看所有文章
             </a>
-            <a href="#" class="text-gray-500 text-sm font-mono opacity-50 cursor-not-allowed" aria-disabled="true">
+            <a href="article_25.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
                 下一篇 &rarr;
             </a>
         </div>
 
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 相關文章</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="article_23.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.06.12</span></div>
+                    <h4>論壇觀察（上）： 公共設施，一開始就要說清楚是公共的</h4>
+                    <p>我平常會看一個匿名的社群論壇。</p>
+                </a>
+                <a class="ar-card" href="article_10.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.05.22</span></div>
+                    <h4>當你只對少數人情緒敏感： 從感知、警戒到關係權重失衡</h4>
+                    <p>兩個常常一起出現的狀態：對特定人的情緒過度敏感、很難建立穩定的關係。</p>
+                </a>
+                <a class="ar-card" href="article_25.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.07.01</span></div>
+                    <h4>「用心」到底是什麼： 我的個人思考</h4>
+                    <p>「用心」這個詞，我通常是從別人口中聽到的。</p>
+                </a>
+            </div>
+        </section>
     </main>
+
     <div id="footer-placeholder"></div>
+
 </body>
 </html>

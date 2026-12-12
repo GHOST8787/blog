@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth ar-serif">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,7 +39,7 @@
 
     <div id="navbar-placeholder"></div>
 
-    <main class="relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-24">
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
 
         <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
             <a href="../articles.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
@@ -54,6 +54,7 @@
                 AI Did Not Make This Easier:<br>
                 <span class="text-gradient text-2xl md:text-4xl">Drafting Got Faster, Checking Stayed the Same</span>
             </h1>
+            <p class="ar-standfirst">This post records the actual workload after AI entered the workflow, two side effects, and a Want / Need / Must triage frame.</p>
 
             <div class="flex flex-wrap gap-3 mb-6">
                 <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">Thinking</span>
@@ -67,6 +68,7 @@
             </div>
         </header>
 
+        <div class="ar-grid">
         <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
 
             <p class="text-xl text-gray-400 font-light mb-8 leading-relaxed">
@@ -82,7 +84,7 @@
             </figure>
 
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> What the Workflow Actually Changed: What AI Saved, What It Did Not
             </h3>
 
@@ -93,7 +95,7 @@
                 AI made "zero to something" fast. The distance from "something" to "good" still gets closed by hand. The first draft moved from manual to generated, and that saved time. The checking, the verification, the adjustment afterwards all stayed manual. That is the most direct sensation of working with AI: drafting got faster, checking stayed the same.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> The Core Friction: Unpredictable Output Is the Part That Grates
             </h3>
 
@@ -110,7 +112,7 @@
                 For anyone who needs stable output, this is a structural problem. The only workable stance is to treat AI as an assistive system that helps most of the time and always requires verification. That is a property of the structure, and it means keeping an eye on it the whole way through.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Side Effect One: Capabilities Stop Being Forced, Then Fade
             </h3>
 
@@ -124,7 +126,7 @@
                 The common thread: every one of those daily situations moved from "has to be handled actively" to "can be done in one click." The brain naturally prefers the low-resistance path. That is structural, and willpower is the wrong tool for it.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Side Effect Two: Tolerance for Imperfection Drops
             </h3>
 
@@ -135,7 +137,7 @@
                 Personal bookkeeping is the clearest case. Before AI, the mindset was "log the rough shape, glance at where the money went at month end, a few missing entries are fine." After AI, the internal expectation became "categories must be consistent, past data should be backfilled, charts would be good, a complete database would be better." The tool upgraded the task into a systems engineering project while the pace of daily life stayed where it was. The pain lives in the data-completeness standard that AI quietly raised, rather than in the bookkeeping itself.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> A Triage Frame: Want / Need / Must
             </h3>
 
@@ -151,7 +153,7 @@
                 Without this frame, every option that merely looks decent gets filed as mandatory by default.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> One Step Back: The Comparison Baseline Is Wrong
             </h3>
 
@@ -170,7 +172,7 @@
                 <li><strong class="text-white">Building trust</strong>: getting real people to want to work with you</li>
             </ul>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Conclusion: The Ability to Choose Stays at the Centre
             </h3>
 
@@ -187,6 +189,15 @@
 
         </article>
 
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">Type</span><span class="ar-v">Article</span></div>
+            <div class="ar-meta"><span class="ar-k">Field</span><span class="ar-v">Thinking</span></div>
+            <div class="ar-meta"><span class="ar-k">Reading time</span><span class="ar-v">4 min</span></div>
+            <div class="ar-meta"><span class="ar-k">Share</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="Copied">Copy link</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">Contents</span><ol class="ar-toc"><li><a href="#sec-1">What the Workflow Actually Changed: What AI Saved, What It Did Not</a></li><li><a href="#sec-2">The Core Friction: Unpredictable Output Is the Part That Grates</a></li><li><a href="#sec-3">Side Effect One: Capabilities Stop Being Forced, Then Fade</a></li><li><a href="#sec-4">Side Effect Two: Tolerance for Imperfection Drops</a></li><li><a href="#sec-5">A Triage Frame: Want / Need / Must</a></li><li><a href="#sec-6">One Step Back: The Comparison Baseline Is Wrong</a></li><li><a href="#sec-7">Conclusion: The Ability to Choose Stays at the Centre</a></li></ol></div>
+        </aside>
+        </div>
+
         <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
             <a href="article_10.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
                 &larr; Prev Article
@@ -198,7 +209,28 @@
                 Next Article &rarr;
             </a>
         </div>
+
 
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Related</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="article_09.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.04.11</span></div>
+                    <h4>The House Never Wanted Big Wins: Reflections on &quot;With 1 Million, We Uncovered the Casino&#x27;s Secrets&quot;</h4>
+                    <p>System observation notes after watching Mediastorm&#x27;s &quot;With 1 Million, We Uncovered the Casino&#x27;s Secrets&quot; .</p>
+                </a>
+                <a class="ar-card" href="article_10.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.05.22</span></div>
+                    <h4>When Emotional Sensitivity Only Activates with a Few: From Perception to Vigilance to Imbalanced Relational Weight</h4>
+                    <p>Two states often surface together: oversensitivity to one specific person&#x27;s emotions , and difficulty building stable relationships .</p>
+                </a>
+                <a class="ar-card" href="article_08.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.03.13</span></div>
+                    <h4>The Structural Contradiction in Anonymity: Observations on Online Identity and Accountability</h4>
+                    <p>Had a conversation with friends recently about anonymous online communities.</p>
+                </a>
+            </div>
+        </section>
     </main>
     <div id="footer-placeholder"></div>
 </body>

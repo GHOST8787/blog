@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth ar-serif">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXP / A22 | GHOST.ouo</title>
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_22.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_22.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_22.html">
+
+    <link rel="icon" type="image/png" href="../../PNG/pixelS2.png">
+    <link rel="apple-touch-icon" href="../../PNG/pixelS2.png">
+
+    <script src="../../theme.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="stylesheet" href="../../style.css">
+
+    <script>
+        window.siteRoot = '../';
+    </script>
+    <script src="../../i18n.js" defer></script>
+    <script type="module" src="../../main.js" defer></script>
+    <!-- 預編譯的 Tailwind。原本是 cdn.tailwindcss.com 的同步 script，
+         會卡住 HTML 解析約 600ms。改檔後要跑 pnpm run build:css 重新產生。 -->
+    <link rel="stylesheet" href="../../tw.css">
+
+</head>
+
+<body class="font-sans selection:bg-accent-purple/30 selection:text-white bg-bg">
+
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 dot-pattern opacity-50"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    </div>
+
+    <div id="navbar-placeholder"></div>
+
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
+
+        <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
+            <a href="../articles.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                BACK TO ARTICLES
+            </a>
+            <span class="opacity-50">EXP / A22</span>
+        </div>
+
+        <header class="mb-12 border-b border-white/10 pb-12">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                Six Months of Heavy AI Use:<br>
+                <span class="text-gradient text-2xl md:text-4xl">The Efficiency Illusion, Blind Spots in Understanding, and Where the Tool Belongs</span>
+            </h1>
+            <p class="ar-standfirst">This post collects six months of observations from heavy AI use at work, set against productivity studies from 2024 to 2026.</p>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">AI &amp; Automation</span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">Observation</span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">Calibration</span>
+            </div>
+
+            <div class="flex items-center gap-4 text-gray-500 text-xs font-mono">
+                <span><i class="far fa-calendar mr-2"></i>2026.04.01</span>
+                <span><i class="far fa-user mr-2"></i>BY GHOST_1010</span>
+            </div>
+        </header>
+
+        <div class="ar-grid">
+        <article class="a-indent prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+
+            <p class="text-xl text-gray-400 font-light mb-8 leading-relaxed">
+                For the past six months I have used AI heavily in my work. I wanted to understand what role these tools can play in my workflow and where their limits are. These are my notes.
+            </p>
+            <figure class="my-10 mx-auto">
+                <img src="../../PNG/article_22.1.webp"
+                     alt="A university campus and forking roads seen from above"
+                     loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">
+                    Stepping back is how I saw where the tool's limits are
+                </figcaption>
+            </figure>
+
+
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> The Efficiency Illusion: The Gap Between Feeling and Measurement
+            </h3>
+
+            <p>
+                I'll start with my own records. According to Claude Code's insights report, in the two weeks from March 25 to April 7, 2026, I sent 2,720 messages and opened 268 sessions. The main obstacle the report listed was that Claude often gave wrong fixes, which then chained into several rounds of debugging, including wrong diagnoses, over-engineered solutions, and visual regressions. At the time I felt much faster. Later I found a study that made me recalibrate that judgment.
+            </p>
+
+            <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-xl my-8">
+                <h4 class="text-white font-bold mb-4 flex items-center gap-2">
+                    <i class="fas fa-flask text-accent-purple"></i> METR 2025 Randomized Controlled Trial
+                </h4>
+                <ul class="list-none space-y-3 text-sm text-gray-400 font-light m-0 pl-0">
+                    <li class="flex justify-between items-center border-b border-white/5 pb-2"><span>Participants</span><span class="text-white font-mono">16 experienced developers, 5 years on their projects on average</span></li>
+                    <li class="flex justify-between items-center border-b border-white/5 pb-2"><span>Task scale</span><span class="text-white font-mono">246 real tasks from GitHub projects with 22,000+ stars</span></li>
+                    <li class="flex justify-between items-center border-b border-white/5 pb-2"><span>Tools used</span><span class="text-white font-mono">Cursor Pro + Claude 3.5 / 3.7 Sonnet</span></li>
+                    <li class="flex justify-between items-center border-b border-white/5 pb-2"><span>Developers' forecast</span><span class="text-green-400 font-mono">24% faster</span></li>
+                    <li class="flex justify-between items-center border-b border-white/5 pb-2"><span>Self-reported after the study</span><span class="text-green-400 font-mono">Felt 20% faster</span></li>
+                    <li class="flex justify-between items-center"><span>Actual completion time</span><span class="text-red-400 font-mono">19% slower</span></li>
+                </ul>
+                <p class="text-xs text-gray-600 mt-4 mb-0 font-mono">
+                    Source: <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" class="text-accent-purple/70 hover:text-accent-purple transition-colors">METR.org — Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity (2025.07)</a>
+                </p>
+            </div>
+
+            <p>
+                The researchers analyzed screen recordings and found the cause: the extra time went into <strong class="text-white">writing prompts, reviewing AI output, and waiting for the AI to generate</strong>. The most counterintuitive part comes next. After the study, these developers <strong class="text-white">still believed they had been 20% faster</strong>. Their perception and the measured data were almost 40 percentage points apart.
+            </p>
+            <p>
+                METR revised this result itself in 2026. In a follow-up study published in February, returning developers were estimated to be about 18% faster and newly recruited ones about 4% faster, both with wide error ranges. METR also said this data is unreliable: more and more developers are unwilling to join a study that requires working without AI, and 30% to 50% admitted they did not submit some tasks because they did not want to do them by hand. Their conclusion is that 2026 tools probably do make people faster, but the evidence for how much faster is still weak (<a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" class="text-accent-purple hover:underline">METR, February 2026</a>).
+            </p>
+
+            <p>
+                This matches my own experience. When I was refactoring an open-source project, letting the AI work freely led to feature creep, a failed decoupling of the rendering layer, and broken control flow. Fixing one place broke another, and I ended up in an endless loop. In the end I took back its permission to make global changes and only let it run clearly bounded subtasks, and the pace stabilized. <strong class="text-white">The speed I feel gets canceled out in measurement by the time spent reviewing and waiting.</strong>
+            </p>
+
+            <div class="bg-white/5 p-5 rounded-xl border border-white/10 my-8 text-sm text-gray-400">
+                <p class="m-0">
+                    <strong class="text-white">Note:</strong> Research by MIT Sloan with Microsoft and Accenture found that AI raised output by about 27–39% for junior engineers and only 8–13% for senior engineers. The better you know your field, the lower the marginal benefit AI gives you. This matches intuition. <strong class="text-white">AI works well at filling knowledge gaps; in areas where you already have deep experience, its marginal benefit is limited.</strong>
+                </p>
+                <p class="text-xs text-gray-600 mt-3 mb-0 font-mono">
+                    Source: <a href="https://mitsloan.mit.edu/ideas-made-to-matter/how-generative-ai-affects-highly-skilled-workers" target="_blank" class="text-accent-purple/70 hover:text-accent-purple transition-colors">MIT Sloan Ideas Made to Matter</a>
+                </p>
+            </div>
+
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> The Illusion of Understanding: The Gap Between "I Get It" and "I Can Do It"
+            </h3>
+
+            <p>
+                AI answers questions very fast, and its explanations are usually well structured. I noticed a pattern, though: after using AI to quickly understand a concept, when I actually needed to apply it, that understanding was often empty.
+            </p>
+
+            <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-xl my-8">
+                <h4 class="text-white font-bold mb-4 flex items-center gap-2">
+                    <i class="fas fa-brain text-accent-purple"></i> AI-Assisted Learning in the Short and Long Term
+                </h4>
+                <ul class="list-none space-y-3 text-sm text-gray-400 font-light m-0 pl-0">
+                    <li class="flex justify-between items-center border-b border-white/5 pb-2"><span>Trend</span><span class="text-white text-xs">Better short-term performance with AI does not necessarily turn into long-term retention</span></li>
+                </ul>
+                <p class="text-xs text-gray-600 mt-4 mb-0 font-mono">
+                    Sources: <a href="https://blogs.worldbank.org/en/education/is-ai-making-us-smarter-or-just-making-us-look-smart-" target="_blank" class="text-accent-purple/70 hover:text-accent-purple transition-colors">World Bank Education Blog (2025)</a>; <a href="https://www.nature.com/articles/s41586-024-07146-0" target="_blank" class="text-accent-purple/70 hover:text-accent-purple transition-colors">Nature (2024)</a>
+                </p>
+            </div>
+
+            <p>
+                The academic term for this is the "illusion of understanding." AI's condensed answers hand you the conclusion and skip the process of building a mental model. In the short term it looks like you understand, but that knowledge has no roots and gives way as soon as something changes.
+            </p>
+            <p>
+                <strong class="text-white">For me, the trouble is that it makes me believe I have already mastered the knowledge.</strong> The gap only shows up when I really need to use it. My current approach is to use AI to sketch a first outline, then verify and rebuild it myself. It is one more step, and that step is real.
+            </p>
+
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> The Limits of General Models: My Know-How Is Not in the Training Data
+            </h3>
+
+            <p>
+                Every LLM has a version of itself it is expected to become. The big companies' models are designed to support their own product ecosystems, and they do little optimization for any one person's specific situation.
+            </p>
+            <p>
+                When I work on side projects, AI is useful at the "how to do it" level. For "what to build" and "why build it," the two questions that matter most for a product, what AI gives me is mostly generalities. The final decisions come from my understanding of the field.
+            </p>
+
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> A Recalibrated Role: Where AI Actually Sits in My Workflow
+            </h3>
+
+            <p class="no-indent">
+                AI has a fixed place in my workflow. Based on six months of real use, these are the situations where I find it effective:
+            </p>
+
+            <ul class="list-disc pl-5 space-y-3 text-gray-300 my-6 font-light">
+                <li><strong class="text-white">Quick outlines:</strong> When I run into an unfamiliar concept or technology, I use AI to get a structured first understanding fast. This is a starting point, and I still verify it myself afterward.</li>
+                <li><strong class="text-white">Running bounded subtasks:</strong> Tasks with clearly defined inputs, outputs, and boundary conditions. The AI runs them and a human checks the result. Global architecture decisions cannot be handed to it.</li>
+                <li><strong class="text-white">Starting drafts:</strong> I use AI output as a first draft, and editing it is faster than writing from scratch. The quality of the final version still depends on my own judgment.</li>
+                <li><strong class="text-white">Faster lookups:</strong> It replaces Google search in some cases. Asking a specific question and getting a structured answer is faster than paging through ten pages of results. It still needs cross-checking.</li>
+            </ul>
+
+            <p class="no-indent">
+                What these have in common: <strong class="text-white">AI's role is an accelerator.</strong> It shortens the time to get from zero to sixty out of a hundred; from sixty to ninety, I have to push the progress bar myself.
+            </p>
+
+            <hr class="border-white/10 my-12">
+
+            <p>
+                So far, AI has taken a fair amount of repetitive work off my hands. I still think I need to stay aware of the work I hand off, keep reminding myself, and check it.
+            </p>
+            <p>
+                I have seen a coworker go back and forth with AI through 50 versions of one Excel file. I respect that, and I think thinking patiently and stating your needs concretely is an important skill.
+            </p>
+            <p>
+                I think the first step is to find the thing to do and state clearly, precisely, and concretely what result you want. After that you can find the balance between yourself and AI.
+            </p>
+
+            <hr class="border-white/10 my-12">
+
+            <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-xl">
+                <h4 class="text-white font-bold mb-4 flex items-center gap-2">
+                    <i class="fas fa-bookmark text-accent-purple"></i> Data Sources for This Article
+                </h4>
+                <ul class="list-none space-y-3 text-sm text-gray-400 font-light m-0 pl-0">
+                    <li class="flex justify-between items-start border-b border-white/5 pb-2 gap-4">
+                        <a href="https://www.nature.com/articles/s41586-024-07146-0" target="_blank" class="text-accent-purple/70 hover:text-accent-purple transition-colors shrink-0">Nature (2024)</a>
+                        <span class="text-right">AI may give researchers an illusion of understanding</span>
+                    </li>
+                    <li class="flex justify-between items-start border-b border-white/5 pb-2 gap-4">
+                        <a href="https://mitsloan.mit.edu/ideas-made-to-matter/how-generative-ai-affects-highly-skilled-workers" target="_blank" class="text-accent-purple/70 hover:text-accent-purple transition-colors shrink-0">MIT Sloan / MS / Accenture (2024)</a>
+                        <span class="text-right">AI helps junior engineers a lot and senior ones only a little</span>
+                    </li>
+                    <li class="flex justify-between items-start border-b border-white/5 pb-2 gap-4">
+                        <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" class="text-accent-purple/70 hover:text-accent-purple transition-colors shrink-0">METR 2025 RCT (2025.07)</a>
+                        <span class="text-right">AI made experienced developers 19% slower while they felt 20% faster</span>
+                    </li>
+                    <li class="flex justify-between items-start gap-4">
+                        <a href="https://blogs.worldbank.org/en/education/is-ai-making-us-smarter-or-just-making-us-look-smart-" target="_blank" class="text-accent-purple/70 hover:text-accent-purple transition-colors shrink-0">World Bank (2025.11)</a>
+                        <span class="text-right">Short-term gains in performance do not equal long-term retention</span>
+                    </li>
+                    <li class="flex justify-between items-start border-b border-white/5 pb-2 gap-4">
+                        <a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" class="text-accent-purple/70 hover:text-accent-purple transition-colors shrink-0">METR 2026 update (2026.02)</a>
+                        <span class="text-right">The follow-up study now estimates a speedup, though selection bias affects the data</span>
+                    </li>
+</ul>
+            </div>
+
+            <div class="bg-surface p-4 rounded-xl border border-white/10 mt-6 text-xs text-gray-500">
+                <strong class="text-gray-400">On excluded data:</strong> This article deliberately leaves out the widely circulated "IBM 95% AI pilot failure rate" figure, because its original source cannot be verified and it is secondhand data passed along through repeated citation.
+            </div>
+
+        </article>
+
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">Type</span><span class="ar-v">Article</span></div>
+            <div class="ar-meta"><span class="ar-k">Field</span><span class="ar-v">AI &amp; Automation</span></div>
+            <div class="ar-meta"><span class="ar-k">Reading time</span><span class="ar-v">5 min</span></div>
+            <div class="ar-meta"><span class="ar-k">Share</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="Copied">Copy link</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">Contents</span><ol class="ar-toc"><li><a href="#sec-1">The Efficiency Illusion: The Gap Between Feeling and Measurement</a></li><li><a href="#sec-2">The Illusion of Understanding: The Gap Between "I Get It" and "I Can Do It"</a></li><li><a href="#sec-3">The Limits of General Models: My Know-How Is Not in the Training Data</a></li><li><a href="#sec-4">A Recalibrated Role: Where AI Actually Sits in My Workflow</a></li></ol></div>
+        </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="article_21.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; Prev Article
+            </a>
+            <a href="../articles.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                View All Articles
+            </a>
+            <a href="article_23.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                Next Article &rarr;
+            </a>
+        </div>
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Related</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="article_26.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.08.13</span></div>
+                    <h4>What Abilities Do People Have Left Under AI: Losing Control of Details, Laziness on Deferred Payment, and Three Kinds of People Pulling Apart</h4>
+                    <p>For me, differentiation and keeping my own distinctiveness and ability to think matter.</p>
+                </a>
+                <a class="ar-card" href="article_17.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.10.31</span></div>
+                    <h4>AI Looks Real Because It Looks Like the Past: New Things Only Appear in Execution</h4>
+                    <p>AI output looks real.</p>
+                </a>
+                <a class="ar-card" href="article_13.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.06.16</span></div>
+                    <h4>Crime Gets Raised by Success: Three Podcast Episodes With Professor Dai Shen-feng, Rebuilt as One Causal Chain</h4>
+                    <p>Ask most people what separates someone who commits a crime from everyone else and the instinctive answer runs along the lines of worse, harder, colder.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+</body>
+</html>

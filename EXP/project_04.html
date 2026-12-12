@@ -152,10 +152,10 @@
                         <strong class="text-white text-lg block mb-2">小阿爾克那 (Micro-Variables, 56張)</strong>
                         <p class="text-sm text-gray-400 leading-relaxed">
                             表徵<strong>「局部狀態、具體執行細節與短期反饋」</strong>。此資料集進一步細分為四大屬性分類：<br>
-                            🔥 <span class="text-gray-300">權杖 (動能與執行力)</span><br>
-                            💧 <span class="text-gray-300">聖杯 (關係拓撲與情緒)</span><br>
-                            💨 <span class="text-gray-300">寶劍 (邏輯運算與衝突)</span><br>
-                            🌍 <span class="text-gray-300">錢幣 (物質資源與結構)</span>
+                            <span class="text-gray-300">權杖 (動能與執行力)</span><br>
+                            <span class="text-gray-300">聖杯 (關係拓撲與情緒)</span><br>
+                            <span class="text-gray-300">寶劍 (邏輯運算與衝突)</span><br>
+                            <span class="text-gray-300">錢幣 (物質資源與結構)</span>
                         </p>
                     </div>
                 </div>
@@ -231,7 +231,7 @@
                         <i class="fas fa-filter text-accent-purple"></i>
                         <select id="deck-filter" class="bg-[var(--c-e3)] border border-white/10 text-sm text-gray-300 rounded-lg p-2 focus:border-accent-purple outline-none"></select>
                     </div>
-                    <div id="topic-buttons" class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto scrollbar-hide"></div>
+                    <div id="topic-buttons" class="flex flex-wrap items-center gap-2 w-full sm:w-auto"></div>
                     <button id="shuffle-btn" class="p-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full text-gray-400 hover:text-white transition-all shrink-0">
                         <i class="fas fa-sync-alt"></i>
                     </button>
@@ -277,6 +277,7 @@
             <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">Engineering</span></div>
             <div class="ar-meta"><span class="ar-k">閱讀時間</span><span class="ar-v">約 4 分鐘</span></div>
             <div class="ar-meta"><span class="ar-k">分享</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="已複製">複製連結</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">技術架構與實作細節 (Technical Implementation)</a></li><li><a href="#sec-2">領域知識 (Domain Knowledge)：塔羅系統邏輯解構</a></li><li><a href="#sec-3">Interactive Module: Prompt Generator</a></li><li><a href="#sec-start">怎麼開始用</a></li></ol></div>
         </aside>
         </div>
 
@@ -294,6 +295,18 @@
                 </a>
             </li>
         </ul>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_03.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; 上一篇
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                查看所有專案
+            </a>
+            <a href="project_05.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                下一篇 &rarr;
+            </a>
+        </div>
 
         <section class="ar-related">
             <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 相關文章</h3>
@@ -315,18 +328,6 @@
                 </a>
             </div>
         </section>
-
-        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
-            <a href="project_03.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
-                &larr; Prev Project
-            </a>
-            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
-                View All Projects
-            </a>
-            <a href="project_05.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
-                Next Project &rarr;
-            </a>
-        </div>
     </main>
     <div id="footer-placeholder"></div>
 </body>

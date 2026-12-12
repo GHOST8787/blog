@@ -118,5 +118,68 @@
     "date": "2026.10.31",
     "category": "Thinking",
     "cover": "PNG/article_17.1.webp"
+  },
+  {
+    "url": "EXP/article_18.html",
+    "title": "創業團隊的專案管理：",
+    "subtitle": "一份補助、好幾場比賽，和我盯的那些期限",
+    "date": "2022.10.01",
+    "category": "Lifestyle"
+  },
+  {
+    "url": "EXP/article_19.html",
+    "title": "澎湖水產種苗繁殖場實習全紀錄：",
+    "subtitle": "從珊瑚組到遠海梭子蟹放流",
+    "date": "2023.08.01",
+    "category": "Lifestyle"
+  },
+  {
+    "url": "EXP/article_20.html",
+    "title": "37th 熱研社社長：",
+    "subtitle": "用專案管理思維經營一個 38 人的大學社團",
+    "date": "2024.12.01",
+    "category": "Lifestyle"
+  },
+  {
+    "url": "EXP/article_21.html",
+    "title": "大學四年回顧：",
+    "subtitle": "社團、實習、打工，和把四年過滿的那些事",
+    "date": "2026.04.01",
+    "category": "Lifestyle"
+  },
+  {
+    "url": "EXP/article_22.html",
+    "title": "半年 AI 重度使用觀察：",
+    "subtitle": "效率幻覺、理解盲區、與工具的正確定位",
+    "date": "2026.04.01",
+    "category": "AI &amp; Automation"
+  },
+  {
+    "url": "EXP/article_23.html",
+    "title": "論壇觀察（上）：",
+    "subtitle": "公共設施，一開始就要說清楚是公共的",
+    "date": "2026.06.12",
+    "category": "Thinking"
+  },
+  {
+    "url": "EXP/article_24.html",
+    "title": "論壇觀察（下）：",
+    "subtitle": "掛社群的招牌，用個人網站的規則",
+    "date": "2026.06.19",
+    "category": "Thinking"
+  },
+  {
+    "url": "EXP/article_25.html",
+    "title": "「用心」到底是什麼",
+    "subtitle": "我的個人思考",
+    "date": "2026.07.01",
+    "category": "Thinking"
+  },
+  {
+    "url": "EXP/article_26.html",
+    "title": "AI 之下，人還剩下什麼能力",
+    "subtitle": "細節失控、惰性的延遲付款，和會被拉開的三種人",
+    "date": "2026.08.13",
+    "category": "Thinking"
   }
 ]

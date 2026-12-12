@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth ar-serif">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,7 +39,7 @@
 
     <div id="navbar-placeholder"></div>
 
-    <main class="relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-24">
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
 
         <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
             <a href="../articles.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
@@ -55,6 +55,7 @@
                 The House Never Wanted Big Wins:<br>
                 <span class="text-gradient text-2xl md:text-4xl">Reflections on <em>"With 1 Million, We Uncovered the Casino's Secrets"</em></span>
             </h1>
+            <p class="ar-standfirst">Observation notes after watching Mediastorm’s “With 1 Million, We Uncovered the Casino’s Secrets”, breaking down a system built on players losing over time.</p>
 
             <div class="flex flex-wrap gap-3 mb-6">
                 <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
@@ -72,6 +73,7 @@
             </div>
         </header>
 
+        <div class="ar-grid">
         <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
 
             <p class="text-xl text-gray-400 font-light mb-8 leading-relaxed">
@@ -82,7 +84,7 @@
                 A casino is <strong class="text-white">systems engineering that binds math, psychology, architecture, and social structure into one piece</strong>. The part worth noticing first: how quiet it is.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> The House Does Not Need to Win Every Hand
             </h3>
 
@@ -93,7 +95,7 @@
                 The house is hunting <strong class="text-white">a long-term, statistical, almost mechanical kind of boring victory</strong>. The outcome of any single hand is noise. The only variable that matters is sample size.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Those Two Green Slots Are the Whole System
             </h3>
 
@@ -117,7 +119,7 @@
                 Slot machines run the same logic in a different wrapper. RTP (return to player) is usually set at 85–95%, which means <strong class="text-white">every 100 units in, the mathematical expectation is a stable loss of 5–15 units</strong>. Each spin is decided by an independent RNG; the machine has no memory of "being due for a jackpot."
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Even Dealers at the Table Do Not Win More
             </h3>
 
@@ -128,7 +130,7 @@
                 The house edge comes from a <strong class="text-white">structural gap</strong> — it lives in the rules themselves, independent of whether you can count cards. <strong class="text-white">Understanding a system and not getting crushed by it are two separate things</strong>: the first sits in the cognitive layer, the second depends only on whether you sit down. The moment a dealer sits down, they degrade into a statistical sample.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> "House Money" — Sharper Than the Math
             </h3>
 
@@ -168,7 +170,7 @@
                 </ul>
             </div>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Profit Privatized, Cost Socialized
             </h3>
 
@@ -201,7 +203,7 @@
                 At a larger scale, casinos and governments split the hundred-billion-class profits and tax revenue. Addiction, depression, broken families, rising crime rates — all those costs get externalized to society. Standard economics: <strong class="text-white">when benefits are private and costs are social, the activity inevitably gets overproduced</strong>. The casino industry is the textbook example.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Nobody Pays for the Crushed Lives
             </h3>
 
@@ -215,7 +217,7 @@
                 Profit concentrated, risk dispersed, cost reframed as "unfortunate individual cases" — similar patterns show up across many fields. Casinos just execute the logic most transparently, with the least cosmetic cover.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> The Only Winning Strategy
             </h3>
 
@@ -248,7 +250,7 @@
                 </p>
             </div>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-8" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
 
@@ -268,6 +270,15 @@
             </ul>
         </article>
 
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">Type</span><span class="ar-v">Article</span></div>
+            <div class="ar-meta"><span class="ar-k">Field</span><span class="ar-v">Thinking</span></div>
+            <div class="ar-meta"><span class="ar-k">Reading time</span><span class="ar-v">4 min</span></div>
+            <div class="ar-meta"><span class="ar-k">Share</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="Copied">Copy link</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">Contents</span><ol class="ar-toc"><li><a href="#sec-1">The House Does Not Need to Win Every Hand</a></li><li><a href="#sec-2">Those Two Green Slots Are the Whole System</a></li><li><a href="#sec-3">Even Dealers at the Table Do Not Win More</a></li><li><a href="#sec-4">"House Money" — Sharper Than the Math</a></li><li><a href="#sec-5">Profit Privatized, Cost Socialized</a></li><li><a href="#sec-6">Nobody Pays for the Crushed Lives</a></li><li><a href="#sec-7">The Only Winning Strategy</a></li><li><a href="#sec-8">Links</a></li></ol></div>
+        </aside>
+        </div>
+
         <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
             <a href="article_08.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
                 &larr; Prev Article
@@ -279,7 +290,28 @@
                 Next Article &rarr;
             </a>
         </div>
+
 
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Related</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="article_15.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.10.23</span></div>
+                    <h4>Three Variables of Happiness: 18 Rules for Ages 20–25</h4>
+                    <p>On his 27th birthday, the YouTuber 本子在隔壁 Benzi posted a 19-minute video that turns happiness into a formula: happiness = doing what you like + earning a decent amount of money + good relationships , then breaks it down into 18 rules.</p>
+                </a>
+                <a class="ar-card" href="article_07.html">
+                    <div class="ar-card-top"><span>Lifestyle</span><span>2026.03.12</span></div>
+                    <h4>If Life Ran Like a Stable System: BlogBlog Roundtable: The Ideal Daily</h4>
+                    <p>An ideal daily is a living system that holds its shape with low maintenance.</p>
+                </a>
+                <a class="ar-card" href="article_11.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.04.28</span></div>
+                    <h4>AI Did Not Make This Easier: Drafting Got Faster, Checking Stayed the Same</h4>
+                    <p>After AI tools had been woven deep into the workflow for a while, the total workload stayed where it was.</p>
+                </a>
+            </div>
+        </section>
     </main>
 
     <div id="footer-placeholder"></div>

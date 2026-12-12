@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth ar-serif">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,7 +39,7 @@
 
     <div id="navbar-placeholder"></div>
 
-    <main class="relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-24">
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
 
         <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
             <a href="../articles.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
@@ -54,6 +54,7 @@
                 Crime Gets Raised by Success<br>
                 <span class="text-gradient text-2xl md:text-4xl">Three Podcast Episodes With Professor Dai Shen-feng, Rebuilt as One Causal Chain</span>
             </h1>
+            <p class="ar-standfirst">This post rebuilds three Bo-Yin podcast episodes with Professor Dai Shen-feng into a four-stage causal chain: disposition, formation, entrenchment, intervention.</p>
 
             <div class="flex flex-wrap gap-3 mb-6">
                 <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">Thinking</span>
@@ -67,6 +68,7 @@
             </div>
         </header>
 
+        <div class="ar-grid">
         <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
 
             <p class="text-xl text-gray-400 font-light mb-8 leading-relaxed">
@@ -95,7 +97,7 @@
             </div>
 
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> One. Disposition: Genes Hand Over a Weak Point, Environment Decides Where It Goes
             </h3>
 
@@ -136,7 +138,7 @@
                 Among people carrying the same impulsive trait, some became founders, some became athletes, and some went towards crime. Innate conditions amount to a disposition. What they actually do is make the next step easier to reach.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Two. Formation: The Most Important Fuel for Crime Is Success
             </h3>
 
@@ -195,7 +197,7 @@
                 small success &rarr; no arrest &rarr; do it again &rarr; positive reinforcement &rarr; habit
             </div>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Three. Entrenchment: Why It Does Not Come Off
             </h3>
 
@@ -268,7 +270,7 @@
                 It holds for drugs, for crime, and for sexual offences. The same thing is stuck in place: the brain already knows this works. The circuit is built, and willpower cannot dismantle it.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Four. Intervention: Where to Start
             </h3>
 
@@ -370,7 +372,7 @@
             </div>
 
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
 
@@ -390,6 +392,15 @@
             </ul>
         </article>
 
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">Type</span><span class="ar-v">Article</span></div>
+            <div class="ar-meta"><span class="ar-k">Field</span><span class="ar-v">Thinking</span></div>
+            <div class="ar-meta"><span class="ar-k">Reading time</span><span class="ar-v">8 min</span></div>
+            <div class="ar-meta"><span class="ar-k">Share</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="Copied">Copy link</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">Contents</span><ol class="ar-toc"><li><a href="#sec-1">One. Disposition: Genes Hand Over a Weak Point, Environment Decides Where It Goes</a></li><li><a href="#sec-2">Two. Formation: The Most Important Fuel for Crime Is Success</a></li><li><a href="#sec-3">Three. Entrenchment: Why It Does Not Come Off</a></li><li><a href="#sec-4">Four. Intervention: Where to Start</a></li><li><a href="#sec-5">Links</a></li></ol></div>
+        </aside>
+        </div>
+
         <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
             <a href="article_12.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
                 &larr; Prev Article
@@ -401,7 +412,28 @@
                 Next Article &rarr;
             </a>
         </div>
+
 
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Related</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="article_14.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.07.09</span></div>
+                    <h4>The Structure of Well-being: Six Independent Dimensions, Each Running on Its Own</h4>
+                    <p>&quot;Feeling happy&quot; tends to get treated as a single whole, as though one switch governs it and flipping that switch turns everything on.</p>
+                </a>
+                <a class="ar-card" href="article_12.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.06.05</span></div>
+                    <h4>Are Humans More Trustworthy Than AI: Working Down From a 91% Assignment</h4>
+                    <p>This entry records one chain of questions from two angles side by side.</p>
+                </a>
+                <a class="ar-card" href="article_10.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.05.22</span></div>
+                    <h4>When Emotional Sensitivity Only Activates with a Few: From Perception to Vigilance to Imbalanced Relational Weight</h4>
+                    <p>Two states often surface together: oversensitivity to one specific person&#x27;s emotions , and difficulty building stable relationships .</p>
+                </a>
+            </div>
+        </section>
     </main>
     <div id="footer-placeholder"></div>
 </body>

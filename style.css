@@ -521,9 +521,23 @@ a:focus-visible {
 .ar-v { color: rgb(var(--c-ink)); }
 .ar-copy { font: inherit; color: rgb(var(--c-purple)); background: none; border: 1px solid rgb(var(--c-purple) / .4); border-radius: 999px; padding: .2rem .7rem; cursor: pointer; width: fit-content; }
 .ar-copy:hover { background: rgb(var(--c-purple) / .15); }
+/* 複製連結：圖示與文字各兩層疊在同一格，按下後 is-done 把連結換成打勾、文字換成「已複製」（main.js） */
+.ar-copy { display: inline-flex; align-items: center; gap: .45rem; transition: color .3s, border-color .3s, background .3s, transform .12s; }
+.ar-copy:active { transform: scale(.94); }
+.ac-ico, .ac-txt { display: inline-grid; }
+.ac-ico > *, .ac-txt > * { grid-area: 1 / 1; transition: opacity .25s ease, transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.ac-ico .ac-b { opacity: 0; transform: scale(.3) rotate(-90deg); }
+.ac-txt .ac-b { opacity: 0; transform: translateY(70%); }
+.ar-copy.is-done { color: #34D399; border-color: rgb(52 211 153 / .5); background: rgb(52 211 153 / .1); }
+.ar-copy.is-done .ac-ico .ac-a { opacity: 0; transform: scale(.3) rotate(90deg); }
+.ar-copy.is-done .ac-txt .ac-a { opacity: 0; transform: translateY(-70%); }
+.ar-copy.is-done .ac-b { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .ac-ico > *, .ac-txt > * { transition: none; } }
 .ar-toc { list-style: none; margin: .25rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
 .ar-toc a { color: rgb(var(--c-g400)); text-decoration: none; line-height: 1.4; display: block; }
 .ar-toc a:hover, .ar-toc a.is-active { color: rgb(var(--c-purple)); }
+/* 從目錄跳到章節時，標題停在固定導覽列下方，不被蓋住 */
+.ar-grid h3[id] { scroll-margin-top: 7rem; }
 @media (min-width: 1000px) {
     .ar-grid { grid-template-columns: minmax(0, 1fr) 180px; gap: 3rem; }
     .ar-aside { position: -webkit-sticky; position: sticky; top: 7rem; }
@@ -591,7 +605,49 @@ a:focus-visible {
 }
 
 /* A 系列（article_NN / NA_NN）正文段落首行空兩格；導言大字段不縮。P 系列共用同一個 prose 外框，靠 a-indent 區分 */
-/* 包在外框裡的正文也縮：A12 的「小標＋段落」、NA_09/NA_10 的整節大卡片。小卡片、對話泡泡、引言、圖說不縮 */
+/* 包在外框裡的正文也縮：A12 的「小標＋段落」、小卡片、對話泡泡、引言、圖說不縮 */
 .a-indent > p:not(.text-xl),
-.a-indent > div.mb-6 > p.m-0,
-.a-indent div.my-8.p-8 > p.text-gray-300:not(.mb-2) { text-indent: 2em; }
+.a-indent > div.mb-6 > p.m-0 { text-indent: 2em; }
+/* AI 回答大卡片（div.my-8.p-8）內不縮，Sunny 2026-12-12 定 */
+/* 帶出清單的引言段與清單後的總結段不縮（加 class="no-indent"），Sunny 2026-12-12 定 */
+.a-indent > p.no-indent { text-indent: 0; }
+
+/* Meet 首頁「按住刪除」（meet/home.js）：按住時紅色從左往右填滿，1 秒到了才刪 */
+.hold-del { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: .4rem; user-select: none; -webkit-user-select: none; touch-action: none; }
+.hold-del > :not(.hd-fill) { position: relative; }
+.hold-del .hd-fill { position: absolute; inset: 0; transform: scaleX(0); transform-origin: left; background: rgb(248 113 113 / .25); transition: transform .25s ease-out; }
+.hold-del.is-holding { color: rgb(248 113 113); border-color: rgb(248 113 113 / .6); }
+.hold-del.is-holding .hd-fill { transform: scaleX(1); transition: transform 1s linear; }
+.hold-row-out { animation: hold-row-out .45s cubic-bezier(.4, 0, .2, 1) forwards; pointer-events: none; }
+@keyframes hold-row-out { to { opacity: 0; transform: translateX(24px); } }
+@media (prefers-reduced-motion: reduce) { .hold-del.is-holding .hd-fill { transition: none; } .hold-row-out { animation: none; opacity: .4; } }
+
+/* 文章／專案列表載入時的佔位框（articles.html、projects.html）：卡片先排好灰框，資料到了各自淡入 */
+.project-card-vertical.is-skel .lc-cover img { opacity: 0; }
+.project-card-vertical.is-skel .lc-cover,
+.project-card-vertical.is-skel .skel-line { position: relative; overflow: hidden; background: rgb(var(--c-g400) / .12); }
+.project-card-vertical.is-skel .lc-cover::after,
+.project-card-vertical.is-skel .skel-line::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .08), transparent); transform: translateX(-100%); animation: skel-shimmer 1.4s infinite; }
+:root[data-theme="light"] .project-card-vertical.is-skel .lc-cover::after,
+:root[data-theme="light"] .project-card-vertical.is-skel .skel-line::after { background: linear-gradient(90deg, transparent, rgb(255 255 255 / .6), transparent); }
+@keyframes skel-shimmer { to { transform: translateX(100%); } }
+.skel-line { display: block; height: .8rem; border-radius: 6px; margin-bottom: .55rem; }
+.project-card-vertical:not(.is-skel) .skel-line { display: none; }
+.project-card-vertical.is-skel .lc-real { display: none; }
+.project-card-vertical .lc-real { animation: skel-in .5s cubic-bezier(.22, 1, .36, 1) both; }
+.project-card-vertical .lc-cover img { transition: opacity .6s ease, transform .7s; }
+@keyframes skel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .project-card-vertical.is-skel .lc-cover::after, .project-card-vertical.is-skel .skel-line::after { animation: none; } .project-card-vertical .lc-real { animation: none; } }
+
+/* 文章與專案內文不出現左右拖的區塊（2026-12-12 Sunny：「要拖動你就換成上下的東西」）
+   程式碼框自動換行；圖縮到版面寬；手機上表格改成一列一張卡、欄名寫在每格前面（欄名由 main.js 補） */
+.ar-grid article pre, .ar-grid article pre code { white-space: pre-wrap !important; overflow-wrap: anywhere; width: auto !important; }
+.ar-grid article .overflow-x-auto > svg, .ar-grid article .overflow-x-auto svg[style*="min-width"] { min-width: 0 !important; width: 100%; height: auto; }
+@media (max-width: 640px) {
+    .ar-grid article table { min-width: 0 !important; }
+    .ar-grid article table thead { display: none; }
+    .ar-grid article table, .ar-grid article table tbody, .ar-grid article table tr, .ar-grid article table td, .ar-grid article table th { display: block; width: 100%; }
+    .ar-grid article table tr { padding: .75rem 0; border-bottom: 1px solid var(--c-border); }
+    .ar-grid article table td, .ar-grid article table tbody th { padding: .2rem .25rem !important; border: 0 !important; text-align: left; }
+    .ar-grid article table td[data-label]::before { content: attr(data-label); display: block; font-size: .7rem; letter-spacing: .04em; color: rgb(var(--c-g400)); font-family: 'JetBrains Mono', monospace; }
+}

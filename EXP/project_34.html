@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EXP / P34 | GHOST.ouo</title>
+    <link rel="canonical" href="https://ghost8787.github.io/blog/EXP/project_34.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_34.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_34.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_34.html">
     <link rel="icon" type="image/png" href="../PNG/pixelS2.png">
     <link rel="apple-touch-icon" href="../PNG/pixelS2.png">
 
@@ -70,7 +74,7 @@
             </p>
 
             <!-- ===== 症狀 ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 症狀
             </h3>
 
@@ -83,7 +87,7 @@
             </p>
 
             <!-- ===== 先排除 ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 排查流程
             </h3>
 
@@ -91,37 +95,37 @@
                 LINE 的更新紀錄顯示已是最新版 26.6.0.4004，更新這條路走不通。接下來從 LINE 往下一層一層查，每一步的結果決定下一步查哪裡。
             </p>
 
-            <div class="overflow-x-auto my-8 pb-2">
-                <div class="flex items-stretch gap-2" style="min-width:830px">
-                    <div class="bg-white/5 rounded-xl border border-white/10 p-4 shrink-0" style="width:140px">
+            <div class="my-8">
+                <div class="flex flex-col gap-2">
+                    <div class="bg-white/5 rounded-xl border border-white/10 p-4">
                         <div class="text-xs font-mono text-accent-purple mb-2">01</div>
                         <div class="text-sm text-white font-bold mb-2">伺服器連得到嗎</div>
                         <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">看到</span> 連 gw.line.naver.jp：連上了，走 IPv4，花了 106 秒。DNS 回的位址 IPv6 排前面。</div>
                         <div class="text-xs text-accent-purple leading-relaxed mt-2"><span class="font-mono">所以</span> 伺服器沒掛，問題是「慢」。先查是不是整條網路都慢。</div>
                     </div>
-                    <i class="fas fa-arrow-right text-accent-purple self-center shrink-0"></i>
-                    <div class="bg-white/5 rounded-xl border border-white/10 p-4 shrink-0" style="width:140px">
+                    <i class="fas fa-arrow-down text-accent-purple self-center"></i>
+                    <div class="bg-white/5 rounded-xl border border-white/10 p-4">
                         <div class="text-xs font-mono text-accent-purple mb-2">02</div>
                         <div class="text-sm text-white font-bold mb-2">整條網路慢嗎</div>
                         <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">看到</span> 熱點閘道、公用 DNS 都秒回，網頁影片正常。</div>
                         <div class="text-xs text-accent-purple leading-relaxed mt-2"><span class="font-mono">所以</span> IPv4 沒問題。最後成功的是 IPv4，106 秒就花在它前面試的 IPv6 上。</div>
                     </div>
-                    <i class="fas fa-arrow-right text-accent-purple self-center shrink-0"></i>
-                    <div class="bg-white/5 rounded-xl border border-white/10 p-4 shrink-0" style="width:140px">
+                    <i class="fas fa-arrow-down text-accent-purple self-center"></i>
+                    <div class="bg-white/5 rounded-xl border border-white/10 p-4">
                         <div class="text-xs font-mono text-accent-purple mb-2">03</div>
                         <div class="text-sm text-white font-bold mb-2">IPv6 通不通</div>
                         <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">看到</span> 筆電有 2 個 IPv6 位址和預設路由，系統會先試 IPv6。curl 強制走 IPv6 連 LINE，15 秒逾時。</div>
                         <div class="text-xs text-accent-purple leading-relaxed mt-2"><span class="font-mono">所以</span> 106 秒＝在 IPv6 上等逾時。還要分清是 LINE 那端還是我這端。</div>
                     </div>
-                    <i class="fas fa-arrow-right text-accent-purple self-center shrink-0"></i>
-                    <div class="bg-white/5 rounded-xl border border-white/10 p-4 shrink-0" style="width:140px">
+                    <i class="fas fa-arrow-down text-accent-purple self-center"></i>
+                    <div class="bg-white/5 rounded-xl border border-white/10 p-4">
                         <div class="text-xs font-mono text-accent-purple mb-2">04</div>
                         <div class="text-sm text-white font-bold mb-2">LINE 那端還是我這端</div>
                         <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">看到</span> 換 Google、Cloudflare，Cloudflare 直接打 IP 排除 DNS，IPv6 全部不通。</div>
                         <div class="text-xs text-accent-purple leading-relaxed mt-2"><span class="font-mono">所以</span> 幾家大站不會同時掛，壞的是熱點的 IPv6。不用這條 IPv6 就好。</div>
                     </div>
-                    <i class="fas fa-arrow-right text-accent-purple self-center shrink-0"></i>
-                    <div class="bg-white/5 rounded-xl border border-white/10 p-4 shrink-0" style="width:140px">
+                    <i class="fas fa-arrow-down text-accent-purple self-center"></i>
+                    <div class="bg-white/5 rounded-xl border border-white/10 p-4">
                         <div class="text-xs font-mono text-accent-purple mb-2">05</div>
                         <div class="text-sm text-white font-bold mb-2">修完怎麼確認</div>
                         <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">看到</span> 關掉 Wi-Fi 的 IPv6，重跑第 1 步同一個測試：106 秒降到 1.2 秒，LINE 全走 IPv4，網速正常。</div>
@@ -131,7 +135,7 @@
             </div>
 
             <!-- ===== IPv4 與 IPv6 ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> IPv4 與 IPv6
             </h3>
 
@@ -178,7 +182,7 @@
             </div>
 
             <!-- ===== 病根 ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 病根：有位址、出不去的 IPv6
             </h3>
 
@@ -200,7 +204,7 @@
             </p>
 
             <!-- ===== 三個指令 ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 自己判斷的三個指令
             </h3>
 
@@ -234,7 +238,7 @@ curl.exe -4 -m 15 -s -o NUL -w "%{time_connect}`n" https://www.google.com</code>
             </p>
 
             <!-- ===== 修法 ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 修法與代價
             </h3>
 
@@ -270,7 +274,7 @@ New-ItemProperty -Path $key -Name DisabledComponents `
             </p>
 
             <!-- ===== 結果 ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 結果
             </h3>
 
@@ -298,7 +302,7 @@ New-ItemProperty -Path $key -Name DisabledComponents `
             </p>
 
             <!-- ===== 解決之後 ===== -->
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-8" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 解決之後
             </h3>
 
@@ -318,7 +322,7 @@ New-ItemProperty -Path $key -Name DisabledComponents `
                 下次遇到「網路測速正常、某個軟體只有部分功能卡住」，可以考慮量測它要連的網域走 IPv4 和 IPv6 各要多久，比重灌軟體快得多。
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+            <h3 id="sec-9" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
@@ -361,7 +365,20 @@ New-ItemProperty -Path $key -Name DisabledComponents `
             <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">Engineering</span></div>
             <div class="ar-meta"><span class="ar-k">閱讀時間</span><span class="ar-v">約 6 分鐘</span></div>
             <div class="ar-meta"><span class="ar-k">分享</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="已複製">複製連結</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">症狀</a></li><li><a href="#sec-2">排查流程</a></li><li><a href="#sec-3">IPv4 與 IPv6</a></li><li><a href="#sec-4">病根：有位址、出不去的 IPv6</a></li><li><a href="#sec-5">自己判斷的三個指令</a></li><li><a href="#sec-6">修法與代價</a></li><li><a href="#sec-7">結果</a></li><li><a href="#sec-8">解決之後</a></li><li><a href="#sec-9">Links</a></li></ol></div>
         </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_33.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; 上一篇
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                查看所有專案
+            </a>
+            <a href="#" class="text-gray-500 hover:text-white transition-colors text-sm font-mono opacity-50 cursor-not-allowed">
+                下一篇 &rarr;
+            </a>
         </div>
 
         <section class="ar-related">
@@ -384,18 +401,6 @@ New-ItemProperty -Path $key -Name DisabledComponents `
                 </a>
             </div>
         </section>
-
-        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
-            <a href="project_33.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
-                &larr; 上一篇
-            </a>
-            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
-                查看所有專案
-            </a>
-            <a href="#" class="text-gray-500 hover:text-white transition-colors text-sm font-mono opacity-50 cursor-not-allowed">
-                下一篇 &rarr;
-            </a>
-        </div>
 
     </main>
     <div id="footer-placeholder"></div>
