@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="scroll-smooth">
+<html lang="zh-TW" class="scroll-smooth ar-serif">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,7 +39,7 @@
 
     <div id="navbar-placeholder"></div>
 
-    <main class="relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-24">
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
 
         <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
             <a href="../articles.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
@@ -55,6 +55,7 @@
                 匿名機制的結構性矛盾：<br>
                 <span class="text-gradient text-2xl md:text-4xl">一次關於網路責任與身份的觀察筆記</span>
             </h1>
+            <p class="ar-standfirst">這篇整理匿名社群機制的五個結構性矛盾，從設計初衷、保護力、責任歸屬到網路人格。</p>
 
             <div class="flex flex-wrap gap-3 mb-6">
                 <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
@@ -74,13 +75,14 @@
             </div>
         </header>
 
+        <div class="ar-grid">
         <article class="a-indent prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
 
             <p class="text-xl text-gray-400 font-light mb-8 leading-relaxed">
                 前陣子和朋友聊到匿名社群的事，聊完之後我把一些觀察整理了下來。不是要下什麼結論，純粹是覺得這個機制本身有幾個很有意思的結構性矛盾，值得記錄一下。
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 設計初衷和實際使用之間的落差
             </h3>
 
@@ -100,7 +102,7 @@
                 </figcaption>
             </figure>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 匿名的保護力比想像中脆弱
             </h3>
 
@@ -111,7 +113,7 @@
                 舉個具體的例子：在一個幾百人的專業社群裡描述自己今天在某間公司的遭遇，或者在地區論壇分享只有當地人才知道的餐廳，這些看起來無害的內容，拼起來就是一條識別身份的線索鏈。<strong class="text-white">匿名機制保護的是帳號。而內容才是真正暴露你的東西。</strong>
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 責任歸屬的灰色地帶
             </h3>
 
@@ -145,7 +147,7 @@
                 </div>
             </div>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 面對片面資訊的姿態
             </h3>
 
@@ -156,7 +158,7 @@
                 面對資訊不對稱的環境，保留判斷、避免急著表態，是比較務實的姿態。尤其是當你只聽到事情的一面，而另一面的當事人不在場的時候。
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 網路人格：延伸，不是斷裂
             </h3>
 
@@ -201,7 +203,7 @@
                 </ul>
             </div>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
 
@@ -221,6 +223,15 @@
             </ul>
         </article>
 
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">類型</span><span class="ar-v">文章</span></div>
+            <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">Thinking</span></div>
+            <div class="ar-meta"><span class="ar-k">閱讀時間</span><span class="ar-v">約 4 分鐘</span></div>
+            <div class="ar-meta"><span class="ar-k">分享</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="已複製">複製連結</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">設計初衷和實際使用之間的落差</a></li><li><a href="#sec-2">匿名的保護力比想像中脆弱</a></li><li><a href="#sec-3">責任歸屬的灰色地帶</a></li><li><a href="#sec-4">面對片面資訊的姿態</a></li><li><a href="#sec-5">網路人格：延伸，不是斷裂</a></li><li><a href="#sec-6">Links</a></li></ol></div>
+        </aside>
+        </div>
+
         <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
             <a href="article_07.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
                 &larr; 上一篇
@@ -233,6 +244,27 @@
             </a>
         </div>
 
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 相關文章</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="article_02.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.02.08</span></div>
+                    <h4>社群動態的賽局分析： 信任演化、系統雜訊與一報還一報</h4>
+                    <p>在資訊過載與人際網絡高度複雜的環境中，如何建立具備高期望值的生存策略？</p>
+                </a>
+                <a class="ar-card" href="article_09.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.04.11</span></div>
+                    <h4>莊家要的從來不是大贏： 《帶著 100 萬，我們揭開了賭場的秘密》觀後感</h4>
+                    <p>觀看影視颶風 〈帶著 100 萬，我們揭開了賭場的秘密〉 後的系統觀察紀錄。</p>
+                </a>
+                <a class="ar-card" href="article_03.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.02.08</span></div>
+                    <h4>逆流而上的奇蹟： 從熵與負熵看透宇宙、AI 與人際關係</h4>
+                    <p>日常現象中，熱水冷卻、空間趨於混亂、人際連結的自然衰退，皆遵循著同一套底層物理邏輯。</p>
+                </a>
+            </div>
+        </section>
     </main>
 
     <div id="footer-placeholder"></div>

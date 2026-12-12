@@ -68,7 +68,7 @@ export const T = {
     votingClosed: 'Voting is closed for this meeting.',
     lockedDone: 'The organizer locked a time; this poll no longer takes replies.',
     deadlinePassed: 'The voting deadline has passed.',
-    confirmDelete: 'Delete this meeting and every reply. Are you sure?',
+    holdDelete: 'Hold to delete',
     noPolls: 'No meetings yet.',
     submitBtn: 'Submit',
     resubmitBtn: 'Update my reply',

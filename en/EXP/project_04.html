@@ -154,10 +154,10 @@
                         <strong class="text-white text-lg block mb-2">Minor Arcana (Micro-Variables, 56)</strong>
                         <p class="text-sm text-gray-400 leading-relaxed">
                             These represent <strong>local state, execution detail, short-term feedback</strong>. The set splits into four suits:<br>
-                            🔥 <span class="text-gray-300">Wands (momentum and execution)</span><br>
-                            💧 <span class="text-gray-300">Cups (relational topology and emotion)</span><br>
-                            💨 <span class="text-gray-300">Swords (logic and conflict)</span><br>
-                            🌍 <span class="text-gray-300">Pentacles (material resources and structure)</span>
+                            <span class="text-gray-300">Wands (momentum and execution)</span><br>
+                            <span class="text-gray-300">Cups (relational topology and emotion)</span><br>
+                            <span class="text-gray-300">Swords (logic and conflict)</span><br>
+                            <span class="text-gray-300">Pentacles (material resources and structure)</span>
                         </p>
                     </div>
                 </div>
@@ -233,7 +233,7 @@
                         <i class="fas fa-filter text-accent-purple"></i>
                         <select id="deck-filter" class="bg-[var(--c-e3)] border border-white/10 text-sm text-gray-300 rounded-lg p-2 focus:border-accent-purple outline-none"></select>
                     </div>
-                    <div id="topic-buttons" class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto scrollbar-hide"></div>
+                    <div id="topic-buttons" class="flex flex-wrap items-center gap-2 w-full sm:w-auto"></div>
                     <button id="shuffle-btn" class="p-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full text-gray-400 hover:text-white transition-all shrink-0">
                         <i class="fas fa-sync-alt"></i>
                     </button>
@@ -287,7 +287,20 @@
             <div class="ar-meta"><span class="ar-k">Field</span><span class="ar-v">Engineering</span></div>
             <div class="ar-meta"><span class="ar-k">Reading time</span><span class="ar-v">3 min</span></div>
             <div class="ar-meta"><span class="ar-k">Share</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="Copied">Copy link</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">Contents</span><ol class="ar-toc"><li><a href="#sec-1">Technical Implementation</a></li><li><a href="#sec-2">Domain Knowledge: Decomposing the Tarot System</a></li><li><a href="#sec-3">Interactive Module: Prompt Generator</a></li><li><a href="#sec-start">Getting started</a></li><li><a href="#sec-4">Links</a></li></ol></div>
         </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_03.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; Prev Project
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                View All Projects
+            </a>
+            <a href="project_05.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                Next Project &rarr;
+            </a>
         </div>
 
         <section class="ar-related">
@@ -310,18 +323,6 @@
                 </a>
             </div>
         </section>
-
-        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
-            <a href="project_03.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
-                &larr; Prev Project
-            </a>
-            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
-                View All Projects
-            </a>
-            <a href="project_05.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
-                Next Project &rarr;
-            </a>
-        </div>
 
     </main>
     <div id="footer-placeholder"></div>

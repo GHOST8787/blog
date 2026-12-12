@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="scroll-smooth">
+<html lang="zh-TW" class="scroll-smooth ar-serif">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,7 +39,7 @@
 
     <div id="navbar-placeholder"></div>
 
-    <main class="relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-24">
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
 
         <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
             <a href="../articles.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
@@ -55,6 +55,7 @@
                 浴室裡的聽覺計時器<br>
                 <span class="text-gradient text-2xl md:text-4xl">BlogBlog 同樂會：只有我這樣嗎？</span>
             </h1>
+            <p class="ar-standfirst">這篇記錄用一份歌單當洗澡計時器的方法。</p>
 
             <div class="flex flex-wrap gap-3 mb-6">
                 <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
@@ -74,6 +75,7 @@
             </div>
         </header>
 
+        <div class="ar-grid">
         <article class="a-indent prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
 
             <p class="text-xl text-gray-400 font-light mb-8 leading-relaxed">
@@ -89,7 +91,7 @@
                 </figcaption>
             </figure>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 浴室會讓人忘記時間
             </h3>
 
@@ -100,7 +102,7 @@
                 再加上洗澡的動作太熟練、幾乎是自動完成，腦袋很容易放空，時間就不知不覺過去。代價是水費瓦斯費往上加，後面想做的事（追劇、睡覺）被往後擠，而且根本不知道自己該什麼時候洗完。
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 用一份歌單當計時器
             </h3>
 
@@ -145,6 +147,15 @@
 
         </article>
 
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">類型</span><span class="ar-v">文章</span></div>
+            <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">Lifestyle</span></div>
+            <div class="ar-meta"><span class="ar-k">閱讀時間</span><span class="ar-v">約 2 分鐘</span></div>
+            <div class="ar-meta"><span class="ar-k">分享</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="已複製">複製連結</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">浴室會讓人忘記時間</a></li><li><a href="#sec-2">用一份歌單當計時器</a></li></ol></div>
+        </aside>
+        </div>
+
         <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
             <a href="article_05.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
                 &larr; 上一篇
@@ -157,6 +168,27 @@
             </a>
         </div>
 
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 相關文章</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="article_07.html">
+                    <div class="ar-card-top"><span>Lifestyle</span><span>2026.03.12</span></div>
+                    <h4>如果生活像一個穩定運作的系統： BlogBlog 同樂會：理想的日常</h4>
+                    <p>理想的日常是一個很少需要操心的生活狀態。</p>
+                </a>
+                <a class="ar-card" href="article_01.html">
+                    <div class="ar-card-top"><span>Lifestyle</span><span>2026.01.31</span></div>
+                    <h4>非常規伴侶動物的理性抉擇： BlogBlog 同樂會：推坑</h4>
+                    <p>這篇從維護成本與投入產出比 (ROI)，說明為什麼蛇適合當現代人的伴侶動物。</p>
+                </a>
+                <a class="ar-card" href="article_05.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.02.21</span></div>
+                    <h4>AI 輔助開發的邊界測試： 開源專案重構與工程紀律反思</h4>
+                    <p>這篇記錄重構 line-message-analyzer 這個開源專案的過程。</p>
+                </a>
+            </div>
+        </section>
     </main>
 
     <div id="footer-placeholder"></div>

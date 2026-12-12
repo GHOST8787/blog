@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth ar-serif">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXP / A18 | GHOST.ouo</title>
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_18.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_18.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_18.html">
+
+    <link rel="icon" type="image/png" href="../../PNG/pixelS2.png">
+    <link rel="apple-touch-icon" href="../../PNG/pixelS2.png">
+
+    <script src="../../theme.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="stylesheet" href="../../style.css">
+
+    <script>
+        window.siteRoot = '../';
+    </script>
+    <script src="../../i18n.js" defer></script>
+    <script type="module" src="../../main.js" defer></script>
+    <!-- 預編譯的 Tailwind。原本是 cdn.tailwindcss.com 的同步 script，
+         會卡住 HTML 解析約 600ms。改檔後要跑 pnpm run build:css 重新產生。 -->
+    <link rel="stylesheet" href="../../tw.css">
+
+</head>
+
+<body class="font-sans selection:bg-accent-purple/30 selection:text-white bg-bg">
+
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 dot-pattern opacity-50"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    </div>
+
+    <div id="navbar-placeholder"></div>
+
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
+
+        <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
+            <a href="../articles.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                BACK TO ARTICLES
+            </a>
+            <span class="opacity-50">EXP / A18</span>
+        </div>
+
+        <header class="mb-12 border-b border-white/10 pb-12">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                Project Management in a Startup Team:<br>
+                <span class="text-gradient text-2xl md:text-4xl">One Grant, Several Competitions, and the Deadlines I Tracked</span>
+            </h1>
+            <p class="ar-standfirst">This post records how I took on deadline tracking for a student startup team, and the version-control habit that work left me with.</p>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">Lifestyle</span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">Entrepreneurship</span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">Competition</span>
+            </div>
+
+            <div class="flex items-center gap-4 text-gray-500 text-xs font-mono">
+                <span><i class="far fa-calendar mr-2"></i>2022.10.01</span>
+                <span><i class="far fa-user mr-2"></i>BY GHOST_1010</span>
+            </div>
+        </header>
+
+        <div class="ar-grid">
+        <article class="a-indent prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+
+            <p class="text-xl text-gray-400 font-light mb-8 leading-relaxed">
+                In early 2022, in the second semester of my freshman year, I joined a student startup team called Mi Le, with members from three schools: NYCU, NTOU and NIU. Every competition and every grant came with things to submit and dates to submit them by. The team had no one doing this job, so when I noticed the gap I took it on: track those dates so everyone does the right thing at the right time.
+            </p>
+            <figure class="my-10 mx-auto">
+                <img src="../../PNG/article_18.1.webp"
+                     alt="Silhouette of a startup team at dawn, standing at the start of a mountain trail"
+                     loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">
+                    The Mi Le team, 2022
+                </figcaption>
+            </figure>
+
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> What the Team Was Building
+            </h3>
+            <p>
+                The proposal was a virtual world built in Minecraft: using mods and servers to bring Indigenous culture and Taiwanese landmarks into the game. In February 2022, the team applied to the U-start Indigenous program under the name Yuan Min Le Technology, and later entered the same proposal in startup competitions.
+            </p>
+
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> One Program, Nine Deadlines
+            </h3>
+            <p>
+                U-start approved NT$350,000 for the first stage. Once the money came through, the deadlines followed one after another, from the operating plan to the final report. The startup competitions that same year stacked on top of them:
+            </p>
+            <figure class="my-10 mx-auto">
+                <img src="../../PNG/article_18.2.svg"
+                     alt="Timeline of 2022 U-start grant and startup competition deadlines, from the operating plan on February 25 to the final report on November 12"
+                     loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">
+                    Deadlines to track in 2022: the U-start grant on the left, startup competitions on the right
+                </figcaption>
+            </figure>
+            <p>
+                The team's cloud drive had a Gantt chart folder for these dates, and the competitions had three separate RacingSchedule timetables.
+            </p>
+
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> My Place on the Task Map
+            </h3>
+            <p>
+                The team split work using mind maps. On the May 2022 map of daily duties, my name had "check progress twice a week." The whole team shared three rules: submit expense records by the 20th of each month, close the program on October 31, and meet every Saturday. On a separate operations map, every task had a due date, and mine read "Competitions_6/30."
+            </p>
+            <p>
+                Registration, submissions and writing the competition proposals sat under another member's name. My job was following up on progress. On the post-meeting task map, my name had "chase everyone's progress."
+            </p>
+            <p>
+                The September work notebook added a few more team rules: hand in meeting minutes within two weeks of each meeting, submit last month's timesheet by the 15th, and keep a record of every award and certificate.
+            </p>
+
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> One Competition After Another
+            </h3>
+            <p>
+                In May we entered the 17th Zhan Guo Ce competition as Online Reality Tribe. In September, as Yuan Min Le Technology, we won silver in the innovation and creativity category of Taoyuan Startup Star, and that same month we were preparing for the Yilan startup competition. The September 2 meeting notes read: "Taoyuan Startup Star award: documents already archived in timetree."
+            </p>
+            <p>
+                On September 18, I compiled the upcoming candidate competitions in one pass, copying down the registration, preliminary, final and submission dates for each. Those are the ones in the lower right of the timeline. During that period, every meeting opened with a pass through the upcoming competitions, item by item.
+            </p>
+
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Closing the Program
+            </h3>
+            <p>
+                The first stage of U-start closed on schedule. In those six months the team set up a company preparatory office and built a 1:1 replica tourism server of the Wuta Atayal community, open to players. A vendor partnership did not come together before the deadline, and the final report explained that gap as it was. The report's reflections section also included one line: "Team members argued several times over how to carry out tasks."
+            </p>
+            <p>
+                Back then a lot was recorded in my own chat apps or in Notion. What lets me find these dates now is the version control and file naming on my computer. After the competitions ended, I kept the habit of version-controlling my documents, and it laid the groundwork for the project management I did later.
+            </p>
+
+        </article>
+
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">Type</span><span class="ar-v">Article</span></div>
+            <div class="ar-meta"><span class="ar-k">Field</span><span class="ar-v">Lifestyle</span></div>
+            <div class="ar-meta"><span class="ar-k">Reading time</span><span class="ar-v">2 min</span></div>
+            <div class="ar-meta"><span class="ar-k">Share</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="Copied">Copy link</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">Contents</span><ol class="ar-toc"><li><a href="#sec-1">What the Team Was Building</a></li><li><a href="#sec-2">One Program, Nine Deadlines</a></li><li><a href="#sec-3">My Place on the Task Map</a></li><li><a href="#sec-4">One Competition After Another</a></li><li><a href="#sec-5">Closing the Program</a></li></ol></div>
+        </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="article_17.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; Prev Article
+            </a>
+            <a href="../articles.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                View All Articles
+            </a>
+            <a href="article_19.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                Next Article &rarr;
+            </a>
+        </div>
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Related</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="article_19.html">
+                    <div class="ar-card-top"><span>Lifestyle</span><span>2023.08.01</span></div>
+                    <h4>My Internship at the Penghu Aquaculture Seedling Hatchery: From the Coral Unit to Releasing Blue Swimming Crabs</h4>
+                    <p>From June 30 to August 23, 2023, I did my summer internship after the second semester of my sophomore year.</p>
+                </a>
+                <a class="ar-card" href="article_20.html">
+                    <div class="ar-card-top"><span>Lifestyle</span><span>2024.12.01</span></div>
+                    <h4>President of the 37th Tropical Biology Club: Running a 38-Member University Club with a Project Management Mindset</h4>
+                    <p>After I became president of the Tropical Biology Club, people often asked me: "Why take on such a hassle?" A university club changes leadership every year, and </p>
+                </a>
+                <a class="ar-card" href="article_21.html">
+                    <div class="ar-card-top"><span>Lifestyle</span><span>2026.04.01</span></div>
+                    <h4>Four Years of University: Clubs, Internships, Part-Time Jobs, and Everything That Filled Those Years</h4>
+                    <p>In September 2021, I started in the Department of Aquaculture at National Taiwan Ocean University.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+</body>
+</html>

@@ -395,15 +395,39 @@ window.refreshAnimations = function() {
 };
 
 /**
+ * 內文表格：把表頭的欄名寫進每一格的 data-label，手機寬度改成上下排時每格前面顯示欄名（樣式見 style.css）
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.ar-grid article table').forEach(table => {
+        const heads = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+        if (!heads.length) return;
+        table.querySelectorAll('tbody tr').forEach(tr => {
+            Array.from(tr.children).forEach((cell, i) => { if (heads[i]) cell.setAttribute('data-label', heads[i]); });
+        });
+    });
+});
+
+/**
  * 4. 專案頁側欄（2026-10-11）：複製連結、目錄跟著捲動標記。
  *    HTML 是靜態的（狀態句、閱讀時間、相關文章都寫死在頁面裡），這裡只管兩個互動。
  */
 document.addEventListener('DOMContentLoaded', () => {
     const copy = document.querySelector('[data-ar-copy]');
     if (copy) {
-        const label = copy.textContent;
+        // 連結圖示＋文字兩層疊在同一格，複製成功時圖示轉成打勾、文字往上換掉（樣式見 style.css .ar-copy）
+        const label = copy.textContent.trim();
+        const doneLabel = copy.dataset.arCopied || '已複製';
+        copy.innerHTML = '<span class="ac-ico" aria-hidden="true"><i class="fas fa-link ac-a"></i><i class="fas fa-check ac-b"></i></span>'
+            + '<span class="ac-txt"><span class="ac-a"></span><span class="ac-b" aria-hidden="true"></span></span>';
+        copy.querySelector('.ac-txt .ac-a').textContent = label;
+        copy.querySelector('.ac-txt .ac-b').textContent = doneLabel;
+        let timer = null;
         copy.addEventListener('click', () => {
-            const done = () => { copy.textContent = copy.dataset.arCopied || '已複製'; setTimeout(() => { copy.textContent = label; }, 1500); };
+            const done = () => {
+                copy.classList.add('is-done');
+                clearTimeout(timer);
+                timer = setTimeout(() => { copy.classList.remove('is-done'); }, 1600);
+            };
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, done);
             else done();
         });

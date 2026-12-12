@@ -228,7 +228,7 @@ function renderPollRow(p) {
         <div class="flex flex-col items-start sm:items-end gap-2 shrink-0">
             <div class="flex items-center gap-2">
             <button class="js-copy px-3 py-2 rounded-lg border border-white/10 text-[13px] font-mono text-gray-400 hover:text-white transition" data-id="${p.id}"><i class="fa-regular fa-copy mr-1"></i>${T.copyBtn}</button>
-            <button class="js-del px-3 py-2 rounded-lg border border-white/10 text-[13px] font-mono text-gray-600 hover:text-red-400 transition" data-id="${p.id}"><i class="fa-regular fa-trash-can"></i></button>
+            <button class="js-del hold-del px-3 py-2 rounded-lg border border-white/10 text-[13px] font-mono text-gray-600 hover:text-red-400 transition" data-id="${p.id}" aria-label="${T.holdDelete}"><span class="hd-fill" aria-hidden="true"></span><i class="fa-regular fa-trash-can"></i><span>${T.holdDelete}</span></button>
             </div>
             <div class="font-mono text-[13px] text-gray-500">${T.rowMeta(p.voters, p.slots)} · ${dl}</div>
         </div>
@@ -257,20 +257,61 @@ $('mt-my-polls').addEventListener('click', async e => {
         setTimeout(() => { copy.innerHTML = `<i class="fa-regular fa-copy mr-1"></i>${T.copyBtn}`; }, 1600);
         return;
     }
-    const del = e.target.closest('.js-del');
-    if (del) {
-        if (!window.confirm(T.confirmDelete)) return;
-        const id = del.dataset.id;
-        try {
-            await update(ref(db), await deletePollPayload(id));
-            forgetFromCache(S.me.uid, id);
-        }
-        catch (err) { window.alert(T.deleteFailed + err.message); }
-        return;   // 刪掉就停在首頁，不要再往下掉進 js-row 跳進剛刪掉的會議
-    }
+    // 刪除改成按住 1 秒（下面的 pointerdown／keydown），單純點一下不做事，也不要往下掉進 js-row 跳進那場會議
+    if (e.target.closest('.js-del')) return;
     const row = e.target.closest('.js-row');
     if (row) location.href = `meet.html?id=${encodeURIComponent(row.dataset.id)}`;
 });
+
+// 按住刪除：按下開始填滿紅色，1 秒到了才刪；中途放開、移出按鈕或失焦就取消
+async function deletePoll(btn) {
+    const id = btn.dataset.id;
+    btn.disabled = true;
+    const row = btn.closest('.js-row');
+    if (row) row.classList.add('hold-row-out');
+    try {
+        await update(ref(db), await deletePollPayload(id));
+        forgetFromCache(S.me.uid, id);
+    } catch (err) {
+        btn.disabled = false;
+        if (row) row.classList.remove('hold-row-out');
+        window.alert(T.deleteFailed + err.message);
+    }
+}
+{
+    const list = $('mt-my-polls');
+    let holdTimer = null, holdBtn = null;
+    const cancelHold = () => {
+        clearTimeout(holdTimer);
+        if (holdBtn) holdBtn.classList.remove('is-holding');
+        holdBtn = null;
+    };
+    const startHold = (btn) => {
+        cancelHold();
+        holdBtn = btn;
+        btn.classList.add('is-holding');
+        holdTimer = setTimeout(() => {
+            btn.classList.remove('is-holding');
+            holdBtn = null;
+            deletePoll(btn);
+        }, 1000);
+    };
+    list.addEventListener('pointerdown', e => {
+        const btn = e.target.closest('.js-del');
+        if (!btn || btn.disabled || e.button !== 0) return;
+        e.preventDefault();
+        startHold(btn);
+    });
+    list.addEventListener('keydown', e => {
+        const btn = e.target.closest('.js-del');
+        if (!btn || btn.disabled || e.repeat || (e.key !== ' ' && e.key !== 'Enter')) return;
+        e.preventDefault();
+        startHold(btn);
+    });
+    ['pointerup', 'pointercancel', 'keyup'].forEach(ev => list.addEventListener(ev, cancelHold));
+    list.addEventListener('pointerout', e => { if (holdBtn && !holdBtn.contains(e.relatedTarget)) cancelHold(); });
+    list.addEventListener('focusout', cancelHold);
+}
 
 // --- 建立會議 ---
 $('mt-new-btn').addEventListener('click', async () => {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth ar-serif">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,7 +39,7 @@
 
     <div id="navbar-placeholder"></div>
 
-    <main class="relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-24">
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
 
         <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
             <a href="../articles.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
@@ -55,6 +55,7 @@
                 Social Dynamics as a Game:<br>
                 <span class="text-gradient text-2xl md:text-4xl">Trust Evolution, System Noise, and Tit for Tat</span>
             </h1>
+            <p class="ar-standfirst">This post uses the Tit for Tat model from game theory to analyse trust evolution and how system noise affects strategy stability.</p>
 
             <div class="flex gap-3 mb-6">
                 <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
@@ -74,6 +75,7 @@
             </div>
         </header>
 
+        <div class="ar-grid">
         <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
 
             <p class="text-xl text-gray-400 font-light mb-8 leading-relaxed">
@@ -84,7 +86,7 @@
                 I started thinking about this while watching digital communities die. Most of them eventually go quiet. The driver: individuals hiding real intent to avoid risk (the lurker behavior). Once a system only consumes information and produces nothing back, thermodynamics takes over. The system drifts into disorder and ends in heat death.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Game Theory and Trust Evolution
             </h3>
 
@@ -101,7 +103,7 @@
                 </figcaption>
             </figure>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> The Optimal Strategy: Tit for Tat
             </h3>
 
@@ -129,7 +131,7 @@
                 The power of this strategy is in its memorylessness and determinism. The deterministic counter-punch blocks one-sided exploitation. The forgiveness gate maximizes the long-run cooperation dividend in any non-zero-sum game.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Environment and the Zero-Sum Drift
             </h3>
 
@@ -145,7 +147,7 @@
                 <li><strong class="text-white">Non-zero-sum frame:</strong> cooperation creates new value in the system. This is the environment parameter required for trust mechanisms to propagate at scale.</li>
             </ul>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> How System Noise Breaks Strategy Stability
             </h3>
 
@@ -189,7 +191,7 @@
                 </p>
             </div>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
 
@@ -200,6 +202,15 @@
                 </li>
             </ul>
         </article>
+
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">Type</span><span class="ar-v">Article</span></div>
+            <div class="ar-meta"><span class="ar-k">Field</span><span class="ar-v">Thinking</span></div>
+            <div class="ar-meta"><span class="ar-k">Reading time</span><span class="ar-v">2 min</span></div>
+            <div class="ar-meta"><span class="ar-k">Share</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="Copied">Copy link</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">Contents</span><ol class="ar-toc"><li><a href="#sec-1">Game Theory and Trust Evolution</a></li><li><a href="#sec-2">The Optimal Strategy: Tit for Tat</a></li><li><a href="#sec-3">Environment and the Zero-Sum Drift</a></li><li><a href="#sec-4">How System Noise Breaks Strategy Stability</a></li><li><a href="#sec-5">Links</a></li></ol></div>
+        </aside>
+        </div>
 
         <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
             <a href="article_01.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
@@ -212,7 +223,28 @@
                 Next Article &rarr;
             </a>
         </div>
+
 
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Related</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="article_08.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.03.13</span></div>
+                    <h4>The Structural Contradiction in Anonymity: Observations on Online Identity and Accountability</h4>
+                    <p>Had a conversation with friends recently about anonymous online communities.</p>
+                </a>
+                <a class="ar-card" href="article_03.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.02.08</span></div>
+                    <h4>Swimming Against the Current: Entropy, Negentropy, and Reading the Universe, AI, and Relationships</h4>
+                    <p>Hot water cools.</p>
+                </a>
+                <a class="ar-card" href="article_09.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.04.11</span></div>
+                    <h4>The House Never Wanted Big Wins: Reflections on &quot;With 1 Million, We Uncovered the Casino&#x27;s Secrets&quot;</h4>
+                    <p>System observation notes after watching Mediastorm&#x27;s &quot;With 1 Million, We Uncovered the Casino&#x27;s Secrets&quot; .</p>
+                </a>
+            </div>
+        </section>
     </main>
 
     <div id="footer-placeholder"></div>

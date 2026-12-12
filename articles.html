@@ -214,7 +214,8 @@
                 const card = document.createElement('a');
                 card.href = article.url;
                 card.setAttribute('data-category', 'unknown');
-                card.className = 'project-card-vertical group block opacity-0 translate-y-[30px]';
+                // 一進頁面就先排好佔位框（is-skel），第一張先給精選卡的 2/3 寬，資料到了才各自淡入（樣式見 style.css）
+                card.className = 'project-card-vertical group block is-skel' + (container.children.length === 0 ? ' lc-featured' : '');
                 const number = parseNumberFromUrl(article.url, 'A');
                 card.innerHTML = `
                     <div class="lc-cover relative aspect-video overflow-hidden rounded-t-3xl bg-white/5">
@@ -223,23 +224,21 @@
                     <div class="flex flex-col flex-grow text-left">
                         <div class="lc-top">
                             <span class="number-badge">${number}</span>
-                            <span class="date-box"></span>
+                            <span class="date-box lc-real"></span>
                         </div>
                         <div class="lc-main">
-                            <h4 class="lc-title text-white mb-3 group-hover:text-accent-purple transition-colors">載入中...</h4>
-                            <p class="text-gray-400 text-sm leading-relaxed line-clamp-3"></p>
-                            <div class="tag-box lc-tags"></div>
+                            <span class="skel-line" style="width:85%;height:1.1rem"></span><span class="skel-line" style="width:60%"></span><span class="skel-line" style="width:95%;margin-top:1rem"></span><span class="skel-line" style="width:75%"></span>
+                            <h4 class="lc-real lc-title text-white mb-3 group-hover:text-accent-purple transition-colors"></h4>
+                            <p class="lc-real text-gray-400 text-sm leading-relaxed line-clamp-3"></p>
+                            <div class="lc-real tag-box lc-tags"></div>
                         </div>
                     </div>
                 `;
                 container.appendChild(card);
 
                 await fetchAndFillCard(card, article.url, article.cover);
+                card.classList.remove('is-skel');
             }));
-
-            if (typeof window.refreshAnimations === 'function') {
-                window.initAnimations();
-            }
 
             // Filter 行為
             const arFilter = document.getElementById('filter-bar');

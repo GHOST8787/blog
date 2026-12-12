@@ -86,10 +86,13 @@ def static_scan(rel):
     """不開瀏覽器也能查的：禁用句型、emoji、檔案大小。"""
     text = (ROOT / rel).read_text(encoding='utf-8')
     problems = []
-    for m in BANNED.finditer(text):
-        line = text[:m.start()].count('\n') + 1
+    # HTML 註解（草稿檔頭的原始 PROMPT、素材）不是正文，發布時會拿掉；
+    # 換成等量換行保留行號，再掃禁用句型與 emoji。
+    body = re.sub(r'<!--.*?-->', lambda m: '\n' * m.group(0).count('\n'), text, flags=re.S)
+    for m in BANNED.finditer(body):
+        line = body[:m.start()].count('\n') + 1
         problems.append('第 %d 行禁用句型「%s」' % (line, m.group(0)))
-    emo = EMOJI.findall(text)
+    emo = EMOJI.findall(body)
     if emo:
         problems.append('裝飾性 emoji %d 個：%s' % (len(emo), ''.join(emo[:5])))
     return problems, text.count('\n') + 1

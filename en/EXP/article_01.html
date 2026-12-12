@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth ar-serif">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,7 +39,7 @@
 
     <div id="navbar-placeholder"></div>
 
-    <main class="relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-24">
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
 
         <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
             <a href="../articles.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
@@ -55,6 +55,7 @@
                 The Rational Case for an Unconventional Pet<br>
                 <span class="text-gradient text-2xl md:text-4xl">BlogBlog Roundtable: Hooking You In</span>
             </h1>
+            <p class="ar-standfirst">This post looks at snakes as companion animals through cost of ownership, metabolic needs, environment fit and space.</p>
 
             <div class="flex flex-wrap gap-3 mb-6">
                 <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
@@ -74,6 +75,7 @@
             </div>
         </header>
 
+        <div class="ar-grid">
         <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
 
             <p class="text-xl text-gray-400 font-light mb-8 leading-relaxed">
@@ -89,7 +91,7 @@
                 </figcaption>
             </figure>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Perception Bias and Risk Management
             </h3>
 
@@ -109,7 +111,7 @@
                 Look at actual keeping data: most captive-bred pet snakes have stable temperaments and a high attack threshold. When a bite does land, the tooth structure produces something closer to a velcro graze than a puncture wound. Standard cleaning and disinfection clears any infection risk. Stable enclosure conditions and clear interaction boundaries handle the rest. Wild specimens are a different conversation, with no predictable baseline. Observation distance is the baseline etiquette for any cross-species interaction.
             </p>
 
-            <h3 class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Why the Setup Just Works
             </h3>
 
@@ -157,6 +159,15 @@
 
         </article>
 
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">Type</span><span class="ar-v">Article</span></div>
+            <div class="ar-meta"><span class="ar-k">Field</span><span class="ar-v">Lifestyle</span></div>
+            <div class="ar-meta"><span class="ar-k">Reading time</span><span class="ar-v">2 min</span></div>
+            <div class="ar-meta"><span class="ar-k">Share</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="Copied">Copy link</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">Contents</span><ol class="ar-toc"><li><a href="#sec-1">Perception Bias and Risk Management</a></li><li><a href="#sec-2">Why the Setup Just Works</a></li></ol></div>
+        </aside>
+        </div>
+
         <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
             <a href="#" class="text-gray-500 hover:text-white transition-colors text-sm font-mono opacity-50 cursor-not-allowed">
                 &larr; Prev Article
@@ -168,7 +179,28 @@
                 Next Article &rarr;
             </a>
         </div>
+
 
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Related</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="article_06.html">
+                    <div class="ar-card-top"><span>Lifestyle</span><span>2026.02.24</span></div>
+                    <h4>The Bathroom Time Timer: BlogBlog Roundtable: Is It Just Me?</h4>
+                    <p>Taking a shower is a high-frequency daily routine, but the bathroom is a textbook blind spot for time perception.</p>
+                </a>
+                <a class="ar-card" href="article_07.html">
+                    <div class="ar-card-top"><span>Lifestyle</span><span>2026.03.12</span></div>
+                    <h4>If Life Ran Like a Stable System: BlogBlog Roundtable: The Ideal Daily</h4>
+                    <p>An ideal daily is a living system that holds its shape with low maintenance.</p>
+                </a>
+                <a class="ar-card" href="article_02.html">
+                    <div class="ar-card-top"><span>Thinking</span><span>2026.02.08</span></div>
+                    <h4>Social Dynamics as a Game: Trust Evolution, System Noise, and Tit for Tat</h4>
+                    <p>Information overload, dense social graphs.</p>
+                </a>
+            </div>
+        </section>
     </main>
 
     <div id="footer-placeholder"></div>

@@ -118,5 +118,68 @@
     "date": "2026.10.31",
     "category": "Thinking",
     "cover": "../PNG/article_17.2.webp"
+  },
+  {
+    "url": "EXP/article_18.html",
+    "title": "Project Management in a Startup Team:",
+    "subtitle": "One Grant, Several Competitions, and the Deadlines I Tracked",
+    "date": "2022.10.01",
+    "category": "Lifestyle"
+  },
+  {
+    "url": "EXP/article_19.html",
+    "title": "My Internship at the Penghu Aquaculture Seedling Hatchery:",
+    "subtitle": "From the Coral Unit to Releasing Blue Swimming Crabs",
+    "date": "2023.08.01",
+    "category": "Lifestyle"
+  },
+  {
+    "url": "EXP/article_20.html",
+    "title": "President of the 37th Tropical Biology Club:",
+    "subtitle": "Running a 38-Member University Club with a Project Management Mindset",
+    "date": "2024.12.01",
+    "category": "Lifestyle"
+  },
+  {
+    "url": "EXP/article_21.html",
+    "title": "Four Years of University:",
+    "subtitle": "Clubs, Internships, Part-Time Jobs, and Everything That Filled Those Years",
+    "date": "2026.04.01",
+    "category": "Lifestyle"
+  },
+  {
+    "url": "EXP/article_22.html",
+    "title": "Six Months of Heavy AI Use:",
+    "subtitle": "The Efficiency Illusion, Blind Spots in Understanding, and Where the Tool Belongs",
+    "date": "2026.04.01",
+    "category": "AI &amp; Automation"
+  },
+  {
+    "url": "EXP/article_23.html",
+    "title": "Forum Observations (Part 1):",
+    "subtitle": "A Public Space Should Say It Is Public from the Start",
+    "date": "2026.06.12",
+    "category": "Thinking"
+  },
+  {
+    "url": "EXP/article_24.html",
+    "title": "Forum Observations (Part 2):",
+    "subtitle": "A Community Sign, Personal-Website Rules",
+    "date": "2026.06.19",
+    "category": "Thinking"
+  },
+  {
+    "url": "EXP/article_25.html",
+    "title": "What Does \"Putting Your Heart Into It\" Really Mean",
+    "subtitle": "My Personal Take",
+    "date": "2026.07.01",
+    "category": "Thinking"
+  },
+  {
+    "url": "EXP/article_26.html",
+    "title": "What Abilities Do People Have Left Under AI",
+    "subtitle": "Losing Control of Details, Laziness on Deferred Payment, and Three Kinds of People Pulling Apart",
+    "date": "2026.08.13",
+    "category": "Thinking"
   }
 ]
