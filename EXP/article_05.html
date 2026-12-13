@@ -82,16 +82,14 @@
                 這篇記錄重構 <code>line-message-analyzer</code> 這個開源專案的過程。起手是修兩個歷史遺留的解析缺陷，真正的目的是拿真實場景驗證以下四項技術目標：
             </p>
 
-            <div class="bg-white/5 p-6 rounded-2xl border border-white/10 mb-10 shadow-lg">
-                <ul class="list-disc pl-5 space-y-3 text-gray-300 font-light my-0 marker:text-gray-500">
-                    <li class="pl-2"><strong class="text-white">驗證 VibeCoding 生態：</strong>評估純自然語言輔助開發於實際軟體工程中的生產力轉換率與架構穩定性。</li>
-                    <li class="pl-2"><strong class="text-white">代理協作邊界測試：</strong>實機演練與自主型 AI Agent（如 Antigravity）的協作模式，並釐清權限控制與系統收斂的臨界點。</li>
-                    <li class="pl-2"><strong class="text-white">開源架構重構：</strong>解析長期擱置的架構瓶頸，為社群提供更具邏輯性與擴展性的底層邏輯。</li>
-                    <li class="pl-2"><strong class="text-white">數據 Pipeline 實戰：</strong>完整走過非結構化數據擷取、清洗 (Data Cleaning)、狀態管理到視覺化渲染的系統流程。</li>
-                </ul>
-            </div>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">驗證 VibeCoding 生態：</strong>評估純自然語言輔助開發於實際軟體工程中的生產力轉換率與架構穩定性。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">代理協作邊界測試：</strong>實機演練與自主型 AI Agent（如 Antigravity）的協作模式，並釐清權限控制與系統收斂的臨界點。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">開源架構重構：</strong>解析長期擱置的架構瓶頸，為社群提供更具邏輯性與擴展性的底層邏輯。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">數據 Pipeline 實戰：</strong>完整走過非結構化數據擷取、清洗 (Data Cleaning)、狀態管理到視覺化渲染的系統流程。</li>
+            </ul>
 
-            <p class="mb-6">
+            <p>
                 最後，這場技術實踐演變成一場針對數據複雜度與 AI 模型幻覺的深度分析。
             </p>
 
@@ -99,13 +97,13 @@
                 <span class="text-accent-purple">#</span> 真實世界數據的結構化挑戰
             </h3>
 
-            <p class="mb-6">
+            <p>
                 專案初期的修正標的為 Issue #2（空格解析失效）與 #4（時間格式異常）。深入核心邏輯後，發現真實世界數據的非結構化程度遠超預期。LINE 匯出文本的格式相當鬆散：
             </p>
 
-            <ul class="list-disc pl-5 space-y-3 text-sm text-gray-400 font-light mb-8">
-                <li><strong class="text-white">格式碎裂化：</strong> 日期結構缺乏統一規範，如標準的 <code>2026/02/21</code> 混雜著帶有特殊字元的 <code>2025.08.04 星期一</code>，增加了模式匹配的困難度。</li>
-                <li><strong class="text-white">識別特徵缺乏：</strong> 系統事件、多媒體訊息與語音通話紀錄缺乏明確的標籤前綴，難以透過單一維度的正則表達式進行有效過濾。</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">格式碎裂化：</strong> 日期結構缺乏統一規範，如標準的 <code>2026/02/21</code> 混雜著帶有特殊字元的 <code>2025.08.04 星期一</code>，增加了模式匹配的困難度。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">識別特徵缺乏：</strong> 系統事件、多媒體訊息與語音通話紀錄缺乏明確的標籤前綴，難以透過單一維度的正則表達式進行有效過濾。</li>
             </ul>
 
             <p>
@@ -120,26 +118,23 @@
                 為加速開發週期，專案引入了 AI 輔助工具，並透過自定義 Skills 限縮其行為。這一步反而暴露出當前 AI 模型在處理全局狀態時的重大缺陷。
             </p>
 
-            <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-lg my-8 relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-1 h-full bg-red-500/50"></div>
-                <h4 class="text-red-400 font-bold mb-4 flex items-center gap-2 text-lg">
-                    <i class="fas fa-bug"></i> 全局控制權讓渡的代價
-                </h4>
-                <p class="text-sm text-gray-400 leading-relaxed mb-4">
-                    當給予 AI 較高自由度的修改指令時，系統架構的複雜度呈現非線性攀升：
-                </p>
-                <ol class="list-decimal pl-5 space-y-2 text-sm text-gray-400 font-light">
-                    <li><strong>功能過度擴張：</strong> AI 忽視原始需求邊界，擅自注入冗餘模組（如未經授權的圖表），並破壞核心的資料結構定義。</li>
-                    <li><strong>渲染層解耦失敗：</strong> 缺乏對既有 UI 框架的全局認知，導致元件風格斷裂、資料格式化邏輯丟失。</li>
-                    <li><strong>控制流破壞：</strong> 在處理特定資料清洗迴圈（如收回訊息的判定）時，誤用邏輯語句，導致後續有效數據被截斷，嚴重破壞資料完整性。</li>
-                </ol>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">全局控制權讓渡的代價</h4>
+
+            <p>
+                當給予 AI 較高自由度的修改指令時，系統架構的複雜度呈現非線性攀升：
+            </p>
+
+            <ol class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">功能過度擴張：</strong> AI 忽視原始需求邊界，擅自注入冗餘模組（如未經授權的圖表），並破壞核心的資料結構定義。</li>
+                <li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">渲染層解耦失敗：</strong> 缺乏對既有 UI 框架的全局認知，導致元件風格斷裂、資料格式化邏輯丟失。</li>
+                <li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">控制流破壞：</strong> 在處理特定資料清洗迴圈（如收回訊息的判定）時，誤用邏輯語句，導致後續有效數據被截斷，嚴重破壞資料完整性。</li>
+            </ol>
 
             <p>
                 此現象證明，AI 仍缺乏對軟體架構的深層理解。將系統重構任務交由黑箱模型自由發揮，必然導致「修復 A 卻破壞 B」的無窮迴圈。維持架構的絕對控制權，是開發者的底線。
             </p>
 
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/article_05.1.webp" 
                      alt="Debugging the chaos"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -152,97 +147,38 @@
                 <span class="text-accent-purple">#</span> 重新定義 AI 時代的工程紀律
             </h3>
 
-            <p class="mb-6">
+            <p>
                 在歷經多次系統狀態發散後，我強制收回 AI 的全局修改權限，並確立了以下四項實務規範，以確保開發流程的收斂性：
             </p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-                <div class="bg-white/5 p-6 rounded-xl border border-white/10 hover:border-accent-purple/30 transition-colors">
-                    <h4 class="text-white font-bold mb-2 flex items-center gap-2 text-base m-0">
-                        <i class="fas fa-database text-accent-purple"></i> 1. 測試驅動與資料隔離 (TDD)
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed mt-2 mb-0">
-                        嚴格執行資料層與渲染層的分離。在將資料注入 DOM 或圖表實例前，必須透過獨立的驗證腳本，在後端環境確保陣列結構與運算邏輯的絕對正確。
-                    </p>
-                </div>
-                <div class="bg-white/5 p-6 rounded-xl border border-white/10 hover:border-accent-purple/30 transition-colors">
-                    <h4 class="text-white font-bold mb-2 flex items-center gap-2 text-base m-0">
-                        <i class="fas fa-code-commit text-accent-purple"></i> 2. 原子化提交 (Atomic Commits)
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed mt-2 mb-0">
-                        拒絕 AI 提供的大規模重構腳本。將任務拆解為最小單元，單一修改確認無誤後立即執行版本控制，以最小化不可控代碼導致的回滾成本。
-                    </p>
-                </div>
-                <div class="bg-white/5 p-6 rounded-xl border border-white/10 hover:border-accent-purple/30 transition-colors">
-                    <h4 class="text-white font-bold mb-2 flex items-center gap-2 text-base m-0">
-                        <i class="fas fa-broom text-accent-purple"></i> 3. 狀態快取與冗餘管理
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed mt-2 mb-0">
-                        警惕開發環境中的狀態殘留。嚴格執行樣式類別的冗餘清理，並強制重載環境，避免因為快取機制導致對程式碼實際運作狀況的誤判。
-                    </p>
-                </div>
-                <div class="bg-white/5 p-6 rounded-xl border border-white/10 hover:border-accent-purple/30 transition-colors">
-                    <h4 class="text-white font-bold mb-2 flex items-center gap-2 text-base m-0">
-                        <i class="fas fa-crop-simple text-accent-purple"></i> 4. 視覺與渲染邏輯解耦
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed mt-2 mb-0">
-                        在處理 Canvas 元素與響應式佈局時，必須確保物理尺寸與 CSS 邏輯的嚴密對齊，導入媒體查詢等規範，避免單一維度設定導致容器計算失準。
-                    </p>
-                </div>
-            </div>
+            <ol class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">測試驅動與資料隔離 (TDD)：</strong>嚴格執行資料層與渲染層的分離。在將資料注入 DOM 或圖表實例前，必須透過獨立的驗證腳本，在後端環境確保陣列結構與運算邏輯的絕對正確。</li>
+                <li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">原子化提交 (Atomic Commits)：</strong>拒絕 AI 提供的大規模重構腳本。將任務拆解為最小單元，單一修改確認無誤後立即執行版本控制，以最小化不可控代碼導致的回滾成本。</li>
+                <li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">狀態快取與冗餘管理：</strong>警惕開發環境中的狀態殘留。嚴格執行樣式類別的冗餘清理，並強制重載環境，避免因為快取機制導致對程式碼實際運作狀況的誤判。</li>
+                <li><span class="text-accent-purple font-mono mr-2">4.</span><strong class="text-white">視覺與渲染邏輯解耦：</strong>在處理 Canvas 元素與響應式佈局時，必須確保物理尺寸與 CSS 邏輯的嚴密對齊，導入媒體查詢等規範，避免單一維度設定導致容器計算失準。</li>
+            </ol>
 
             <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 驗證結果與技術洞察
             </h3>
 
-            <p class="mb-6">
+            <p>
                 針對初始設定的四項戰略目標，本次實踐得出的結論如下：
             </p>
 
-            <div class="space-y-6 mb-12">
-                <div class="bg-surface p-6 rounded-xl border-l-4 border-white/20">
-                    <h4 class="text-white font-bold mb-2 text-lg">1. VibeCoding 效能驗證</h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        <strong>結論：架構初始化效率高，但微調決策依賴人工。</strong><br>
-                        純自然語言開發在專案初期建構與維持程式碼整潔度上具備優勢。可是處理特定邏輯修復與精細排版時，與 AI 溝通試錯的成本遠大於直接編碼。邏輯的選擇與最終微調決策，目前仍無可避免地需要人類心智模型的介入。
-                    </p>
-                </div>
-                
-                <div class="bg-surface p-6 rounded-xl border-l-4 border-white/20">
-                    <h4 class="text-white font-bold mb-2 text-lg">2. 代理協作邊界控制</h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        <strong>結論：系統架構掌控權具備不可讓渡性。</strong><br>
-                        隨著系統上下文的積累，AI 代理模型必然會出現理解偏差與幻覺疊加。協作模式必須建立在嚴格邊界之上，由人類定義框架與規範，AI 僅限於執行明確受限的子任務。
-                    </p>
-                </div>
+            <ol class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">VibeCoding 效能驗證：</strong>架構初始化效率高，但微調決策依賴人工。純自然語言開發在專案初期建構與維持程式碼整潔度上具備優勢。可是處理特定邏輯修復與精細排版時，與 AI 溝通試錯的成本遠大於直接編碼。邏輯的選擇與最終微調決策，目前仍無可避免地需要人類心智模型的介入。</li>
+                <li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">代理協作邊界控制：</strong>系統架構掌控權具備不可讓渡性。隨著系統上下文的積累，AI 代理模型必然會出現理解偏差與幻覺疊加。協作模式必須建立在嚴格邊界之上，由人類定義框架與規範，AI 僅限於執行明確受限的子任務。</li>
+                <li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">開源架構重構：</strong>順利達成模組分離與流程閉環。成功導入開源專案的分支協作流程，並完成了底層邏輯的初步解耦，為後續更深度的系統優化建立了穩固基礎。</li>
+                <li><span class="text-accent-purple font-mono mr-2">4.</span><strong class="text-white">數據 Pipeline 驗證：</strong>確立了數據清洗 (Data Cleaning) 的核心地位。前端渲染的穩定度完全取決於後端數據的結構化品質。在建立數據處理流程時，非結構化數據的清洗邏輯必須佔據最高的資源與時間權重。</li>
+            </ol>
 
-                <div class="bg-surface p-6 rounded-xl border-l-4 border-white/20">
-                    <h4 class="text-white font-bold mb-2 text-lg">3. 開源架構重構</h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        <strong>結論：順利達成模組分離與流程閉環。</strong><br>
-                        成功導入開源專案的分支協作流程，並完成了底層邏輯的初步解耦，為後續更深度的系統優化建立了穩固基礎。
-                    </p>
-                </div>
-
-                <div class="bg-surface p-6 rounded-xl border-l-4 border-white/20">
-                    <h4 class="text-white font-bold mb-2 text-lg">4. 數據 Pipeline 驗證</h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        <strong>結論：確立了數據清洗 (Data Cleaning) 的核心地位。</strong><br>
-                        前端渲染的穩定度完全取決於後端數據的結構化品質。在建立數據處理流程時，非結構化數據的清洗邏輯必須佔據最高的資源與時間權重。
-                    </p>
-                </div>
-            </div>
-
-            <hr class="border-white/10 my-10">
-
-            <div class="bg-gradient-to-r from-accent-purple/10 to-transparent p-6 rounded-xl border-l-2 border-accent-purple">
-                <h4 class="text-white font-bold mb-2 flex items-center gap-2">
-                    <i class="fas fa-flag-checkered text-accent-purple"></i> 階段性架構重構檢閱
-                </h4>
-                <p class="text-gray-300 text-sm leading-relaxed mb-4">
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10">
+                <h4 class="text-white font-bold mb-3">階段性架構重構檢閱</h4>
+                <p class="text-sm text-gray-400 leading-relaxed mb-3">
                     截至目前，已成功重構了狀態管理模組，確立了嚴謹的資料驗證機制，並釐清了與 AI Agent 協作的邊界條件。雖然視覺展示層仍有待進一步最佳化，但底層的數據流與系統骨架已具備高度穩定性。
                 </p>
-                <p class="text-gray-400 text-xs italic m-0">
+                <p class="text-sm text-gray-400 leading-relaxed m-0">
                     技術迭代的本質在於持續的邏輯除錯與系統重構。建立正確的思維模型與工程紀律，才是駕馭自動化開發工具的核心所在。
                 </p>
             </div>
@@ -280,7 +216,7 @@
                     <p>這篇從一份 datasheet 作業往下推五個問題。</p>
                 </a>
                 <a class="ar-card" href="article_04.html">
-                    <div class="ar-card-top"><span>AI &amp;amp; Automation</span><span>2026.02.19</span></div>
+                    <div class="ar-card-top"><span>AI &amp; Automation</span><span>2026.02.19</span></div>
                     <h4>為什麼只做「提示詞產生器」？ 關於 AI 塔羅占卜的架構決策與產品哲學</h4>
                     <p>專案「塔羅 Prompt 煉金術師」上線後，最常被問的一件事是為何不直接串接 API，做成一鍵輸出的封閉式占卜平台。</p>
                 </a>

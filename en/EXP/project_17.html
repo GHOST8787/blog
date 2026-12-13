@@ -80,18 +80,19 @@
                 The previous post, <a href="project_13.html" class="text-accent-purple hover:text-white transition-colors underline decoration-accent-purple/30 underline-offset-4">P13 NTUST AI Final Two-Axis Experiment</a>, ended at V2's 76.4%. This one picks up from there: after submitting V2 I ran V3 through V48, 46 versions in total, and pushed train all the way to 95.5%. Late in that run I stopped and ran an overfit audit, and the conclusion flipped: the score-chasing rules from V37 onward all overfit a scoring set of "only 10 datasheets". So the final submission was a zero-overfit integrated version, 91 cells out of 100 (91%) on the 100-cell basis. I let go of the version that pushed train to 95.5%. This post writes out the full story of how the 46 versions changed, how 95.5% came about, and why I left it on the table.
             </p>
 
-            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">First, the task and the scoring</div>
-                <p class="m-0 mb-3">
-                    The task: given 10 electronic component PDFs, extract 11 fields from each (part number, operating temperature, length/width/height, pin count, current, voltage, etc.), then compare cell by cell against the teacher's answer key <code class="text-accent-purple">specbook.xlsx</code> to count how many cells are correct.
-                </p>
-                <p class="m-0 mb-3">
-                    <strong class="text-white">Why the denominator goes from 110 to 100:</strong> 11 columns &times; 10 datasheets = 110 cells, but among them the "part number" is <strong class="text-white">given directly as input</strong> by the task (the filename maps to the part number, so the AI does not extract it), and it should not count toward the AI's score. Remove those 10 cells, and what the AI actually has to extract and be scored on is <strong class="text-white">10 columns &times; 10 datasheets = 100 cells</strong>. The submitted report uses this 100-cell basis.
-                </p>
-                <p class="m-0">
-                    So read the numbers in this post this way: the progress of each intermediate version uses the 110-cell figures recorded at the time (including the part number) as a process reference; <strong class="text-white">the conclusion always reads the 100-cell figure</strong>. The final submission was a "zero-overfit" integrated version, <strong class="text-accent-purple">91 cells out of 100 (91%)</strong> &mdash; the version that peaked highest along the way I left behind. Below is the full process of how I worked up to that high point and why I did not adopt it in the end.
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">First, the task and the scoring</h4>
+
+            <p>
+                The task: given 10 electronic component PDFs, extract 11 fields from each (part number, operating temperature, length/width/height, pin count, current, voltage, etc.), then compare cell by cell against the teacher's answer key <code class="text-accent-purple">specbook.xlsx</code> to count how many cells are correct.
+            </p>
+
+            <p>
+                <strong class="text-white">Why the denominator goes from 110 to 100:</strong> 11 columns &times; 10 datasheets = 110 cells, but among them the "part number" is <strong class="text-white">given directly as input</strong> by the task (the filename maps to the part number, so the AI does not extract it), and it should not count toward the AI's score. Remove those 10 cells, and what the AI actually has to extract and be scored on is <strong class="text-white">10 columns &times; 10 datasheets = 100 cells</strong>. The submitted report uses this 100-cell basis.
+            </p>
+
+            <p>
+                So read the numbers in this post this way: the progress of each intermediate version uses the 110-cell figures recorded at the time (including the part number) as a process reference; <strong class="text-white">the conclusion always reads the 100-cell figure</strong>. The final submission was a "zero-overfit" integrated version, <strong class="text-accent-purple">91 cells out of 100 (91%)</strong> &mdash; the version that peaked highest along the way I left behind. Below is the full process of how I worked up to that high point and why I did not adopt it in the end.
+            </p>
 
             <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> What overfit is, and how I judge it
@@ -101,21 +102,20 @@
                 Every version in this post asks "does this version overfit", so let me explain overfit clearly up front.
             </p>
 
-            <div class="my-6 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Plain definition</div>
-                <p class="m-0">
-                    Overfit means "a rule that only works for the 10 parts in front of you, and fails on an 11th new PDF". An extreme example: writing in the code "for part BAV99W, force V_RRM = 150" &mdash; this rule earns +1 against the train-set answer, but it does nothing for any unseen PDF. That is the essence of overfit.
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Plain definition</h4>
+
+            <p>
+                Overfit means "a rule that only works for the 10 parts in front of you, and fails on an 11th new PDF". An extreme example: writing in the code "for part BAV99W, force V_RRM = 150" &mdash; this rule earns +1 against the train-set answer, but it does nothing for any unseen PDF. That is the essence of overfit.
+            </p>
 
             <p>
                 There are two complementary standards for judging overfit. The first looks at what the rule itself is written to do:
             </p>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Look at the rule content</strong> &mdash; a rule that names a specific part number (BAV99W, DFLS160, and the like) or hardcodes a number from the answer key = overfit. A rule that triggers only on ratios, patterns, or text patterns = generic.</li>
-                <li><strong class="text-white">Look at the rule source</strong> &mdash; a rule derived from industrial packaging convention, the JEDEC spec, or statistical properties of the specbook = generic. A rule derived from "checking the train-set answers to back out which question to apply it to" = overfit.</li>
-                <li><strong class="text-white">Look at the trigger condition</strong> &mdash; a trigger condition like "the ratio falls in some range" or "the PDF has some keyword", which applies consistently to any PDF, = generic. A trigger that says "apply to these 7 parts, do not apply to the other 3" = overfit.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Look at the rule content</strong> &mdash; a rule that names a specific part number (BAV99W, DFLS160, and the like) or hardcodes a number from the answer key = overfit. A rule that triggers only on ratios, patterns, or text patterns = generic.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Look at the rule source</strong> &mdash; a rule derived from industrial packaging convention, the JEDEC spec, or statistical properties of the specbook = generic. A rule derived from "checking the train-set answers to back out which question to apply it to" = overfit.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Look at the trigger condition</strong> &mdash; a trigger condition like "the ratio falls in some range" or "the PDF has some keyword", which applies consistently to any PDF, = generic. A trigger that says "apply to these 7 parts, do not apply to the other 3" = overfit.</li>
             </ul>
 
             <p>
@@ -294,12 +294,11 @@
                 An interesting detail: <strong class="text-white">V12 (GPT-4o) and V18 (Llama) both took 84.5%, but the cells they got right differ</strong>. V18 got the L / W / H of some small packages (for example CD4148WTP) right on all three axes, while V12 got all three axes wrong. In other words, the two models each have their strengths, and there is no such thing as "one model is overall stronger". This observation is the starting point for the later multi-model voting.
             </p>
 
-            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Why this section could not get past it even with this prompting</div>
-                <p class="m-0">
-                    The essence of pure prompt engineering is "show the LLM a paragraph of text description, add a few examples, and hope it learns how to read the image". But the vision model's reading bias on certain dimensions is <strong class="text-white">at the model architecture level</strong>, rooted in the architecture itself &mdash; however you prompt it, it skews on small packages at the 1-2 mm scale. Solving this means stepping out of the prompt level and working at the layer of "what to do after the answer is generated".
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Why this section could not get past it even with this prompting</h4>
+
+            <p>
+                The essence of pure prompt engineering is "show the LLM a paragraph of text description, add a few examples, and hope it learns how to read the image". But the vision model's reading bias on certain dimensions is <strong class="text-white">at the model architecture level</strong>, rooted in the architecture itself &mdash; however you prompt it, it skews on small packages at the 1-2 mm scale. Solving this means stepping out of the prompt level and working at the layer of "what to do after the answer is generated".
+            </p>
 
             <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> V20 &mdash; V28: multi-model voting, from 84.5% to 88.2%
@@ -372,12 +371,12 @@
                 Two key findings:
             </p>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
+            <ul class="list-none pl-0 my-6 space-y-3">
                 <li>
-                    <strong class="text-white">V24 eight-model voting regressed</strong> &mdash; six of the eight versions are GPT-4o variants (V12 / V14 / V15 / V17 / V21 / V22), and their wrong positions overlap heavily. Stuffing them all into the voting pool means six consistent errors override V18's (Llama) two correct votes. What multi-model voting counts is "how many independent architectures there are", and how many versions you ran does not count.
+                    <span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">V24 eight-model voting regressed</strong> &mdash; six of the eight versions are GPT-4o variants (V12 / V14 / V15 / V17 / V21 / V22), and their wrong positions overlap heavily. Stuffing them all into the voting pool means six consistent errors override V18's (Llama) two correct votes. What multi-model voting counts is "how many independent architectures there are", and how many versions you ran does not count.
                 </li>
                 <li>
-                    <strong class="text-white">V26 three-axis Llama-consistent override is the biggest breakthrough of the multi-model voting stage</strong> &mdash; +3 cells. Looking at CD4148WTP (SOD-523, body 1.65 &times; 0.9 mm), V12 and V22 (both GPT-4o family) got all three L / W / H axes wrong, and V18 (Llama) got all three right. Trigger condition: "when V18 differs from the other models on all three L, W, H axes" use V18's answer. This rule hardcodes no part number and applies the same judgment to any PDF.
+                    <span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">V26 three-axis Llama-consistent override is the biggest breakthrough of the multi-model voting stage</strong> &mdash; +3 cells. Looking at CD4148WTP (SOD-523, body 1.65 &times; 0.9 mm), V12 and V22 (both GPT-4o family) got all three L / W / H axes wrong, and V18 (Llama) got all three right. Trigger condition: "when V18 differs from the other models on all three L, W, H axes" use V18's answer. This rule hardcodes no part number and applies the same judgment to any PDF.
                 </li>
             </ul>
 
@@ -549,21 +548,20 @@
                 V41 failed at "the LLM judging whether a Tamb exists itself" &mdash; the LLM is too clever and counts "Ta=25", a measurement condition, into Tamb. V42 failed at "pure regex for the Tamb range" &mdash; PyMuPDF extracting a multi-line table drops characters. V44 changed it so that <strong class="text-white">two conditions must hold at the same time</strong> to trigger:
             </p>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Condition 1</strong> &mdash; the LLM judges whether Tj is a single value (semantic judgment)</li>
-                <li><strong class="text-white">Condition 2</strong> &mdash; Python regex greps whether the PDF text literally contains the string "Tamb" or "Ambient Temperature" (literal judgment)</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Condition 1</strong> &mdash; the LLM judges whether Tj is a single value (semantic judgment)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Condition 2</strong> &mdash; Python regex greps whether the PDF text literally contains the string "Tamb" or "Ambient Temperature" (literal judgment)</li>
             </ul>
 
             <p>
                 BAV99W's datasheet has no "Tamb" literal string, while BAS16 and CD4148WTP both do. The intersection of the two conditions distinguishes them precisely. V44 pushed from 94.5% to 95.5%, <strong class="text-white">105 of 110 cells correct</strong>.
             </p>
 
-            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Why this section is the hardest</div>
-                <p class="m-0">
-                    V44 is the most refined rule in the whole post. For the same three parts that are "Tj single value", the specbook uses three different columns, and the only generic distinguishing point falls on "whether the PDF text contains the four characters Tamb", something that at first glance does not look like an ML feature. <strong class="text-white">Writing one rule is easy; finding the correct trigger boundary is the hard part</strong> &mdash; this lesson applies to any data extraction task with an inconsistent schema.
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Why this section is the hardest</h4>
+
+            <p>
+                V44 is the most refined rule in the whole post. For the same three parts that are "Tj single value", the specbook uses three different columns, and the only generic distinguishing point falls on "whether the PDF text contains the four characters Tamb", something that at first glance does not look like an ML feature. <strong class="text-white">Writing one rule is easy; finding the correct trigger boundary is the hard part</strong> &mdash; this lesson applies to any data extraction task with an inconsistent schema.
+            </p>
 
             <h3 id="sec-8" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> V45 &mdash; V48: final tuning
@@ -619,7 +617,7 @@
                 V47 = starting from the V12 baseline, stacking 6 post-processing rules. The overall pipeline:
             </p>
 
-            <div class="bg-white/5 p-5 rounded-xl border-l-4 border-accent-purple font-mono text-sm text-gray-300 mb-8 overflow-x-auto">
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
 <pre class="m-0"><code>PDF
   &rarr; PyMuPDF rasterized screenshot (3.5x) + Base64 encoding
   &rarr; Three-tier keyword page filter (Package Outline / Electrical / Thermal)
@@ -635,7 +633,7 @@
   &rarr; Final 11-field JSON</code></pre>
             </div>
 
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_17.1.png"
                      alt="datasheet extraction system demo interface: 10 parts compared cell by cell against the answer key"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -698,12 +696,11 @@
                 Up to this point I described those rules from V37 to V44 as "generic" &mdash; ratio thresholds, text patterns, no hardcoded part numbers. Before submitting the assignment I stopped and re-audited once, and the judgment flipped: these rules overfit "this particular scoring set".
             </p>
 
-            <div class="my-6 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">The key is "the scoring set has only 10 datasheets"</div>
-                <p class="m-0">
-                    This assignment has no independent test set, and what gets scored is those 10 datasheets. V40's ratio upper bound "deliberately locked at 1.8" exists so 1N4148W does not get changed wrong, and V44's "grep Tamb" exists to precisely distinguish BAV99W from BAS16 &mdash; these threshold values were tuned by me "looking at which cells among those 10 parts are wrong and adjusting back". The trigger conditions look generic in form (ratios, strings), but the source of the thresholds is the scoring set itself. Swap in a fresh batch of datasheets and these thresholds are not guaranteed to remain optimal. That is overfit to the scoring set.
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">The key is "the scoring set has only 10 datasheets"</h4>
+
+            <p>
+                This assignment has no independent test set, and what gets scored is those 10 datasheets. V40's ratio upper bound "deliberately locked at 1.8" exists so 1N4148W does not get changed wrong, and V44's "<code>grep</code> Tamb" exists to precisely distinguish BAV99W from BAS16 &mdash; these threshold values were tuned by me "looking at which cells among those 10 parts are wrong and adjusting back". The trigger conditions look generic in form (ratios, strings), but the source of the thresholds is the scoring set itself. Swap in a fresh batch of datasheets and these thresholds are not guaranteed to remain optimal. That is overfit to the scoring set.
+            </p>
 
             <p>
                 Rejudging by this stricter standard, the clean ceiling sits at <strong class="text-white">V23 three-model voting (around 85.5%)</strong>, plus generic rules that do not rely on per-part back-reasoning, about up to <strong class="text-white">V31 (89.1%)</strong>. Every cell of improvement after V37 carries the property "the threshold was tuned by looking at the answers". Chasing a high score and staying generic is one tradeoff here, and I chose to hold the generic line.
@@ -772,9 +769,9 @@
                 These 5 cells are all "the specbook used some specific reading rule, and the current prompt / extraction has not caught that rule yet". There are two paths to rescue them:
             </p>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Path A &mdash; write a part-specific override</strong>: write a rule directly in the code like "for BAV99W force V_RRM = 150". One cell +1, but this is the definition of overfitting the train set &mdash; useless for any unseen PDF.</li>
-                <li><strong class="text-white">Path B &mdash; find a generic rule that is correct for all 5 parts at once</strong>: for example "for a multi-product datasheet force selecting a certain variant" or "for the BAV99W series take V_RRM from a certain note". But every generic rule I tried either trips on other parts (trigger too wide) or misses this part (trigger too narrow).</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Path A &mdash; write a part-specific override</strong>: write a rule directly in the code like "for BAV99W force V_RRM = 150". One cell +1, but this is the definition of overfitting the train set &mdash; useless for any unseen PDF.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Path B &mdash; find a generic rule that is correct for all 5 parts at once</strong>: for example "for a multi-product datasheet force selecting a certain variant" or "for the BAV99W series take V_RRM from a certain note". But every generic rule I tried either trips on other parts (trigger too wide) or misses this part (trigger too narrow).</li>
             </ul>
 
             <p>
@@ -789,83 +786,68 @@
                 Removing all the score-chasing rules from V37 onward that "tune thresholds by looking at the answers", the final submission is an integrated version built only from generic components:
             </p>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Three-model voting (V23)</strong> &mdash; GPT-4o multimodal + Llama-4 vision + GPT-4o (TOC variant), take the majority value column by column</li>
-                <li><strong class="text-white">Generic cropped dimension table</strong> &mdash; locate the dimension table by searching for the "Package Outline / Mechanical Dimensions" anchor text, then high-resolution rasterize that block and send it to vision</li>
-                <li><strong class="text-white">Generic physical rules</strong> &mdash; take length/width to the outermost edge including the pins, take the Max column, convert tolerances. Name no part, hardcode no value</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Three-model voting (V23)</strong> &mdash; GPT-4o multimodal + Llama-4 vision + GPT-4o (TOC variant), take the majority value column by column</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Generic cropped dimension table</strong> &mdash; locate the dimension table by searching for the "Package Outline / Mechanical Dimensions" anchor text, then high-resolution rasterize that block and send it to vision</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Generic physical rules</strong> &mdash; take length/width to the outermost edge including the pins, take the Max column, convert tolerances. Name no part, hardcode no value</li>
             </ul>
 
-            <div class="my-6 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Scoring basis note (the two numbers use different bases, do not compare directly)</div>
-                <p class="m-0">
-                    The submitted report switched to the 100-cell basis: the assignment has 11 columns &times; 10 items = 110 cells, of which the Part Number is the input given by the assignment (known before running) and is not counted; subtract it and there are 100 cells. So the report headline reads 91 cells out of 100 (91%). The earlier numbers in this post from V2 76.4% to V47 95.5% are train accuracy on the 110-cell basis (including the Part Number).
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Scoring basis note (the two numbers use different bases, do not compare directly)</h4>
+
+            <p>
+                The submitted report switched to the 100-cell basis: the assignment has 11 columns &times; 10 items = 110 cells, of which the Part Number is the input given by the assignment (known before running) and is not counted; subtract it and there are 100 cells. So the report headline reads 91 cells out of 100 (91%). The earlier numbers in this post from V2 76.4% to V47 95.5% are train accuracy on the 110-cell basis (including the Part Number).
+            </p>
 
             <h3 id="sec-13" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Numbers summary
             </h3>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-8">
-                <div class="bg-white/5 border border-accent-purple/20 rounded-2xl p-5 text-center">
-                    <div class="text-3xl font-extrabold text-accent-purple mb-2">91 / 100</div>
-                    <div class="text-xs text-gray-500 font-mono uppercase">Submitted version (zero overfit)</div>
-                </div>
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
-                    <div class="text-3xl font-extrabold text-gray-300 mb-2">95.5%</div>
-                    <div class="text-xs text-gray-500 font-mono uppercase">V47 score peak (not submitted)</div>
-                </div>
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
-                    <div class="text-3xl font-extrabold text-gray-300 mb-2">46</div>
-                    <div class="text-xs text-gray-500 font-mono uppercase">V3 &mdash; V48 versions run</div>
-                </div>
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
-                    <div class="text-3xl font-extrabold text-gray-300 mb-2">10</div>
-                    <div class="text-xs text-gray-500 font-mono uppercase">Scoring-set datasheets</div>
-                </div>
-            </div>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">91 / 100</strong>: Submitted version (zero overfit)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">95.5%</strong>: V47 score peak (not submitted)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">46</strong>: V3 &mdash; V48 versions run</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">10</strong>: Scoring-set datasheets</li>
+            </ul>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Score peak</strong> &mdash; V44 / V47, 105 / 110 on the 110-cell basis = 95.5% (with thresholds back-reasoned per part, judged overfit to the scoring set, not submitted)</li>
-                <li><strong class="text-white">Clean ceiling</strong> &mdash; V23 three-model voting around 85.5%, plus generic rules without back-reasoning, about up to V31 89.1%</li>
-                <li><strong class="text-white">Final submission</strong> &mdash; zero-overfit integrated version, 91 cells out of 100 (91%)</li>
-                <li><strong class="text-white">Ran 46 versions</strong>, the whole process preserved in <code class="text-accent-purple">output/_archive/</code></li>
-                <li><strong class="text-white">Stance</strong> &mdash; "no overfit" is a hard constraint that overrides simply chasing a high score</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Score peak</strong> &mdash; V44 / V47, 105 / 110 on the 110-cell basis = 95.5% (with thresholds back-reasoned per part, judged overfit to the scoring set, not submitted)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Clean ceiling</strong> &mdash; V23 three-model voting around 85.5%, plus generic rules without back-reasoning, about up to V31 89.1%</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Final submission</strong> &mdash; zero-overfit integrated version, 91 cells out of 100 (91%)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Ran 46 versions</strong>, the whole process preserved in <code class="text-accent-purple">output/_archive/</code></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Stance</strong> &mdash; "no overfit" is a hard constraint that overrides simply chasing a high score</li>
             </ul>
 
             <h3 id="sec-14" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Tech Stack
             </h3>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Language / packages</strong> &mdash; Python 3.11, PyMuPDF (fitz), pdfplumber, openpyxl, openai SDK, python-dotenv</li>
-                <li><strong class="text-white">Cloud inference</strong> &mdash; Azure AI Foundry V1 unified API (OpenAI-compatible endpoint) &middot; GPT-4o main model, Llama-4-Maverick secondary model, Mistral-medium-2505 control group</li>
-                <li><strong class="text-white">multimodal extractor</strong> &mdash; PyMuPDF Matrix(3.5x) rasterization &rarr; Base64 PNG</li>
-                <li><strong class="text-white">crop extractor</strong> &mdash; <code class="text-accent-purple">page.search_for(&quot;Package Outline&quot;)</code> + bbox expand &rarr; 5x crop</li>
-                <li><strong class="text-white">Inference settings</strong> &mdash; <code class="text-accent-purple">temperature=0</code>, <code class="text-accent-purple">num_ctx=16384</code>, <code class="text-accent-purple">format=json</code></li>
-                <li><strong class="text-white">Key files</strong> &mdash; <code class="text-accent-purple">prompts.py</code> / <code class="text-accent-purple">pdf_extractor.py</code> / <code class="text-accent-purple">crop_extractor.py</code> / <code class="text-accent-purple">evaluate_all.py</code> / <code class="text-accent-purple">run_v47.py</code></li>
-                <li><strong class="text-white">Runtime stats</strong> &mdash; one full train evaluation 5 &mdash; 8 minutes; V44 post-processing 11 LLM calls about 90 seconds; V47 post-processing 1 Llama call about 30 seconds</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Language / packages</strong> &mdash; Python 3.11, PyMuPDF (fitz), pdfplumber, openpyxl, openai SDK, python-dotenv</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Cloud inference</strong> &mdash; Azure AI Foundry V1 unified API (OpenAI-compatible endpoint) &middot; GPT-4o main model, Llama-4-Maverick secondary model, Mistral-medium-2505 control group</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">multimodal extractor</strong> &mdash; PyMuPDF Matrix(3.5x) rasterization &rarr; Base64 PNG</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">crop extractor</strong> &mdash; <code class="text-accent-purple">page.search_for(&quot;Package Outline&quot;)</code> + bbox expand &rarr; 5x crop</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Inference settings</strong> &mdash; <code class="text-accent-purple">temperature=0</code>, <code class="text-accent-purple">num_ctx=16384</code>, <code class="text-accent-purple">format=json</code></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Key files</strong> &mdash; <code class="text-accent-purple">prompts.py</code> / <code class="text-accent-purple">pdf_extractor.py</code> / <code class="text-accent-purple">crop_extractor.py</code> / <code class="text-accent-purple">evaluate_all.py</code> / <code class="text-accent-purple">run_v47.py</code></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Runtime stats</strong> &mdash; one full train evaluation 5 &mdash; 8 minutes; V44 post-processing 11 LLM calls about 90 seconds; V47 post-processing 1 Llama call about 30 seconds</li>
             </ul>
 
             <h3 id="sec-15" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="project_13.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         Previous — P13 NTUST AI Final Two-Axis Experiment
                     </a>
                 </li>
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://github.com/GHOST8787/ntust-datasheet-extractor" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         GitHub — GHOST8787/ntust-datasheet-extractor
                     </a>
                 </li>
             </ul>
-
             <p class="text-sm text-gray-500 font-mono mt-4">
                 MIT License
             </p>

@@ -76,11 +76,11 @@
                 用一台搭載 RTX 4060（8GB 顯存）的筆電，從零走了一遍 LLM 部署的技能樹。七站：vLLM 推論服務、Ollama 選型對照、MLflow 實驗追蹤、Docker 容器化、K8s 容器編排、PyTorch 訓練框架，最後是群聯 aiDAPTIV+ 的儲存推論加速架構。每一站都在本機實際操作驗證過，benchmark 數據用 MLflow 記錄，踩到的坑全部收在這篇。
             </p>
 
-            <p class="text-sm text-gray-500 italic mb-10">
+            <p>
                 對 LLM 從訓練到上線的整條部署路徑感到好奇，想在自己的筆電上走過一遍，釐清推論引擎、實驗追蹤、容器化、容器編排這些工具各自解決什麼問題、彼此怎麼接。設備是一台 Windows 11 筆電，GPU 是 RTX 4060 Laptop（8GB 顯存），WSL2 裝了 Ubuntu。先前在 NTUST MVC Lab 的課程作業已經用 PyTorch 訓練過 DQN 和 U-Net，對訓練端有基礎，缺的是推論到部署這段。
             </p>
 
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_29.2.webp"
                      alt="RTX 4060 筆電上的 vLLM 推論架構"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -146,13 +146,13 @@
             <h4 class="text-lg font-bold text-white mt-10 mb-4">LLM 推論引擎 &mdash; vLLM 與 Ollama</h4>
 
             <p>
-                vLLM 在 WSL2 上的部署可以拆成七步：用 uv 建一個 Python 3.12 的虛擬環境（本機預設是 3.13，vLLM 只支援 3.9 到 3.12），裝 vllm 套件，把 Qwen2.5-1.5B-Instruct 的權重下載到本地（約 3GB），補裝缺少的 gcc（編譯 C extension 需要），然後用 <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">vllm serve</code> 起服務。8GB 顯存跑 vLLM 需要加 <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">--enforce-eager</code> 關閉 CUDA graph，讓 vLLM 用即時運算取代預先佔滿顯存的策略，代價是吞吐量降低。起來之後用 curl 打 OpenAI 相容的 <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">/v1/chat/completions</code> 端點，拿到繁體中文回覆，服務通了。
+                vLLM 在 WSL2 上的部署可以拆成七步：用 uv 建一個 Python 3.12 的虛擬環境（本機預設是 3.13，vLLM 只支援 3.9 到 3.12），裝 vllm 套件，把 Qwen2.5-1.5B-Instruct 的權重下載到本地（約 3GB），補裝缺少的 gcc（編譯 C extension 需要），然後用 <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">vllm serve</code> 起服務。8GB 顯存跑 vLLM 需要加 <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">--enforce-eager</code> 關閉 CUDA graph，讓 vLLM 用即時運算取代預先佔滿顯存的策略，代價是吞吐量降低。起來之後用 <code>curl</code> 打 OpenAI 相容的 <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">/v1/chat/completions</code> 端點，拿到繁體中文回覆，服務通了。
             </p>
             <p>
                 重跑啟動流程時碰到兩個 bash 基本陷阱：<code class="text-accent-purple bg-accent-purple/10 px-1 rounded">@~</code> 在某些 shell 環境下不會自動展開成 home 路徑，要寫完整路徑或用 <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">$HOME</code>；多行指令的斷行符 <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">\</code> 後面不能跟空白字元，否則下一行被當成新指令。
             </p>
             <p>
-                Ollama 裝在 Windows 端（0.30.11），機器上已 pull 好 <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">qwen2.5:1.5b</code>（986MB，Q4_K_M 量化），一條指令 <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">ollama run qwen2.5:1.5b</code> 就能聊天。它同樣提供 OpenAI 相容 API（<code class="text-accent-purple bg-accent-purple/10 px-1 rounded">localhost:11434</code>），程式從 vLLM 切到 Ollama 只要換 URL 和模型名，不改程式碼。
+                Ollama 裝在 Windows 端（0.30.11），機器上已 pull 好 <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">qwen2.5:1.5b</code>（986MB，<code>Q4_K_M</code> 量化），一條指令 <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">ollama run qwen2.5:1.5b</code> 就能聊天。它同樣提供 OpenAI 相容 API（<code class="text-accent-purple bg-accent-purple/10 px-1 rounded">localhost:11434</code>），程式從 vLLM 切到 Ollama 只要換 URL 和模型名，不改程式碼。
             </p>
             <p>
                 兩邊同時跑同一顆 Qwen2.5-1.5B、走同一套 API，量兩個指標：吞吐（tok/s）和首字延遲（TTFT）。結果用 MLflow 記錄：
@@ -206,7 +206,7 @@
             <p>
                 踩了一個 Windows 的坑：MLflow 的 web server 啟動時預設會開多個 worker process，Windows 的多進程機制跟 Linux 不同，直接跑會卡住。加 <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">--workers 1</code> 限制成單進程就正常了。
             </p>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_29.1.webp"
                      alt="MLflow UI Parallel Coordinates Plot：vLLM vs Ollama 的 tokens_per_s 比較"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -218,7 +218,7 @@
             <h4 class="text-lg font-bold text-white mt-10 mb-4">容器化 &mdash; Docker</h4>
 
             <p>
-                Docker 29.1.3 裝在 WSL2 的 Ubuntu 裡，daemon 由 systemd 管理。練習的路線是：<code class="text-accent-purple bg-accent-purple/10 px-1 rounded">docker run hello-world</code> 跑通確認環境 &rarr; 自己寫一個 Flask 小 API 加 Dockerfile &rarr; <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">docker build</code> 打成 image &rarr; <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">docker run</code> 跑成 container &rarr; curl 打通端點 &rarr; 最後清理 container 和 image。
+                Docker 29.1.3 裝在 WSL2 的 Ubuntu 裡，daemon 由 systemd 管理。練習的路線是：<code class="text-accent-purple bg-accent-purple/10 px-1 rounded">docker run hello-world</code> 跑通確認環境 &rarr; 自己寫一個 Flask 小 API 加 Dockerfile &rarr; <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">docker build</code> 打成 image &rarr; <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">docker run</code> 跑成 container &rarr; <code>curl</code> 打通端點 &rarr; 最後清理 container 和 image。
             </p>
             <p>
                 全流程走完等於走過一次「開發 &rarr; 打包 &rarr; 部署 &rarr; 驗證」。把這條路線拉長，把 Flask 小 API 換成 vLLM 推論服務，就是實際部署 AI 模型的同一套動作。
@@ -269,22 +269,21 @@
                 <span class="text-accent-purple">#</span> 技術棧
             </h3>
 
-            <ul class="list-none space-y-2 text-sm text-gray-400 font-light border-l-2 border-white/10 pl-5 my-6">
-                <li><strong class="text-gray-200">OS</strong> &mdash; Windows 11 + WSL2 Ubuntu 26.04</li>
-                <li><strong class="text-gray-200">GPU</strong> &mdash; NVIDIA RTX 4060 Laptop（8GB 顯存，driver 581.57）</li>
-                <li><strong class="text-gray-200">Python</strong> &mdash; 3.12（vLLM venv，via uv）/ 3.13（Windows 預設）</li>
-                <li><strong class="text-gray-200">vLLM</strong> &mdash; 0.24 + Qwen2.5-1.5B-Instruct（safetensors 原格式）</li>
-                <li><strong class="text-gray-200">Ollama</strong> &mdash; 0.30.11 + qwen2.5:1.5b（Q4_K_M 量化，986MB）</li>
-                <li><strong class="text-gray-200">MLflow</strong> &mdash; pip install，本機 SQLite 儲存</li>
-                <li><strong class="text-gray-200">Docker</strong> &mdash; 29.1.3（WSL2，systemd daemon）</li>
-                <li><strong class="text-gray-200">k3s</strong> &mdash; v1.36.2+k3s1 + kubectl v1.36.2</li>
-                <li><strong class="text-gray-200">PyTorch</strong> &mdash; 2.11 + CUDA 13.0（vLLM venv 附帶）</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">OS</strong> &mdash; Windows 11 + WSL2 Ubuntu 26.04</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">GPU</strong> &mdash; NVIDIA RTX 4060 Laptop（8GB 顯存，driver 581.57）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">Python</strong> &mdash; 3.12（vLLM venv，via uv）/ 3.13（Windows 預設）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">vLLM</strong> &mdash; 0.24 + Qwen2.5-1.5B-Instruct（safetensors 原格式）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">Ollama</strong> &mdash; 0.30.11 + qwen2.5:1.5b（<code>Q4_K_M</code> 量化，986MB）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">MLflow</strong> &mdash; <code>pip install</code>，本機 SQLite 儲存</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">Docker</strong> &mdash; 29.1.3（WSL2，systemd daemon）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">k3s</strong> &mdash; v1.36.2+k3s1 + kubectl v1.36.2</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">PyTorch</strong> &mdash; 2.11 + CUDA 13.0（vLLM venv 附帶）</li>
             </ul>
 
             <h3 id="sec-4" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
                     <span class="text-accent-purple mr-2">&bull;</span>

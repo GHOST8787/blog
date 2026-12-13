@@ -87,7 +87,7 @@
                 </p>
             </div>
 
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_14.1.png"
                      alt="v2.2.0 hero promotional in warm Editorial style"
                      class="w-full rounded-2xl border border-white/10 shadow-2xl">
@@ -103,10 +103,10 @@
             <p>
                 v2.1.0 prioritized getting the function working. The interface ran on a saturated dark palette with one "open all" button per device. After using it for a while, two gaps surfaced:
             </p>
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">1. Visual tone vs Chrome Web Store store-page tone</strong> &mdash; dark and saturated reads fine for a brief popup, but on a 1280×800 promotional screenshot the whole thing leans into game-demo territory, drifting from the "daily productivity tool" position.</li>
-                <li><strong class="text-white">2. Interaction unit too coarse</strong> &mdash; synced tabs often include a dozen noise pages. "Open everything from this device" opens the noise too. In practice I had to close the noise on my phone first, then open the rest with the extension. The filtering cost gets pushed back to the user.</li>
-            </ul>
+            <ol class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">Visual tone vs Chrome Web Store store-page tone</strong> &mdash; dark and saturated reads fine for a brief popup, but on a 1280×800 promotional screenshot the whole thing leans into game-demo territory, drifting from the "daily productivity tool" position.</li>
+                <li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">Interaction unit too coarse</strong> &mdash; synced tabs often include a dozen noise pages. "Open everything from this device" opens the noise too. In practice I had to close the noise on my phone first, then open the rest with the extension. The filtering cost gets pushed back to the user.</li>
+            </ol>
 
             <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Four Dimensions, Before and After
@@ -158,14 +158,14 @@
             <p>
                 The palette goal: let the popup and the store-page promotional shots share the same design tokens, with overall feel closer to print magazine / Editorial. Four color blocks, each with a role:
             </p>
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Cream <code>#faf3e8</code></strong> &mdash; background and card surface, mimics printed paper.</li>
-                <li><strong class="text-white">Warm orange <code>#d65a3a</code></strong> &mdash; primary, CTA buttons + focus text + chip borders.</li>
-                <li><strong class="text-white">Terracotta / purple / yellow</strong> &mdash; three accent colors, used in logo blocks and promo visuals. Keeps a single orange from getting heavy.</li>
-                <li><strong class="text-white">Black / gray</strong> &mdash; body and secondary text, carries information density through contrast.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Cream <code>#faf3e8</code></strong> &mdash; background and card surface, mimics printed paper.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Warm orange <code>#d65a3a</code></strong> &mdash; primary, CTA buttons + focus text + chip borders.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Terracotta / purple / yellow</strong> &mdash; three accent colors, used in logo blocks and promo visuals. Keeps a single orange from getting heavy.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Black / gray</strong> &mdash; body and secondary text, carries information density through contrast.</li>
             </ul>
 
-            <figure class="my-10 mx-auto max-w-md">
+            <figure class="max-w-md mx-auto my-10">
                 <div class="aspect-square bg-[#faf3e8] rounded-2xl border border-white/10 overflow-hidden p-8 shadow-2xl">
                     <img src="../../PNG/project_14.2.png"
                          alt="v2.2.0 high-res icon showing the Sunset Coral three-color blocks"
@@ -183,10 +183,10 @@
             <p>
                 The single batch button breaks into three layers of control:
             </p>
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Per-tab</strong> &mdash; each tab row gets a checkbox, unchecked by default. The user checks the ones to open.</li>
-                <li><strong class="text-white">Per-device</strong> &mdash; the header offers a "select all / clear" toggle. The original batch flow still covers in one click.</li>
-                <li><strong class="text-white">Global CTA</strong> &mdash; the bottom button text updates live: "Open 3 selected tabs". Disabled when no tabs are checked.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Per-tab</strong> &mdash; each tab row gets a checkbox, unchecked by default. The user checks the ones to open.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Per-device</strong> &mdash; the header offers a "select all / clear" toggle. The original batch flow still covers in one click.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Global CTA</strong> &mdash; the bottom button text updates live: "Open 3 selected tabs". Disabled when no tabs are checked.</li>
             </ul>
 
             <p>
@@ -224,7 +224,7 @@
                 Chrome Extension supports the <code class="text-accent-purple">_locales/</code> directory pattern natively:
             </p>
 
-            <div class="bg-white/5 p-5 rounded-xl border-l-4 border-accent-purple font-mono text-sm text-gray-300 mb-8 overflow-x-auto">
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
 <pre class="m-0"><code>_locales/
   zh_TW/messages.json   ← default
   en/messages.json      ← toggle target</code></pre>
@@ -234,7 +234,7 @@
                 <code class="text-accent-purple">manifest.json</code> declares <code class="text-accent-purple">default_locale: "zh_TW"</code> and the <code class="text-accent-purple">storage</code> permission. The top-right toggle writes to <code class="text-accent-purple">chrome.storage.local</code>. On every popup open, the user's stored choice takes priority; if missing, it falls back to <code class="text-accent-purple">chrome.i18n.getUILanguage()</code>.
             </p>
 
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_14.5.png"
                      alt="v2.2.0 Chinese-English bilingual toggle comparison"
                      loading="lazy"
@@ -248,10 +248,10 @@
                 <span class="text-accent-purple">#</span> Accessibility: Two Media Queries
             </h3>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white"><code>:focus-visible</code></strong> &mdash; keyboard tab navigation shows an orange focus ring, mouse clicks keep the default styling.</li>
-                <li><strong class="text-white"><code>prefers-reduced-motion: reduce</code></strong> &mdash; when the system flag is on, all transitions drop to 0s.</li>
-                <li><strong class="text-white">System high-contrast mode</strong> &mdash; handled by the browser's native styles, no CSS override.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white"><code>:focus-visible</code></strong> &mdash; keyboard tab navigation shows an orange focus ring, mouse clicks keep the default styling.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white"><code>prefers-reduced-motion: reduce</code></strong> &mdash; when the system flag is on, all transitions drop to 0s.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">System high-contrast mode</strong> &mdash; handled by the browser's native styles, no CSS override.</li>
             </ul>
 
             <h3 id="sec-7" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
@@ -264,15 +264,15 @@
             <p>
                 All five promotional shots switch to warm Editorial style:
             </p>
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Hero (1280×800)</strong> &mdash; "Tabs from your phone, opened on your desktop in one click" + popup mockup</li>
-                <li><strong class="text-white">Bilingual (1280×800)</strong> &mdash; Chinese / English cards side by side</li>
-                <li><strong class="text-white">Select (1280×800)</strong> &mdash; "Check what you want. Skip what you don't." + three-step numbered list</li>
-                <li><strong class="text-white">Tile Small (440×280)</strong> &mdash; logo + tagline + "Phone tabs, one click, opened on desktop"</li>
-                <li><strong class="text-white">Marquee (1400×560)</strong> &mdash; main visual + four selling-point chips (Free / Bilingual / Open Source MIT / Zero data collection)</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Hero (1280×800)</strong> &mdash; "Tabs from your phone, opened on your desktop in one click" + popup mockup</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Bilingual (1280×800)</strong> &mdash; Chinese / English cards side by side</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Select (1280×800)</strong> &mdash; "Check what you want. Skip what you don't." + three-step numbered list</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Tile Small (440×280)</strong> &mdash; logo + tagline + "Phone tabs, one click, opened on desktop"</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Marquee (1400×560)</strong> &mdash; main visual + four selling-point chips (Free / Bilingual / Open Source MIT / Zero data collection)</li>
             </ul>
 
-            <h4 class="text-lg font-bold text-white mt-12 mb-4">Chrome Web Store Page, Side by Side</h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Chrome Web Store Page, Side by Side</h4>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
                 <figure class="flex flex-col">
                     <div class="aspect-[16/10] bg-white/5 rounded-xl border border-white/10 overflow-hidden flex items-center justify-center">
@@ -296,8 +296,8 @@
                 </figure>
             </div>
 
-            <h4 class="text-lg font-bold text-white mt-12 mb-4">Full Promo Set</h4>
-            <figure class="my-6 mx-auto">
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Full Promo Set</h4>
+            <figure class="mx-auto my-10">
                 <div class="aspect-[1400/560] bg-white/5 rounded-2xl border border-white/10 overflow-hidden">
                     <img src="../../PNG/project_14.8.png"
                          alt="v2.2.0 marquee promotional 1400x560"
@@ -339,30 +339,26 @@
                 Packaged as <code class="text-accent-purple">device-tabs-opener-v2.2.0.zip</code>, 31 KB, 9 files (including <code class="text-accent-purple">_locales/</code>), excluding README / LICENSE / promo / backup. Submitted to the Chrome Web Store on 2026-05-19, review usually takes 1-3 business days. The current v2.1.0 stays live during review, so user experience holds.
             </p>
 
-            <hr class="border-white/10 my-12">
-
             <h3 id="sec-start" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Getting started</h3>
-            <ol class="ar-steps"><li><span class="ar-step-n">1</span><div><strong>Get it from the store</strong><p>Use the Chrome Web Store link under Links and press Add to Chrome.</p></div></li><li><span class="ar-step-n">2</span><div><strong>Tick tabs to open</strong><p>Each tab row has a checkbox, unticked by default.</p></div></li><li><span class="ar-step-n">3</span><div><strong>Press open selected</strong><p>The bottom button shows the selected count and is disabled when none are ticked.</p></div></li></ol>
+            <ol class="list-none pl-0 my-6 space-y-3"><li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">Get it from the store</strong>：Use the Chrome Web Store link under Links and press Add to Chrome.</li><li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">Tick tabs to open</strong>：Each tab row has a checkbox, unticked by default.</li><li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">Press open selected</strong>：The bottom button shows the selected count and is disabled when none are ticked.</li></ol>
 
             <h3 id="sec-9" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://chromewebstore.google.com/detail/idmlpeiehifpmfbgpefcdjlbdchjmjpc" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         Chrome Web Store
                     </a>
                 </li>
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://github.com/GHOST8787/device-tabs-opener" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         GitHub — GHOST8787/device-tabs-opener
                     </a>
                 </li>
             </ul>
-
             <p class="text-sm text-gray-500 font-mono mt-4">
                 v2.2.0　｜　MIT License　｜　Manifest V3
             </p>

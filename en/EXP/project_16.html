@@ -144,7 +144,7 @@
             <p>
                 Two classic Kaggle competitions with scikit-learn: house price prediction (regression) and Titanic survival prediction (classification). The house price task is scored by RMSE in log space, landing at 0.12615; the Titanic task is scored by accuracy, landing at 0.76555. This one is the semester warm-up, getting the basic flow of data cleaning, feature processing, and cross-validation running smoothly.
             </p>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_16.1.png"
                      alt="HW1 target distribution of house prices after log transform"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -155,13 +155,13 @@
             <p>
                 A three-layer convolutional network (Conv + BatchNorm) built by hand, recognizing the ten classes of 32×32 CIFAR-10 images, accuracy 0.8001 and F1 0.7997, clearing the course baseline of 0.6397. It also does image morphology operations (erosion, dilation, and the like), and visualizes the feature maps of each intermediate layer to see the textures the convolutional layers actually learn.
             </p>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_16.2.png"
                      alt="HW2 CIFAR-10 CNN training and validation loss and accuracy curves"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW2: train / validation loss and accuracy curves, converging to 0.80</figcaption>
             </figure>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_16.3.png"
                      alt="HW2 feature map visualization of each convolutional layer on a cat image"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -172,7 +172,7 @@
             <p>
                 Two tasks trained together: judging the overall intent of a sentence (intent classification), and tagging the role of each word in the sentence (slot tagging). The model uses a bidirectional LSTM with GloVe 840B 300-dimensional word vectors. Intent accuracy is 0.822, slot tagging scored by entity-level F1 reaches 0.8021, and token-level accuracy reaches 0.9659.
             </p>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_16.4.png"
                      alt="HW3 intent recognition training and validation accuracy curves"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -183,15 +183,15 @@
             <p>
                 An information retrieval task: given a query, rank the most relevant documents to the front. The flow splits into two stages: first a traditional BM25 coarse pass to pull the top 1000 documents from a large pool, then BERT for a fine pass over those 1000. The training format is "1 positive + 3 negatives" per item, a four-way choice, fine-tuned with bert-base-uncased.
             </p>
-            <div class="my-6 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">The Gain From Two-Stage Ranking</div>
-                <p class="m-0 mb-3">
-                    The dev set MAP@1000 rises from 25.68 with BM25 alone to 34.40 with BERT added, a relative gain of 33.9%. When merging the coarse and fine passes, a grid search over 5000 weight combinations (step 0.001) finds the best weighting value of 3.399.
-                </p>
-                <p class="m-0">
-                    This one performs higher on the test set than on the dev set (Public 0.45446 / Private 0.41402, both above the dev equivalent), which means the ranking ability the model learned carries over to unseen queries, with no memorization of the dev set alone.
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">The Gain From Two-Stage Ranking</h4>
+
+            <p>
+                The dev set MAP@1000 rises from 25.68 with BM25 alone to 34.40 with BERT added, a relative gain of 33.9%. When merging the coarse and fine passes, a grid search over 5000 weight combinations (step 0.001) finds the best weighting value of 3.399.
+            </p>
+
+            <p>
+                This one performs higher on the test set than on the dev set (Public 0.45446 / Private 0.41402, both above the dev equivalent), which means the ranking ability the model learned carries over to unseen queries, with no memorization of the dev set alone.
+            </p>
 
             <h4 class="text-lg font-bold text-white mt-10 mb-4">HW5 &mdash; YOLO11n Object Detection</h4>
             <p>
@@ -213,13 +213,13 @@
                     </tbody>
                 </table>
             </div>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_16.5.jpg"
                      alt="HW5 YOLO11n actual detection boxes and class confidence on validation set photos"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW5: actual detection results on validation set photos (boxes + class + confidence)</figcaption>
             </figure>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_16.6.png"
                      alt="HW5 Precision-Recall curves and per-class AP for the four animal classes"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -231,34 +231,32 @@
             </h3>
 
             <p>
-                This repo is published as a personal learning record, to make it easy to look back later and to share the learning path. The repo holds none of the original starter code provided by the TAs; the HW4 baseline notebook is my own version with the five TO-DOs filled in, with the source noted. The datasets provided by the course (documents.csv, intent/slot json, and so on) are all left out, so obtain them through proper channels. MVC Lab students still taking the course should write it once themselves; the structure and approach are open for reference.
+                This repo is published as a personal learning record, to make it easy to look back later and to share the learning path. The repo holds none of the original starter code provided by the TAs; the HW4 baseline notebook is my own version with the five TO-DOs filled in, with the source noted. The datasets provided by the course (<code>documents.csv</code>, intent/slot json, and so on) are all left out, so obtain them through proper channels. MVC Lab students still taking the course should write it once themselves; the structure and approach are open for reference.
             </p>
 
             <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Tech Stack
             </h3>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Language</strong> &mdash; Python 3.10+ (3.10 / 3.11 recommended)</li>
-                <li><strong class="text-white">Deep learning framework</strong> &mdash; PyTorch 2.x (used in HW2 / HW3 / HW4 / HW5)</li>
-                <li><strong class="text-white">Per-week specific packages</strong> &mdash; scikit-learn (HW1), seqeval (HW3), HuggingFace Transformers (HW4), ultralytics (HW5)</li>
-                <li><strong class="text-white">Hardware</strong> &mdash; a CUDA GPU is recommended but optional (CPU runs too, HW4 / HW5 training will be much slower)</li>
-                <li><strong class="text-white">Not in the repo</strong> &mdash; model weights, original datasets, full training outputs; only the key training curves, PR / confusion matrices, and results.csv are kept</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Language</strong> &mdash; Python 3.10+ (3.10 / 3.11 recommended)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Deep learning framework</strong> &mdash; PyTorch 2.x (used in HW2 / HW3 / HW4 / HW5)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Per-week specific packages</strong> &mdash; scikit-learn (HW1), seqeval (HW3), HuggingFace Transformers (HW4), ultralytics (HW5)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Hardware</strong> &mdash; a CUDA GPU is recommended but optional (CPU runs too, HW4 / HW5 training will be much slower)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Not in the repo</strong> &mdash; model weights, original datasets, full training outputs; only the key training curves, PR / confusion matrices, and <code>results.csv</code> are kept</li>
             </ul>
 
             <h3 id="sec-5" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://github.com/GHOST8787/ntust-mvclab-2026" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         GitHub — GHOST8787/ntust-mvclab-2026
                     </a>
                 </li>
             </ul>
-
             <p class="text-sm text-gray-500 font-mono mt-4">
                 MIT License
             </p>

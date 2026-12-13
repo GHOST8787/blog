@@ -111,31 +111,23 @@
                 The mechanism has three layers, each matched to a concrete failure form.
             </p>
 
-            <div class="my-8 p-8 bg-white/5 rounded-2xl border border-white/10 font-light">
-                <ul class="list-none space-y-5">
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-database text-accent-purple mt-1.5 shrink-0"></i>
-                        <span>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">Layer one, memory:</strong><br>
                             File-based memory that preserves project progress and existing decisions across conversations, reducing repeated questions and lost information. Each fact lives in its own file, with its source attached.
                         </span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-shield-halved text-accent-purple mt-1.5 shrink-0"></i>
-                        <span>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">Layer two, enforced checks (gates):</strong><br>
                             Turning rules into checks that intercept before any action: no edits without checking memory first, output a diagnosis before editing, run a search before claiming "not found" or "does not exist". Among these, re-pitching a rejected plan without checking memory accumulated 19 errors of the same kind, and malformed commands accumulated 240, serving as the basis for setting up the matching checks.
                         </span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-heart-pulse text-accent-purple mt-1.5 shrink-0"></i>
-                        <span>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">Layer three, heartbeat:</strong><br>
                             Checking whether the background automation is still alive. One time the background process responsible for writing memory quietly stopped, a whole stretch of data went unwritten, and it took quite a while to notice. So a heartbeat check went in: when the schedule misses its expected run, it reports on its own, ahead of finding out after the fact.
                         </span>
                     </li>
                 </ul>
-            </div>
 
             <p>
                 The three layers map to lost information, repeated errors, and silent failure. The actual interception points are four conditions: no memory check first, no diagnosis output first, no search before claiming "not found", and a heartbeat that misses its report. The moment any one condition holds, it stops right there.
@@ -149,75 +141,49 @@
                 In June 2026, a cluster of reports landed on the Claude Code project on GitHub, all about Opus 4.8. One recorded the model submitting a fabricated number before parallel tasks finished, with later confirmation that the number existed in no tool output. The official account of the overall hallucination rate is the lowest error rate across benchmarks, achieved by declining to answer uncertain questions; the parallel scenario above falls outside what that mechanism covers.
             </p>
 
-            <div class="bg-white/5 border-l-2 border-accent-purple/50 p-5 rounded-xl my-8">
+            <div class="my-8 p-5 bg-white/5 rounded-xl border-l-4 border-accent-purple/50">
                 <p class="text-sm text-gray-400 m-0">One of the reports is a developer's writeup: five failure modes distilled after two months of file-based memory. Below, each item on that list is checked against this mechanism, four of them already covered.</p>
             </div>
 
-            <div class="my-8 p-8 bg-white/5 rounded-2xl border border-white/10 font-light">
-                <ul class="list-none space-y-5">
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-file-lines text-accent-purple mt-1.5 shrink-0"></i>
-                        <span>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">Rules are only descriptions; an enforced step is needed to intercept.</strong><br>
                             Maps to the enforced checks in layer two.
                         </span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-triangle-exclamation text-amber-400 mt-1.5 shrink-0"></i>
-                        <span>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">Model output without a cited source gets carried forward as fact.</strong><br>
                             Added this round: any external fact in memory must carry a source link, and what cannot cite one stays out.
                         </span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-layer-group text-accent-purple mt-1.5 shrink-0"></i>
-                        <span>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">History and current to-do state must be stored separately.</strong><br>
                             The matching approach: one set of files holds history, another records only the current to-do.
                         </span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-heart-pulse text-accent-purple mt-1.5 shrink-0"></i>
-                        <span>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">Automation without a heartbeat fails silently.</strong><br>
                             Maps to layer three, added recently.
                         </span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-copy text-accent-purple mt-1.5 shrink-0"></i>
-                        <span>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">Two files of the same name produce content drift.</strong><br>
                             The matching approach: status follows the progress date, with file modification time for reference only.
                         </span>
                     </li>
                 </ul>
-            </div>
 
             <p>
                 Four of the five are covered by the existing mechanism; item two (unsourced output taken as fact) is the part added this round. This one sits among the kinds that file-based memory finds harder to intercept by hard mechanism, and it rests mainly on the rule "always attach a source when writing an external fact".
             </p>
 
-            <hr class="border-white/10 my-12">
-
             <div class="mt-8 text-sm font-mono text-gray-500 border-l-2 border-accent-purple pl-4">
                 Control over hallucination comes mainly from structure outside the model. Whether the model's own behavior changes sits outside the user's control; the controllable part is whether an interception point exists at the moment the wrong output appears. An independent user's failure list, distilled after two months, overlaps heavily with this mechanism's design, and serves as one external check on the direction.
             </div>
 
-            <div class="mt-10 p-6 rounded-2xl border border-white/10 bg-surface">
-                <h4 class="text-white font-bold mb-3 flex items-center gap-2 text-sm">
-                    <i class="fas fa-book text-accent-purple"></i> References
-                </h4>
-                <ul class="text-xs text-gray-500 leading-relaxed space-y-2 m-0 list-none pl-0">
-                    <li>anthropics/claude-code Issue #63884. <a href="https://github.com/anthropics/claude-code/issues/63884" target="_blank" rel="noopener" class="text-gray-400 hover:text-white underline underline-offset-2 decoration-white/20">Opus 4.8 starts hallucinating results before parallel tasks finish</a> (reported 2026.05.30).</li>
-                    <li>anthropics/claude-code Issue #68546. <a href="https://github.com/anthropics/claude-code/issues/68546" target="_blank" rel="noopener" class="text-gray-400 hover:text-white underline underline-offset-2 decoration-white/20">Field report: 5 failure modes from 2 months of file-based Claude Code memory</a> (reported 2026.06.15).</li>
-                    <li>Simon Willison (2026). <a href="https://simonwillison.net/2026/May/28/claude-opus-4-8/" target="_blank" rel="noopener" class="text-gray-400 hover:text-white underline underline-offset-2 decoration-white/20">Claude Opus 4.8</a>. The lowest error rate across benchmarks, achieved by declining to answer uncertain questions.</li>
-                </ul>
-            </div>
-
-            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
                     <span class="text-accent-purple mr-2">&bull;</span>
@@ -232,6 +198,7 @@
                     <a href="https://simonwillison.net/2026/May/28/claude-opus-4-8/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">Simon Willison &mdash; Claude Opus 4.8</a>
                 </li>
             </ul>
+
         </article>
 
         <aside class="ar-aside">

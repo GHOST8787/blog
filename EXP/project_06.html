@@ -75,8 +75,8 @@
         <div class="ar-grid">
         <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
             
-            <p class="text-xl text-gray-400 font-light mb-6 leading-relaxed">
-                本專案針對開源工具 <code>line-message-analyzer</code> 進行底層架構與前端介面的深度重構。該工具原具備基礎的訊息統計視覺化功能，但在長期缺乏維護下，暴露出硬體編碼 (Hardcoding) 限制與系統擴展性瓶頸。本次介入旨在透過現代化技術棧，解決核心邏輯缺陷並提升程式碼的可維護性。
+            <p class="text-xl text-gray-400 font-light mb-8 leading-relaxed">
+                本專案針對開源工具 <code>line-message-analyzer</code> 進行底層架構與前端介面的深度重構。該工具原具備基礎的訊息統計視覺化功能，但在長期缺乏維護下，暴露出硬編碼 (Hardcoding) 限制與系統擴展性瓶頸。本次介入旨在透過現代化技術棧，解決核心邏輯缺陷並提升程式碼的可維護性。
             </p>
 
             <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
@@ -90,29 +90,29 @@
                 <span class="text-accent-purple">#</span> 介面架構重構與渲染優化
             </h3>
 
-            <p class="mb-6">
+            <p>
                 原始專案依賴高度耦合的 Bootstrap 樣式，導致組件層級扁平且缺乏跨裝置的自適應能力。重構策略如下：
             </p>
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-8">
-                <li><strong class="text-white">樣式系統遷移：</strong> 全面導入 Tailwind CSS，透過 Utility-first 原則實現樣式與結構的邏輯分離。</li>
-                <li><strong class="text-white">響應式網格建構：</strong> 導入 Flexbox 佈局模型，依據視窗斷點 (Breakpoints) 動態分配容器寬度，解決行動裝置的渲染破版問題。</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">樣式系統遷移：</strong> 全面導入 Tailwind CSS，透過 Utility-first 原則實現樣式與結構的邏輯分離。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">響應式網格建構：</strong> 導入 Flexbox 佈局模型，依據視窗斷點 (Breakpoints) 動態分配容器寬度，解決行動裝置的渲染破版問題。</li>
             </ul>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
                 <figure class="m-0">
                     <img src="../PNG/project_06.1.webp" 
                          alt="視覺排版改版前"
-                         loading="lazy" class="w-full rounded-2xl border-2 border-red-500/30 shadow-lg opacity-80">
-                    <figcaption class="text-center text-sm text-red-400 mt-3 font-mono">
-                        <i class="fas fa-times-circle"></i> 架構迭代前：生硬卡片與靜態斷點限制
+                         loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                    <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">
+                        架構迭代前：生硬卡片與靜態斷點限制
                     </figcaption>
                 </figure>
                 <figure class="m-0">
                     <img src="../PNG/project_06.2.webp" 
                          alt="視覺排版改版後"
-                         loading="lazy" class="w-full rounded-2xl border-2 border-green-500/30 shadow-lg">
-                    <figcaption class="text-center text-sm text-green-400 mt-3 font-mono">
-                        <i class="fas fa-check-circle"></i> 架構迭代後：動態網格與層次化視覺元件
+                         loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                    <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">
+                        架構迭代後：動態網格與層次化視覺元件
                     </figcaption>
                 </figure>
             </div>
@@ -121,7 +121,7 @@
                 <span class="text-accent-purple">#</span> 核心突破：資料結構與渲染邏輯解耦
             </h3>
 
-            <p class="mb-6">
+            <p>
                 原系統最致命的架構缺陷在於「渲染節點綁死資料數量」。系統僅宣告了 <code>memberCanvas1</code> 與 <code>memberCanvas2</code> 兩個實體 DOM，導致高於兩人維度的群組資料在渲染層被強制截斷。
             </p>
 
@@ -129,17 +129,17 @@
                 <figure class="m-0">
                     <img src="../PNG/project_06.3.webp" 
                          alt="2人限制改版前"
-                         loading="lazy" class="w-full rounded-2xl border-2 border-red-500/30 shadow-lg opacity-80">
-                    <figcaption class="text-center text-sm text-red-400 mt-3 font-mono">
-                        <i class="fas fa-times-circle"></i> 邏輯耦合：被寫死的雙人圖表結構
+                         loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                    <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">
+                        邏輯耦合：被寫死的雙人圖表結構
                     </figcaption>
                 </figure>
                 <figure class="m-0">
                     <img src="../PNG/project_06.4.webp" 
                          alt="無限人數改版後"
-                         loading="lazy" class="w-full rounded-2xl border-2 border-green-500/30 shadow-lg">
-                    <figcaption class="text-center text-sm text-green-400 mt-3 font-mono">
-                        <i class="fas fa-check-circle"></i> 動態擴展：基於資料陣列自動映射 DOM 節點
+                         loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                    <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">
+                        動態擴展：基於資料陣列自動映射 DOM 節點
                     </figcaption>
                 </figure>
             </div>
@@ -147,13 +147,13 @@
             <p>
                 解決方案為確立「資料驅動渲染 (Data-Driven Rendering)」機制：
             </p>
-            <ul class="list-none space-y-4 my-6 text-sm text-gray-400">
-                <li class="bg-white/5 p-4 rounded-xl border border-white/5">
-                    <strong class="text-white text-base block mb-2"><i class="fas fa-database text-accent-purple"></i> 解析層動態註冊</strong>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">解析層動態註冊：</strong>
                     重寫 <code>analyze.js</code> 模組。掃描文本時，系統會自動提取未重複的實體名稱 (Entities)，並於狀態池中動態建立相應的統計陣列，徹底消除人數上限之約束。
                 </li>
-                <li class="bg-white/5 p-4 rounded-xl border border-white/5">
-                    <strong class="text-white text-base block mb-2"><i class="fas fa-desktop text-accent-purple"></i> 渲染層映射輸出</strong>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">渲染層映射輸出：</strong>
                     前端接收資料物件後，透過迴圈邏輯動態生成卡片容器與 Canvas 實例，並結合前述之 flex-wrap 網格，完整呈現 N-Member 資料集。
                 </li>
             </ul>
@@ -164,33 +164,32 @@
 
             <p>原專案充斥全域變數汙染與過時的 DOM 操作語法。為確保系統穩定性，執行了以下工程規範：</p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-                <div class="bg-surface p-5 rounded-xl border border-white/10">
-                    <h4 class="text-white font-bold mb-3 text-sm">狀態集中管理 (State Centralization)</h4>
-                    <pre class="bg-black/50 p-3 rounded text-xs text-green-400 overflow-x-auto m-0 font-mono"><code>const AppState = {
+            <p><strong class="text-white">狀態集中管理 (State Centralization)</strong></p>
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code>const AppState = {
   chatname: "",
   members: [],
   memberStats: {},
   totalMessages: 0,
   unsent: 0
 };</code></pre>
-                </div>
-                <div class="bg-surface p-5 rounded-xl border border-white/10">
-                    <h4 class="text-white font-bold mb-3 text-sm">動態實例生成 (Dynamic Instantiation)</h4>
-                    <pre class="bg-black/50 p-3 rounded text-xs text-blue-400 overflow-x-auto m-0 font-mono"><code>sortedKeys.forEach((member, i) => {
+            </div>
+
+            <p><strong class="text-white">動態實例生成 (Dynamic Instantiation)</strong></p>
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code>sortedKeys.forEach((member, i) => {
   let canvasId = `member_${i}`;
   generateDonut(canvasId, 
     [mTxt, st.stickers, st.photos], 
     ['#EB9F9F', '#F0E5DE', '#7C7877']
   );
 });</code></pre>
-                </div>
             </div>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-8">
-                <li><strong class="text-white">資料精確度修復：</strong> 修正「收回訊息」判讀之邏輯漏洞，重構 X 軸時間序列的生成演算法。</li>
-                <li><strong class="text-white">依賴環境淨化：</strong> 移除高度冗餘的 jQuery 依賴，改採原生 Vanilla JS 實作，降低系統封裝層級與渲染負擔。</li>
-                <li><strong class="text-white">測試隔離 (TDD 原則)：</strong> 建立 <code>debug.js</code> 測試環境，確保 Node.js 層的核心運算邏輯在注入前端前已通過驗證。</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">資料精確度修復：</strong> 修正「收回訊息」判讀之邏輯漏洞，重構 X 軸時間序列的生成演算法。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">依賴環境淨化：</strong> 移除高度冗餘的 jQuery 依賴，改採原生 Vanilla JS 實作，降低系統封裝層級與渲染負擔。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">測試隔離 (TDD 原則)：</strong> 建立 <code>debug.js</code> 測試環境，確保 Node.js 層的核心運算邏輯在注入前端前已通過驗證。</li>
             </ul>
 
             <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
@@ -199,90 +198,56 @@
 
             <p>本次重構高度依賴 AI 進行輔助開發，此過程實證了生成式 AI 於軟體工程中的協作特性與風險：</p>
 
-            <div class="space-y-4 my-8">
-                <div class="bg-white/5 p-5 rounded-xl border-l-4 border-accent-purple/50">
-                    <strong class="text-white flex items-center gap-2 mb-2"><i class="fas fa-check"></i> 生產力提升節點</strong>
-                    <p class="text-sm text-gray-400 m-0">在架構初始化 (Prototyping)、正規表達式推演與冗餘代碼重構上，AI 能顯著壓縮開發耗時。</p>
-                </div>
-                <div class="bg-white/5 p-5 rounded-xl border-l-4 border-accent-purple/50">
-                    <strong class="text-white flex items-center gap-2 mb-2"><i class="fas fa-exclamation-triangle"></i> 認知邊界與系統熵增風險</strong>
-                    <p class="text-sm text-gray-400 m-0">AI 缺乏全局狀態的深度理解，極易發生「修復單點臭蟲卻破壞全域結構」之問題，或擅自注入未授權之功能模組。</p>
-                </div>
-                <div class="bg-white/5 p-5 rounded-xl border-l-4 border-accent-purple/50">
-                    <strong class="text-white flex items-center gap-2 mb-2"><i class="fas fa-terminal"></i> 協作控制守則</strong>
-                    <p class="text-sm text-gray-400 m-0">開發者必須絕對掌握「架構決策權」。任務應嚴格拆分為原子化單元 (Atomic Commits)，並建立階段性回溯點，杜絕 AI 大規模覆寫核心邏輯。</p>
-                </div>
-            </div>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">生產力提升節點：</strong>在架構初始化 (Prototyping)、正規表達式推演與冗餘代碼重構上，AI 能顯著壓縮開發耗時。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">認知邊界與系統熵增風險：</strong>AI 缺乏全局狀態的深度理解，極易發生「修復單點臭蟲卻破壞全域結構」之問題，或擅自注入未授權之功能模組。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">協作控制守則：</strong>開發者必須絕對掌握「架構決策權」。任務應嚴格拆分為原子化單元 (Atomic Commits)，並建立階段性回溯點，杜絕 AI 大規模覆寫核心邏輯。</li>
+            </ul>
 
-            <hr class="border-white/10 my-12">
-
-            <h3 id="sec-5" class="text-2xl font-bold text-white mt-8 mb-6 flex items-center gap-2">
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 待解決技術債與擴充藍圖
             </h3>
 
-            <p class="text-gray-400 font-light mb-6">本次重構確立了高穩定度的底層骨架，未來系統優化將針對以下已知邊界條件進行修復與功能擴充：</p>
+            <p>本次重構確立了高穩定度的底層骨架，未來系統優化將針對以下已知邊界條件進行修復與功能擴充：</p>
 
-            <div class="space-y-6 mb-10">
-                <div class="bg-white/5 p-6 rounded-xl border border-white/10">
-                    <h4 class="text-white font-bold mb-3 flex items-center gap-2 text-base">
-                        <i class="fas fa-bug text-accent-purple"></i> Issue #2 & #4：非結構化文本特例處理
-                    </h4>
-                    <ul class="text-sm text-gray-400 space-y-2 m-0 pl-0 list-none">
-                        <li><strong class="text-white">名稱字串斷裂：</strong> 實體名稱包含空格 (如 "John Doe") 導致解析指針異常。已初步導入 Tab 分隔機制，未來需引入動態詞綴分析。</li>
-                        <li><strong class="text-white">時間戳記混淆：</strong> 英文匯出格式 (AM/PM) 無法相容既有正則表達式。需開發自適應語系偵測模組，動態切換匹配邏輯。</li>
-                    </ul>
-                </div>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Issue #2 & #4：非結構化文本特例處理</h4>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">名稱字串斷裂：</strong> 實體名稱包含空格 (如 "John Doe") 導致解析指針異常。已初步導入 Tab 分隔機制，未來需引入動態詞綴分析。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">時間戳記混淆：</strong> 英文匯出格式 (AM/PM) 無法相容既有正則表達式。需開發自適應語系偵測模組，動態切換匹配邏輯。</li>
+            </ul>
 
-            <h4 class="text-lg font-bold text-white mb-4">系統擴展維度分析</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-400 font-light mb-12">
-                <div class="bg-surface p-4 rounded-lg border border-white/5">
-                    <strong class="text-white block mb-1">1. 資料導出模組</strong>
-                    建立標準化 API，支援 JSON、CSV 格式匯出，便於二次數據挖掘。
-                </div>
-                <div class="bg-surface p-4 rounded-lg border border-white/5">
-                    <strong class="text-white block mb-1">2. 高維度數據洞察</strong>
-                    導入時間序列分析，計算節點活躍時段、回應延遲等動態參數。
-                </div>
-                <div class="bg-surface p-4 rounded-lg border border-white/5">
-                    <strong class="text-white block mb-1">3. 多資料集交叉比對</strong>
-                    支援多路徑數據注入，提供不同群組間之平行對比視覺化。
-                </div>
-                <div class="bg-surface p-4 rounded-lg border border-white/5">
-                    <strong class="text-white block mb-1">4. 互動層升級</strong>
-                    實作 Canvas/SVG 事件監聽，提供數據點鑽取 (Drill-down) 與動態時間軸探索。
-                </div>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">系統擴展維度分析</h4>
+            <ol class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">資料導出模組：</strong>建立標準化 API，支援 JSON、CSV 格式匯出，便於二次數據挖掘。</li>
+                <li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">高維度數據洞察：</strong>導入時間序列分析，計算節點活躍時段、回應延遲等動態參數。</li>
+                <li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">多資料集交叉比對：</strong>支援多路徑數據注入，提供不同群組間之平行對比視覺化。</li>
+                <li><span class="text-accent-purple font-mono mr-2">4.</span><strong class="text-white">互動層升級：</strong>實作 Canvas/SVG 事件監聽，提供數據點鑽取 (Drill-down) 與動態時間軸探索。</li>
+            </ol>
 
-            <hr class="border-white/10 my-12">
-
-            <h3 id="sec-6" class="text-2xl font-bold text-white mt-8 mb-4 flex items-center gap-2">
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 開源協作與系統演進
             </h3>
 
-            <p class="text-gray-300 leading-relaxed mb-6">
+            <p>
                 開源專案的價值在於邏輯的持續驗證與架構的無止境優化。若您對數據清洗邏輯或前端視覺架構具備更佳之實作方案，歡迎透過 Pull Request 提交優化方案，或於 Issue 系統發起技術討論與異常邊界回報。
             </p>
 
-            <p class="text-gray-400 italic text-sm">
+            <p>
                 致謝原始作者的基礎貢獻。軟體工程就是不斷把累積的混亂重新整理成可維護的秩序，期待這個工具在社群參與下變得更穩定。
             </p>
-
-            <hr class="border-white/10 my-12">
 
             <h3 id="sec-7" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://github.com/GHOST8787/line-message-analyzer2026" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         GitHub — GHOST8787/line-message-analyzer2026
                     </a>
                 </li>
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="article_05.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         A5 — AI 輔助開發的邊界測試：開源專案重構與工程紀律反思
                     </a>

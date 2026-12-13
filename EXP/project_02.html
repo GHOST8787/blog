@@ -91,7 +91,7 @@
                 </p>
             </div>
 
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_02.3.png"
                      alt="Port 衝突排障流程"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -104,11 +104,11 @@
                 <span class="text-accent-purple">#</span> 階段一：部署環境先決條件 (Prerequisites)
             </h3>
 
-            <p class="mb-4">為確保 Clawdbot 框架具備獨立且穩定的運算資源，系統建置需滿足以下物理與網路條件：</p>
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">運算節點 (Cloud VM)：</strong> 具備獨立對外 IP 的雲端虛擬機器（本專案採用 Azure VM，作業系統環境為 Ubuntu）。</li>
-                <li><strong class="text-white">安全憑證：</strong> 用於非對稱加密登入之 SSH 私鑰檔案（<code class="text-accent-purple bg-white/10 px-1 rounded">&lt;YOUR_KEY.pem&gt;</code>）。</li>
-                <li><strong class="text-white">本地控制端：</strong> 已配置 PowerShell 或相應 CLI 終端機環境之本機電腦。</li>
+            <p>為確保 Clawdbot 框架具備獨立且穩定的運算資源，系統建置需滿足以下物理與網路條件：</p>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">運算節點 (Cloud VM)：</strong> 具備獨立對外 IP 的雲端虛擬機器（本專案採用 Azure VM，作業系統環境為 Ubuntu）。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">安全憑證：</strong> 用於非對稱加密登入之 SSH 私鑰檔案（<code class="text-accent-purple bg-white/10 px-1 rounded">&lt;YOUR_KEY.pem&gt;</code>）。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">本地控制端：</strong> 已配置 PowerShell 或相應 CLI 終端機環境之本機電腦。</li>
             </ul>
 
             <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
@@ -125,7 +125,7 @@ ssh -i &lt;YOUR_KEY.pem&gt; &lt;YOUR_VM_USER&gt;@&lt;YOUR_VM_IP&gt;</code></pre>
                 <span class="text-accent-purple">#</span> 階段三：核心服務建置與常駐 (Service Provisioning)
             </h3>
 
-            <p>透過 Node Package Manager (npm) 進行框架本體的安裝。為確保 AI 代理程序於終端機會話 (Session) 中斷後仍能持續於後台運作，必須將其註冊為 systemd 的背景服務：</p>
+            <p>透過 Node Package Manager (<code>npm</code>) 進行框架本體的安裝。為確保 AI 代理程序於終端機會話 (Session) 中斷後仍能持續於後台運作，必須將其註冊為 systemd 的背景服務：</p>
             <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
 <pre><code class="language-bash"># 1. 執行全域安裝
 sudo npm install -g clawdbot@latest
@@ -178,7 +178,7 @@ systemctl --user start clawdbot-gateway.service</code></pre>
             
             <p>複製系統輸出之 URL，將 <code class="text-gray-400">127.0.0.1</code> 轉換為 <code class="text-gray-400">localhost</code>，即可於本機瀏覽器存取控制介面。若遭遇 Token 授權失效，可透過 CLI 指令 <code class="text-gray-400">clawdbot config set gateway.auth.token &lt;TOKEN&gt;</code> 強制覆寫驗證金鑰。</p>
 
-            <figure class="my-12">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_02.1.webp" 
                      alt="Clawdbot Gateway Dashboard"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -187,15 +187,13 @@ systemctl --user start clawdbot-gateway.service</code></pre>
                 </figcaption>
             </figure>
 
-            <hr class="border-white/10 my-12">
-
             <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 階段性驗證 (System Validation)
             </h3>
             
             <p>底層通訊與服務常駐配置完成後，透過串接 Telegram API 進行端點測試，確認訊息收發與 AI 代理模型的運算反饋功能皆正常運作。此階段標誌著基礎設施層的部署完成，為後續複雜意圖邏輯的掛載提供穩固載體。</p>
 
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_02.2.webp" 
                      alt="Telegram Conversation with Clawdbot"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">

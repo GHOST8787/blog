@@ -78,7 +78,7 @@
                 這篇記錄替日常使用的 Claude Code 搭的一套記憶與防護機制，共三道關卡。要擋的是它把沒查證的內容當成事實輸出：生成不存在的數值、宣稱讀過沒開啟的檔案。模型本身擋不住這類輸出，得在它之外補一層結構來攔。文章最後對照 2026 年 6 月 GitHub 上一批同類問題的回報。
             </p>
 
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_24.1.webp"
                      alt="AI 防幻覺三層架構"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -86,7 +86,6 @@
                     三層防護 — 記憶、強制檢查、動態規則各擋一種失效
                 </figcaption>
             </figure>
-
 
             <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 它最常失準的三種狀況
@@ -119,31 +118,23 @@
                 這套機制分三層，各自對應一種具體的失效形態。
             </p>
 
-            <div class="my-8 p-8 bg-white/5 rounded-2xl border border-white/10 font-light">
-                <ul class="list-none space-y-5">
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-database text-accent-purple mt-1.5 shrink-0"></i>
-                        <span>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">第一層，記憶：</strong><br>
                             檔案式記憶，跨對話保存專案進度與既有決策，降低重複詢問與資訊遺失。每則事實獨立成檔，並附帶來源。
                         </span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-shield-halved text-accent-purple mt-1.5 shrink-0"></i>
-                        <span>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">第二層，強制檢查（閘）：</strong><br>
                             將規則轉為動手前實際攔截的檢查：未查記憶不得修改、修改前須先輸出診斷、宣稱「找不到」或「不存在」前須先執行搜尋。其中「未查記憶即重提已否決方案」累積 19 次同類錯誤、「指令格式錯誤」累積 240 次，作為設置對應檢查的依據。
                         </span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-heart-pulse text-accent-purple mt-1.5 shrink-0"></i>
-                        <span>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">第三層，心跳：</strong><br>
                             檢查背景自動化是否還活著。有一次負責寫記憶的背景程式默默停掉，資料整段沒被寫進去，過了好一陣子才發現。因此加上心跳檢查：排程沒有如期執行時主動回報，不要等到事後才知道。
                         </span>
                     </li>
                 </ul>
-            </div>
 
             <p>
                 三層機制分別對應資訊遺失、重複錯誤與靜默失效，攔截點涵蓋四個條件：未查記憶、未輸出診斷、宣稱「找不到」前未搜尋，以及心跳未按時回報。任何一個條件成立，就在那一刻擋下來。
@@ -157,75 +148,49 @@
                 2026 年 6 月，GitHub 的 Claude Code 專案出現一批集中回報，對象為 Opus 4.8。其中一則記錄模型在平行任務完成前就提交了捏造的數值，事後確認該數值不存在於任何工具輸出。官方對整體幻覺率的說明為各基準答錯率最低，達成方式是對不確定的問題選擇不作答；前述平行情境屬於此機制未涵蓋的部分。
             </p>
 
-            <div class="bg-white/5 border-l-2 border-accent-purple/50 p-5 rounded-xl my-8">
+            <div class="my-8 p-5 bg-white/5 rounded-xl border-l-4 border-accent-purple/50">
                 <p class="text-sm text-gray-400 m-0">其中一則回報是一位開發者的整理：使用檔案式記憶兩個月後歸納出的 5 種失敗模式。以下將該清單逐項對照本機制，其中 4 項已被涵蓋。</p>
             </div>
 
-            <div class="my-8 p-8 bg-white/5 rounded-2xl border border-white/10 font-light">
-                <ul class="list-none space-y-5">
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-file-lines text-accent-purple mt-1.5 shrink-0"></i>
-                        <span>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">規則僅為說明，需有強制環節才能攔截。</strong><br>
                             實作：寫一支 PowerShell hook 掛在每次工具呼叫前（PreToolUse），內建 9 道檢查閘。例如「編輯檔案前必須先查過記憶」這條規則，hook 會檢查本次 session 有沒有讀過 memory 資料夾，沒有就直接擋掉，回傳 BLOCKED 訊息。規則寫在文件裡可以被忽略，寫進 hook 就是硬擋。
                         </span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-triangle-exclamation text-amber-400 mt-1.5 shrink-0"></i>
-                        <span>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">未標來源的模型輸出，會被當成事實沿用。</strong><br>
                             實作：記憶系統寫入任何外部事實時，必須附上可查證的來源（檔案路徑加行號、或 URL）。hook 本身沒辦法攔這條，所以改用規則搭配事後稽核——wrap 時的審計腳本會掃描最近寫入的記憶，標出沒有來源的條目。這是 5 項裡唯一靠規則守、沒有硬擋的。
                         </span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-layer-group text-accent-purple mt-1.5 shrink-0"></i>
-                        <span>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">歷史紀錄與當前待辦狀態，須分開存放。</strong><br>
-                            實作：看板檔 TASKS.md 只放「現在要做的事」，完成的項目搬到 TASKS_archive.md。兩個檔案各管一件事，看板不堆流水帳，歷史不會因為看板清理而消失。
+                            實作：看板檔 <code>TASKS.md</code> 只放「現在要做的事」，完成的項目搬到 <code>TASKS_archive.md</code>。兩個檔案各管一件事，看板不堆流水帳，歷史不會因為看板清理而消失。
                         </span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-heart-pulse text-accent-purple mt-1.5 shrink-0"></i>
-                        <span>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">缺少心跳的自動化，會靜默失效。</strong><br>
                             實作：背景排程每隔固定時間回報一次狀態（類似伺服器的 health check）。如果超時沒回報，就知道哪個環節卡住或死掉了。用的是 Claude Code 內建的定時喚醒功能，設定間隔後它會自動回來檢查。
                         </span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-copy text-accent-purple mt-1.5 shrink-0"></i>
-                        <span>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><span>
                             <strong class="text-white">兩個同名檔案，會產生內容漂移。</strong><br>
-                            實作：每份記憶檔的 frontmatter 裡有一個 last_updated 日期欄位，由寫入的那一刻蓋上。判斷哪份是最新的看這個日期，檔案系統的修改時間不算數（搬檔、同步都會改到它）。定期跑的審計腳本會比對日期，超過 60 天沒更新的記憶會被標記為可能過時。
+                            實作：每份記憶檔的 frontmatter 裡有一個 <code>last_updated</code> 日期欄位，由寫入的那一刻蓋上。判斷哪份是最新的看這個日期，檔案系統的修改時間不算數（搬檔、同步都會改到它）。定期跑的審計腳本會比對日期，超過 60 天沒更新的記憶會被標記為可能過時。
                         </span>
                     </li>
                 </ul>
-            </div>
 
             <p>
                 5 項失敗模式中，已有機制涵蓋 4 項；第 2 項（未標來源的輸出被當成事實）則需依賴規則守住：寫入外部事實時一律附上來源。
             </p>
 
-            <hr class="border-white/10 my-12">
-
             <div class="mt-8 text-sm font-mono text-gray-500 border-l-2 border-accent-purple pl-4">
                 幻覺的控制依賴模型外部的結構。模型自身行為是否改變非使用者可控，使用者能掌握的是錯誤輸出時是否有攔截點存在。一位獨立使用者在兩個月後歸納的失敗清單，與本機制的設計高度重疊，可作為這個方向的一個外部對照。
             </div>
 
-            <div class="mt-10 p-6 rounded-2xl border border-white/10 bg-surface">
-                <h4 class="text-white font-bold mb-3 flex items-center gap-2 text-sm">
-                    <i class="fas fa-book text-accent-purple"></i> 參考
-                </h4>
-                <ul class="text-xs text-gray-500 leading-relaxed space-y-2 m-0 list-none pl-0">
-                    <li>anthropics/claude-code Issue #63884. <a href="https://github.com/anthropics/claude-code/issues/63884" target="_blank" rel="noopener" class="text-gray-400 hover:text-white underline underline-offset-2 decoration-white/20">Opus 4.8 starts hallucinating results before parallel tasks finish</a>（2026.05.30 回報）。</li>
-                    <li>anthropics/claude-code Issue #68546. <a href="https://github.com/anthropics/claude-code/issues/68546" target="_blank" rel="noopener" class="text-gray-400 hover:text-white underline underline-offset-2 decoration-white/20">Field report: 5 failure modes from 2 months of file-based Claude Code memory</a>（2026.06.15 回報）。</li>
-                    <li>Simon Willison (2026). <a href="https://simonwillison.net/2026/May/28/claude-opus-4-8/" target="_blank" rel="noopener" class="text-gray-400 hover:text-white underline underline-offset-2 decoration-white/20">Claude Opus 4.8</a>。各基準答錯率最低，達成方式是對不確定的問題選擇不作答。</li>
-                </ul>
-            </div>
-
-            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
                     <span class="text-accent-purple mr-2">&bull;</span>
@@ -240,6 +205,7 @@
                     <a href="https://simonwillison.net/2026/May/28/claude-opus-4-8/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">Simon Willison &mdash; Claude Opus 4.8</a>
                 </li>
             </ul>
+
         </article>
 
         <aside class="ar-aside">

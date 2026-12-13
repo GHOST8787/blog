@@ -92,38 +92,17 @@
                 <span class="text-accent-purple">#</span> 技術架構與實作細節 (Technical Implementation)
             </h3>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-                <div class="bg-white/5 p-6 rounded-xl border border-white/10">
-                    <h4 class="text-white font-bold mb-2 flex items-center gap-2 text-base">
-                        <i class="fas fa-layer-group text-accent-purple"></i> 自適應網格與負邊距運算
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        為解決高達 78 個 DOM 節點（卡牌）在異質螢幕尺寸下的邊界溢出問題，捨棄了高維護成本的絕對座標定位。改採原生 JavaScript 動態偵測容器寬度，即時計算並注入「負邊距 (Negative Margin)」，確保龐大資料集能完美收斂於視窗框架內。
-                    </p>
-                </div>
-                <div class="bg-white/5 p-6 rounded-xl border border-white/10">
-                    <h4 class="text-white font-bold mb-2 flex items-center gap-2 text-base">
-                        <i class="fas fa-bolt text-accent-purple"></i> 渲染優化與硬體加速
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        卡牌的洗牌、陣列展開與懸停抽取出列等動畫邏輯，全面採用 CSS <code>transform: translate3d</code> 結合 <code>will-change</code> 屬性。此舉強制將渲染負載轉移至 GPU 層，避免瀏覽器主執行緒阻塞，確保複雜交互過程的幀率穩定。
-                    </p>
-                </div>
-                <div class="bg-white/5 p-6 rounded-xl border border-white/10 md:col-span-2">
-                    <h4 class="text-white font-bold mb-2 flex items-center gap-2 text-base">
-                        <i class="fas fa-terminal text-accent-purple"></i> 結構化提示詞封裝 (Prompt Construction)
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        核心運作是動態合成 Prompt 指令。當觸發抽卡事件後，系統會提取「領域參數 (Domain)」、「卡牌陣列索引 (Index)」與「正逆位布林值 (Orientation)」，依據預先定義的 Prompt Template 自動合成。該指令具備嚴格的系統邊界約束，強制 AI 屏除冗餘對話，直接執行精準的屬性映射與邏輯收斂。
-                    </p>
-                </div>
-            </div>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">自適應網格與負邊距運算：</strong>為解決高達 78 個 DOM 節點（卡牌）在異質螢幕尺寸下的邊界溢出問題，捨棄了高維護成本的絕對座標定位。改採原生 JavaScript 動態偵測容器寬度，即時計算並注入「負邊距 (Negative Margin)」，確保龐大資料集能完美收斂於視窗框架內。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">渲染優化與硬體加速：</strong>卡牌的洗牌、陣列展開與懸停抽取出列等動畫邏輯，全面採用 CSS <code>transform: translate3d</code> 結合 <code>will-change</code> 屬性。此舉強制將渲染負載轉移至 GPU 層，避免瀏覽器主執行緒阻塞，確保複雜交互過程的幀率穩定。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">結構化提示詞封裝 (Prompt Construction)：</strong>核心運作是動態合成 Prompt 指令。當觸發抽卡事件後，系統會提取「領域參數 (Domain)」、「卡牌陣列索引 (Index)」與「正逆位布林值 (Orientation)」，依據預先定義的 Prompt Template 自動合成。該指令具備嚴格的系統邊界約束，強制 AI 屏除冗餘對話，直接執行精準的屬性映射與邏輯收斂。</li>
+            </ul>
 
             <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 領域知識 (Domain Knowledge)：塔羅系統邏輯解構
             </h3>
 
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_04.1.webp" 
                      alt="Tarot Cards Example"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -136,11 +115,9 @@
                 從系統分析視角切入，塔羅牌是一套<strong>「潛意識投射與聯想框架」</strong>。透過隨機提取具備高度象徵意義的視覺符號，強制大腦的認知神經網絡進行關聯性檢索，進而將隱含的內部狀態具象化為可解析的資訊。
             </p>
 
-            <div class="bg-surface p-6 rounded-2xl border border-white/5 my-8 shadow-lg">
-                <h4 class="text-white font-bold mb-4 flex items-center gap-2 border-b border-white/10 pb-3">
-                    <i class="fas fa-database text-accent-purple"></i> 基礎資料庫架構 (共 78 節點)
-                </h4>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">基礎資料庫架構 (共 78 節點)</h4>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
                     <div>
                         <strong class="text-accent-purple text-lg block mb-2">大阿爾克那 (Macro-Variables, 22張)</strong>
                         <p class="text-sm text-gray-400 leading-relaxed">
@@ -159,66 +136,36 @@
                         </p>
                     </div>
                 </div>
-            </div>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                資料集篩選策略 (Dataset Filtering)
-            </h4>
-            <ul class="space-y-4 text-gray-400 font-light">
-                <li class="flex gap-3 bg-white/5 p-4 rounded-xl border border-white/5">
-                    <i class="fas fa-sitemap text-accent-purple mt-1"></i>
-                    <div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">資料集篩選策略 (Dataset Filtering)</h4>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><span>
                         <strong class="text-white">宏觀節點分析 (建議：限制於大阿爾克那)</strong><br>
                         當分析標的涉及「長期職涯發展」或「人生階段轉換」等高維度議題時，限縮資料集於大牌，可濾除短期雜訊，獲取核心策略指引。
-                    </div>
+                    </span>
                 </li>
-                <li class="flex gap-3 bg-white/5 p-4 rounded-xl border border-white/5">
-                    <i class="fas fa-layer-group text-accent-purple mt-1"></i>
-                    <div>
+                <li><span class="text-accent-purple mr-2">&bull;</span><span>
                         <strong class="text-white">常態事件解析 (建議：啟用完整 78 張)</strong><br>
                         針對日常維運、短期專案執行或具體事件評估，開放全量資料集，確保宏觀趨勢與微觀細節的交集運算。
-                    </div>
+                    </span>
                 </li>
-                <li class="flex gap-3 bg-white/5 p-4 rounded-xl border border-white/5">
-                    <i class="fas fa-filter text-accent-purple mt-1"></i>
-                    <div>
+                <li><span class="text-accent-purple mr-2">&bull;</span><span>
                         <strong class="text-white">特定維度收斂 (建議：單一元素子集)</strong><br>
                         具備極度明確的分析目標時，如專注於資源分配（錢幣）或邏輯除錯（寶劍），直接指定子資料集以提升分析聚焦度。
-                    </div>
+                    </span>
                 </li>
             </ul>
 
-            <h4 class="text-xl font-bold text-white mt-12 mb-4">
-                資料抽取模型 (Extraction Models)
-            </h4>
-            <p class="text-gray-400 font-light mb-6">
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">資料抽取模型 (Extraction Models)</h4>
+            <p>
                 抽取機制的設定取決於問題的複雜度。以下為幾種常規的模型架構：
             </p>
             
-            <div class="space-y-5 text-gray-300 font-light mb-12">
-                <div class="bg-gradient-to-r from-accent-purple/10 to-transparent p-5 rounded-xl border-l-2 border-accent-purple">
-                    <strong class="text-accent-purple text-lg block mb-1">1. 單一節點模型 (One-Card Pull) —— 本專案實作標的</strong>
-                    <p class="text-sm leading-relaxed mb-2">最高效的初始收斂方式。適用於釐清單一狀態、取得即時決策權重，或建立當日運行基線 (Baseline)。</p>
-                    <p class="text-xs text-gray-400 bg-black/30 p-2 rounded border border-white/5">
-                        <i class="fas fa-info-circle"></i> <strong>系統配置說明：</strong>本介面預設採用單一節點抽取邏輯。請確立輸入變數（提問），並於下方模組進行點擊，系統將自動合成深度解析所需之 AI 指令。
-                    </p>
-                </div>
-                
-                <div class="bg-white/5 p-5 rounded-xl border border-white/5">
-                    <strong class="text-white text-lg block mb-1">2. 線性序列模型 (Three-Card Spread)</strong>
-                    <p class="text-sm leading-relaxed">
-                        提取三個相鄰節點，用於建構事件的時間序列（如「過去狀態、當前變數、預測走向」），或邏輯推演（如「問題核心、行動建議、預期結果」）。此模型利於觀察節點間的關聯性與動態影響。
-                    </p>
-                </div>
-
-                <div class="bg-white/5 p-5 rounded-xl border border-white/5">
-                    <strong class="text-white text-lg block mb-1">3. 複雜矩陣模型 (Celtic Cross)</strong>
-                    <p class="text-sm leading-relaxed">
-                        配置 10 個具備特定權重的節點矩陣。涵蓋內部潛意識、外部環境擾動、歷史阻力與長期收斂方向。專為解析牽涉多方變數的高度複雜系統而設計。
-                    </p>
-                </div>
-            </div>
-            <hr class="border-white/10 my-12">
+            <ol class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">單一節點模型 (One-Card Pull) —— 本專案實作標的：</strong>最高效的初始收斂方式。適用於釐清單一狀態、取得即時決策權重，或建立當日運行基線 (Baseline)。 <strong>系統配置說明：</strong>本介面預設採用單一節點抽取邏輯。請確立輸入變數（提問），並於下方模組進行點擊，系統將自動合成深度解析所需之 AI 指令。</li>
+                <li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">線性序列模型 (Three-Card Spread)：</strong>提取三個相鄰節點，用於建構事件的時間序列（如「過去狀態、當前變數、預測走向」），或邏輯推演（如「問題核心、行動建議、預期結果」）。此模型利於觀察節點間的關聯性與動態影響。</li>
+                <li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">複雜矩陣模型 (Celtic Cross)：</strong>配置 10 個具備特定權重的節點矩陣。涵蓋內部潛意識、外部環境擾動、歷史阻力與長期收斂方向。專為解析牽涉多方變數的高度複雜系統而設計。</li>
+            </ol>
 
             <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Interactive Module: Prompt Generator
@@ -265,11 +212,9 @@
                 </div>
             </div>
 
-        
             <h3 id="sec-start" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 怎麼開始用</h3>
-            <ol class="ar-steps"><li><span class="ar-step-n">1</span><div><strong>選擇詢問的主題</strong><p>在網頁上選擇事業、關係或健康等提問領域。</p></div></li><li><span class="ar-step-n">2</span><div><strong>點擊抽一張塔羅牌</strong><p>點擊抽牌後，網頁自動產生給 AI 工具的提問指令。</p></div></li><li><span class="ar-step-n">3</span><div><strong>複製指令貼進 AI</strong><p>按下複製指令，貼到 AI 對話框取得解牌結果。</p></div></li></ol>
+            <ol class="list-none pl-0 my-6 space-y-3"><li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">選擇詢問的主題</strong>：在網頁上選擇事業、關係或健康等提問領域。</li><li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">點擊抽一張塔羅牌</strong>：點擊抽牌後，網頁自動產生給 AI 工具的提問指令。</li><li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">複製指令貼進 AI</strong>：按下複製指令，貼到 AI 對話框取得解牌結果。</li></ol>
 
-            
         </article>
 
         <aside class="ar-aside">

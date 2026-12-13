@@ -611,6 +611,9 @@ a:focus-visible {
 /* AI 回答大卡片（div.my-8.p-8）內不縮，Sunny 2026-12-12 定 */
 /* 帶出清單的引言段與清單後的總結段不縮（加 class="no-indent"），Sunny 2026-12-12 定 */
 .a-indent > p.no-indent { text-indent: 0; }
+/* 2026-12-13 Sunny：「清單附近的段落都這樣」——緊貼清單前後的段落一律不縮，不必逐篇加 class */
+.a-indent > p:not(.text-xl):has(+ ul), .a-indent > p:not(.text-xl):has(+ ol),
+.a-indent > ul + p:not(.text-xl), .a-indent > ol + p:not(.text-xl) { text-indent: 0; }
 
 /* Meet 首頁「按住刪除」（meet/home.js）：按住時紅色從左往右填滿，1 秒到了才刪 */
 .hold-del { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: .4rem; user-select: none; -webkit-user-select: none; touch-action: none; }
@@ -642,6 +645,7 @@ a:focus-visible {
 /* 文章與專案內文不出現左右拖的區塊（2026-12-12 Sunny：「要拖動你就換成上下的東西」）
    程式碼框自動換行；圖縮到版面寬；手機上表格改成一列一張卡、欄名寫在每格前面（欄名由 main.js 補） */
 .ar-grid article pre, .ar-grid article pre code { white-space: pre-wrap !important; overflow-wrap: anywhere; width: auto !important; }
+.ar-grid article code { overflow-wrap: anywhere; }
 .ar-grid article .overflow-x-auto > svg, .ar-grid article .overflow-x-auto svg[style*="min-width"] { min-width: 0 !important; width: 100%; height: auto; }
 @media (max-width: 640px) {
     .ar-grid article table { min-width: 0 !important; }
@@ -651,3 +655,52 @@ a:focus-visible {
     .ar-grid article table td, .ar-grid article table tbody th { padding: .2rem .25rem !important; border: 0 !important; text-align: left; }
     .ar-grid article table td[data-label]::before { content: attr(data-label); display: block; font-size: .7rem; letter-spacing: .04em; color: rgb(var(--c-g400)); font-family: 'JetBrains Mono', monospace; }
 }
+
+/* 圖片點擊放大（main.js 的 data-zoom-gallery） */
+.zoomable{cursor:zoom-in}
+.zoom-box{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:1rem;cursor:zoom-out}
+.zoom-box[hidden]{display:none}
+.zoom-box img{max-width:100%;max-height:100%;object-fit:contain;border-radius:.5rem;cursor:default}
+.zoom-close{position:absolute;top:1rem;right:1rem;width:2.5rem;height:2.5rem;border-radius:9999px;background:rgba(255,255,255,.15);color:#fff;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+.zoom-close:hover{background:rgba(255,255,255,.3)}
+html.zoom-open{overflow:hidden}
+
+/* ===== 內文垂直節奏（2026-12-13 Sunny：列高跟距離要一致，只有段落與標題層級才拆開）=====
+   行高一律 32px。距離只有四級，由這裡統一決定，文章裡個別的 my-* / mb-* / space-y-* 不再生效：
+   16px 段落之間、條列項之間、段落與條列之間、小節標題 h4 下方
+   32px 圖／框／程式碼／表格／引用條 的上下，引言下方
+   40px 小節標題 h4 上方　　64px 章節標題 h3 上方、24px 下方 */
+main article.prose.prose.prose > *,
+main article.prose.prose.prose > section > * { margin-top: 0; margin-bottom: 0; }
+main article.prose.prose.prose > * + *,
+main article.prose.prose.prose > section > * + * { margin-top: 16px; }
+main article.prose.prose.prose > * + :is(figure, div, blockquote, table, pre),
+main article.prose.prose.prose > :is(figure, div, blockquote, table, pre) + *,
+main article.prose.prose.prose > p.text-xl + :not(h3):not(h4),
+main article.prose.prose.prose > section > * + :is(figure, div, blockquote, table, pre),
+main article.prose.prose.prose > section > :is(figure, div, blockquote, table, pre) + * { margin-top: 32px; }
+main article.prose.prose.prose.prose > * + h4,
+main article.prose.prose.prose.prose > section > * + h4 { margin-top: 40px; }
+main article.prose.prose.prose.prose > h3 + *,
+main article.prose.prose.prose.prose > section > h3 + * { margin-top: 24px; }
+main article.prose.prose.prose.prose > * + h3,
+main article.prose.prose.prose.prose > section > * + h3,
+main article.prose.prose.prose.prose > section + section > h3:first-child,
+main article.prose.prose.prose.prose > * + section > h3:first-child { margin-top: 64px; }
+main article.prose.prose.prose > :is(ul, ol):not(.text-sm) > li,
+main article.prose.prose.prose > section > :is(ul, ol):not(.text-sm) > li { margin-top: 0; margin-bottom: 0; line-height: 32px; }
+main article.prose.prose.prose > :is(ul, ol):not(.text-sm) > li + li,
+main article.prose.prose.prose > section > :is(ul, ol):not(.text-sm) > li + li { margin-top: 16px; }
+main article.prose.prose.prose > p:not(.text-xl):not(.font-mono),
+main article.prose.prose.prose > section > p:not(.text-xl):not(.font-mono) { line-height: 32px; }
+
+/* ===== 內文的行內程式碼（指令、檔名、變數、參數）只有一種樣子（2026-12-13 Sunny：段落裡有指令要用程式碼字體）=====
+   等寬字、紫色、淡紫底；文章裡個別寫的 text-xs／text-gray-400／bg-* 不再生效。程式碼框（pre）裡的不受影響。 */
+main article.prose.prose :not(pre) > code {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .875em; font-weight: 400; line-height: inherit;
+    color: rgb(var(--c-purple) / 1); background: rgb(var(--c-purple) / .1);
+    padding: .1em .35em; border-radius: .25rem;
+}
+main article.prose.prose :not(pre) > code::before,
+main article.prose.prose :not(pre) > code::after { content: none; }

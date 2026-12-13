@@ -91,10 +91,10 @@
                 只是部落格的線性呈現格式，跟實際選店需求之間有結構性落差。實際查詢情境通常是多條件篩選：
             </p>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li>評級 S、人數 4 人以下、特定地區</li>
-                <li>未玩過、評價 A 以上、難度中等</li>
-                <li>先列出所有 S 級作為短名單</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span>評級 S、人數 4 人以下、特定地區</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span>未玩過、評價 A 以上、難度中等</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span>先列出所有 S 級作為短名單</li>
             </ul>
 
             <p>
@@ -109,24 +109,20 @@
                 手動複製貼上再建立試算表是可行方案，但這次嘗試將整段工作交給 Claude CoWork 操作 Chrome 的自動化能力。整段流程沒有撰寫程式碼，主要工作集中在「明確定義目標結構（schema）」，再交由 AI 執行抽取與輸出。
             </p>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                步驟一：餵入原始資料
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">步驟一：餵入原始資料</h4>
 
             <p>
                 將目標部落格網址貼入 Claude CoWork，由 AI 直接抓取整頁內容並解析 HTML 結構。原文雖長，但對 LLM 而言是一次性解析的範圍。
             </p>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                步驟二：定義 Schema 並抽取欄位
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">步驟二：定義 Schema 並抽取欄位</h4>
 
             <p>
                 預先定義每間密室需抽取的 9 個欄位：
             </p>
 
             <div class="w-full overflow-x-auto my-6">
-                <table class="w-full text-left border-collapse min-w-[500px]">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden min-w-[500px]">
                     <thead>
                         <tr class="text-white font-mono text-xs uppercase tracking-wider">
                             <th class="py-3 pr-4 border-b border-white/20 w-1/3">欄位</th>
@@ -151,15 +147,13 @@
                 評級系統完全沿用原作者標準，AI 只負責把資料搬過來。
             </p>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                步驟三：輸出至 Google Sheets
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">步驟三：輸出至 Google Sheets</h4>
 
             <p>
                 AI 將整理結果直接寫入 Google Sheets：第一列為標頭，後續每列一間密室。Sheets 原生支援排序與篩選，無需額外建置前端介面。
             </p>
 
-            <p class="text-gray-400">
+            <p>
                 整段流程僅下達 3&ndash;4 次指令，其餘由 AI 自主完成。
             </p>
 
@@ -171,11 +165,9 @@
                 最終產出一份單純的 Google Sheets，結構分為兩層：
             </p>
 
-            <div class="bg-surface p-6 rounded-2xl border border-white/5 my-8">
-                <h4 class="text-white font-bold mb-4 flex items-center gap-2 border-b border-white/10 pb-3">
-                    <i class="fas fa-folder-tree text-accent-purple"></i> 工作表分頁（依地區）
-                </h4>
-                <div class="flex flex-wrap gap-2 text-sm">
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">工作表分頁（依地區）</h4>
+
+            <div class="flex flex-wrap gap-2 text-sm">
                     <span class="bg-white/5 px-3 py-1.5 rounded-md text-gray-300 font-mono">大台北</span>
                     <span class="bg-white/5 px-3 py-1.5 rounded-md text-gray-300 font-mono">台中</span>
                     <span class="bg-white/5 px-3 py-1.5 rounded-md text-gray-300 font-mono">桃園中壢</span>
@@ -185,13 +177,10 @@
                     <span class="bg-white/5 px-3 py-1.5 rounded-md text-gray-300 font-mono">宜蘭・屏東・海外</span>
                     <span class="bg-white/5 px-3 py-1.5 rounded-md text-gray-500 font-mono">+ 來源資訊</span>
                 </div>
-            </div>
 
-            <div class="bg-surface p-6 rounded-2xl border border-white/5 my-8">
-                <h4 class="text-white font-bold mb-4 flex items-center gap-2 border-b border-white/10 pb-3">
-                    <i class="fas fa-table-columns text-accent-purple"></i> 欄位 Schema（各分頁共用）
-                </h4>
-                <div class="grid grid-cols-3 md:grid-cols-5 gap-2 text-sm">
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">欄位 Schema（各分頁共用）</h4>
+
+            <div class="grid grid-cols-3 md:grid-cols-5 gap-2 text-sm">
                     <div class="bg-white/5 p-2.5 rounded-lg text-center"><code class="text-accent-purple text-xs">工作室</code></div>
                     <div class="bg-white/5 p-2.5 rounded-lg text-center"><code class="text-accent-purple text-xs">地址</code></div>
                     <div class="bg-white/5 p-2.5 rounded-lg text-center"><code class="text-accent-purple text-xs">主題名稱</code></div>
@@ -202,21 +191,18 @@
                     <div class="bg-white/5 p-2.5 rounded-lg text-center"><code class="text-accent-purple text-xs">狀態</code></div>
                     <div class="bg-white/5 p-2.5 rounded-lg text-center"><code class="text-accent-purple text-xs">備註</code></div>
                 </div>
-            </div>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                典型查詢路徑
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">典型查詢路徑</h4>
 
-            <ol class="list-decimal pl-6 space-y-2 text-gray-300 mb-6 marker:text-accent-purple">
-                <li>切換至目標地區工作表分頁</li>
-                <li>使用「資料 → 建立篩選器」</li>
-                <li>評級欄位篩選 S / A，狀態篩選「營運中」</li>
-                <li>以人數或類型欄位進一步收斂</li>
-                <li>掃描主題名稱，完成選擇</li>
+            <ol class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple font-mono mr-2">1.</span>切換至目標地區工作表分頁</li>
+                <li><span class="text-accent-purple font-mono mr-2">2.</span>使用「資料 → 建立篩選器」</li>
+                <li><span class="text-accent-purple font-mono mr-2">3.</span>評級欄位篩選 S / A，狀態篩選「營運中」</li>
+                <li><span class="text-accent-purple font-mono mr-2">4.</span>以人數或類型欄位進一步收斂</li>
+                <li><span class="text-accent-purple font-mono mr-2">5.</span>掃描主題名稱，完成選擇</li>
             </ol>
 
-            <p class="text-gray-400">
+            <p>
                 從開啟試算表到決定店家，時間壓縮至一分鐘以內。
             </p>
 
@@ -228,15 +214,11 @@
                 本表所有店家、評級與心得內容皆出自 Roger Song 長期累積的原始整理，是其無償分享的整理成果。此再整理僅為個人檢索便利，無任何營利或商業用途。
             </p>
 
-            <p class="text-gray-400">
+            <p>
                 若原作者認為不妥，將立即撤下。
             </p>
 
-            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
-                <span class="text-accent-purple">#</span> Links
-            </h3>
-
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_10.1.png"
                      alt="密室逃脫整理 Sheet 介面示意"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -245,6 +227,9 @@
                 </figcaption>
             </figure>
 
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Links
+            </h3>
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
                     <span class="text-accent-purple mr-2">&bull;</span>
@@ -255,8 +240,10 @@
                     <a href="https://roger5050.pixnet.net/blog/posts/15065131044" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">Roger Song 部落格原文 &mdash;《密室逃脫無雷心得列表與推薦》</a>
                 </li>
             </ul>
+            <p class="text-sm text-gray-500 font-mono mt-4">
+                黃色標記為個人玩過的店；不同「工作表」分頁代表不同地區，於 Sheets 下方切換。資料來源：Roger Song《密室逃脫無雷心得列表與推薦》，原文最後更新 2026.03.15，整理日期 2026.03.21。
+            </p>
 
-            <p class="text-sm text-gray-500 mt-4">黃色標記為個人玩過的店；不同「工作表」分頁代表不同地區，於 Sheets 下方切換。資料來源：Roger Song《密室逃脫無雷心得列表與推薦》，原文最後更新 2026.03.15，整理日期 2026.03.21。</p>
         </article>
 
         <aside class="ar-aside">

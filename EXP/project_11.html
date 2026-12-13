@@ -87,7 +87,7 @@
                 Chrome 的跨裝置同步分頁功能，會自動將 iPhone / iPad 上的開啟分頁同步至桌面端。存取路徑為：
             </p>
 
-            <div class="my-6 p-5 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400">
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
                 Chrome &rarr; 歷史記錄 &rarr; 從其他裝置開啟的分頁
             </div>
 
@@ -95,7 +95,7 @@
                 但此清單僅支援逐筆點擊開啟。若有 10 個待處理分頁，需重複操作 10 次，且每次點擊後焦點跳離清單，需再次返回。對於「將手機上累積的所有分頁一次開到桌面環境」的使用場景，操作成本偏高。
             </p>
 
-            <p class="text-gray-400">
+            <p>
                 Chrome 已實作同步功能本身。缺少的是「批次操作」的介面環節。
             </p>
 
@@ -103,13 +103,11 @@
                 <span class="text-accent-purple">#</span> 實作：三支 API 拼湊的最小閉環
             </h3>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                技術棧選擇
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">技術棧選擇</h4>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">Manifest V3</strong>：Chrome 自 2024 年起要求新上架擴充功能採用 V3 規範，以 Service Worker（背景常駐的輕量化程序，需要時才喚醒、不用時自動休眠以節省記憶體）取代舊版常駐型的 Background Page，整體權限模型更嚴格。</li>
-                <li><strong class="text-white">Vanilla JavaScript</strong>：原生 JavaScript，不使用 React、Vue 等前端框架，也不引入打包工具。整體為單一 HTML + 單一 JS 檔案，約數百行。功能規模單純的工具型擴充採用此選擇可降低依賴與維護成本。</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Manifest V3</strong>：Chrome 自 2024 年起要求新上架擴充功能採用 V3 規範，以 Service Worker（背景常駐的輕量化程序，需要時才喚醒、不用時自動休眠以節省記憶體）取代舊版常駐型的 Background Page，整體權限模型更嚴格。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Vanilla JavaScript</strong>：原生 JavaScript，不使用 React、Vue 等前端框架，也不引入打包工具。整體為單一 HTML + 單一 JS 檔案，約數百行。功能規模單純的工具型擴充採用此選擇可降低依賴與維護成本。</li>
             </ul>
 
             <p>
@@ -125,12 +123,10 @@
 └── icons/            # 工具列圖示</code></pre>
             </div>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                核心 API
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">核心 API</h4>
 
             <div class="w-full overflow-x-auto my-6">
-                <table class="w-full text-left border-collapse min-w-[500px]">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden min-w-[500px]">
                     <thead>
                         <tr class="text-white font-mono text-xs uppercase tracking-wider">
                             <th class="py-3 pr-4 border-b border-white/20 w-1/3">API</th>
@@ -154,28 +150,26 @@
                 </table>
             </div>
 
-            <p class="text-gray-400">
+            <p>
                 從點擊圖示到新視窗開啟所有選取分頁，約 2&ndash;3 秒。
             </p>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                權限與隱私宣告
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">權限與隱私宣告</h4>
 
             <p>
                 <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">manifest.json</code> 僅宣告兩個權限：
             </p>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><code class="text-accent-purple bg-accent-purple/10 px-1 rounded">sessions</code>：讀取其他裝置同步之分頁清單</li>
-                <li><code class="text-accent-purple bg-accent-purple/10 px-1 rounded">tabs</code>：在新視窗中開啟選取的分頁</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><code class="text-accent-purple bg-accent-purple/10 px-1 rounded">sessions</code>：讀取其他裝置同步之分頁清單</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><code class="text-accent-purple bg-accent-purple/10 px-1 rounded">tabs</code>：在新視窗中開啟選取的分頁</li>
             </ul>
 
             <p>
                 未使用 <code>storage</code>、<code>activeTab</code>、<code>host_permissions</code>。所有資料於本機處理，執行完即丟，無後端、無第三方追蹤、不收集使用者資料。原始碼公開於 GitHub，MIT 授權。
             </p>
 
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_11.1.png"
                      alt="Chrome Web Store 商品頁的詳細資料與隱私權聲明"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -192,62 +186,51 @@
                 這是第一次完整走完 Chrome Extension 從開發到上架的流程。以下為關鍵節點：
             </p>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                1. 授權選擇：MIT
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">1. 授權選擇：MIT</h4>
 
             <p>
                 考量為個人工具且期望他人可自由 fork 修改，選擇條件寬鬆的 MIT 授權 &mdash; 保留著作權聲明後，可商用、修改、再散布。
             </p>
 
-            <div class="my-6 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">常見開源授權類型</div>
-                <ul class="space-y-2 m-0 pl-0 list-none">
-                    <li><strong class="text-white">MIT</strong> &mdash; 限制最少，只需保留原作者版權聲明，其餘隨意。多數小型工具和函式庫採用。</li>
-                    <li><strong class="text-white">Apache 2.0</strong> &mdash; 與 MIT 類似的寬鬆授權，額外提供專利授權保護，企業專案常見。</li>
-                    <li><strong class="text-white">GPL (v2 / v3)</strong> &mdash; 衍生作品必須以相同授權釋出原始碼。Linux 核心採用 GPLv2。</li>
-                    <li><strong class="text-white">BSD (2-clause / 3-clause)</strong> &mdash; 與 MIT 接近的寬鬆授權，3-clause 版額外禁止未經許可使用原作者名義背書。</li>
-                </ul>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">常見開源授權類型</h4>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                2. Chrome Web Store 開發者帳號
-            </h4>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">MIT</strong> &mdash; 限制最少，只需保留原作者版權聲明，其餘隨意。多數小型工具和函式庫採用。</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Apache 2.0</strong> &mdash; 與 MIT 類似的寬鬆授權，額外提供專利授權保護，企業專案常見。</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">GPL (v2 / v3)</strong> &mdash; 衍生作品必須以相同授權釋出原始碼。Linux 核心採用 GPLv2。</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">BSD (2-clause / 3-clause)</strong> &mdash; 與 MIT 接近的寬鬆授權，3-clause 版額外禁止未經許可使用原作者名義背書。</li>
+                </ul>
+
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">2. Chrome Web Store 開發者帳號</h4>
 
             <p>
                 一次性 5 美元註冊費，完成後即可建立擴充功能。
             </p>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                3. 打包與素材準備
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">3. 打包與素材準備</h4>
 
             <p>
                 將目錄壓縮為 <code>.zip</code> 上傳。需額外準備：
             </p>
 
-            <ul class="list-disc pl-5 space-y-1 text-gray-300 font-light mb-6">
-                <li>擴充圖示（128&times;128）</li>
-                <li>宣傳圖（440&times;280）</li>
-                <li>商品截圖（1280&times;800）</li>
-                <li>商品描述與權限用途說明</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span>擴充圖示（128&times;128）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span>宣傳圖（440&times;280）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span>商品截圖（1280&times;800）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span>商品描述與權限用途說明</li>
             </ul>
 
             <p>
                 素材準備耗時最長，程式碼反而早已完成。
             </p>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                4. 審核
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">4. 審核</h4>
 
             <p>
                 功能單一、權限合理、無額外蒐集行為 &mdash; 一次通過。僅需等待審核排隊。
             </p>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                5. 上架後安裝體驗
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">5. 上架後安裝體驗</h4>
 
             <p>
                 使用者可從 Chrome Web Store 直接點擊「加到 Chrome」，無需開發者模式或下載 zip。
@@ -257,36 +240,32 @@
                 <span class="text-accent-purple">#</span> 對使用者的意義
             </h3>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">直接解決原本的多次點擊負擔</strong> &mdash; 10 個待處理分頁從「逐筆點 10 次」壓縮到「點圖示、全選、開啟」三步驟，約 2&ndash;3 秒。</li>
-                <li><strong class="text-white">補上原生功能的缺口</strong> &mdash; Chrome 早已實作跨裝置分頁同步，本擴充補上「批次操作」的最後一哩，避免使用者另外去找協作工具或第三方服務。</li>
-                <li><strong class="text-white">最小權限可信</strong> &mdash; 僅宣告 <code class="text-accent-purple">sessions</code> 與 <code class="text-accent-purple">tabs</code> 兩個權限、無後端、無資料上傳、原始碼開源並採 MIT 授權，使用者可自行檢視程式碼確認無隱私疑慮。</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">直接解決原本的多次點擊負擔</strong> &mdash; 10 個待處理分頁從「逐筆點 10 次」壓縮到「點圖示、全選、開啟」三步驟，約 2&ndash;3 秒。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">補上原生功能的缺口</strong> &mdash; Chrome 早已實作跨裝置分頁同步，本擴充補上「批次操作」的最後一哩，避免使用者另外去找協作工具或第三方服務。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">最小權限可信</strong> &mdash; 僅宣告 <code class="text-accent-purple">sessions</code> 與 <code class="text-accent-purple">tabs</code> 兩個權限、無後端、無資料上傳、原始碼開源並採 MIT 授權，使用者可自行檢視程式碼確認無隱私疑慮。</li>
             </ul>
 
-            <hr class="border-white/10 my-12">
-
             <h3 id="sec-start" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 怎麼開始用</h3>
-            <ol class="ar-steps"><li><span class="ar-step-n">1</span><div><strong>從商店加到 Chrome</strong><p>在 Chrome Web Store 點擊「加到 Chrome」安裝。</p></div></li><li><span class="ar-step-n">2</span><div><strong>點工具列圖示全選</strong><p>點擊工具列圖示，列出各裝置分頁後按全選。</p></div></li><li><span class="ar-step-n">3</span><div><strong>開啟選取的分頁</strong><p>按下開啟選取的分頁，在新視窗一次開啟。</p></div></li></ol>
+            <ol class="list-none pl-0 my-6 space-y-3"><li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">從商店加到 Chrome</strong>：在 Chrome Web Store 點擊「加到 Chrome」安裝。</li><li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">點工具列圖示全選</strong>：點擊工具列圖示，列出各裝置分頁後按全選。</li><li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">開啟選取的分頁</strong>：按下開啟選取的分頁，在新視窗一次開啟。</li></ol>
 
             <h3 id="sec-5" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://chromewebstore.google.com/detail/idmlpeiehifpmfbgpefcdjlbdchjmjpc" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         Chrome Web Store
                     </a>
                 </li>
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://github.com/GHOST8787/device-tabs-opener" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         GitHub — GHOST8787/device-tabs-opener
                     </a>
                 </li>
             </ul>
-
             <p class="text-sm text-gray-500 font-mono mt-4">
                 v2.1.0　｜　MIT License　｜　Manifest V3
             </p>

@@ -91,11 +91,11 @@
                 <span class="text-accent-purple">#</span> Task Spec
             </h3>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Input</strong> &mdash; 10 electronic component datasheet PDFs (diodes / rectifier bridges / transistor packages, all small components common in power circuits)</li>
-                <li><strong class="text-white">Output</strong> &mdash; 11 structured fields per PDF: Part Number (model code), Operating Temperature (working temperature range), Package Dimensions (component LxWxH in mm), PIN Number (pin count), I_O / I_F (output / forward current), V_F (forward voltage), V_RRM (max reverse voltage), I_R (reverse leakage current)</li>
-                <li><strong class="text-white">Scoring</strong> &mdash; byte-for-byte comparison against the <code class="text-accent-purple">specbook.xlsx</code> answer key, per-field accuracy (11 columns × 10 PDFs = 110 answers, % = how many hit)</li>
-                <li><strong class="text-white">Minimum bar</strong> &mdash; pipeline runs end-to-end, one results report submitted, pass.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Input</strong> &mdash; 10 electronic component datasheet PDFs (diodes / rectifier bridges / transistor packages, all small components common in power circuits)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Output</strong> &mdash; 11 structured fields per PDF: Part Number (model code), Operating Temperature (working temperature range), Package Dimensions (component LxWxH in mm), PIN Number (pin count), I_O / I_F (output / forward current), V_F (forward voltage), V_RRM (max reverse voltage), I_R (reverse leakage current)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Scoring</strong> &mdash; byte-for-byte comparison against the <code class="text-accent-purple">specbook.xlsx</code> answer key, per-field accuracy (11 columns × 10 PDFs = 110 answers, % = how many hit)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Minimum bar</strong> &mdash; pipeline runs end-to-end, one results report submitted, pass.</li>
             </ul>
 
             <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
@@ -106,40 +106,41 @@
                 The program supplied Azure AI Foundry V1 API quota this semester (free credits for running large AI models on Microsoft's cloud). Most students used it to get one model running for credit. I spent the quota on a systematic two-axis experiment instead:
             </p>
 
-            <div class="my-6 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Two-Axis Design</div>
-                <p class="m-0 mb-3">
-                    A pipeline like this has two critical parts: the tool that parses the PDF into text, plus the AI model that reads the text and extracts the fields. To find out which part has the biggest effect on accuracy, prepare several candidates for each and run every combination. 3 PDF extractors × 5 AI models = 15 runs, every run uses the same prompt, the same PDFs, the same answer key.
-                </p>
-                <p class="m-0">
-                    Classic controlled experiment: hold the rest constant, change one variable, measure the delta. V1 submission (the weakest qwen2.5:7b + pdfplumber) becomes the baseline. The other 14 combinations all compare against it, separating "swap the PDF tool" gains from "swap the AI model" gains.
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Two-Axis Design</h4>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-                <div class="bg-white/5 p-6 rounded-2xl border border-accent-purple/20">
-                    <div class="text-xs font-mono text-accent-purple uppercase mb-3">Axis 1</div>
-                    <h4 class="text-white font-bold mb-3">PDF Extraction Method</h4>
-                    <ul class="text-sm text-gray-400 space-y-1 list-disc pl-5 m-0">
-                        <li>pdfplumber (reads the PDF's embedded text layer, fast)</li>
-                        <li>PyMuPDF / fitz (reads PDF vector objects, exposes character coordinates)</li>
-                        <li>camelot-py (table-border detection, requires Ghostscript)</li>
+            <p>
+                A pipeline like this has two critical parts: the tool that parses the PDF into text, plus the AI model that reads the text and extracts the fields. To find out which part has the biggest effect on accuracy, prepare several candidates for each and run every combination. 3 PDF extractors × 5 AI models = 15 runs, every run uses the same prompt, the same PDFs, the same answer key.
+            </p>
+
+            <p>
+                Classic controlled experiment: hold the rest constant, change one variable, measure the delta. V1 submission (the weakest qwen2.5:7b + pdfplumber) becomes the baseline. The other 14 combinations all compare against it, separating "swap the PDF tool" gains from "swap the AI model" gains.
+            </p>
+
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Axis 1: PDF Extraction Method</h4>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                        <li><span class="text-accent-purple mr-2">&bull;</span>pdfplumber (reads the PDF's embedded text layer, fast)</li>
+                        <li><span class="text-accent-purple mr-2">&bull;</span>PyMuPDF / fitz (reads PDF vector objects, exposes character coordinates)</li>
+                        <li><span class="text-accent-purple mr-2">&bull;</span>camelot-py (table-border detection, requires Ghostscript)</li>
                     </ul>
-                    <p class="text-xs text-gray-500 mt-3 m-0">All three are common Python PDF extraction libraries, each strongest on a different PDF profile.</p>
-                </div>
-                <div class="bg-white/5 p-6 rounded-2xl border border-accent-purple/20">
-                    <div class="text-xs font-mono text-accent-purple uppercase mb-3">Axis 2</div>
-                    <h4 class="text-white font-bold mb-3">LLM Model</h4>
-                    <ul class="text-sm text-gray-400 space-y-1 list-disc pl-5 m-0">
-                        <li>Local Ollama + qwen2.5:7b (V1 baseline, smallest and fastest)</li>
-                        <li>Local Ollama + qwen2.5:14b (same family, one size up)</li>
-                        <li>Azure GPT-4o (OpenAI flagship)</li>
-                        <li>Azure Llama-4-Maverick (Meta open-source flagship)</li>
-                        <li>Azure mistral-medium-2505 (Mistral mid-tier)</li>
+
+            <p>
+                All three are common Python PDF extraction libraries, each strongest on a different PDF profile.
+            </p>
+
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Axis 2: LLM Model</h4>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                        <li><span class="text-accent-purple mr-2">&bull;</span>Local Ollama + qwen2.5:7b (V1 baseline, smallest and fastest)</li>
+                        <li><span class="text-accent-purple mr-2">&bull;</span>Local Ollama + qwen2.5:14b (same family, one size up)</li>
+                        <li><span class="text-accent-purple mr-2">&bull;</span>Azure GPT-4o (OpenAI flagship)</li>
+                        <li><span class="text-accent-purple mr-2">&bull;</span>Azure Llama-4-Maverick (Meta open-source flagship)</li>
+                        <li><span class="text-accent-purple mr-2">&bull;</span>Azure mistral-medium-2505 (Mistral mid-tier)</li>
                     </ul>
-                    <p class="text-xs text-gray-500 mt-3 m-0">Local means the model weights are downloaded to a personal machine and run on its GPU, capped by VRAM. Cloud means calling Azure through an API to run flagship-tier models, consuming the program's quota.</p>
-                </div>
-            </div>
+
+            <p>
+                Local means the model weights are downloaded to a personal machine and run on its GPU, capped by VRAM. Cloud means calling Azure through an API to run flagship-tier models, consuming the program's quota.
+            </p>
 
             <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> V1 → V2 Results
@@ -244,10 +245,10 @@
             <p>
                 Holding the same prompt and model constant, I rotated the PDF extraction backend to quantify how much each approach affects final accuracy:
             </p>
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">pdfplumber</strong> &mdash; plain text layer, most stable on standard-format datasheets. V2 default.</li>
-                <li><strong class="text-white">PyMuPDF / fitz</strong> &mdash; vector object layer, parses pages with inline annotations and images more granularly, but overall accuracy ties with pdfplumber.</li>
-                <li><strong class="text-white">camelot-py</strong> &mdash; lattice mode detects table borders, requires Ghostscript. Strong on pure-table datasheets but trails pdfplumber overall.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">pdfplumber</strong> &mdash; plain text layer, most stable on standard-format datasheets. V2 default.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">PyMuPDF / fitz</strong> &mdash; vector object layer, parses pages with inline annotations and images more granularly, but overall accuracy ties with pdfplumber.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">camelot-py</strong> &mdash; lattice mode detects table borders, requires Ghostscript. Strong on pure-table datasheets but trails pdfplumber overall.</li>
             </ul>
 
             <p>
@@ -299,11 +300,11 @@
             <p>
                 Even with the prompt redesign, around 10% of outputs still slip on format or logic edge cases. <code class="text-accent-purple">validators.py</code> sits after the LLM and applies rule-based corrections:
             </p>
-            <ul class="list-none space-y-2 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li>Unit re-normalization (μ→u, mA→A, etc. as a second pass)</li>
-                <li>L/W/H forced to MAX</li>
-                <li>Multi-value field sorting + 、 separator recomposition</li>
-                <li>Missing JSON fields filled with <code class="text-accent-purple">null</code></li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span>Unit re-normalization (μ→u, mA→A, etc. as a second pass)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span>L/W/H forced to MAX</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span>Multi-value field sorting + 、 separator recomposition</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span>Missing JSON fields filled with <code class="text-accent-purple">null</code></li>
             </ul>
 
             <p>
@@ -318,16 +319,10 @@
                 Spread = the gap between the highest and lowest scores across all combinations along a single axis. A larger spread means the variable has more leverage on the result.
             </p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
-                <div class="bg-white/5 border border-accent-purple/20 rounded-2xl p-6 text-center">
-                    <div class="text-3xl md:text-4xl font-extrabold text-accent-purple mb-2">14.6%</div>
-                    <div class="text-xs text-gray-500 font-mono uppercase">Model axis spread (headroom from swapping models)</div>
-                </div>
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
-                    <div class="text-3xl md:text-4xl font-extrabold text-gray-300 mb-2">3.6%</div>
-                    <div class="text-xs text-gray-500 font-mono uppercase">PDF axis spread (headroom from swapping extractors)</div>
-                </div>
-            </div>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">14.6%</strong>: Model axis spread (headroom from swapping models)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">3.6%</strong>: PDF axis spread (headroom from swapping extractors)</li>
+            </ul>
 
             <p>
                 The 4× ratio says: on this task, spending a fixed budget on a stronger model pays more than spending it on PDF preprocessing. Local qwen 14b → cloud GPT-4o in one step was +12%, the largest single jump in the entire experiment.
@@ -375,10 +370,10 @@
             </div>
 
             <p>The three cloud models each lead in different PDF profiles:</p>
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">GPT-4o</strong> &mdash; multi-product datasheet leader (MBR15U150 7/11) and general electrical parameter leader (BAT750 10/11)</li>
-                <li><strong class="text-white">Llama-4-Maverick + mistral-medium-2505</strong> &mdash; simple-table leaders (CD4148WTP both score 11/11)</li>
-                <li><strong class="text-white">mistral-medium-2505</strong> &mdash; bridge rectifier leader (MSB30M 9/11)</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">GPT-4o</strong> &mdash; multi-product datasheet leader (MBR15U150 7/11) and general electrical parameter leader (BAT750 10/11)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Llama-4-Maverick + mistral-medium-2505</strong> &mdash; simple-table leaders (CD4148WTP both score 11/11)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">mistral-medium-2505</strong> &mdash; bridge rectifier leader (MSB30M 9/11)</li>
             </ul>
 
             <p>
@@ -389,52 +384,42 @@
                 <span class="text-accent-purple">#</span> What 76.4% Means in Context
             </h3>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Against the course bar</strong> &mdash; the minimum requirement is "pipeline runs, pass," with no accuracy threshold. V2's 76.4% is 15.5 percentage points above the submission baseline of 60.9%.</li>
-                <li><strong class="text-white">Against task difficulty</strong> &mdash; 84 hits out of 110 answers. The datasheets come from different vendors and different eras, with substantial variance in field naming and table layout. The accuracy reflects cross-sample generalization on unseen PDFs.</li>
-                <li><strong class="text-white">Against future portability</strong> &mdash; the two-axis design transfers directly to similar tasks. For any "extract structured fields from unstructured documents" brief, running a two-axis matrix first gives a quantitative answer to where the budget should go.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Against the course bar</strong> &mdash; the minimum requirement is "pipeline runs, pass," with no accuracy threshold. V2's 76.4% is 15.5 percentage points above the submission baseline of 60.9%.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Against task difficulty</strong> &mdash; 84 hits out of 110 answers. The datasheets come from different vendors and different eras, with substantial variance in field naming and table layout. The accuracy reflects cross-sample generalization on unseen PDFs.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Against future portability</strong> &mdash; the two-axis design transfers directly to similar tasks. For any "extract structured fields from unstructured documents" brief, running a two-axis matrix first gives a quantitative answer to where the budget should go.</li>
             </ul>
 
             <h3 id="sec-8" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Tech Stack
             </h3>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Language / main libraries</strong> &mdash; Python 3.11.5, pdfplumber, PyMuPDF, camelot-py, openpyxl, openai SDK, python-dotenv</li>
-                <li><strong class="text-white">Local inference</strong> &mdash; Ollama + qwen2.5:7b / 14b (Q4_K_M quantization)</li>
-                <li><strong class="text-white">Cloud inference</strong> &mdash; Azure AI Foundry V1 unified API (OpenAI-compatible endpoint, quota provided by the training program)</li>
-                <li><strong class="text-white">Inference config</strong> &mdash; <code class="text-accent-purple">temperature=0</code>, <code class="text-accent-purple">num_ctx=16384</code>, <code class="text-accent-purple">format=json</code></li>
-                <li><strong class="text-white">Table extraction support</strong> &mdash; Ghostscript 10.07.0 (camelot lattice mode dependency)</li>
-                <li><strong class="text-white">Architecture</strong> &mdash; <code class="text-accent-purple">pdf_extractor.py</code> / <code class="text-accent-purple">llm_backend.py</code> two abstraction layers, runtime combinations switchable through <code class="text-accent-purple">BACKEND × PDF_EXTRACTOR</code> in <code class="text-accent-purple">.env</code></li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Language / main libraries</strong> &mdash; Python 3.11.5, pdfplumber, PyMuPDF, camelot-py, openpyxl, openai SDK, python-dotenv</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Local inference</strong> &mdash; Ollama + qwen2.5:7b / 14b (<code>Q4_K_M</code> quantization)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Cloud inference</strong> &mdash; Azure AI Foundry V1 unified API (OpenAI-compatible endpoint, quota provided by the training program)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Inference config</strong> &mdash; <code class="text-accent-purple">temperature=0</code>, <code class="text-accent-purple">num_ctx=16384</code>, <code class="text-accent-purple">format=json</code></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Table extraction support</strong> &mdash; Ghostscript 10.07.0 (camelot lattice mode dependency)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Architecture</strong> &mdash; <code class="text-accent-purple">pdf_extractor.py</code> / <code class="text-accent-purple">llm_backend.py</code> two abstraction layers, runtime combinations switchable through <code class="text-accent-purple">BACKEND × PDF_EXTRACTOR</code> in <code class="text-accent-purple">.env</code></li>
             </ul>
 
-            <hr class="border-white/10 my-16">
-
-            <div class="bg-surface p-6 rounded-2xl border border-white/5 flex flex-col md:flex-row items-start md:items-center gap-6">
-                <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
-                    <i class="fas fa-graduation-cap text-gray-400 text-xl"></i>
-                </div>
-                <div>
-                    <h4 class="text-white font-bold mb-1">Credits</h4>
-                    <p class="text-sm text-gray-400 m-0 leading-relaxed">
-                        Thanks to NTUST's <strong>Cloud Solution Architect training program</strong> for running this course and providing the Azure AI Foundry V1 API quota that made the cloud-model side of the two-axis experiment possible.<br>
-                        <a href="https://ai.ntust.edu.tw/p/404-1087-140681.php?Lang=zh-tw" target="_blank" rel="noopener" class="text-accent-purple hover:text-white transition-colors underline decoration-accent-purple/30 underline-offset-4 mt-1 inline-block">
-                            Cloud Solution Architect training program
-                        </a>
-                    </p>
-                </div>
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10">
+                <h4 class="text-white font-bold mb-3">Credits</h4>
+                <p class="text-sm text-gray-400 leading-relaxed m-0">
+                    Thanks to NTUST's <a href="https://ai.ntust.edu.tw/p/404-1087-140681.php?Lang=zh-tw" target="_blank" rel="noopener" class="text-accent-purple hover:text-white transition-colors underline decoration-accent-purple/30 underline-offset-4 mt-1 inline-block">Cloud Solution Architect training program</a> for running this course and providing the Azure AI Foundry V1 API quota that made the cloud-model side of the two-axis experiment possible.<br>
+                </p>
             </div>
 
-            <h3 id="sec-9" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-9" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
                     <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://ai.ntust.edu.tw/p/404-1087-140681.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">NTUST &mdash; Cloud Solution Architect training program</a>
                 </li>
             </ul>
+
         </article>
 
         <aside class="ar-aside">

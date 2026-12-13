@@ -94,38 +94,17 @@
                 <span class="text-accent-purple">#</span> Technical Implementation
             </h3>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-                <div class="bg-white/5 p-6 rounded-xl border border-white/10">
-                    <h4 class="text-white font-bold mb-2 flex items-center gap-2 text-base">
-                        <i class="fas fa-layer-group text-accent-purple"></i> Adaptive Grid &amp; Negative-Margin Math
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        Rendering 78 DOM nodes (cards) on screens of every size produces overflow problems. I dropped absolute coordinates &mdash; too high-maintenance &mdash; and switched to native JavaScript that detects container width on the fly and injects a calculated negative margin. The whole dataset stays inside the viewport, no matter the device.
-                    </p>
-                </div>
-                <div class="bg-white/5 p-6 rounded-xl border border-white/10">
-                    <h4 class="text-white font-bold mb-2 flex items-center gap-2 text-base">
-                        <i class="fas fa-bolt text-accent-purple"></i> Rendering Optimization &amp; Hardware Acceleration
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        Shuffle, fan-out, and hover-extract animations all run on CSS <code>transform: translate3d</code> with <code>will-change</code>. Render work moves to the GPU layer. The main thread stays free, framerate stays stable through the complex interactions.
-                    </p>
-                </div>
-                <div class="bg-white/5 p-6 rounded-xl border border-white/10 md:col-span-2">
-                    <h4 class="text-white font-bold mb-2 flex items-center gap-2 text-base">
-                        <i class="fas fa-terminal text-accent-purple"></i> Structured Prompt Construction
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        Core behavior: synthesize the prompt dynamically. When a draw fires, the system extracts the domain parameter, the card array index, and the orientation boolean, then assembles them into a pre-defined Prompt Template. The result has strict system-boundary constraints &mdash; no idle chat, just precise attribute mapping and logical convergence.
-                    </p>
-                </div>
-            </div>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Adaptive Grid &amp; Negative-Margin Math: </strong>Rendering 78 DOM nodes (cards) on screens of every size produces overflow problems. I dropped absolute coordinates &mdash; too high-maintenance &mdash; and switched to native JavaScript that detects container width on the fly and injects a calculated negative margin. The whole dataset stays inside the viewport, no matter the device.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Rendering Optimization &amp; Hardware Acceleration: </strong>Shuffle, fan-out, and hover-extract animations all run on CSS <code>transform: translate3d</code> with <code>will-change</code>. Render work moves to the GPU layer. The main thread stays free, framerate stays stable through the complex interactions.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Structured Prompt Construction: </strong>Core behavior: synthesize the prompt dynamically. When a draw fires, the system extracts the domain parameter, the card array index, and the orientation boolean, then assembles them into a pre-defined Prompt Template. The result has strict system-boundary constraints &mdash; no idle chat, just precise attribute mapping and logical convergence.</li>
+            </ul>
 
             <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Domain Knowledge: Decomposing the Tarot System
             </h3>
 
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_04.1.webp"
                      alt="Tarot Cards Example"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -138,11 +117,9 @@
                 From a systems analysis angle, tarot is <strong>a framework for subconscious projection and association</strong>. Pulling visual symbols with high symbolic density forces the brain's associative network into retrieval. The hidden internal state surfaces as something readable.
             </p>
 
-            <div class="bg-surface p-6 rounded-2xl border border-white/5 my-8 shadow-lg">
-                <h4 class="text-white font-bold mb-4 flex items-center gap-2 border-b border-white/10 pb-3">
-                    <i class="fas fa-database text-accent-purple"></i> Base Dataset (78 Nodes)
-                </h4>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Base Dataset (78 Nodes)</h4>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
                     <div>
                         <strong class="text-accent-purple text-lg block mb-2">Major Arcana (Macro-Variables, 22)</strong>
                         <p class="text-sm text-gray-400 leading-relaxed">
@@ -161,66 +138,36 @@
                         </p>
                     </div>
                 </div>
-            </div>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                Dataset Filtering Strategy
-            </h4>
-            <ul class="space-y-4 text-gray-400 font-light">
-                <li class="flex gap-3 bg-white/5 p-4 rounded-xl border border-white/5">
-                    <i class="fas fa-sitemap text-accent-purple mt-1"></i>
-                    <div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Dataset Filtering Strategy</h4>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><span>
                         <strong class="text-white">Macro-node analysis (recommend: Major Arcana only)</strong><br>
                         For high-dimension questions like long-term career direction or life-stage transitions, restricting the draw to the Major Arcana filters out short-term noise. You get a core strategic read.
-                    </div>
+                    </span>
                 </li>
-                <li class="flex gap-3 bg-white/5 p-4 rounded-xl border border-white/5">
-                    <i class="fas fa-layer-group text-accent-purple mt-1"></i>
-                    <div>
+                <li><span class="text-accent-purple mr-2">&bull;</span><span>
                         <strong class="text-white">Routine event parsing (recommend: full 78 cards)</strong><br>
                         For daily operations, short-term projects, or specific event reads, open the full set so macro trends and micro detail can intersect.
-                    </div>
+                    </span>
                 </li>
-                <li class="flex gap-3 bg-white/5 p-4 rounded-xl border border-white/5">
-                    <i class="fas fa-filter text-accent-purple mt-1"></i>
-                    <div>
+                <li><span class="text-accent-purple mr-2">&bull;</span><span>
                         <strong class="text-white">Targeted convergence (recommend: a single suit)</strong><br>
                         With a sharply defined target &mdash; resource allocation (Pentacles), logical debugging (Swords) &mdash; pin the draw to one subset. Focus goes up.
-                    </div>
+                    </span>
                 </li>
             </ul>
 
-            <h4 class="text-xl font-bold text-white mt-12 mb-4">
-                Extraction Models
-            </h4>
-            <p class="text-gray-400 font-light mb-6">
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Extraction Models</h4>
+            <p>
                 The draw configuration depends on the question's complexity. A few standard model shapes:
             </p>
 
-            <div class="space-y-5 text-gray-300 font-light mb-12">
-                <div class="bg-gradient-to-r from-accent-purple/10 to-transparent p-5 rounded-xl border-l-2 border-accent-purple">
-                    <strong class="text-accent-purple text-lg block mb-1">1. One-Card Pull &mdash; this project's target</strong>
-                    <p class="text-sm leading-relaxed mb-2">The most efficient initial convergence. Useful for clarifying a single state, getting an immediate decision weight, or setting a daily baseline.</p>
-                    <p class="text-xs text-gray-400 bg-black/30 p-2 rounded border border-white/5">
-                        <i class="fas fa-info-circle"></i> <strong>System config:</strong> this interface uses single-node extraction by default. State your input variable (the question), then click in the module below. The system will synthesize the AI instruction for deep analysis.
-                    </p>
-                </div>
-
-                <div class="bg-white/5 p-5 rounded-xl border border-white/5">
-                    <strong class="text-white text-lg block mb-1">2. Three-Card Spread</strong>
-                    <p class="text-sm leading-relaxed">
-                        Three adjacent nodes. Used for building a time series (past state, current variable, projected direction) or a logical chain (core problem, recommended action, expected outcome). Good for watching how nodes influence one another.
-                    </p>
-                </div>
-
-                <div class="bg-white/5 p-5 rounded-xl border border-white/5">
-                    <strong class="text-white text-lg block mb-1">3. Celtic Cross</strong>
-                    <p class="text-sm leading-relaxed">
-                        A matrix of 10 weighted nodes. Covers internal subconscious, external disturbance, historical resistance, long-term direction. Built for systems with many interacting variables.
-                    </p>
-                </div>
-            </div>
-            <hr class="border-white/10 my-12">
+            <ol class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">One-Card Pull &mdash; this project's target: </strong>The most efficient initial convergence. Useful for clarifying a single state, getting an immediate decision weight, or setting a daily baseline. <strong>System config:</strong> this interface uses single-node extraction by default. State your input variable (the question), then click in the module below. The system will synthesize the AI instruction for deep analysis.</li>
+                <li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">Three-Card Spread: </strong>Three adjacent nodes. Used for building a time series (past state, current variable, projected direction) or a logical chain (core problem, recommended action, expected outcome). Good for watching how nodes influence one another.</li>
+                <li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">Celtic Cross: </strong>A matrix of 10 weighted nodes. Covers internal subconscious, external disturbance, historical resistance, long-term direction. Built for systems with many interacting variables.</li>
+            </ol>
 
             <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Interactive Module: Prompt Generator
@@ -268,18 +215,18 @@
             </div>
 
         <h3 id="sec-start" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Getting started</h3>
-            <ol class="ar-steps"><li><span class="ar-step-n">1</span><div><strong>Choose a topic</strong><p>Pick a domain such as career, relationships or health on the page.</p></div></li><li><span class="ar-step-n">2</span><div><strong>Draw one tarot card</strong><p>After the draw, the page generates a prompt for an AI tool.</p></div></li><li><span class="ar-step-n">3</span><div><strong>Copy and paste into AI</strong><p>Press copy and paste into an AI chat box to get the reading.</p></div></li></ol>
+            <ol class="list-none pl-0 my-6 space-y-3"><li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">Choose a topic</strong>：Pick a domain such as career, relationships or health on the page.</li><li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">Draw one tarot card</strong>：After the draw, the page generates a prompt for an AI tool.</li><li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">Copy and paste into AI</strong>：Press copy and paste into an AI chat box to get the reading.</li></ol>
 
             <h3 id="sec-4" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
             <span class="text-accent-purple">#</span> Links
         </h3>
+            <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="article_04.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">A4 &mdash; Why I Only Built a Prompt Generator: Architecture Choices and Product Philosophy Behind an AI Tarot Tool</a>
+                </li>
+            </ul>
 
-        <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
-            <li>
-                <span class="text-accent-purple mr-2">&bull;</span>
-                <a href="article_04.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">A4 &mdash; Why I Only Built a Prompt Generator: Architecture Choices and Product Philosophy Behind an AI Tarot Tool</a>
-            </li>
-        </ul>
         </article>
 
         <aside class="ar-aside">

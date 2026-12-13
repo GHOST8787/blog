@@ -92,7 +92,7 @@
                 </p>
             </div>
 
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_07.1.webp"
                      alt="A PRO account that burned out in under five hours"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -109,7 +109,7 @@
                 The rewrite exposed a structural issue. Claude CLI and Claude Code are engineer-first tools. Their file layout and configuration logic do not feel obvious to non-technical users. "Where does this go?" "Why is it set up this way?" become the first entry barriers.
             </p>
 
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_07.2.webp"
                      alt="The local web-based bot"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -141,12 +141,12 @@
                 On the Pro plan, even pure Q&amp;A development burns tokens fast. My current trade-off: wire MCP (Model Context Protocol) into Obsidian and let it auto-update Markdown files as a project knowledge base. Development context stays saved and retrievable. I do not have to rebuild the situation every session.
             </p>
 
-            <figure class="my-10 mx-auto max-w-lg">
+            <figure class="max-w-lg mx-auto my-10">
                 <img src="../../PNG/project_07.5.webp"
                      alt="Burning tokens every day"
                      loading="lazy" class="w-full rounded-2xl border border-red-500/20 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
-                <figcaption class="text-center text-xs text-red-400 mt-3 font-mono">
-                    Burning tokens every day.
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">
+                        Burning tokens every day.
                 </figcaption>
             </figure>
 
@@ -161,7 +161,7 @@
             <p>This table lines up the four mechanisms so a developer can pick the right one:</p>
 
             <div class="w-full overflow-x-auto border border-white/10 rounded-xl bg-surface my-8 shadow-lg">
-                <table class="w-full table-fixed border-collapse min-w-[700px] md:min-w-full">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden table-fixed min-w-[700px] md:min-w-full">
                     <thead>
                         <tr>
                             <th class="bg-white/5 text-white font-mono text-[0.75rem] uppercase tracking-wider font-bold border-b border-white/10 p-3 sm:p-4 text-left align-top break-words w-[14%]">Mechanism</th>
@@ -248,47 +248,16 @@
                 <span class="text-accent-purple">#</span> What Each Mechanism Actually Is
             </h3>
 
-            <div class="space-y-8 my-8">
-                <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-lg">
-                    <h4 class="text-white font-bold mb-3 flex items-center gap-2 text-lg">
-                        <i class="fas fa-brain text-accent-purple"></i> 1. Skills: procedural knowledge, applied by the AI
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        Skills differ in one key way: the AI decides when to use them. They follow a progressive-disclosure design that only loads relevant context on demand. The user does not invoke them. Claude picks them up from the task description.<br><br>
-                        Structurally, a Skill is a capsule of procedural knowledge: workflow, decision logic, executable script. Persistence stretches across sessions and projects. Skills are the right place to build Claude's specialized capability library.
-                    </p>
-                </div>
-
-                <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-lg">
-                    <h4 class="text-white font-bold mb-3 flex items-center gap-2 text-lg">
-                        <i class="fas fa-terminal text-blue-400"></i> 2. Custom Commands: user-triggered shortcuts
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        Custom Commands fire when the user types a specific command (like <code class="bg-white/10 px-1.5 py-0.5 rounded text-accent-purple">/review-pr</code>). Persistence stays at the project or user level. Content is a single Prompt template.<br><br>
-                        Fit: situations where the user already knows exactly what to run &mdash; code review, formatted document generation, repetitive ops. Control stays on the user side.
-                    </p>
-                </div>
-
-                <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-lg">
-                    <h4 class="text-white font-bold mb-3 flex items-center gap-2 text-lg">
-                        <i class="fas fa-network-wired text-green-400"></i> 3. MCP: the bridge to the outside world
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        MCP positions cleanly: a standardized protocol for connecting external services so Claude can safely reach external systems and data through structured tools. API access, database queries, or in this case Obsidian file read/write &mdash; MCP is Claude's communication channel with the outside.<br><br>
-                        Its essence: a collection of tool methods. Not a knowledge or process bundle. That is the cleanest line between MCP and Skills: Skills wrap "how to do it," MCP supplies "what external resources are available."
-                    </p>
-                </div>
-
-                <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-lg">
-                    <h4 class="text-white font-bold mb-3 flex items-center gap-2 text-lg">
-                        <i class="fas fa-sitemap text-yellow-400"></i> 4. Subagents: parallel work and isolated context
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        Subagents exist to handle complex task decomposition. When Claude decides a subtask needs its own context or can run in parallel, it spawns a Subagent. The child agent holds independent state and tool permissions. The parent only receives and integrates the final result. This trims token load and the resource is reclaimed when the task ends.<br><br>
-                        These are dynamically created compute units. Persistence equals the task's lifetime. The clearest contrast with Skills: Skills are capabilities, Subagents are execution instances.
-                    </p>
-                </div>
-            </div>
+            <ol class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">Skills: procedural knowledge, applied by the AI</strong><br>Skills differ in one key way: the AI decides when to use them. They follow a progressive-disclosure design that only loads relevant context on demand. The user does not invoke them. Claude picks them up from the task description.<br><br>
+                        Structurally, a Skill is a capsule of procedural knowledge: workflow, decision logic, executable script. Persistence stretches across sessions and projects. Skills are the right place to build Claude's specialized capability library.</li>
+                <li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">Custom Commands: user-triggered shortcuts</strong><br>Custom Commands fire when the user types a specific command (like <code class="bg-white/10 px-1.5 py-0.5 rounded text-accent-purple">/review-pr</code>). Persistence stays at the project or user level. Content is a single Prompt template.<br><br>
+                        Fit: situations where the user already knows exactly what to run &mdash; code review, formatted document generation, repetitive ops. Control stays on the user side.</li>
+                <li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">MCP: the bridge to the outside world</strong><br>MCP positions cleanly: a standardized protocol for connecting external services so Claude can safely reach external systems and data through structured tools. API access, database queries, or in this case Obsidian file read/write &mdash; MCP is Claude's communication channel with the outside.<br><br>
+                        Its essence: a collection of tool methods. Not a knowledge or process bundle. That is the cleanest line between MCP and Skills: Skills wrap "how to do it," MCP supplies "what external resources are available."</li>
+                <li><span class="text-accent-purple font-mono mr-2">4.</span><strong class="text-white">Subagents: parallel work and isolated context</strong><br>Subagents exist to handle complex task decomposition. When Claude decides a subtask needs its own context or can run in parallel, it spawns a Subagent. The child agent holds independent state and tool permissions. The parent only receives and integrates the final result. This trims token load and the resource is reclaimed when the task ends.<br><br>
+                        These are dynamically created compute units. Persistence equals the task's lifetime. The clearest contrast with Skills: Skills are capabilities, Subagents are execution instances.</li>
+            </ol>
 
             <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Early Practical Notes
@@ -296,14 +265,14 @@
 
             <p>From the Pixel Agents rewrite, a cleaner collaboration pattern emerges:</p>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">1. Skills build the core capability library</strong> &mdash; define what Claude can do</li>
-                <li><strong class="text-white">2. MCP connects the outside world</strong> &mdash; define what Claude can reach</li>
-                <li><strong class="text-white">3. Custom Commands standardize repetitive flows</strong> &mdash; define what the user can invoke quickly</li>
-                <li><strong class="text-white">4. Subagents handle complex decomposition</strong> &mdash; define how tasks can run in parallel</li>
-            </ul>
+            <ol class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">Skills build the core capability library</strong> &mdash; define what Claude can do</li>
+                <li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">MCP connects the outside world</strong> &mdash; define what Claude can reach</li>
+                <li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">Custom Commands standardize repetitive flows</strong> &mdash; define what the user can invoke quickly</li>
+                <li><span class="text-accent-purple font-mono mr-2">4.</span><strong class="text-white">Subagents handle complex decomposition</strong> &mdash; define how tasks can run in parallel</li>
+            </ol>
 
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_07.6.webp"
                      alt="Dashboard for monitoring bot activity"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -320,17 +289,13 @@
                 <span class="text-accent-purple">#</span> A Living Experiment
             </h3>
 
-            <p class="mb-10">
+            <p>
                 The architecture is still in motion. Where Skills end and other mechanisms begin, when to choose Custom Commands over Skills, how to design MCP services well &mdash; all of these stay open. If you are running similar AI Agent experiments, get in touch. Open source and collaboration come down to letting tools and knowledge keep evolving.
             </p>
 
-            <hr class="border-white/10 my-10">
-
-            <div class="bg-gradient-to-r from-accent-purple/10 to-transparent p-6 rounded-2xl border-l-4 border-accent-purple shadow-xl">
-                <h4 class="text-white font-bold mb-4 flex items-center gap-2 text-lg">
-                    <i class="fas fa-tools text-accent-purple"></i> Tool Development &amp; Token Optimization
-                </h4>
-                <p class="text-gray-300 text-sm leading-relaxed mb-4 font-light">
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10">
+                <h4 class="text-white font-bold mb-3">Tool Development &amp; Token Optimization</h4>
+                <p class="text-sm text-gray-400 leading-relaxed m-0">
                     I keep building small auxiliary tools. Reach out if you need something.<br>
                     A first draft of a token-optimization Skill is written and will ship soon. Given Pro plan limits, more architectural room to optimize is still there.
                 </p>

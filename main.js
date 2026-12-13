@@ -445,3 +445,63 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { rootMargin: '-20% 0px -70% 0px' });
     map.forEach((a, el) => io.observe(el));
 });
+
+// 圖片點擊放大：容器加 data-zoom-gallery，裡面的 img 都能點開看原尺寸
+(() => {
+    const imgs = document.querySelectorAll('[data-zoom-gallery] img');
+    if (!imgs.length) return;
+    const en = (document.documentElement.lang || '').startsWith('en');
+    const box = document.createElement('div');
+    box.className = 'zoom-box';
+    box.hidden = true;
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.innerHTML = `<button type="button" class="zoom-close" aria-label="${en ? 'Close' : '關閉'}"><i class="fa-solid fa-xmark"></i></button>`;
+    document.body.appendChild(box);
+    const big = document.createElement('img');
+    const btn = box.querySelector('.zoom-close');
+    let last = null;
+    const close = () => {
+        box.hidden = true;
+        document.documentElement.classList.remove('zoom-open');
+        if (last) last.focus();
+    };
+    imgs.forEach(img => {
+        img.tabIndex = 0;
+        img.classList.add('zoomable');
+        const open = () => {
+            last = img;
+            if (!big.isConnected) box.prepend(big);
+            big.src = img.currentSrc || img.src;
+            big.alt = img.alt;
+            box.hidden = false;
+            document.documentElement.classList.add('zoom-open');
+            btn.focus();
+        };
+        img.addEventListener('click', open);
+        img.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+        });
+    });
+    box.addEventListener('click', e => { if (e.target !== big) close(); });
+    document.addEventListener('keydown', e => { if (!box.hidden && e.key === 'Escape') close(); });
+})();
+
+// 草稿前端編輯：只在本機開 EXP/NA_xx、NP_xx 草稿時載入，線上不會跑（tools/draft-editor.js）
+if (['127.0.0.1', 'localhost'].includes(location.hostname) && /\/EXP\/N[AP]_\d+\.html$/.test(location.pathname)) {
+    const s = document.createElement('script');
+    s.src = new URL('tools/draft-editor.js', import.meta.url).href;
+    s.defer = true;
+    document.head.appendChild(s);
+}
+
+// A 系列段落首行空兩格；同一節（兩個 h3 之間）只要有條列，這一節的段落全部不縮，條列照常帶圓點（Sunny 2026-12-13 定）
+document.querySelectorAll('.a-indent').forEach(art => {
+    let sec = [];
+    const flush = () => {
+        if (sec.some(el => el.tagName === 'UL' || el.tagName === 'OL')) sec.forEach(el => { if (el.tagName === 'P' && !el.classList.contains('no-indent')) { el.classList.add('no-indent'); el.dataset.autoNi = ''; } });
+        sec = [];
+    };
+    Array.from(art.children).forEach(el => { if (el.tagName === 'H3') flush(); sec.push(el); });
+    flush();
+});

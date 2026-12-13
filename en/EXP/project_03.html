@@ -112,9 +112,9 @@ clawdbot skills install steipete/gog</code></pre>
             </h3>
 
             <p>To connect Gmail and Calendar safely, set up OAuth credentials via Google Cloud:</p>
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li>In Google Cloud Console, create a project and enable the APIs you need (Gmail, Calendar, Drive, etc.).</li>
-                <li>Create an OAuth client ID of type "Desktop app" and download the JSON.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span>In Google Cloud Console, create a project and enable the APIs you need (Gmail, Calendar, Drive, etc.).</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span>Create an OAuth client ID of type "Desktop app" and download the JSON.</li>
             </ul>
 
             <p>Upload the credential file to the VM via SCP:</p>
@@ -153,10 +153,10 @@ gog calendar events primary --from $(date -I) --to $(date -I)</code></pre>
             </h3>
 
             <p>To keep the system stable, a few rules to keep in mind:</p>
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">Keep the SSH tunnel open:</strong> whenever you want to reach the Control UI, the local SSH tunnel window has to stay open. Close the tunnel and the connection drops.</li>
-                <li><strong class="text-white">Security reminder:</strong> never type your Google password anywhere except the official Google login page. Your token is the service key &mdash; protect it.</li>
-                <li><strong class="text-white">Debugging starter:</strong> if the bot stops responding, check service status and logs first:</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Keep the SSH tunnel open:</strong> whenever you want to reach the Control UI, the local SSH tunnel window has to stay open. Close the tunnel and the connection drops.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Security reminder:</strong> never type your Google password anywhere except the official Google login page. Your token is the service key &mdash; protect it.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Debugging starter:</strong> if the bot stops responding, check service status and logs first:</li>
             </ul>
 
             <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
@@ -167,9 +167,7 @@ systemctl --user status clawdbot-gateway.service
 journalctl --user -u clawdbot-gateway.service -n 50</code></pre>
             </div>
 
-            <hr class="border-white/10 my-12">
-
-            <p class="text-center text-gray-400 font-light">
+            <p>
                 Deployment done. Your cloud VM now hosts an AI assistant fully wired into the Google ecosystem.
             </p>
 

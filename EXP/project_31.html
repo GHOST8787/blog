@@ -101,7 +101,7 @@
                 另外還有一條是我自己加的：參與者只看得到自己那一格，發起人看得到全部。投票只要能互相查看就會互相影響，所以這一條從一開始就列為硬性需求。
             </p>
 
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_31.1.webp"
                      alt="Meet 首頁：配額進度條與進行中的會議清單"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -109,7 +109,6 @@
                     發起人首頁：進行中的會議佔掉一個名額，每列顯示回覆人數與目前預計時間
                 </figcaption>
             </figure>
-
 
             <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 架構：權限從資料結構開始設計
@@ -125,7 +124,7 @@
                 所以我改的是資料結構，把一場會議切成四塊。把用途與讀取對象不同的資料分開存放，資料庫才有辦法對每一塊各自宣告誰能讀、誰能寫，權限因此由資料庫執行，跟介面顯示什麼無關。
             </p>
 
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_31.2.svg"
                      alt="Meet 一場會議的節點分層：基本資訊、候選時段、投票一人一格、私密區，以及各自的讀取權限"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
@@ -138,7 +137,7 @@
                 第三塊是投票。Meet 以「每個人一格」的方式存，格子的名字就是那個人的身分編號，所以參與者讀得到自己那一格，發起人讀得到整包。顯示名稱、匿名標記、發起人的私人備註我收進第四塊私密區，那個子樹只認發起人。
             </p>
 
-            <blockquote class="not-italic border-l-4 border-accent-purple/50 bg-white/5 pl-5 pr-4 py-4 rounded-r-xl my-8">
+            <blockquote class="my-8 p-5 bg-white/5 rounded-xl border-l-4 border-accent-purple/50 not-italic">
                 <p class="text-gray-200 m-0 leading-relaxed">權限在資料結構這一層就決定完了，比任何事後補上的檢查都早一步。</p>
             </blockquote>
 
@@ -181,7 +180,7 @@
 用同一個憑證要「全部人的投票」      → 401 Permission denied
 用同一個憑證寫「自己那一格」        → 成功</code></pre>
             </div>
-            <p class="text-gray-400">
+            <p>
                 這組測試的結論跟前端畫面無關，所以它才有效。有人自己寫一支 client 去打同一個 API，資料庫回給那支 client 的答案，跟回給瀏覽器的答案是同一個。
             </p>
 
@@ -221,26 +220,25 @@
                 <span class="text-accent-purple">#</span> 技術棧
             </h3>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">前端</strong>：原生 JavaScript ＋ Tailwind，無框架無打包工具</li>
-                <li><strong class="text-white">部署</strong>：GitHub Pages</li>
-                <li><strong class="text-white">資料庫與權限</strong>：Firebase Realtime Database ＋ Security Rules</li>
-                <li><strong class="text-white">登入</strong>：Google Identity Services，頁內登入不開彈窗</li>
-                <li><strong class="text-white">匿名投票</strong>：Firebase 匿名驗證，身分存在瀏覽器本機，同一台裝置回來還是同一個人</li>
-                <li><strong class="text-white">跨系統傳遞</strong>：base64url ＋ HMAC-SHA256，瀏覽器端用 Web Crypto API 驗章</li>
-                <li><strong class="text-white">共用</strong>：跟 Whiteboard 共用同一個 Firebase 專案與同一份權限檔，兩個工具各佔一個頂層節點</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">前端</strong>：原生 JavaScript ＋ Tailwind，無框架無打包工具</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">部署</strong>：GitHub Pages</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">資料庫與權限</strong>：Firebase Realtime Database ＋ Security Rules</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">登入</strong>：Google Identity Services，頁內登入不開彈窗</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">匿名投票</strong>：Firebase 匿名驗證，身分存在瀏覽器本機，同一台裝置回來還是同一個人</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">跨系統傳遞</strong>：base64url ＋ HMAC-SHA256，瀏覽器端用 Web Crypto API 驗章</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">共用</strong>：跟 Whiteboard 共用同一個 Firebase 專案與同一份權限檔，兩個工具各佔一個頂層節點</li>
             </ul>
 
-            <p class="text-gray-400 text-sm">
+            <p>
                 GitHub Pages 的 COOP 標頭會干擾 Google 的彈窗登入流程，所以這裡走頁內登入，拿到憑證後在同一頁換成資料庫認得的身分。整套跑在 Firebase 的免費方案上，<a href="https://firebase.google.com/pricing" target="_blank" rel="noopener noreferrer" class="underline decoration-gray-600 underline-offset-4 hover:text-white transition-colors">官方定價頁</a>（2026-09-25 查證）列出的免費額度對這個用量還有很大空間。
             </p>
             <h3 id="sec-start" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 怎麼開始用</h3>
-            <ol class="ar-steps"><li><span class="ar-step-n">1</span><div><strong>發起人填表單拿網址</strong><p>發起人填一張表單，建立會議後拿到一個網址。</p></div></li><li><span class="ar-step-n">2</span><div><strong>把網址貼給參與者</strong><p>收到網址的人點進去，對每個時段三選一。</p></div></li><li><span class="ar-step-n">3</span><div><strong>回同一頁看結果定案</strong><p>發起人回到同一頁看四色比例條，挑一格定案。</p></div></li></ol>
+            <ol class="list-none pl-0 my-6 space-y-3"><li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">發起人填表單拿網址</strong>：發起人填一張表單，建立會議後拿到一個網址。</li><li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">把網址貼給參與者</strong>：收到網址的人點進去，對每個時段三選一。</li><li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">回同一頁看結果定案</strong>：發起人回到同一頁看四色比例條，挑一格定案。</li></ol>
 
-            <h3 id="sec-9" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-9" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
                     <span class="text-accent-purple mr-2">&bull;</span>

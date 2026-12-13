@@ -88,10 +88,10 @@
                 The test material is three long criminal-psychology interviews (60 to 75 minutes each). Feeding an entire subtitle track to the model at once, the summary runs into trouble in three places most often:
             </p>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">Binding different topics into one chapter.</strong> For example, "the case of Japan's Boy A" and "criminal genes (the warrior gene, XYY)" are two separate topics; the model, taking the easy way, crams them into one chapter, which reads as implying causation.</li>
-                <li><strong class="text-white">Padding a chapter out of closing small talk.</strong> Chit-chat at the program's end, like "the host wants to invite them back, anecdotes from their alma mater", gets carved into a formal chapter, taking up a slot meant for substance.</li>
-                <li><strong class="text-white">Numbers and names distorting in conversion.</strong> Speech-to-text outputs Simplified Chinese first, then converts to Traditional, and proper nouns get swapped for homophone typos at this step easily.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Binding different topics into one chapter.</strong> For example, "the case of Japan's Boy A" and "criminal genes (the warrior gene, XYY)" are two separate topics; the model, taking the easy way, crams them into one chapter, which reads as implying causation.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Padding a chapter out of closing small talk.</strong> Chit-chat at the program's end, like "the host wants to invite them back, anecdotes from their alma mater", gets carved into a formal chapter, taking up a slot meant for substance.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Numbers and names distorting in conversion.</strong> Speech-to-text outputs Simplified Chinese first, then converts to Traditional, and proper nouns get swapped for homophone typos at this step easily.</li>
             </ul>
 
             <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
@@ -102,12 +102,21 @@
                 The prompt used for summarizing hands the model a set of <strong class="text-white">general principles</strong>, in plain terms:
             </p>
 
-            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 text-sm text-gray-300 font-light leading-relaxed space-y-3">
-                <p class="m-0"><span class="text-accent-purple font-mono mr-2">Rule 1</span>Words absent from the transcript are forbidden to invent.</p>
-                <p class="m-0"><span class="text-accent-purple font-mono mr-2">Rule 2</span>Mark doubtful names and numbers with <code class="text-accent-purple">[?]</code>, left for human confirmation.</p>
-                <p class="m-0"><span class="text-accent-purple font-mono mr-2">Rule 3</span>A relationship the speaker explicitly denies (for example, "these two things do not line up") keeps that denial in the summary.</p>
-                <p class="m-0"><span class="text-accent-purple font-mono mr-2">Rule 4</span>When generalizing, prefer fewer over padded, and leave uncertain causal links blank.</p>
-            </div>
+            <p>
+                <span class="text-accent-purple font-mono mr-2">Rule 1</span>Words absent from the transcript are forbidden to invent.
+            </p>
+
+            <p>
+                <span class="text-accent-purple font-mono mr-2">Rule 2</span>Mark doubtful names and numbers with <code class="text-accent-purple">[?]</code>, left for human confirmation.
+            </p>
+
+            <p>
+                <span class="text-accent-purple font-mono mr-2">Rule 3</span>A relationship the speaker explicitly denies (for example, "these two things do not line up") keeps that denial in the summary.
+            </p>
+
+            <p>
+                <span class="text-accent-purple font-mono mr-2">Rule 4</span>When generalizing, prefer fewer over padded, and leave uncertain causal links blank.
+            </p>
 
             <p>
                 Among these four, <strong class="text-white">no line writes "what the correct answer for this video is"</strong>. All of them are general rules for "what counts as honest". When the model moves to a video it has never seen, it relies on the same set of principles to keep itself in check. This is the basis of the overfit validation later: rules that hide a specific video's answers break the moment the video changes; rules that hold only general principles stand a chance at being universal.
@@ -122,7 +131,7 @@
             </p>
 
             <div class="w-full overflow-x-auto my-6">
-                <table class="w-full text-left border-collapse min-w-[560px]">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden min-w-[560px]">
                     <thead>
                         <tr class="text-white font-mono text-xs uppercase tracking-wider">
                             <th class="py-3 pr-4 border-b border-white/20 w-5/12">What the summary wrote</th>
@@ -170,7 +179,7 @@
                 The test runs the same rules on a video as different in content as it gets. I picked an English VTuber's casual gossip, its topic, tone, and language all far from academic crime interviews. The result held: the summary invented no content, doubtful foreign names got marked <code class="text-accent-purple">[?]</code> per the rule, and the guesses stayed inside the question marks.
             </p>
 
-            <blockquote class="border-l-2 border-accent-purple pl-6 my-8 text-gray-300 italic">
+            <blockquote class="my-8 p-5 bg-white/5 rounded-xl border-l-4 border-accent-purple/50 not-italic">
                 The same set of general rules holds up across two extremes of content, the "long criminal-psychology interview" and the "English VTuber gossip". What it tightens is the common flaw of "the model loving to write guesses as fact", independent of any one video's content. This is the evidence that the rules have no overfit.
             </blockquote>
 
@@ -216,7 +225,7 @@ async function processQueuedVideos() {
             </p>
 
             <div class="w-full overflow-x-auto my-6">
-                <table class="w-full text-left border-collapse min-w-[640px]">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden min-w-[640px]">
                     <thead>
                         <tr class="text-white font-mono text-xs uppercase tracking-wider">
                             <th class="py-3 pr-4 border-b border-white/20 w-1/12">Ch</th>
@@ -272,33 +281,27 @@ async function processQueuedVideos() {
                 An honest note here. Both versions hold up at the factual level, the old version also wrote "killing for money" correctly and kept the qualifier "XYY does not equal inevitable crime". <strong class="text-white">The focus of this round's improvement is the organization and the vetting process</strong>, turning "the AI made nothing up" from a self-claim into a list that can be replayed and verified line by line.
             </p>
 
-            <hr class="border-white/10 my-12">
-
             <div class="mt-8 text-sm font-mono text-gray-500 border-l-2 border-accent-purple pl-4">
                 The point of validation is to know where the output holds up and where to mark a question mark. General rules, transcript cross-checking, and cross-genre samples, the three together, make "this summary stays faithful to the source" a fact that can be checked.
             </div>
 
-            <hr class="border-white/10 my-12">
-
             <h3 id="sec-7" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">&#9679;</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="project_12.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         Two Generations of a YouTube Digest Tool (architecture overview)
                     </a>
                 </li>
                 <li>
-                    <span class="text-accent-purple mr-2">&#9679;</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://yt-digest-tau.vercel.app/feed" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         yt-digest public beta
                     </a>
                 </li>
             </ul>
-
             <p class="text-sm text-gray-500 font-mono mt-4">
                 Stack: Next.js 16 &middot; Firebase &middot; Vercel &middot; local worker daemon &middot; Claude Sonnet 4.6 &middot; Whisper Large v3
             </p>

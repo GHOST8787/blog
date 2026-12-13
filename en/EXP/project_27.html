@@ -87,7 +87,7 @@
                 </p>
             </div>
 
-            <p class="text-sm text-gray-500 italic mb-10">
+            <p>
                 In the second half of the course, each of the three assignments covers a different type of task: HW6 uses Grounding DINO for zero-shot detection, which makes the whole assignment a prompt engineering study; HW7 builds a U-Net from scratch and segments six land classes on Dubai aerial imagery; HW8 uses a DQN to learn Ms. Pac-Man from pixels, the heaviest of the three in training volume. The record of the first five assignments sits at <a href="project_16.html" class="text-accent-purple hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">EXP / P16</a>.
             </p>
 
@@ -139,7 +139,7 @@
             <p>
                 The results are consistent: for classes that are common and visually distinct, the bare noun wins across the board &mdash; person 0.812, car 0.889, cat 0.429; adding an article or a descriptive clause only produces a pile of low-confidence boxes and drags precision down. bicycle and dog are pathological cases on this small annotation set, with too few GT instances and descriptive prompts over-triggering, so their numbers carry limited reference value.
             </p>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_27.1.webp"
                      alt="HW6 dense scene failure case: a room with a photo wall producing 47 detection boxes"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -154,7 +154,7 @@
                 A 7.76M parameter U-Net built from scratch: the encoder compresses the whole way down, the bottleneck hands over, the decoder scales back up with transposed convolutions, and skip connections join the two sides along the channel dimension. The data is Dubai aerial imagery, 72 large images cut into roughly 1300 patches of 256&times;256, across six land classes. After 25 epochs, validation pixel accuracy came out at 0.8505, clearing the course threshold of 0.84.
             </p>
             <div class="overflow-x-auto my-6">
-                <table class="w-full table-fixed text-sm border border-white/10 rounded-lg overflow-hidden">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden table-fixed">
                     <thead class="bg-white/5">
                         <tr>
                             <th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider w-1/2">Class</th>
@@ -174,7 +174,7 @@
             <p>
                 The ordering of per-class IoU matches intuition: water and bare land cover large areas with uniform texture and score highest; roads are thin and occupy little of the frame, landing at the bottom on 0.527, which is a long-standing problem in semantic segmentation. Unlabeled is a sparse catch-all class that the model almost never predicts on its own initiative, so its IoU sits at zero without affecting the pixel accuracy result.
             </p>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_27.2.webp"
                      alt="HW7 U-Net training and validation loss curves across 25 epochs"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -194,13 +194,13 @@
                     The default 250,000 steps usually fails to reach the 2000-point full-marks threshold, so this run went straight to 1.5 million steps, taking just over eight hours on a single RTX 4060. Average score started around 400, crossed 1500 somewhere near 500,000 steps, and oscillated between 2200 and 3600 towards the end; the post-training evaluation scored 2990.
                 </p>
             </div>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_27.3.webp"
                      alt="HW8 DQN training curves: evaluation reward and value loss against steps"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW8: evaluation reward (left) and value loss (right) across 1.5 million steps, with reward climbing throughout and loss rising as Q values grow, which is normal</figcaption>
             </figure>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_27.4.webp"
                      alt="HW8 DQN terminal output on completion: eval score 2990 and the submission file list"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -219,33 +219,31 @@
                 <span class="text-accent-purple">#</span> Tech Stack
             </h3>
 
-            <ul class="list-none space-y-2 text-sm text-gray-400 font-light border-l-2 border-white/10 pl-5 my-6">
-                <li><strong class="text-gray-200">Language</strong> &mdash; Python 3.11</li>
-                <li><strong class="text-gray-200">Deep learning framework</strong> &mdash; PyTorch 2.x (HW7 / HW8)</li>
-                <li><strong class="text-gray-200">HW6</strong> &mdash; HuggingFace Transformers (IDEA-Research/grounding-dino-tiny)</li>
-                <li><strong class="text-gray-200">HW8</strong> &mdash; Gymnasium[atari] (ALE/MsPacman-v5)</li>
-                <li><strong class="text-gray-200">Hardware</strong> &mdash; RTX 4060 8GB (1.5 million steps for HW8 took around eight hours; scanning 150 images for HW6 took around 4 minutes)</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">Language</strong> &mdash; Python 3.11</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">Deep learning framework</strong> &mdash; PyTorch 2.x (HW7 / HW8)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">HW6</strong> &mdash; HuggingFace Transformers (IDEA-Research/grounding-dino-tiny)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">HW8</strong> &mdash; Gymnasium[atari] (ALE/MsPacman-v5)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">Hardware</strong> &mdash; RTX 4060 8GB (1.5 million steps for HW8 took around eight hours; scanning 150 images for HW6 took around 4 minutes)</li>
             </ul>
 
             <h3 id="sec-5" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://github.com/GHOST8787/ntust-mvclab-2026" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         GitHub &mdash; GHOST8787/ntust-mvclab-2026
                     </a>
                 </li>
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="project_16.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         Record of the first five assignments &mdash; EXP / P16
                     </a>
                 </li>
             </ul>
-
             <p class="text-sm text-gray-500 font-mono mt-4">
                 MIT License
             </p>

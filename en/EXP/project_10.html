@@ -92,10 +92,10 @@
                 The linear blog format does not match how the list actually gets used. Real queries are multi-condition filters:
             </p>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li>Rating S, party of 4 or fewer, specific city</li>
-                <li>Not played yet, rating A or above, medium difficulty</li>
-                <li>List every S-rated room first as a shortlist</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span>Rating S, party of 4 or fewer, specific city</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span>Not played yet, rating A or above, medium difficulty</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span>List every S-rated room first as a shortlist</li>
             </ul>
 
             <p>
@@ -110,24 +110,20 @@
                 Manual copy-paste into a spreadsheet works. This time I handed the whole thing to Claude CoWork driving a Chrome session. No code got written. The work concentrated on one thing: defining the target schema clearly. AI handled the extraction and the output.
             </p>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                Step 1: Feed in the source
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Step 1: Feed in the source</h4>
 
             <p>
                 Paste the blog URL into Claude CoWork. The AI fetches the full page and parses the HTML. The original post is long, but it sits inside a single LLM parse window.
             </p>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                Step 2: Define the schema and extract fields
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Step 2: Define the schema and extract fields</h4>
 
             <p>
                 Pre-defined nine fields per room:
             </p>
 
             <div class="w-full overflow-x-auto my-6">
-                <table class="w-full text-left border-collapse min-w-[500px]">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden min-w-[500px]">
                     <thead>
                         <tr class="text-white font-mono text-xs uppercase tracking-wider">
                             <th class="py-3 pr-4 border-b border-white/20 w-1/3">Field</th>
@@ -152,15 +148,13 @@
                 The rating system follows the original author's standard verbatim. The AI moves data. It does not make judgment calls.
             </p>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                Step 3: Output to Google Sheets
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Step 3: Output to Google Sheets</h4>
 
             <p>
                 The AI writes results straight into Google Sheets. First row is the header. Each subsequent row is one room. Sheets handles sorting and filtering natively. No frontend needed.
             </p>
 
-            <p class="text-gray-400">
+            <p>
                 The whole run took 3&ndash;4 prompts. The AI did the rest on its own.
             </p>
 
@@ -172,11 +166,9 @@
                 The final artifact is a plain Google Sheet, structured in two layers:
             </p>
 
-            <div class="bg-surface p-6 rounded-2xl border border-white/5 my-8">
-                <h4 class="text-white font-bold mb-4 flex items-center gap-2 border-b border-white/10 pb-3">
-                    <i class="fas fa-folder-tree text-accent-purple"></i> Sheet tabs (by region)
-                </h4>
-                <div class="flex flex-wrap gap-2 text-sm">
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Sheet tabs (by region)</h4>
+
+            <div class="flex flex-wrap gap-2 text-sm">
                     <span class="bg-white/5 px-3 py-1.5 rounded-md text-gray-300 font-mono">Greater Taipei</span>
                     <span class="bg-white/5 px-3 py-1.5 rounded-md text-gray-300 font-mono">Taichung</span>
                     <span class="bg-white/5 px-3 py-1.5 rounded-md text-gray-300 font-mono">Taoyuan / Zhongli</span>
@@ -186,13 +178,10 @@
                     <span class="bg-white/5 px-3 py-1.5 rounded-md text-gray-300 font-mono">Yilan / Pingtung / Overseas</span>
                     <span class="bg-white/5 px-3 py-1.5 rounded-md text-gray-500 font-mono">+ Source info</span>
                 </div>
-            </div>
 
-            <div class="bg-surface p-6 rounded-2xl border border-white/5 my-8">
-                <h4 class="text-white font-bold mb-4 flex items-center gap-2 border-b border-white/10 pb-3">
-                    <i class="fas fa-table-columns text-accent-purple"></i> Schema (shared across tabs)
-                </h4>
-                <div class="grid grid-cols-3 md:grid-cols-5 gap-2 text-sm">
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Schema (shared across tabs)</h4>
+
+            <div class="grid grid-cols-3 md:grid-cols-5 gap-2 text-sm">
                     <div class="bg-white/5 p-2.5 rounded-lg text-center"><code class="text-accent-purple text-xs">Studio</code></div>
                     <div class="bg-white/5 p-2.5 rounded-lg text-center"><code class="text-accent-purple text-xs">Address</code></div>
                     <div class="bg-white/5 p-2.5 rounded-lg text-center"><code class="text-accent-purple text-xs">Theme</code></div>
@@ -203,21 +192,18 @@
                     <div class="bg-white/5 p-2.5 rounded-lg text-center"><code class="text-accent-purple text-xs">Status</code></div>
                     <div class="bg-white/5 p-2.5 rounded-lg text-center"><code class="text-accent-purple text-xs">Notes</code></div>
                 </div>
-            </div>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                Typical query path
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Typical query path</h4>
 
-            <ol class="list-decimal pl-6 space-y-2 text-gray-300 mb-6 marker:text-accent-purple">
-                <li>Switch to the target region tab</li>
-                <li>Use "Data &rarr; Create a filter"</li>
-                <li>Filter rating to S / A, status to "Open"</li>
-                <li>Narrow by party size or genre</li>
-                <li>Scan the theme column. Pick.</li>
+            <ol class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple font-mono mr-2">1.</span>Switch to the target region tab</li>
+                <li><span class="text-accent-purple font-mono mr-2">2.</span>Use "Data &rarr; Create a filter"</li>
+                <li><span class="text-accent-purple font-mono mr-2">3.</span>Filter rating to S / A, status to "Open"</li>
+                <li><span class="text-accent-purple font-mono mr-2">4.</span>Narrow by party size or genre</li>
+                <li><span class="text-accent-purple font-mono mr-2">5.</span>Scan the theme column. Pick.</li>
             </ol>
 
-            <p class="text-gray-400">
+            <p>
                 From opening the sheet to landing on a venue: under one minute.
             </p>
 
@@ -229,15 +215,11 @@
                 Every venue, rating, and review in this sheet comes from Roger Song's long-running original work, freely shared. This restructuring exists for personal lookup. No revenue, no commercial use.
             </p>
 
-            <p class="text-gray-400">
+            <p>
                 If the original author objects, it comes down immediately.
             </p>
 
-            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
-                <span class="text-accent-purple">#</span> Links
-            </h3>
-
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_10.1.png"
                      alt="Sheet UI preview of the escape room rating table"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -246,6 +228,9 @@
                 </figcaption>
             </figure>
 
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Links
+            </h3>
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
                     <span class="text-accent-purple mr-2">&bull;</span>
@@ -256,8 +241,10 @@
                     <a href="https://roger5050.pixnet.net/blog/posts/15065131044" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">Roger Song's original blog post &mdash; "Spoiler-Free Escape Room Review and Recommendation List"</a>
                 </li>
             </ul>
+            <p class="text-sm text-gray-500 font-mono mt-4">
+                Yellow rows are rooms I've played personally. Each sheet tab is a region. Switch tabs at the bottom of the Sheets UI. Source: Roger Song, "Spoiler-Free Escape Room Review and Recommendation List". Original last updated 2026.03.15, compiled 2026.03.21.
+            </p>
 
-            <p class="text-sm text-gray-500 mt-4">Yellow rows are rooms I've played personally. Each sheet tab is a region. Switch tabs at the bottom of the Sheets UI. Source: Roger Song, "Spoiler-Free Escape Room Review and Recommendation List". Original last updated 2026.03.15, compiled 2026.03.21.</p>
         </article>
 
         <aside class="ar-aside">

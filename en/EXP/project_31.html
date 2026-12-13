@@ -115,7 +115,7 @@
                 The data sits in Firebase Realtime Database, which carries its own permission file called Security Rules, declaring node by node who may read and who may write. My first draft kept everything under one subtree and used the rules to block a few fields. That road is closed: read permission cascades downward, so opening the parent opens everything beneath it. The approach moved from hiding a field to changing the shape of the data.
             </p>
 
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_31.2.en.svg"
                      alt="Meet node layout for one poll: basics, candidate slots, votes one cell each, private area, and their read permissions"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
@@ -128,7 +128,7 @@
                 The third block is the one that matters: votes are stored one cell per person, each cell named after that person's identity, so a participant reads their own cell while the organizer reads the whole thing. Display names, the anonymous flag and the organizer's private notes all go into the private area, a subtree that recognises the organizer alone.
             </p>
 
-            <blockquote class="not-italic border-l-4 border-accent-purple/50 bg-white/5 pl-5 pr-4 py-4 rounded-r-xl my-8">
+            <blockquote class="my-8 p-5 bg-white/5 rounded-xl border-l-4 border-accent-purple/50 not-italic">
                 <p class="text-gray-200 m-0 leading-relaxed">Permission is settled at the data-shape layer, one step ahead of any check bolted on afterwards.</p>
             </blockquote>
 
@@ -140,7 +140,7 @@
                 Three actions cover the whole thing: the organizer fills a form and gets a URL, whoever opens it picks one of three states for each slot, and the organizer comes back to the same page, reads the four-colour bar and locks one slot in. What every field and button does is written up separately as a usage guide.
             </p>
 
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_31.1.webp"
                      alt="Meet home: the quota bar and the list of running polls"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -157,9 +157,7 @@
                 <span class="text-accent-purple">#</span> Where it got stuck
             </h3>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                A cap that failed silently
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">A cap that failed silently</h4>
 
             <p>
                 For the cap on concurrent polls, my first version hung the check on the validation rule at the &ldquo;one poll&rdquo; level. The syntax was legal, the console was quiet, ordinary testing showed nothing odd &mdash; and then I deliberately pushed past the cap and found the rule had never run at all.
@@ -178,9 +176,7 @@ one poll/         &lt;- the rule hangs here, skipped entirely</code></pre>
                 Moving the count check down one level, so the rule lines up with the write path, is what made the cap start working. Security Rules have their own evaluation scope; a rule can be perfectly legal and still be skipped exactly where you assumed it would run.
             </p>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                Not seeing it on screen differs from not being able to read it
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Not seeing it on screen differs from not being able to read it</h4>
 
             <p>
                 Verifying permissions by &ldquo;I cannot see it on screen&rdquo; verifies nothing, so the tests go around the frontend on purpose: spin up a second participant identity and hit the database's REST interface with its credential.
@@ -192,13 +188,11 @@ same credential asks for everyone's votes                     -&gt; 401 Permissi
 same credential writes its own cell                           -&gt; OK</code></pre>
             </div>
 
-            <p class="text-gray-400">
+            <p>
                 The value of this test is that it has nothing to do with the screen. Someone writing their own client against the same API gets the same answer from the database.
             </p>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                How far to run the line from the work network
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">How far to run the line from the work network</h4>
 
             <p>
                 The obvious move is to let that work-machine tool write the slots straight into Meet's database, at the cost of keeping a credential that passes the rules on a company machine. For a personal tool I chose to leave that line unconnected, and to exchange one signed string instead, shaped roughly like this (illustrative):
@@ -239,27 +233,26 @@ signature = HMAC-SHA256 over the payload with a shared key, first few bytes</cod
                 <span class="text-accent-purple">#</span> Tech Stack
             </h3>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">Frontend</strong>: vanilla JavaScript and Tailwind, no framework and no bundler</li>
-                <li><strong class="text-white">Hosting</strong>: GitHub Pages</li>
-                <li><strong class="text-white">Data and permissions</strong>: Firebase Realtime Database with Security Rules</li>
-                <li><strong class="text-white">Sign-in</strong>: Google Identity Services, in-page, no popup</li>
-                <li><strong class="text-white">Anonymous voting</strong>: Firebase anonymous auth, the identity is stored in the browser, so the same device comes back as the same person</li>
-                <li><strong class="text-white">Cross-system transfer</strong>: base64url with HMAC-SHA256, verified in the browser via the Web Crypto API</li>
-                <li><strong class="text-white">Shared</strong>: same Firebase project and same rules file as Whiteboard, one top-level node each</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Frontend</strong>: vanilla JavaScript and Tailwind, no framework and no bundler</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Hosting</strong>: GitHub Pages</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Data and permissions</strong>: Firebase Realtime Database with Security Rules</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Sign-in</strong>: Google Identity Services, in-page, no popup</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Anonymous voting</strong>: Firebase anonymous auth, the identity is stored in the browser, so the same device comes back as the same person</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Cross-system transfer</strong>: base64url with HMAC-SHA256, verified in the browser via the Web Crypto API</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Shared</strong>: same Firebase project and same rules file as Whiteboard, one top-level node each</li>
             </ul>
 
-            <p class="text-gray-400 text-sm">
+            <p>
                 The COOP header on GitHub Pages interferes with Google's popup sign-in flow, so this one signs in inside the page and exchanges the credential for an identity the database recognises. The whole thing runs on Firebase's free tier, whose published <a href="https://firebase.google.com/pricing" target="_blank" rel="noopener noreferrer" class="underline decoration-gray-600 underline-offset-4 hover:text-white transition-colors">pricing page</a> (checked 2026-09-25) leaves plenty of headroom at this usage.
             </p>
 
         <h3 id="sec-start" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Getting started</h3>
-            <ol class="ar-steps"><li><span class="ar-step-n">1</span><div><strong>Organizer fills the form</strong><p>The organizer fills a form, creates the meeting and gets a URL.</p></div></li><li><span class="ar-step-n">2</span><div><strong>Share the URL</strong><p>Recipients open it and choose one of three answers for each slot.</p></div></li><li><span class="ar-step-n">3</span><div><strong>Return to see results</strong><p>The organizer returns to the same page, views the four-color bars and picks a slot.</p></div></li></ol>
+            <ol class="list-none pl-0 my-6 space-y-3"><li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">Organizer fills the form</strong>：The organizer fills a form, creates the meeting and gets a URL.</li><li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">Share the URL</strong>：Recipients open it and choose one of three answers for each slot.</li><li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">Return to see results</strong>：The organizer returns to the same page, views the four-color bars and picks a slot.</li></ol>
 
-            <h3 id="sec-7" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
                     <span class="text-accent-purple mr-2">&bull;</span>
@@ -287,7 +280,7 @@ signature = HMAC-SHA256 over the payload with a shared key, first few bytes</cod
                 </li>
             </ul>
 
-            </article>
+        </article>
 
         <aside class="ar-aside">
             <div class="ar-meta"><span class="ar-k">Type</span><span class="ar-v">Build</span></div>

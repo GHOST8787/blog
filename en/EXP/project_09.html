@@ -73,7 +73,7 @@
                 Part 1 set up the macro boundaries and the context rules. This part zooms into execution: how to design tools an agent picks correctly, the actual job of subagents, the engineering meaning behind a few high-frequency commands, and the three evolutionary stages every developer goes through.
             </p>
 
-            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed mb-16">
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
                 <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Context</div>
                 <p class="m-0">
                     Claude Code is Anthropic's command-line AI developer tool. This piece is Part 2 of the "Claude Code Architecture Deconstruction" series, continuing the six-layer architecture (Context / Action / Methodology / Control / Isolation / Verification) discussion from <a href="project_08.html" class="text-accent-purple hover:text-white transition-colors underline decoration-accent-purple/30 underline-offset-4">P8 Part 1</a>. Subagents are sub-AI instances the main process delegates tasks to, with isolated contexts to prevent pollution of the main process. This part logs their correct usage, tool design principles, and engineering-grade verification loops.
@@ -81,107 +81,74 @@
             </div>
 
             <section class="mb-16">
-                <h3 id="sec-1" class="text-2xl font-bold text-white mb-6 flex items-center gap-3 border-b border-white/10 pb-4">
-                    <i class="fas fa-wrench text-accent-purple"></i> Tool Design: Make Claude Pick Right
-                </h3>
+                <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"> <span class="text-accent-purple">#</span> Tool Design: Make Claude Pick Right
+            </h3>
 
-                <p class="mb-6 text-gray-300">
+                <p>
                     A tool built for an agent is structurally different from an API built for humans. Humans optimize for feature completeness. Agents optimize for <strong class="text-white">low misclassification rate</strong>.
                 </p>
 
-                <div class="bg-white/5 p-6 rounded-2xl border border-white/10 mb-8">
-                    <strong class="text-accent-purple block mb-4 text-lg">Case study: how the AskUserQuestion mechanism evolved</strong>
-                    <ul class="space-y-4 text-sm text-gray-400 list-none pl-0 m-0">
-                        <li class="flex items-start gap-4">
-                            <span class="bg-white/10 text-white px-2.5 py-1 rounded text-xs font-mono mt-0.5 shrink-0">V1</span>
-                            <div><strong class="text-white">Markdown convention:</strong> prompt the model to ask in a specific format <br><span class="text-red-400"><i class="fas fa-arrow-right text-xs mr-1"></i> Claude ignored it and answered anyway.</span></div>
+                <h4 class="text-lg font-bold text-white mt-10 mb-4">Case study: how the AskUserQuestion mechanism evolved</h4>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                        <li>
+                            <span class="text-accent-purple mr-2">&bull;</span><span class="bg-white/10 text-white px-2.5 py-1 rounded text-xs font-mono mt-0.5 shrink-0">V1</span>
+                            <span><strong class="text-white">Markdown convention:</strong> prompt the model to ask in a specific format <br><span class="text-red-400">Claude ignored it and answered anyway.</span></span>
                         </li>
-                        <li class="flex items-start gap-4">
-                            <span class="bg-white/10 text-white px-2.5 py-1 rounded text-xs font-mono mt-0.5 shrink-0">V2</span>
-                            <div><strong class="text-white">Flag parameter:</strong> add an <code>--ask</code> flag to an existing tool <br><span class="text-red-400"><i class="fas fa-arrow-right text-xs mr-1"></i> The flag kept getting skipped.</span></div>
+                        <li>
+                            <span class="text-accent-purple mr-2">&bull;</span><span class="bg-white/10 text-white px-2.5 py-1 rounded text-xs font-mono mt-0.5 shrink-0">V2</span>
+                            <span><strong class="text-white">Flag parameter:</strong> add an <code>--ask</code> flag to an existing tool <br><span class="text-red-400">The flag kept getting skipped.</span></span>
                         </li>
-                        <li class="flex items-start gap-4">
-                            <span class="bg-accent-purple/20 text-accent-purple border border-accent-purple/30 px-2.5 py-1 rounded text-xs font-mono mt-0.5 shrink-0">V3</span>
-                            <div><strong class="text-white">Dedicated tool:</strong> wrap it as a standalone <code>AskUserQuestion</code> tool <br><span class="text-green-400"><i class="fas fa-arrow-right text-xs mr-1"></i> Stable. Calling it triggers a system interrupt.</span></div>
+                        <li>
+                            <span class="text-accent-purple mr-2">&bull;</span><span class="bg-accent-purple/20 text-accent-purple border border-accent-purple/30 px-2.5 py-1 rounded text-xs font-mono mt-0.5 shrink-0">V3</span>
+                            <span><strong class="text-white">Dedicated tool:</strong> wrap it as a standalone <code>AskUserQuestion</code> tool <br><span class="text-green-400">Stable. Calling it triggers a system interrupt.</span></span>
                         </li>
                     </ul>
-                </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-red-900/10 p-5 rounded-xl border border-red-900/30">
-                        <strong class="text-red-400 flex items-center gap-2 mb-2"><i class="fas fa-times-circle"></i> When not to add another tool</strong>
-                        <ul class="text-sm text-gray-400 list-disc pl-5 m-0 space-y-1">
-                            <li>The local shell already handles it reliably</li>
-                            <li>The model only needs static knowledge, no interaction</li>
-                            <li>A skill workflow constraint fits better</li>
+                <h4 class="text-lg font-bold text-white mt-10 mb-4">When not to add another tool</h4>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                            <li><span class="text-accent-purple mr-2">&bull;</span>The local shell already handles it reliably</li>
+                            <li><span class="text-accent-purple mr-2">&bull;</span>The model only needs static knowledge, no interaction</li>
+                            <li><span class="text-accent-purple mr-2">&bull;</span>A skill workflow constraint fits better</li>
                         </ul>
-                    </div>
-                </div>
             </section>
 
             <section class="mb-16">
-                <h3 id="sec-2" class="text-2xl font-bold text-white mb-6 flex items-center gap-3 border-b border-white/10 pb-4">
-                    <i class="fas fa-sitemap text-accent-purple"></i> Subagents: Isolation Matters More Than Parallelism
-                </h3>
+                <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"> <span class="text-accent-purple">#</span> Subagents: Isolation Matters More Than Parallelism
+            </h3>
 
-                <p class="mb-6 text-gray-300">
+                <p>
                     The real value of a subagent is <strong class="text-white">contamination isolation</strong>, not raw parallel compute. When scanning a large codebase, hand it off to a subagent. The main thread only takes back the summary. The global context stays clean.
                 </p>
 
-                <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
-                    <strong class="text-white block mb-4">Configure subagents with explicit limits:</strong>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <div class="bg-surface p-4 rounded-xl border border-white/5">
-                            <code class="text-accent-purple font-bold block mb-1">tools</code>
-                            <span class="text-xs text-gray-400">Restrict what it can use. No global access.</span>
-                        </div>
-                        <div class="bg-surface p-4 rounded-xl border border-white/5">
-                            <code class="text-accent-purple font-bold block mb-1">model</code>
-                            <span class="text-xs text-gray-400">Use Haiku for exploration to save cost.</span>
-                        </div>
-                        <div class="bg-surface p-4 rounded-xl border border-white/5">
-                            <code class="text-accent-purple font-bold block mb-1">maxTurns</code>
-                            <span class="text-xs text-gray-400">Cap the step count so it stops looping.</span>
-                        </div>
-                        <div class="bg-surface p-4 rounded-xl border border-white/5">
-                            <code class="text-accent-purple font-bold block mb-1">worktree</code>
-                            <span class="text-xs text-gray-400">Isolate the filesystem when files get touched.</span>
-                        </div>
-                    </div>
-                </div>
+                <h4 class="text-lg font-bold text-white mt-10 mb-4">Configure subagents with explicit limits:</h4>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">tools: </strong><span class="text-xs text-gray-400">Restrict what it can use. No global access.</span></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">model: </strong><span class="text-xs text-gray-400">Use Haiku for exploration to save cost.</span></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">maxTurns: </strong><span class="text-xs text-gray-400">Cap the step count so it stops looping.</span></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">worktree: </strong><span class="text-xs text-gray-400">Isolate the filesystem when files get touched.</span></li>
+            </ul>
             </section>
 
             <section class="mb-16">
-                <h3 id="sec-3" class="text-2xl font-bold text-white mb-6 flex items-center gap-3 border-b border-white/10 pb-4">
-                    <i class="fas fa-terminal text-accent-purple"></i> The Engineering Behind a Few High-Frequency Commands
-                </h3>
+                <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"> <span class="text-accent-purple">#</span> The Engineering Behind a Few High-Frequency Commands
+            </h3>
 
-                <p class="mb-6 text-gray-300">These commands all serve one purpose: <strong class="text-white">manage context actively. Do not wait for the system to handle it for you.</strong></p>
+                <p>These commands all serve one purpose: <strong class="text-white">manage context actively. Do not wait for the system to handle it for you.</strong></p>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="bg-white/5 p-5 rounded-xl border border-white/10 hover:border-accent-purple/30 transition-colors">
-                        <code class="text-accent-purple font-bold text-base block mb-2">/insight</code>
-                        <p class="text-sm text-gray-400 m-0">Has Claude surface the things you keep repeating but never wrote into the contract. The best way to iterate on <code>CLAUDE.md</code>.</p>
-                    </div>
-                    <div class="bg-white/5 p-5 rounded-xl border border-white/10 hover:border-accent-purple/30 transition-colors">
-                        <code class="text-accent-purple font-bold text-base block mb-2">/rewind</code>
-                        <p class="text-sm text-gray-400 m-0">Reset back to a specific checkpoint and re-summarize. Use when the agent went sideways but the earlier consensus is worth keeping.</p>
-                    </div>
-                    <div class="bg-white/5 p-5 rounded-xl border border-white/10 hover:border-accent-purple/30 transition-colors">
-                        <code class="text-accent-purple font-bold text-base block mb-2">--fork</code>
-                        <p class="text-sm text-gray-400 m-0">Branch a parallel universe from the current context. Good for A/B architectural comparisons without polluting the main session.</p>
-                    </div>
-                    <div class="bg-white/5 p-5 rounded-xl border border-white/10 hover:border-accent-purple/30 transition-colors">
-                        <code class="text-accent-purple font-bold text-base block mb-2">Double-tap ESC</code>
-                        <p class="text-sm text-gray-400 m-0">Jump back to the last input and edit it. When Claude drifts off course, rewriting the last message is faster than starting a new session.</p>
-                    </div>
-                </div>
+                <ul class="list-none pl-0 my-6 space-y-3">
+                    <li><span class="text-accent-purple mr-2">&bull;</span><code class="text-accent-purple">/insight</code> — Has Claude surface the things you keep repeating but never wrote into the contract. The best way to iterate on <code>CLAUDE.md</code>.</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><code class="text-accent-purple">/rewind</code> — Reset back to a specific checkpoint and re-summarize. Use when the agent went sideways but the earlier consensus is worth keeping.</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><code class="text-accent-purple">--fork</code> — Branch a parallel universe from the current context. Good for A/B architectural comparisons without polluting the main session.</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><code class="text-accent-purple">Double-tap ESC</code> — Jump back to the last input and edit it. When Claude drifts off course, rewriting the last message is faster than starting a new session.</li>
+                </ul>
             </section>
 
             <section class="mb-10">
-                <h3 id="sec-4" class="text-2xl font-bold text-white mb-6 flex items-center gap-3 border-b border-white/10 pb-4">
-                    <i class="fas fa-chart-line text-accent-purple"></i> Three Stages and One Verification Rule
-                </h3>
+                <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"> <span class="text-accent-purple">#</span> Three Stages and One Verification Rule
+            </h3>
 
                 <div class="relative pl-6 ml-3 border-l-2 border-accent-purple/30 space-y-8 mb-10">
                     <div class="relative">
@@ -201,9 +168,9 @@
                     </div>
                 </div>
 
-                <div class="bg-gradient-to-r from-accent-purple/10 to-transparent p-8 rounded-2xl border-l-4 border-accent-purple shadow-xl">
+                <div class="my-8 p-5 bg-white/5 rounded-xl border-l-4 border-accent-purple/50">
                     <p class="text-white font-bold text-xl mb-3 flex items-center gap-2">
-                        <i class="fas fa-exclamation-triangle text-accent-purple"></i> The Verification Loop: the Hard Rule
+                        The Verification Loop: the Hard Rule
                     </p>
                     <p class="text-gray-300 leading-relaxed mb-0">
                         "Claude says it's done" never equals done. If you cannot say exactly <strong class="text-white">"which script has to pass for this to count as complete,"</strong> the task is not ready to hand off to an agent for autonomous execution. The acceptance bar gets locked in at the prompt or skill layer. Not after.
@@ -211,20 +178,18 @@
                 </div>
             </section>
 
-            <hr class="border-white/10 my-16">
-
-                        <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
                     <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://tw93.fun/2026-03-12/claude.html" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">《你不知道的 Claude Code：架構、治理與工程實踐》 (What You Don't Know About Claude Code: Architecture, Governance, Engineering Practice)</a>
                 </li>
             </ul>
-
-            <p class="text-sm text-gray-500 mt-4">The architectural framing and engineering ideas across P8 and P9 draw heavily from open-source developer Tw93's article.</p>
+            <p class="text-sm text-gray-500 font-mono mt-4">
+                The architectural framing and engineering ideas across P8 and P9 draw heavily from open-source developer Tw93's article.
+            </p>
 
         </article>
 

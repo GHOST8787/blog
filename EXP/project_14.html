@@ -86,7 +86,7 @@
                 </p>
             </div>
 
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_14.1.png"
                      alt="v2.2.0 暖色 Editorial 風格 hero promotional"
                      class="w-full rounded-2xl border border-white/10 shadow-2xl">
@@ -102,10 +102,10 @@
             <p>
                 v2.1.0 的目標是把功能跑通，介面採高飽和深色配色，每個裝置配一個整批開啟按鈕。實際使用一段時間後，兩個落差浮出來：
             </p>
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">1. 視覺基調與 Chrome Web Store 商店頁的調性差距</strong> &mdash; 深色高飽和適合短時間 popup，但放到 1280×800 promotional 截圖時，整體呈現偏 game demo 風格，跟「日常生產力工具」的定位有距離。</li>
-                <li><strong class="text-white">2. 互動單位太粗</strong> &mdash; 同步進來的分頁常常包含十幾個雜訊頁，「整裝置全開」會把雜訊也一起開出來。實務上每次都要先在手機上手動關掉雜訊，再用工具開啟，等於把篩選成本推回給使用者。</li>
-            </ul>
+            <ol class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">視覺基調與 Chrome Web Store 商店頁的調性差距</strong> &mdash; 深色高飽和適合短時間 popup，但放到 1280×800 promotional 截圖時，整體呈現偏 game demo 風格，跟「日常生產力工具」的定位有距離。</li>
+                <li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">互動單位太粗</strong> &mdash; 同步進來的分頁常常包含十幾個雜訊頁，「整裝置全開」會把雜訊也一起開出來。實務上每次都要先在手機上手動關掉雜訊，再用工具開啟，等於把篩選成本推回給使用者。</li>
+            </ol>
 
             <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 四個面向的改動對照
@@ -167,14 +167,14 @@
                     <span class="text-sm font-mono text-gray-400">暖橘 #d65a3a</span>
                 </div>
             </div>
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">米白 <code>#faf3e8</code></strong> &mdash; 底色與卡片背景，模擬印刷紙感。</li>
-                <li><strong class="text-white">暖橘 <code>#d65a3a</code></strong> &mdash; primary，CTA 按鈕 + 焦點字色 + chips 邊框。</li>
-                <li><strong class="text-white">赤陶 / 紫 / 黃</strong> &mdash; accent 三色，用在 logo 三色塊與 promo 視覺，避免單一橘色過於壓迫。</li>
-                <li><strong class="text-white">黑色 / 灰色</strong> &mdash; 主體文字與輔助文字，靠對比承載資訊密度。</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">米白 <code>#faf3e8</code></strong> &mdash; 底色與卡片背景，模擬印刷紙感。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">暖橘 <code>#d65a3a</code></strong> &mdash; primary，CTA 按鈕 + 焦點字色 + chips 邊框。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">赤陶 / 紫 / 黃</strong> &mdash; accent 三色，用在 logo 三色塊與 promo 視覺，避免單一橘色過於壓迫。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">黑色 / 灰色</strong> &mdash; 主體文字與輔助文字，靠對比承載資訊密度。</li>
             </ul>
 
-            <figure class="my-10 mx-auto max-w-md">
+            <figure class="max-w-md mx-auto my-10">
                 <div class="aspect-square bg-[#faf3e8] rounded-2xl border border-white/10 overflow-hidden p-8 shadow-2xl">
                     <img src="../PNG/project_14.2.png"
                          alt="v2.2.0 icon 高解析版本，展示 Sunset Coral 三色塊"
@@ -192,10 +192,10 @@
             <p>
                 把整批按鈕拆成三層控制：
             </p>
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">分頁層級</strong> &mdash; 每個分頁 row 一個 checkbox，預設未勾選，使用者自行勾選想開的分頁。</li>
-                <li><strong class="text-white">裝置層級</strong> &mdash; header 提供「全選 / 取消」toggle，整批場景仍能一鍵覆蓋。</li>
-                <li><strong class="text-white">全域 CTA</strong> &mdash; 底部按鈕文案動態化：「開啟選取的 3 個分頁」。沒勾選任何分頁時 disable。</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">分頁層級</strong> &mdash; 每個分頁 row 一個 checkbox，預設未勾選，使用者自行勾選想開的分頁。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">裝置層級</strong> &mdash; header 提供「全選 / 取消」toggle，整批場景仍能一鍵覆蓋。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">全域 CTA</strong> &mdash; 底部按鈕文案動態化：「開啟選取的 3 個分頁」。沒勾選任何分頁時 disable。</li>
             </ul>
 
             <p>
@@ -233,7 +233,7 @@
                 Chrome Extension 原生支援 <code class="text-accent-purple">_locales/</code> 目錄結構：
             </p>
 
-            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-300 overflow-x-auto">
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
 <pre class="m-0"><code>_locales/
   zh_TW/messages.json   ← 預設
   en/messages.json      ← 切換</code></pre>
@@ -243,7 +243,7 @@
                 <code class="text-accent-purple">manifest.json</code> 加 <code class="text-accent-purple">default_locale: "zh_TW"</code> 與 <code class="text-accent-purple">storage</code> 權限。右上角 toggle 寫入 <code class="text-accent-purple">chrome.storage.local</code>，popup 重開時優先讀取使用者選擇，缺值時回退到 <code class="text-accent-purple">chrome.i18n.getUILanguage()</code>。
             </p>
 
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_14.5.png"
                      alt="v2.2.0 中英雙語切換對照"
                      loading="lazy"
@@ -257,10 +257,10 @@
                 <span class="text-accent-purple">#</span> 觸達性：兩個媒體查詢
             </h3>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white"><code>:focus-visible</code></strong> &mdash; CSS 媒體查詢，可區分使用者是用鍵盤 tab 鍵還是滑鼠操作。鍵盤導覽顯示橘色焦點環方便視覺追蹤，滑鼠點擊保持原樣以免干擾。</li>
-                <li><strong class="text-white"><code>prefers-reduced-motion: reduce</code></strong> &mdash; CSS 媒體查詢，偵測使用者是否在作業系統開啟「減少動態效果」選項（前庭功能障礙者常用設定）。偵測到時，全部 transition 動畫退到 0s。</li>
-                <li><strong class="text-white">系統高對比模式</strong> &mdash; 由瀏覽器原生樣式處理，未覆蓋 CSS。</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white"><code>:focus-visible</code></strong> &mdash; CSS 媒體查詢，可區分使用者是用鍵盤 tab 鍵還是滑鼠操作。鍵盤導覽顯示橘色焦點環方便視覺追蹤，滑鼠點擊保持原樣以免干擾。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white"><code>prefers-reduced-motion: reduce</code></strong> &mdash; CSS 媒體查詢，偵測使用者是否在作業系統開啟「減少動態效果」選項（前庭功能障礙者常用設定）。偵測到時，全部 transition 動畫退到 0s。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">系統高對比模式</strong> &mdash; 由瀏覽器原生樣式處理，未覆蓋 CSS。</li>
             </ul>
 
             <h3 id="sec-7" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
@@ -273,15 +273,15 @@
             <p>
                 Promotional 截圖五張全部換暖色 Editorial 樣式：
             </p>
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">Hero (1280×800)</strong> &mdash; 「手機上的分頁，一鍵全開到電腦」+ popup mockup</li>
-                <li><strong class="text-white">Bilingual (1280×800)</strong> &mdash; 中文版 / English 兩張卡片並排對照</li>
-                <li><strong class="text-white">Select (1280×800)</strong> &mdash; 「勾選你要的，跳過你不要的」+ 三步驟編號清單</li>
-                <li><strong class="text-white">Tile Small (440×280)</strong> &mdash; logo + 標語 + 「手機分頁 一鍵 全開到電腦」</li>
-                <li><strong class="text-white">Marquee (1400×560)</strong> &mdash; 「手機分頁，一鍵全開 到電腦上繼續」+ 四個賣點 chips（免費 / 中英雙語 / 開源 MIT 授權 / 不收集任何資料）</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Hero (1280×800)</strong> &mdash; 「手機上的分頁，一鍵全開到電腦」+ popup mockup</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Bilingual (1280×800)</strong> &mdash; 中文版 / English 兩張卡片並排對照</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Select (1280×800)</strong> &mdash; 「勾選你要的，跳過你不要的」+ 三步驟編號清單</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Tile Small (440×280)</strong> &mdash; logo + 標語 + 「手機分頁 一鍵 全開到電腦」</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Marquee (1400×560)</strong> &mdash; 「手機分頁，一鍵全開 到電腦上繼續」+ 四個賣點 chips（免費 / 中英雙語 / 開源 MIT 授權 / 不收集任何資料）</li>
             </ul>
 
-            <h4 class="text-lg font-bold text-white mt-12 mb-4">線上 Chrome Web Store 商店頁對比</h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">線上 Chrome Web Store 商店頁對比</h4>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
                 <figure class="flex flex-col">
                     <div class="aspect-[16/10] bg-white/5 rounded-xl border border-white/10 overflow-hidden flex items-center justify-center">
@@ -305,8 +305,8 @@
                 </figure>
             </div>
 
-            <h4 class="text-lg font-bold text-white mt-12 mb-4">完整 promo 素材</h4>
-            <figure class="my-6 mx-auto">
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">完整 promo 素材</h4>
+            <figure class="mx-auto my-10">
                 <div class="aspect-[1400/560] bg-white/5 rounded-2xl border border-white/10 overflow-hidden">
                     <img src="../PNG/project_14.8.png"
                          alt="v2.2.0 marquee promotional 1400x560"
@@ -348,30 +348,26 @@
                 打包成 <code class="text-accent-purple">device-tabs-opener-v2.2.0.zip</code>，31 KB，9 個檔（含 <code class="text-accent-purple">_locales/</code>），排除 README / LICENSE / promo / backup。2026-05-19 送 Chrome Web Store 審核，通常 1-3 個工作天。線上版本 v2.1.0 在審核期間維持運作，使用者體驗無斷層。
             </p>
 
-            <hr class="border-white/10 my-12">
-
             <h3 id="sec-start" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 怎麼開始用</h3>
-            <ol class="ar-steps"><li><span class="ar-step-n">1</span><div><strong>到商店頁取得擴充</strong><p>點文末 Links 的 Chrome Web Store 連結，按「加到 Chrome」。</p></div></li><li><span class="ar-step-n">2</span><div><strong>勾選要開的分頁</strong><p>每個分頁列有 checkbox，預設未勾選。</p></div></li><li><span class="ar-step-n">3</span><div><strong>按下開啟選取分頁</strong><p>底部按鈕顯示開啟選取的 N 個分頁，未勾選時停用。</p></div></li></ol>
+            <ol class="list-none pl-0 my-6 space-y-3"><li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">到商店頁取得擴充</strong>：點文末 Links 的 Chrome Web Store 連結，按「加到 Chrome」。</li><li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">勾選要開的分頁</strong>：每個分頁列有 checkbox，預設未勾選。</li><li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">按下開啟選取分頁</strong>：底部按鈕顯示開啟選取的 N 個分頁，未勾選時停用。</li></ol>
 
             <h3 id="sec-9" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://chromewebstore.google.com/detail/idmlpeiehifpmfbgpefcdjlbdchjmjpc" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         Chrome Web Store
                     </a>
                 </li>
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://github.com/GHOST8787/device-tabs-opener" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         GitHub — GHOST8787/device-tabs-opener
                     </a>
                 </li>
             </ul>
-
             <p class="text-sm text-gray-500 font-mono mt-4">
                 v2.2.0　｜　MIT License　｜　Manifest V3
             </p>

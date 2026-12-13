@@ -141,9 +141,9 @@
 
             <h4 class="text-lg font-bold text-white mt-10 mb-4">HW1 &mdash; 兩題 Kaggle 入門</h4>
             <p>
-                用 scikit-learn 做兩個經典 Kaggle 競賽：房價預測（回歸）與鐵達尼生還預測（分類）。房價題以對數空間的 RMSE 評分，拿到 0.12615；鐵達尼題以準確率評分，拿到 0.76555。這份是整學期的暖身，把資料清理、特徵處理、交叉驗證這套基本流程跑順。
+                用 scikit-learn 做兩個經典 Kaggle 競賽：房價預測（迴歸）與鐵達尼生還預測（分類）。房價題以對數空間的 RMSE 評分，拿到 0.12615；鐵達尼題以準確率評分，拿到 0.76555。這份是整學期的暖身，把資料清理、特徵處理、交叉驗證這套基本流程跑順。
             </p>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_16.1.png"
                      alt="HW1 房價取對數後的目標分布"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -154,13 +154,13 @@
             <p>
                 自己搭一個三層卷積（Conv + BatchNorm）的網路，認 CIFAR-10 的十類 32×32 小圖，準確率 0.8001、F1 0.7997，超過課程基準線的 0.6397。另外做影像形態學操作（侵蝕、膨脹這類），並把中間各層的特徵圖視覺化輸出，看卷積層實際學到的紋理長什麼樣。
             </p>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_16.2.png"
                      alt="HW2 CIFAR-10 CNN 訓練與驗證的 loss、accuracy 曲線"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW2：訓練 / 驗證的 loss 與 accuracy 曲線，收斂到 0.80</figcaption>
             </figure>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_16.3.png"
                      alt="HW2 各卷積層對一張貓圖的特徵圖視覺化"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -171,7 +171,7 @@
             <p>
                 兩個同時訓練的任務：判斷一句話的整體意圖（意圖分類），以及標出句中每個詞的角色（槽位標註）。模型用雙向 LSTM 配 GloVe 840B 300 維詞向量。意圖準確率 0.822，槽位以實體層級的 F1 評分拿到 0.8021，詞層級準確率達 0.9659。
             </p>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_16.4.png"
                      alt="HW3 意圖辨識的訓練與驗證準確率曲線"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -182,15 +182,15 @@
             <p>
                 資訊檢索題，做的是「給一個查詢，把最相關的文件排到最前面」。流程分兩階段：先用傳統的 BM25 從大量文件粗排出前 1000 篇，再用 BERT 對這 1000 篇做細排。訓練格式是每筆「1 個正例 + 3 個負例」的四選一，用 bert-base-uncased 微調。
             </p>
-            <div class="my-6 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">兩階段排序的效益</div>
-                <p class="m-0 mb-3">
-                    Dev set 的 MAP@1000 從 BM25 單獨的 25.68 提升到加上 BERT 的 34.40，相對提升 33.9%。粗排與細排合併時用網格搜尋掃 5000 組權重（步長 0.001）找到最佳加權值 3.399。
-                </p>
-                <p class="m-0">
-                    這份在測試集上的表現高於 dev set（Public 0.45446 / Private 0.41402，皆高於 dev 換算值），代表模型學到的排序能力延伸到了沒見過的查詢。
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">兩階段排序的效益</h4>
+
+            <p>
+                Dev set 的 MAP@1000 從 BM25 單獨的 25.68 提升到加上 BERT 的 34.40，相對提升 33.9%。粗排與細排合併時用網格搜尋掃 5000 組權重（步長 0.001）找到最佳加權值 3.399。
+            </p>
+
+            <p>
+                這份在測試集上的表現高於 dev set（Public 0.45446 / Private 0.41402，皆高於 dev 換算值），代表模型學到的排序能力延伸到了沒見過的查詢。
+            </p>
 
             <h4 class="text-lg font-bold text-white mt-10 mb-4">HW5 &mdash; YOLO11n 物件偵測</h4>
             <p>
@@ -212,13 +212,13 @@
                     </tbody>
                 </table>
             </div>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_16.5.jpg"
                      alt="HW5 YOLO11n 在驗證集照片上的實際偵測框與類別信心"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW5：模型在驗證集照片上的實際偵測結果（框 + 類別 + 信心值）</figcaption>
             </figure>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_16.6.png"
                      alt="HW5 四類動物的 Precision-Recall 曲線與各類 AP"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -230,34 +230,32 @@
             </h3>
 
             <p>
-                這個 repo 公開出來是個人學習紀錄，方便自己日後回看與分享學習路徑。庫內不收助教提供的 starter code 原始版本；HW4 的 baseline notebook 是我自己填好五個 TO-DO 的版本，並標明出處。課程提供的資料集（documents.csv、intent/slot json 等）一律不收，請循正規管道取得。在學的 MVC Lab 學生請自己寫過一次，歡迎參考結構與思路。
+                這個 repo 公開出來是個人學習紀錄，方便自己日後回看與分享學習路徑。庫內不收助教提供的 starter code 原始版本；HW4 的 baseline notebook 是我自己填好五個 TO-DO 的版本，並標明出處。課程提供的資料集（<code>documents.csv</code>、intent/slot json 等）一律不收，請循正規管道取得。在學的 MVC Lab 學生請自己寫過一次，歡迎參考結構與思路。
             </p>
 
             <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 技術棧
             </h3>
 
-            <ul class="list-none space-y-2 text-sm text-gray-400 font-light border-l-2 border-white/10 pl-5 my-6">
-                <li><strong class="text-gray-200">語言</strong> &mdash; Python 3.10+（建議 3.10 / 3.11）</li>
-                <li><strong class="text-gray-200">深度學習框架</strong> &mdash; PyTorch 2.x（HW2 / HW3 / HW4 / HW5 皆用到）</li>
-                <li><strong class="text-gray-200">各週特有套件</strong> &mdash; scikit-learn（HW1）、seqeval（HW3）、HuggingFace Transformers（HW4）、ultralytics（HW5）</li>
-                <li><strong class="text-gray-200">硬體</strong> &mdash; CUDA 顯卡建議但非必要（CPU 也跑得動，HW4 / HW5 訓練會慢很多）</li>
-                <li><strong class="text-gray-200">未入庫</strong> &mdash; 模型權重、原始資料集、完整訓練輸出，只保留關鍵的訓練曲線、PR / 混淆矩陣、results.csv</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">語言</strong> &mdash; Python 3.10+（建議 3.10 / 3.11）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">深度學習框架</strong> &mdash; PyTorch 2.x（HW2 / HW3 / HW4 / HW5 皆用到）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">各週特有套件</strong> &mdash; scikit-learn（HW1）、seqeval（HW3）、HuggingFace Transformers（HW4）、ultralytics（HW5）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">硬體</strong> &mdash; CUDA 顯卡建議但非必要（CPU 也跑得動，HW4 / HW5 訓練會慢很多）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">未入庫</strong> &mdash; 模型權重、原始資料集、完整訓練輸出，只保留關鍵的訓練曲線、PR / 混淆矩陣、<code>results.csv</code></li>
             </ul>
 
             <h3 id="sec-5" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://github.com/GHOST8787/ntust-mvclab-2026" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         GitHub — GHOST8787/ntust-mvclab-2026
                     </a>
                 </li>
             </ul>
-
             <p class="text-sm text-gray-500 font-mono mt-4">
                 MIT License
             </p>

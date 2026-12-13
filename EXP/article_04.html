@@ -80,7 +80,7 @@
                 專案「塔羅 Prompt 煉金術師」上線後，最常被問的一件事是為何不直接串接 API，做成一鍵輸出的封閉式占卜平台。這篇寫這個架構決策的依據：算力成本由誰承擔、塔羅解讀需要多輪對話這兩件事，決定了它只做提示詞產生器。
             </p>
 
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/article_04.1.webp" 
                      alt="AI Tarot Concept Art"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -92,57 +92,35 @@
                 <span class="text-accent-purple">#</span> 封閉式預言機 vs. 開放式提示詞框架
             </h3>
 
-            <p class="mb-6">
+            <p>
                 檢視現有市場，多數 AI 占卜服務採取「黑箱直出」的 API 封裝模式：前端接收輸入，後端單向回傳解析。本專案則反其道而行，選擇「提示詞工程 (Prompt Engineering)」路線，將高度封裝的環境指令交由使用者，部署於其慣用的 LLM 介面（如 ChatGPT 或 Claude）。
             </p>
 
-            <p class="mb-6">
+            <p>
                 兩種架構設計的取捨，反映了對產品定位與使用者賦權的不同理解：
             </p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
-                <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-lg relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-blue-500/50"></div>
-                    <h4 class="text-white font-bold mb-4 flex items-center gap-2 text-lg">
-                        <i class="fas fa-box text-blue-400"></i> 封閉式解析平台 (黑箱模式)
-                    </h4>
-                    <ul class="space-y-3 text-sm text-gray-400 font-light">
-                        <li class="flex items-start gap-2">
-                            <i class="fas fa-plus-circle text-green-400 mt-1"></i>
-                            <div><strong class="text-gray-200">降低認知門檻：</strong>使用者體驗平滑，無須理解底層邏輯與手動切換環境。</div>
-                        </li>
-                        <li class="flex items-start gap-2 border-t border-white/5 pt-3 mt-3">
-                            <i class="fas fa-minus-circle text-red-400 mt-1"></i>
-                            <div><strong class="text-gray-200">算力成本轉嫁：</strong>開發端承擔 Token 消耗。商業模式必將走向付費牆 (Paywall) 限制或廣告干擾，損害長期體驗。</div>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <i class="fas fa-minus-circle text-red-400 mt-1"></i>
-                            <div><strong class="text-gray-200">缺乏上下文深度：</strong>受限於單向請求架構，難以進行多輪深度對話，無法針對使用者的動態情緒進行資訊收斂。</div>
-                        </li>
-                    </ul>
-                </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">封閉式解析平台 (黑箱模式)</h4>
 
-                <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-lg relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-accent-purple/50"></div>
-                    <h4 class="text-white font-bold mb-4 flex items-center gap-2 text-lg">
-                        <i class="fas fa-terminal text-accent-purple"></i> 環境指令產生器 (開源框架)
-                    </h4>
-                    <ul class="space-y-3 text-sm text-gray-400 font-light">
-                        <li class="flex items-start gap-2">
-                            <i class="fas fa-plus-circle text-green-400 mt-1"></i>
-                            <div><strong class="text-gray-200">算力自主化 (無限推論)：</strong>利用使用者本地端或既有 LLM 帳號的算力，打破 API 請求次數的硬性限制，實現無成本的深度交互。</div>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                        <li><span class="text-accent-purple mr-2">&bull;</span><span><strong class="text-gray-200">降低認知門檻：</strong>使用者體驗平滑，無須理解底層邏輯與手動切換環境。</span>
                         </li>
-                        <li class="flex items-start gap-2">
-                            <i class="fas fa-plus-circle text-green-400 mt-1"></i>
-                            <div><strong class="text-gray-200">賦權使用者：</strong>系統從「單向預言機」轉化為「具備記憶的雙向諮商空間」，將解讀權與資料隱私交還使用者。</div>
+                        <li><span class="text-accent-purple mr-2">&bull;</span><span><strong class="text-gray-200">算力成本轉嫁：</strong>開發端承擔 Token 消耗。商業模式必將走向付費牆 (Paywall) 限制或廣告干擾，損害長期體驗。</span>
                         </li>
-                        <li class="flex items-start gap-2 border-t border-white/5 pt-3 mt-3">
-                            <i class="fas fa-minus-circle text-red-400 mt-1"></i>
-                            <div><strong class="text-gray-200">存在操作壁壘：</strong>需具備基礎 Prompt 概念，增加複製與環境切換的操作摩擦力。</div>
+                        <li><span class="text-accent-purple mr-2">&bull;</span><span><strong class="text-gray-200">缺乏上下文深度：</strong>受限於單向請求架構，難以進行多輪深度對話，無法針對使用者的動態情緒進行資訊收斂。</span>
                         </li>
                     </ul>
-                </div>
-            </div>
+
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">環境指令產生器 (開源框架)</h4>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                        <li><span class="text-accent-purple mr-2">&bull;</span><span><strong class="text-gray-200">算力自主化 (無限推論)：</strong>利用使用者本地端或既有 LLM 帳號的算力，打破 API 請求次數的硬性限制，實現無成本的深度交互。</span>
+                        </li>
+                        <li><span class="text-accent-purple mr-2">&bull;</span><span><strong class="text-gray-200">賦權使用者：</strong>系統從「單向預言機」轉化為「具備記憶的雙向諮商空間」，將解讀權與資料隱私交還使用者。</span>
+                        </li>
+                        <li><span class="text-accent-purple mr-2">&bull;</span><span><strong class="text-gray-200">存在操作壁壘：</strong>需具備基礎 Prompt 概念，增加複製與環境切換的操作摩擦力。</span>
+                        </li>
+                    </ul>
 
             <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 底層邏輯探究：動態投射與資訊收斂
@@ -169,7 +147,7 @@
                 我用一份仔細調過的提示詞，先幫 AI 定好它要扮演的角色、該有的同理心分寸，也劃出不准亂編的界線。最關鍵的一步，是要求它在下結論前先反問，把缺的資訊問清楚。這樣 AI 就從只會單向吐字，變成會看前後脈絡、邊問邊分析的工具。
             </p>
 
-            <div class="bg-gradient-to-r from-accent-purple/10 to-transparent p-6 rounded-xl border-l-2 border-accent-purple my-10">
+            <div class="my-8 p-5 bg-white/5 rounded-xl border-l-4 border-accent-purple/50">
                 <p class="text-gray-300 italic m-0">
                     「我想做的客製化，是只負責生產一把精準的 PROMPT。我不經手、也不儲存任何個人資料；後續的對話與記憶，都交回給使用者和他自己信任的 AI。」
                 </p>
@@ -183,7 +161,7 @@
 
         <aside class="ar-aside">
             <div class="ar-meta"><span class="ar-k">類型</span><span class="ar-v">文章</span></div>
-            <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">AI &amp;amp; Automation</span></div>
+            <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">AI &amp; Automation</span></div>
             <div class="ar-meta"><span class="ar-k">閱讀時間</span><span class="ar-v">約 3 分鐘</span></div>
             <div class="ar-meta"><span class="ar-k">分享</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="已複製">複製連結</button></div>
             <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">封閉式預言機 vs. 開放式提示詞框架</a></li><li><a href="#sec-2">底層邏輯探究：動態投射與資訊收斂</a></li><li><a href="#sec-3">角色解耦：邏輯委派與環境變數封裝</a></li></ol></div>

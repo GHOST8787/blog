@@ -94,11 +94,11 @@
                 <span class="text-accent-purple">#</span> Stage 1: Prerequisites
             </h3>
 
-            <p class="mb-4">For Clawdbot to run on dedicated, stable compute, the setup needs these physical and network pieces in place:</p>
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">Compute node (Cloud VM):</strong> a cloud VM with a public IP. I used an Azure VM running Ubuntu.</li>
-                <li><strong class="text-white">Security credentials:</strong> an SSH private key (<code class="text-accent-purple bg-white/10 px-1 rounded">&lt;YOUR_KEY.pem&gt;</code>) for asymmetric auth.</li>
-                <li><strong class="text-white">Local control:</strong> a workstation with PowerShell or a comparable CLI terminal already set up.</li>
+            <p>For Clawdbot to run on dedicated, stable compute, the setup needs these physical and network pieces in place:</p>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Compute node (Cloud VM):</strong> a cloud VM with a public IP. I used an Azure VM running Ubuntu.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Security credentials:</strong> an SSH private key (<code class="text-accent-purple bg-white/10 px-1 rounded">&lt;YOUR_KEY.pem&gt;</code>) for asymmetric auth.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Local control:</strong> a workstation with PowerShell or a comparable CLI terminal already set up.</li>
             </ul>
 
             <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
@@ -115,7 +115,7 @@ ssh -i &lt;YOUR_KEY.pem&gt; &lt;YOUR_VM_USER&gt;@&lt;YOUR_VM_IP&gt;</code></pre>
                 <span class="text-accent-purple">#</span> Stage 3: Core Service Setup and Daemonization
             </h3>
 
-            <p>Install the framework via npm. To keep the AI agent process alive after the terminal session ends, register it as a systemd user service:</p>
+            <p>Install the framework via <code>npm</code>. To keep the AI agent process alive after the terminal session ends, register it as a systemd user service:</p>
             <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
 <pre><code class="language-bash"># 1. Global install
 sudo npm install -g clawdbot@latest
@@ -168,7 +168,7 @@ systemctl --user start clawdbot-gateway.service</code></pre>
 
             <p>Copy the URL, swap <code class="text-gray-400">127.0.0.1</code> for <code class="text-gray-400">localhost</code>, and open it in your local browser. If the token gets rejected, force-overwrite it via CLI: <code class="text-gray-400">clawdbot config set gateway.auth.token &lt;TOKEN&gt;</code>.</p>
 
-            <figure class="my-12">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_02.1.webp"
                      alt="Clawdbot Gateway Dashboard"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -177,15 +177,13 @@ systemctl --user start clawdbot-gateway.service</code></pre>
                 </figcaption>
             </figure>
 
-            <hr class="border-white/10 my-12">
-
             <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Stage Validation
             </h3>
 
             <p>With the lower layer wired up and the service running as a daemon, I hooked Clawdbot to the Telegram API for an endpoint test. Message round-trip and AI agent responses both came through clean. Infrastructure layer is done. Higher-level intent logic can stack on top of this.</p>
 
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_02.2.webp"
                      alt="Telegram Conversation with Clawdbot"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
