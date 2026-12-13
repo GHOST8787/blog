@@ -1,0 +1,183 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Skills Progress Checker",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   960,
+   664
+  ]
+ },
+ "components": [
+  {
+   "id": "manifest",
+   "type": "security",
+   "label": "manifest.json",
+   "sublabel": "extension manifest",
+   "pos": [
+    270,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "master",
+   "type": "database",
+   "label": "master-list.js",
+   "sublabel": "course master list",
+   "pos": [
+    730,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "page",
+   "type": "external",
+   "label": "skills.google",
+   "sublabel": "course website",
+   "pos": [
+    40,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "cs",
+   "type": "frontend",
+   "label": "Content script",
+   "sublabel": "injected page script",
+   "pos": [
+    270,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "store",
+   "type": "database",
+   "label": "chrome.storage.local",
+   "sublabel": "local storage",
+   "pos": [
+    500,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "popup",
+   "type": "frontend",
+   "label": "Action popup",
+   "sublabel": "extension popup page",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "skillshop",
+   "type": "external",
+   "label": "Skillshop",
+   "sublabel": "marketing certification site",
+   "pos": [
+    730,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "cs",
+   "to": "page",
+   "label": "reads completed / 2 s",
+   "labelAt": [
+    235.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e2",
+   "from": "cs",
+   "to": "store",
+   "label": "write on change",
+   "variant": "emphasis",
+   "labelAt": [
+    465.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e3",
+   "from": "popup",
+   "to": "store",
+   "label": "read progress"
+  },
+  {
+   "id": "e4",
+   "from": "popup",
+   "to": "master",
+   "label": "match list"
+  },
+  {
+   "id": "e5",
+   "from": "popup",
+   "to": "skillshop",
+   "label": "mark manual",
+   "variant": "dashed",
+   "labelAt": [
+    810.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e6",
+   "from": "manifest",
+   "to": "cs",
+   "label": "two domains",
+   "variant": "security",
+   "labelAt": [
+    350.0,
+    178.0
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Chrome extension",
+   "wraps": [
+    "manifest",
+    "master",
+    "cs",
+    "store",
+    "popup"
+   ]
+  }
+ ]
+}

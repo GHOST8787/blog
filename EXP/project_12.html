@@ -248,6 +248,13 @@
                 這個透明度在 V1 看不到。每支影片成本與時間直接攤開後，要不要再做一次、要不要換模型，判斷依據變清楚。
             </p>
 
+            <figure class="mx-auto my-10">
+                <div class="overflow-x-auto rounded-xl border border-white/10">
+                    <object data="../PNG/project_12.4.svg" type="image/svg+xml" role="img" aria-label="YouTube 整理工具架構圖：V1 由使用者貼網址觸發 n8n，n8n 執行 Python 腳本以 yt-dlp 取得 transcript，交給 GEMINI 後 append 到 Google Sheets；V2 的網頁前端經 HTTPS 呼叫 Vercel API，任務入列 Firestore，本機 worker 撿任務並寫回，把逐字稿與影格交給 Claude，影格上傳 Firebase Storage" class="block w-full mx-auto" style="max-width: 930px; min-width: 720px; aspect-ratio: 930 / 844;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">YouTube 整理工具架構圖 &middot; <a href="https://github.com/GHOST8787/youtube-ai-digest-legacy" target="_blank" rel="noopener" class="text-accent-purple hover:underline">V1 GitHub repo</a></figcaption>
+            </figure>
+
             <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 中途的轉折：執行位置是設計決策
             </h3>
@@ -371,6 +378,18 @@
             <p>
                 V1 到 V2 之間真正改變的是把「輸入維度、執行位置、輸出層級」三件事各自當設計決策來重新處理。模型只是其中一個變數。
             </p>
+
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">後續更新 &middot; 2026-12-13</div>
+                <p class="m-0 mb-3">V2 的主架構到現在沒變：雲端收任務與顯示，家用 IP 的桌機做下載與推論。worker 仍在同一台桌機上跑，打包成安裝程式還沒做。這段期間長出來的是多位使用者同時使用需要的幾層：</p>
+                <ul class="list-none pl-0 m-0 space-y-2">
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">入列防重複：</strong>入列改用 Firestore transaction，同一支影片同時送兩次只留一筆。</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">失敗分兩種：</strong>私人、已刪除、年齡限制、會員限定這類永久錯誤標記 permanent，不再自動重跑；網路切換時 worker 自動撿回其餘失敗重跑。</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">本機看得見：</strong>worker 定時寫心跳，後台顯示 ONLINE／OFFLINE；Windows 排程器每天起一次日報，列出離線時段與待重跑影片。</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">使用者自帶 API key：</strong>LLM 與轉錄的 key 由使用者提供、伺服器端加密保存；模型選項陸續加入 GPT-4.1 mini 與 Claude Sonnet 5。</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">帳號開通走 Discord：</strong>申請訊息帶互動按鈕，按下後由 Vercel 端點驗 Ed25519 簽章、啟用帳號並寄信通知。</li>
+                </ul>
+            </div>
 
             <h3 id="sec-start" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 怎麼開始用</h3>
             <ol class="list-none pl-0 my-6 space-y-3"><li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">開啟公測版並登入</strong>：進入 yt-digest 公測版網頁並登入帳號。</li><li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">貼上 YouTube 連結</strong>：把想整理的影片網址貼進網頁。</li><li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">幾分鐘後查看整理</strong>：取得章節跳轉、重點段落與可帶走的判斷。</li></ol>

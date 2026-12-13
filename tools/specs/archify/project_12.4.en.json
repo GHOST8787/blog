@@ -1,0 +1,264 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "YouTube tool, two generations",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   930,
+   844
+  ]
+ },
+ "components": [
+  {
+   "id": "url",
+   "type": "frontend",
+   "label": "User",
+   "sublabel": "supplies the video URL",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "n8n",
+   "type": "backend",
+   "label": "n8n",
+   "sublabel": "workflow engine",
+   "pos": [
+    270,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "py",
+   "type": "backend",
+   "label": "Python script",
+   "sublabel": "yt-dlp",
+   "pos": [
+    500,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "gemini",
+   "type": "external",
+   "label": "GEMINI",
+   "sublabel": "text LLM",
+   "pos": [
+    730,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "gsheet",
+   "type": "database",
+   "label": "Google Sheets",
+   "sublabel": "spreadsheet",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "web",
+   "type": "frontend",
+   "label": "Web front end",
+   "sublabel": "Next.js",
+   "pos": [
+    40,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "api",
+   "type": "backend",
+   "label": "Vercel API",
+   "sublabel": "Next.js route",
+   "pos": [
+    270,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "fs",
+   "type": "database",
+   "label": "Firestore",
+   "sublabel": "job queue database",
+   "pos": [
+    500,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "worker",
+   "type": "backend",
+   "label": "Local worker",
+   "sublabel": "long-running process",
+   "pos": [
+    730,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "claude",
+   "type": "external",
+   "label": "Claude",
+   "sublabel": "vision LLM",
+   "pos": [
+    730,
+    640
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "storage",
+   "type": "database",
+   "label": "Firebase Storage",
+   "sublabel": "object storage",
+   "pos": [
+    500,
+    640
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "url",
+   "to": "n8n",
+   "label": "URL · webhook"
+  },
+  {
+   "id": "e2",
+   "from": "n8n",
+   "to": "py",
+   "label": "run"
+  },
+  {
+   "id": "e3",
+   "from": "py",
+   "to": "gemini",
+   "label": "transcript"
+  },
+  {
+   "id": "e4",
+   "from": "gemini",
+   "to": "gsheet",
+   "label": "append",
+   "labelAt": [
+    810.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e5",
+   "from": "web",
+   "to": "api",
+   "label": "HTTPS",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e6",
+   "from": "api",
+   "to": "fs",
+   "label": "enqueue queued",
+   "labelAt": [
+    465.0,
+    538.0
+   ]
+  },
+  {
+   "id": "e7",
+   "from": "worker",
+   "to": "fs",
+   "label": "claim·write",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e8",
+   "from": "worker",
+   "to": "claude",
+   "label": "two calls",
+   "labelAt": [
+    810.0,
+    538.0
+   ]
+  },
+  {
+   "id": "e9",
+   "from": "worker",
+   "to": "storage",
+   "label": "upload frames"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "V1 · n8n",
+   "wraps": [
+    "url",
+    "n8n",
+    "py",
+    "gemini",
+    "gsheet"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "V2 · web app + local worker",
+   "wraps": [
+    "web",
+    "api",
+    "fs",
+    "worker",
+    "claude",
+    "storage"
+   ]
+  }
+ ]
+}

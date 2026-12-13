@@ -1,0 +1,204 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Skills Progress Checker 架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   960,
+   664
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "前端"
+    },
+    "backend": {
+     "label": "後端"
+    },
+    "database": {
+     "label": "資料庫"
+    },
+    "cloud": {
+     "label": "雲端服務"
+    },
+    "security": {
+     "label": "安全"
+    },
+    "messagebus": {
+     "label": "訊息匯流排"
+    },
+    "external": {
+     "label": "外部系統"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "manifest",
+   "type": "security",
+   "label": "manifest.json",
+   "sublabel": "擴充設定檔",
+   "pos": [
+    270,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "master",
+   "type": "database",
+   "label": "master-list.js",
+   "sublabel": "課程母清單",
+   "pos": [
+    730,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "page",
+   "type": "external",
+   "label": "skills.google",
+   "sublabel": "課程網站",
+   "pos": [
+    40,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "cs",
+   "type": "frontend",
+   "label": "content script",
+   "sublabel": "頁面注入腳本",
+   "pos": [
+    270,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "store",
+   "type": "database",
+   "label": "chrome.storage.local",
+   "sublabel": "本機儲存",
+   "pos": [
+    500,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "popup",
+   "type": "frontend",
+   "label": "action popup",
+   "sublabel": "擴充彈窗頁",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "skillshop",
+   "type": "external",
+   "label": "Skillshop",
+   "sublabel": "行銷認證網站",
+   "pos": [
+    730,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "cs",
+   "to": "page",
+   "label": "每 2 秒讀 completed",
+   "labelAt": [
+    235.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e2",
+   "from": "cs",
+   "to": "store",
+   "label": "變動才寫入",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "popup",
+   "to": "store",
+   "label": "讀進度"
+  },
+  {
+   "id": "e4",
+   "from": "popup",
+   "to": "master",
+   "label": "對母清單"
+  },
+  {
+   "id": "e5",
+   "from": "popup",
+   "to": "skillshop",
+   "label": "標手動確認",
+   "variant": "dashed",
+   "labelAt": [
+    810.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e6",
+   "from": "manifest",
+   "to": "cs",
+   "label": "注入兩個網域",
+   "variant": "security",
+   "labelAt": [
+    350.0,
+    178.0
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Chrome 擴充",
+   "wraps": [
+    "manifest",
+    "master",
+    "cs",
+    "store",
+    "popup"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "塔羅提示詞模組架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   930,
+   484
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "前端"
+    },
+    "backend": {
+     "label": "後端"
+    },
+    "database": {
+     "label": "資料庫"
+    },
+    "cloud": {
+     "label": "雲端服務"
+    },
+    "security": {
+     "label": "安全"
+    },
+    "messagebus": {
+     "label": "訊息匯流排"
+    },
+    "external": {
+     "label": "外部系統"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "domain",
+   "type": "frontend",
+   "label": "領域選單",
+   "sublabel": "表單元件",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "deck",
+   "type": "frontend",
+   "label": "牌陣",
+   "sublabel": "卡牌網格元件",
+   "pos": [
+    270,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "result",
+   "type": "frontend",
+   "label": "抽牌結果",
+   "sublabel": "牌號與正逆位變數",
+   "pos": [
+    500,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "template",
+   "type": "database",
+   "label": "Prompt Template",
+   "sublabel": "提示詞範本",
+   "pos": [
+    270,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "composer",
+   "type": "frontend",
+   "label": "提示詞合成器",
+   "sublabel": "字串組裝函式",
+   "pos": [
+    500,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "copy",
+   "type": "frontend",
+   "label": "複製按鈕",
+   "sublabel": "剪貼簿輸出",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "llm",
+   "type": "external",
+   "label": "外部 LLM",
+   "sublabel": "ChatGPT 等對話工具",
+   "pos": [
+    730,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "domain",
+   "to": "deck",
+   "label": "選領域後抽牌"
+  },
+  {
+   "id": "e2",
+   "from": "deck",
+   "to": "result",
+   "label": "translate3d 出列",
+   "labelAt": [
+    465.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e3",
+   "from": "result",
+   "to": "composer",
+   "label": "Index · Orientation",
+   "variant": "emphasis",
+   "labelAt": [
+    580.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e4",
+   "from": "template",
+   "to": "composer",
+   "label": "範本"
+  },
+  {
+   "id": "e5",
+   "from": "composer",
+   "to": "copy",
+   "label": "SYSTEM_PROMPT"
+  },
+  {
+   "id": "e6",
+   "from": "copy",
+   "to": "llm",
+   "label": "使用者貼上",
+   "variant": "dashed"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "瀏覽器 · 純前端",
+   "wraps": [
+    "domain",
+    "deck",
+    "result",
+    "template",
+    "composer",
+    "copy"
+   ]
+  }
+ ]
+}

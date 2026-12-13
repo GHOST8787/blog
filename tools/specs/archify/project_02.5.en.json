@@ -1,0 +1,183 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Clawdbot deployment",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   960,
+   484
+  ]
+ },
+ "components": [
+  {
+   "id": "term",
+   "type": "frontend",
+   "label": "Local terminal",
+   "sublabel": "PowerShell",
+   "pos": [
+    70,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "ssh",
+   "type": "security",
+   "label": "SSH",
+   "sublabel": "encrypted remote session",
+   "pos": [
+    300,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "systemd",
+   "type": "backend",
+   "label": "systemd",
+   "sublabel": "Linux service manager",
+   "pos": [
+    530,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "browser",
+   "type": "frontend",
+   "label": "Local browser",
+   "sublabel": "dashboard page",
+   "pos": [
+    70,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "tunnel",
+   "type": "security",
+   "label": "SSH tunnel",
+   "sublabel": "local port forward",
+   "pos": [
+    300,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "gateway",
+   "type": "backend",
+   "label": "Clawdbot Gateway",
+   "sublabel": "gateway service",
+   "pos": [
+    530,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "telegram",
+   "type": "external",
+   "label": "Telegram API",
+   "sublabel": "messaging platform API",
+   "pos": [
+    760,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "term",
+   "to": "ssh",
+   "label": "key login"
+  },
+  {
+   "id": "e2",
+   "from": "ssh",
+   "to": "systemd",
+   "label": "start service"
+  },
+  {
+   "id": "e3",
+   "from": "systemd",
+   "to": "gateway",
+   "label": "keeps running",
+   "variant": "emphasis",
+   "labelAt": [
+    610.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e4",
+   "from": "browser",
+   "to": "tunnel",
+   "label": "localhost:18789",
+   "labelAt": [
+    265.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e5",
+   "from": "tunnel",
+   "to": "gateway",
+   "label": "forward to 127.0.0.1:18789",
+   "variant": "security",
+   "labelAt": [
+    495.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e6",
+   "from": "gateway",
+   "to": "telegram",
+   "label": "endpoint test"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Local machine",
+   "wraps": [
+    "term",
+    "browser"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Azure VM · Ubuntu",
+   "wraps": [
+    "systemd",
+    "gateway"
+   ]
+  }
+ ]
+}

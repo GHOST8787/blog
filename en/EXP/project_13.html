@@ -142,6 +142,13 @@
                 Local means the model weights are downloaded to a personal machine and run on its GPU, capped by VRAM. Cloud means calling Azure through an API to run flagship-tier models, consuming the program's quota.
             </p>
 
+            <figure class="mx-auto my-10">
+                <div class="overflow-x-auto rounded-xl border border-white/10">
+                    <object data="../../PNG/project_13.2.en.svg" type="image/svg+xml" role="img" aria-label="Datasheet extractor architecture: datasheet PDFs are parsed to plain text by pdf_extractor.py and sent with the 12-rule prompt to llm_backend.py, which switches between Ollama and Azure AI Foundry; the 11-field JSON goes to validators.py, and the scorer compares the result with the 110-cell key in specbook.xlsx" class="block w-full mx-auto" style="max-width: 930px; min-width: 720px; aspect-ratio: 930 / 844;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">Datasheet extractor architecture &middot; <a href="https://github.com/GHOST8787/ntust-datasheet-extractor" target="_blank" rel="noopener" class="text-accent-purple hover:underline">GitHub repo</a></figcaption>
+            </figure>
+
             <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> V1 → V2 Results
             </h3>

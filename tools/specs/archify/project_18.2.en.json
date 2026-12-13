@@ -1,0 +1,286 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "PII de-identification pipeline",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   930,
+   844
+  ]
+ },
+ "components": [
+  {
+   "id": "xlsx",
+   "type": "database",
+   "label": "Customer emails",
+   "sublabel": "Excel input file",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "loader",
+   "type": "backend",
+   "label": "data_loader",
+   "sublabel": "file loading module",
+   "pos": [
+    270,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "anon",
+   "type": "security",
+   "label": "De-identification",
+   "sublabel": "token substitution step",
+   "pos": [
+    500,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "pii",
+   "type": "security",
+   "label": "pii_detector",
+   "sublabel": "regex detection module",
+   "pos": [
+    730,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "ai",
+   "type": "external",
+   "label": "AI model",
+   "sublabel": "cloud LLM",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "map",
+   "type": "database",
+   "label": "anon_db",
+   "sublabel": "token mapping table",
+   "pos": [
+    500,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "val",
+   "type": "security",
+   "label": "validator",
+   "sublabel": "token validation module",
+   "pos": [
+    730,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "restore",
+   "type": "backend",
+   "label": "report",
+   "sublabel": "restore and Excel report module",
+   "pos": [
+    500,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "manual",
+   "type": "frontend",
+   "label": "Manual queue",
+   "sublabel": "MANUAL_REVIEW list",
+   "pos": [
+    730,
+    640
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "manager",
+   "type": "frontend",
+   "label": "Manager",
+   "sublabel": "report reviewer",
+   "pos": [
+    270,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "mailer",
+   "type": "backend",
+   "label": "send_approved",
+   "sublabel": "mail sending script",
+   "pos": [
+    40,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "xlsx",
+   "to": "loader",
+   "label": "read"
+  },
+  {
+   "id": "e2",
+   "from": "loader",
+   "to": "anon",
+   "label": "four PII fields",
+   "labelAt": [
+    465.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e3",
+   "from": "anon",
+   "to": "pii",
+   "label": "tokenized text",
+   "labelAt": [
+    695.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e4",
+   "from": "pii",
+   "to": "ai",
+   "label": "tokens only",
+   "variant": "security",
+   "labelAt": [
+    810.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e5",
+   "from": "anon",
+   "to": "map",
+   "label": "record",
+   "labelAt": [
+    580.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e6",
+   "from": "ai",
+   "to": "val",
+   "label": "tokenized reply",
+   "labelAt": [
+    810.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e7",
+   "from": "val",
+   "to": "restore",
+   "label": "pass",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e8",
+   "from": "map",
+   "to": "restore",
+   "label": "look up",
+   "labelAt": [
+    580.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e9",
+   "from": "val",
+   "to": "manual",
+   "label": "3 failures",
+   "variant": "dashed",
+   "labelAt": [
+    810.0,
+    538.0
+   ]
+  },
+  {
+   "id": "e10",
+   "from": "restore",
+   "to": "manager",
+   "label": "review"
+  },
+  {
+   "id": "e11",
+   "from": "manager",
+   "to": "mailer",
+   "label": "send APPROVED"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "On premises",
+   "wraps": [
+    "xlsx",
+    "loader",
+    "anon",
+    "pii",
+    "map",
+    "val",
+    "restore",
+    "manual",
+    "manager",
+    "mailer"
+   ]
+  }
+ ]
+}

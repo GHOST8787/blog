@@ -1,0 +1,225 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Device Tabs Opener 架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   960,
+   844
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "前端"
+    },
+    "backend": {
+     "label": "後端"
+    },
+    "database": {
+     "label": "資料庫"
+    },
+    "cloud": {
+     "label": "雲端服務"
+    },
+    "security": {
+     "label": "安全"
+    },
+    "messagebus": {
+     "label": "訊息匯流排"
+    },
+    "external": {
+     "label": "外部系統"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "manifest",
+   "type": "security",
+   "label": "manifest.json",
+   "sublabel": "擴充設定檔",
+   "pos": [
+    730,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "sw",
+   "type": "backend",
+   "label": "background.js",
+   "sublabel": "Service Worker",
+   "pos": [
+    730,
+    640
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "phone",
+   "type": "external",
+   "label": "手機 Chrome",
+   "sublabel": "分頁來源裝置",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "sync",
+   "type": "cloud",
+   "label": "Chrome 同步",
+   "sublabel": "Google 帳號同步服務",
+   "pos": [
+    270,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "sessions",
+   "type": "backend",
+   "label": "chrome.sessions",
+   "sublabel": "Chrome API",
+   "pos": [
+    500,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "popup",
+   "type": "frontend",
+   "label": "popup.html + popup.js",
+   "sublabel": "擴充彈出頁",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "windows",
+   "type": "backend",
+   "label": "chrome.windows",
+   "sublabel": "Chrome API",
+   "pos": [
+    500,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "newwin",
+   "type": "frontend",
+   "label": "新視窗",
+   "sublabel": "桌機 Chrome 視窗",
+   "pos": [
+    270,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "phone",
+   "to": "sync",
+   "label": "同步分頁"
+  },
+  {
+   "id": "e2",
+   "from": "sync",
+   "to": "sessions",
+   "label": "裝置清單"
+  },
+  {
+   "id": "e3",
+   "from": "popup",
+   "to": "sessions",
+   "label": "getDevices()",
+   "variant": "emphasis",
+   "fromSide": "top",
+   "toSide": "right"
+  },
+  {
+   "id": "e4",
+   "from": "popup",
+   "to": "windows",
+   "label": "create()",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5",
+   "from": "windows",
+   "to": "newwin",
+   "label": "一次開啟"
+  },
+  {
+   "id": "e6",
+   "from": "manifest",
+   "to": "popup",
+   "label": "宣告入口與權限",
+   "variant": "security"
+  },
+  {
+   "id": "e7",
+   "from": "manifest",
+   "to": "sw",
+   "label": "V3 必要",
+   "variant": "dashed",
+   "labelAt": [
+    810.0,
+    538.0
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Chrome 擴充",
+   "wraps": [
+    "manifest",
+    "sw",
+    "popup"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Chrome API",
+   "wraps": [
+    "sessions",
+    "windows"
+   ]
+  }
+ ]
+}

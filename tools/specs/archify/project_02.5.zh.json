@@ -1,0 +1,208 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Clawdbot 部署架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   960,
+   484
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "前端"
+    },
+    "backend": {
+     "label": "後端"
+    },
+    "database": {
+     "label": "資料庫"
+    },
+    "cloud": {
+     "label": "雲端服務"
+    },
+    "security": {
+     "label": "安全"
+    },
+    "messagebus": {
+     "label": "訊息匯流排"
+    },
+    "external": {
+     "label": "外部系統"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "term",
+   "type": "frontend",
+   "label": "本機終端機",
+   "sublabel": "PowerShell",
+   "pos": [
+    70,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "ssh",
+   "type": "security",
+   "label": "SSH",
+   "sublabel": "加密遠端連線",
+   "pos": [
+    300,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "systemd",
+   "type": "backend",
+   "label": "systemd",
+   "sublabel": "Linux 服務管理器",
+   "pos": [
+    530,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "browser",
+   "type": "frontend",
+   "label": "本機瀏覽器",
+   "sublabel": "控制面板頁面",
+   "pos": [
+    70,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "tunnel",
+   "type": "security",
+   "label": "SSH 隧道",
+   "sublabel": "本機埠轉發",
+   "pos": [
+    300,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "gateway",
+   "type": "backend",
+   "label": "Clawdbot Gateway",
+   "sublabel": "閘道服務",
+   "pos": [
+    530,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "telegram",
+   "type": "external",
+   "label": "Telegram API",
+   "sublabel": "訊息平台 API",
+   "pos": [
+    760,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "term",
+   "to": "ssh",
+   "label": "金鑰登入"
+  },
+  {
+   "id": "e2",
+   "from": "ssh",
+   "to": "systemd",
+   "label": "啟動服務"
+  },
+  {
+   "id": "e3",
+   "from": "systemd",
+   "to": "gateway",
+   "label": "背景常駐",
+   "variant": "emphasis",
+   "labelAt": [
+    610.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e4",
+   "from": "browser",
+   "to": "tunnel",
+   "label": "localhost:18789",
+   "labelAt": [
+    265.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e5",
+   "from": "tunnel",
+   "to": "gateway",
+   "label": "轉送到 127.0.0.1:18789",
+   "variant": "security",
+   "labelAt": [
+    495.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e6",
+   "from": "gateway",
+   "to": "telegram",
+   "label": "端點測試"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "本機電腦",
+   "wraps": [
+    "term",
+    "browser"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Azure VM · Ubuntu",
+   "wraps": [
+    "systemd",
+    "gateway"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Datasheet 抽取管線架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   930,
+   844
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "前端"
+    },
+    "backend": {
+     "label": "後端"
+    },
+    "database": {
+     "label": "資料庫"
+    },
+    "cloud": {
+     "label": "雲端服務"
+    },
+    "security": {
+     "label": "安全"
+    },
+    "messagebus": {
+     "label": "訊息匯流排"
+    },
+    "external": {
+     "label": "外部系統"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "pdf",
+   "type": "database",
+   "label": "datasheet PDF",
+   "sublabel": "輸入文件",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "ext",
+   "type": "backend",
+   "label": "pdf_extractor.py",
+   "sublabel": "PDF 解析模組",
+   "pos": [
+    270,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "prompt",
+   "type": "database",
+   "label": "Prompt",
+   "sublabel": "抽取指令範本",
+   "pos": [
+    270,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "llmb",
+   "type": "backend",
+   "label": "llm_backend.py",
+   "sublabel": "模型切換層",
+   "pos": [
+    500,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "ollama",
+   "type": "backend",
+   "label": "Ollama",
+   "sublabel": "本機模型執行環境",
+   "pos": [
+    730,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "azure",
+   "type": "external",
+   "label": "Azure AI Foundry",
+   "sublabel": "雲端模型服務",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "val",
+   "type": "backend",
+   "label": "validators.py",
+   "sublabel": "後處理規則",
+   "pos": [
+    500,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "score",
+   "type": "backend",
+   "label": "評分程式",
+   "sublabel": "逐格比對",
+   "pos": [
+    730,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "spec",
+   "type": "database",
+   "label": "specbook.xlsx",
+   "sublabel": "標準答案表",
+   "pos": [
+    730,
+    640
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "pdf",
+   "to": "ext",
+   "label": "解析"
+  },
+  {
+   "id": "e2",
+   "from": "ext",
+   "to": "llmb",
+   "label": "純文字",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "prompt",
+   "to": "llmb",
+   "label": "12 條設計決策"
+  },
+  {
+   "id": "e4",
+   "from": "llmb",
+   "to": "ollama",
+   "label": "qwen2.5"
+  },
+  {
+   "id": "e5",
+   "from": "llmb",
+   "to": "azure",
+   "label": "GPT-4o 等"
+  },
+  {
+   "id": "e6",
+   "from": "llmb",
+   "to": "val",
+   "label": "11 欄 JSON",
+   "labelAt": [
+    580.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e7",
+   "from": "val",
+   "to": "score",
+   "label": "修正後"
+  },
+  {
+   "id": "e8",
+   "from": "spec",
+   "to": "score",
+   "label": "110 格標答"
+  }
+ ]
+}
