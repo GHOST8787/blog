@@ -1,0 +1,189 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "密室逃脫整理表架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   700,
+   664
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "前端"
+    },
+    "backend": {
+     "label": "後端"
+    },
+    "database": {
+     "label": "資料庫"
+    },
+    "cloud": {
+     "label": "雲端服務"
+    },
+    "security": {
+     "label": "安全"
+    },
+    "messagebus": {
+     "label": "訊息匯流排"
+    },
+    "external": {
+     "label": "外部系統"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "schema",
+   "type": "database",
+   "label": "欄位 schema",
+   "sublabel": "表格欄位定義",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "cowork",
+   "type": "backend",
+   "label": "Claude CoWork",
+   "sublabel": "瀏覽器代理",
+   "pos": [
+    40,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "chrome",
+   "type": "frontend",
+   "label": "Chrome",
+   "sublabel": "瀏覽器",
+   "pos": [
+    270,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "blog",
+   "type": "external",
+   "label": "Roger Song 部落格",
+   "sublabel": "資料來源網站",
+   "pos": [
+    500,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "sheets",
+   "type": "database",
+   "label": "Google Sheets",
+   "sublabel": "試算表",
+   "pos": [
+    40,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "filter",
+   "type": "frontend",
+   "label": "篩選器",
+   "sublabel": "Sheets 內建篩選",
+   "pos": [
+    270,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "user",
+   "type": "frontend",
+   "label": "使用者",
+   "sublabel": "讀表的人",
+   "pos": [
+    500,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "schema",
+   "to": "cowork",
+   "label": "9 欄定義",
+   "labelAt": [
+    120.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e2",
+   "from": "cowork",
+   "to": "chrome",
+   "label": "3–4 次指令"
+  },
+  {
+   "id": "e3",
+   "from": "chrome",
+   "to": "blog",
+   "label": "載入整頁"
+  },
+  {
+   "id": "e4",
+   "from": "cowork",
+   "to": "sheets",
+   "label": "每列一間",
+   "variant": "emphasis",
+   "labelAt": [
+    120.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e5",
+   "from": "filter",
+   "to": "sheets",
+   "label": "篩選"
+  },
+  {
+   "id": "e6",
+   "from": "user",
+   "to": "filter",
+   "label": "評級 · 狀態 · 人數",
+   "labelAt": [
+    465.0,
+    538.0
+   ]
+  }
+ ]
+}

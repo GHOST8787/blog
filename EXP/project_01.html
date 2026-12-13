@@ -180,6 +180,18 @@
                 兩項功能都在既有目錄結構上直接追加完成，v1.0 拆組件、集中設定的做法在這個階段收到效果。
             </p>
 
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">後續更新 &middot; 2026-12-13</div>
+                <p class="m-0 mb-3">靜態站、GitHub Pages、Firebase、中英鏡像這幾個決定到現在都沒變。之後改變的是建置、檢查與列表取資料的方式：</p>
+                <ul class="list-none pl-0 m-0 space-y-2">
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Tailwind 改成預編譯：</strong>CDN Play 的同步 script 會卡住 HTML 解析，改成預編譯的 <code class="text-xs">tw.css</code>，用到新的 class 要重跑建置。</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">共用檔從四支變六支：</strong>多了 theme.js、theme.css（深淺主題）與 tw.css，各工具頁的腳本收進自己的資料夾。</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">列表從文章本身讀：</strong>專案清單的 JSON 存網址、分類、日期與封面，卡片的標題與日期由列表頁抓回文章、用 DOMParser 讀出。</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">push 前兩道檢查：</strong>lint 檢查 CDN 殘留、漏引 tw.css、tw.css 跟原始碼對不對得上，並解析每支 JS；版面用 Playwright 在 375 與 1280 兩種寬度量溢出與載入錯誤。</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">首頁數字自動算：</strong>GitHub Actions 每天數一次本月有 push 的 repo 寫回 JSON，讀取與寫回用兩組權限分開的 token。</li>
+                </ul>
+            </div>
+
             <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10">
                 <h4 class="text-white font-bold mb-3">Archived Projects Info</h4>
                 <div class="my-6 grid grid-cols-1 md:grid-cols-2 gap-4">

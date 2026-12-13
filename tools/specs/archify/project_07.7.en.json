@@ -1,0 +1,220 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Claude Code extensions and local setup",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   960,
+   844
+  ]
+ },
+ "components": [
+  {
+   "id": "pixel",
+   "type": "frontend",
+   "label": "Pixel Agents",
+   "sublabel": "task dashboard",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "claude",
+   "type": "external",
+   "label": "Claude model",
+   "sublabel": "cloud LLM",
+   "pos": [
+    40,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "user",
+   "type": "frontend",
+   "label": "Developer",
+   "sublabel": "terminal user",
+   "pos": [
+    270,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "cc",
+   "type": "backend",
+   "label": "Claude Code",
+   "sublabel": "local CLI",
+   "pos": [
+    270,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "skills",
+   "type": "backend",
+   "label": "Skills",
+   "sublabel": "auto-loaded capability packs",
+   "pos": [
+    730,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "cmds",
+   "type": "backend",
+   "label": "Custom Commands",
+   "sublabel": "typed /commands",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "sub",
+   "type": "backend",
+   "label": "Subagents",
+   "sublabel": "agents with own context",
+   "pos": [
+    730,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "mcp",
+   "type": "messagebus",
+   "label": "MCP",
+   "sublabel": "external resource protocol",
+   "pos": [
+    270,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "obsidian",
+   "type": "database",
+   "label": "Obsidian",
+   "sublabel": "Markdown vault",
+   "pos": [
+    270,
+    640
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "user",
+   "to": "cc",
+   "label": "chat · commands",
+   "variant": "emphasis",
+   "labelAt": [
+    350.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e2",
+   "from": "cc",
+   "to": "claude",
+   "label": "inference"
+  },
+  {
+   "id": "e3",
+   "from": "cc",
+   "to": "skills",
+   "label": "load on demand"
+  },
+  {
+   "id": "e4",
+   "from": "cc",
+   "to": "cmds",
+   "label": "manual trigger",
+   "labelAt": [
+    650,
+    312
+   ]
+  },
+  {
+   "id": "e5",
+   "from": "cc",
+   "to": "sub",
+   "label": "delegate"
+  },
+  {
+   "id": "e6",
+   "from": "cc",
+   "to": "mcp",
+   "label": "tool call",
+   "labelAt": [
+    350.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e7",
+   "from": "mcp",
+   "to": "obsidian",
+   "label": "read / write",
+   "labelAt": [
+    350.0,
+    538.0
+   ]
+  },
+  {
+   "id": "e8",
+   "from": "pixel",
+   "to": "cc",
+   "label": "watch status",
+   "variant": "dashed"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Extensions",
+   "wraps": [
+    "skills",
+    "cmds",
+    "sub"
+   ]
+  }
+ ]
+}

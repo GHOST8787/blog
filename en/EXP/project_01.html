@@ -143,6 +143,18 @@
                     </li>
                 </ul>
 
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Update &middot; 2026-12-13</div>
+                <p class="m-0 mb-3">The core decisions still hold: static site, GitHub Pages, Firebase for writes, a mirrored en/ tree. What changed since is how the site is built, checked, and how list pages get their data:</p>
+                <ul class="list-none pl-0 m-0 space-y-2">
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Precompiled Tailwind:</strong> the CDN Play script blocked HTML parsing, so styles now ship as a precompiled <code class="text-xs">tw.css</code>. New classes require a rebuild.</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Four shared files became six:</strong> theme.js, theme.css (light/dark themes) and tw.css were added; each tool page keeps its scripts in its own folder.</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Cards read from the article itself:</strong> the project JSON holds URL, category, date and cover; card titles and dates are parsed from each article with DOMParser.</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Two checks before every push:</strong> lint catches leftover CDN tags, pages missing tw.css, a stale tw.css, and parses every JS file; Playwright measures overflow and load errors at 375 and 1280 px.</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Homepage stats update themselves:</strong> a daily GitHub Actions job counts repos pushed this month, reading and writing with two separately scoped tokens.</li>
+                </ul>
+            </div>
+
             <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10">
                 <h4 class="text-white font-bold mb-3">Archived Projects Info</h4>
                 <div class="my-6 grid grid-cols-1 md:grid-cols-2 gap-4">

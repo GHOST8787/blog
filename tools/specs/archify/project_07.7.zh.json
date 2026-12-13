@@ -1,0 +1,245 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Claude Code 延伸機制與本機接法",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   960,
+   844
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "前端"
+    },
+    "backend": {
+     "label": "後端"
+    },
+    "database": {
+     "label": "資料庫"
+    },
+    "cloud": {
+     "label": "雲端服務"
+    },
+    "security": {
+     "label": "安全"
+    },
+    "messagebus": {
+     "label": "訊息匯流排"
+    },
+    "external": {
+     "label": "外部系統"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "pixel",
+   "type": "frontend",
+   "label": "Pixel Agents",
+   "sublabel": "任務監看儀表板",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "claude",
+   "type": "external",
+   "label": "Claude 模型",
+   "sublabel": "雲端 LLM",
+   "pos": [
+    40,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "user",
+   "type": "frontend",
+   "label": "開發者",
+   "sublabel": "終端機使用者",
+   "pos": [
+    270,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "cc",
+   "type": "backend",
+   "label": "Claude Code",
+   "sublabel": "本機 CLI",
+   "pos": [
+    270,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "skills",
+   "type": "backend",
+   "label": "Skills",
+   "sublabel": "自動載入的能力包",
+   "pos": [
+    730,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "cmds",
+   "type": "backend",
+   "label": "Custom Commands",
+   "sublabel": "手動觸發的 /指令",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "sub",
+   "type": "backend",
+   "label": "Subagents",
+   "sublabel": "獨立上下文的子代理",
+   "pos": [
+    730,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "mcp",
+   "type": "messagebus",
+   "label": "MCP",
+   "sublabel": "外部資源協定",
+   "pos": [
+    270,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "obsidian",
+   "type": "database",
+   "label": "Obsidian",
+   "sublabel": "Markdown 筆記庫",
+   "pos": [
+    270,
+    640
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "user",
+   "to": "cc",
+   "label": "對話 · 指令",
+   "variant": "emphasis",
+   "labelAt": [
+    350.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e2",
+   "from": "cc",
+   "to": "claude",
+   "label": "推論"
+  },
+  {
+   "id": "e3",
+   "from": "cc",
+   "to": "skills",
+   "label": "依任務載入"
+  },
+  {
+   "id": "e4",
+   "from": "cc",
+   "to": "cmds",
+   "label": "手動觸發",
+   "labelAt": [
+    650,
+    312
+   ]
+  },
+  {
+   "id": "e5",
+   "from": "cc",
+   "to": "sub",
+   "label": "委派子任務"
+  },
+  {
+   "id": "e6",
+   "from": "cc",
+   "to": "mcp",
+   "label": "工具呼叫",
+   "labelAt": [
+    350.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e7",
+   "from": "mcp",
+   "to": "obsidian",
+   "label": "讀寫 Markdown",
+   "labelAt": [
+    350.0,
+    538.0
+   ]
+  },
+  {
+   "id": "e8",
+   "from": "pixel",
+   "to": "cc",
+   "label": "監看狀態",
+   "variant": "dashed"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "延伸機制",
+   "wraps": [
+    "skills",
+    "cmds",
+    "sub"
+   ]
+  }
+ ]
+}

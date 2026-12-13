@@ -1,0 +1,289 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "YouTube 整理工具兩代架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   930,
+   844
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "前端"
+    },
+    "backend": {
+     "label": "後端"
+    },
+    "database": {
+     "label": "資料庫"
+    },
+    "cloud": {
+     "label": "雲端服務"
+    },
+    "security": {
+     "label": "安全"
+    },
+    "messagebus": {
+     "label": "訊息匯流排"
+    },
+    "external": {
+     "label": "外部系統"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "url",
+   "type": "frontend",
+   "label": "使用者",
+   "sublabel": "影片網址提供者",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "n8n",
+   "type": "backend",
+   "label": "n8n",
+   "sublabel": "工作流引擎",
+   "pos": [
+    270,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "py",
+   "type": "backend",
+   "label": "Python 腳本",
+   "sublabel": "yt-dlp",
+   "pos": [
+    500,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "gemini",
+   "type": "external",
+   "label": "GEMINI",
+   "sublabel": "文字 LLM",
+   "pos": [
+    730,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "gsheet",
+   "type": "database",
+   "label": "Google Sheets",
+   "sublabel": "試算表",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "web",
+   "type": "frontend",
+   "label": "網頁前端",
+   "sublabel": "Next.js",
+   "pos": [
+    40,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "api",
+   "type": "backend",
+   "label": "Vercel API",
+   "sublabel": "Next.js 路由",
+   "pos": [
+    270,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "fs",
+   "type": "database",
+   "label": "Firestore",
+   "sublabel": "任務佇列資料庫",
+   "pos": [
+    500,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "worker",
+   "type": "backend",
+   "label": "本機 worker",
+   "sublabel": "常駐程式",
+   "pos": [
+    730,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "claude",
+   "type": "external",
+   "label": "Claude",
+   "sublabel": "視覺 LLM",
+   "pos": [
+    730,
+    640
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "storage",
+   "type": "database",
+   "label": "Firebase Storage",
+   "sublabel": "物件儲存",
+   "pos": [
+    500,
+    640
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "url",
+   "to": "n8n",
+   "label": "貼網址 · webhook",
+   "labelAt": [
+    235.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e2",
+   "from": "n8n",
+   "to": "py",
+   "label": "執行"
+  },
+  {
+   "id": "e3",
+   "from": "py",
+   "to": "gemini",
+   "label": "transcript"
+  },
+  {
+   "id": "e4",
+   "from": "gemini",
+   "to": "gsheet",
+   "label": "append",
+   "labelAt": [
+    810.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e5",
+   "from": "web",
+   "to": "api",
+   "label": "HTTPS",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e6",
+   "from": "api",
+   "to": "fs",
+   "label": "入列 queued"
+  },
+  {
+   "id": "e7",
+   "from": "worker",
+   "to": "fs",
+   "label": "撿任務 · 寫回",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e8",
+   "from": "worker",
+   "to": "claude",
+   "label": "逐字稿 + 影格",
+   "labelAt": [
+    810.0,
+    538.0
+   ]
+  },
+  {
+   "id": "e9",
+   "from": "worker",
+   "to": "storage",
+   "label": "上傳影格"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "V1 · n8n",
+   "wraps": [
+    "url",
+    "n8n",
+    "py",
+    "gemini",
+    "gsheet"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "V2 · Web app + 本機 worker",
+   "wraps": [
+    "web",
+    "api",
+    "fs",
+    "worker",
+    "claude",
+    "storage"
+   ]
+  }
+ ]
+}

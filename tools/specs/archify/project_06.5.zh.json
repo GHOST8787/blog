@@ -1,0 +1,199 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "LINE 訊息分析器架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   960,
+   664
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "前端"
+    },
+    "backend": {
+     "label": "後端"
+    },
+    "database": {
+     "label": "資料庫"
+    },
+    "cloud": {
+     "label": "雲端服務"
+    },
+    "security": {
+     "label": "安全"
+    },
+    "messagebus": {
+     "label": "訊息匯流排"
+    },
+    "external": {
+     "label": "外部系統"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "debug",
+   "type": "backend",
+   "label": "debug.js",
+   "sublabel": "Node 驗證腳本",
+   "pos": [
+    500,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "txt",
+   "type": "external",
+   "label": "LINE 匯出檔",
+   "sublabel": "txt 對話紀錄",
+   "pos": [
+    40,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "upload",
+   "type": "frontend",
+   "label": "檔案上傳欄",
+   "sublabel": "檔案輸入元件",
+   "pos": [
+    270,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "analyze",
+   "type": "frontend",
+   "label": "analyze.js",
+   "sublabel": "解析與統計模組",
+   "pos": [
+    500,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "state",
+   "type": "database",
+   "label": "AppState",
+   "sublabel": "集中狀態物件",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "render",
+   "type": "frontend",
+   "label": "渲染函式",
+   "sublabel": "成員卡片產生器",
+   "pos": [
+    730,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "canvas",
+   "type": "frontend",
+   "label": "memberCanvas",
+   "sublabel": "Canvas 圖表",
+   "pos": [
+    500,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "txt",
+   "to": "upload",
+   "label": "上傳"
+  },
+  {
+   "id": "e2",
+   "from": "upload",
+   "to": "analyze",
+   "label": "文字內容"
+  },
+  {
+   "id": "e3",
+   "from": "analyze",
+   "to": "state",
+   "label": "動態註冊成員",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "state",
+   "to": "render",
+   "label": "members · memberStats",
+   "labelAt": [
+    810.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e5",
+   "from": "render",
+   "to": "canvas",
+   "label": "每位成員一張"
+  },
+  {
+   "id": "e6",
+   "from": "debug",
+   "to": "analyze",
+   "label": "注入前先驗證",
+   "variant": "dashed",
+   "labelAt": [
+    580.0,
+    178.0
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "瀏覽器",
+   "wraps": [
+    "upload",
+    "analyze",
+    "state",
+    "render",
+    "canvas"
+   ]
+  }
+ ]
+}

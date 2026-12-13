@@ -245,6 +245,13 @@
                 V1 hid all of this. Once cost and runtime are visible per video, decisions about rerunning or switching models become clearer.
             </p>
 
+            <figure class="mx-auto my-10">
+                <div class="overflow-x-auto rounded-xl border border-white/10">
+                    <object data="../../PNG/project_12.4.en.svg" type="image/svg+xml" role="img" aria-label="YouTube digest tool architecture: in V1 the user pastes a URL that triggers n8n, which runs a Python script using yt-dlp for the transcript, sends it to GEMINI and appends to Google Sheets; in V2 the web front end calls the Vercel API over HTTPS, jobs are queued in Firestore, the local worker claims them and writes back, sends transcript and frames to Claude, and uploads frames to Firebase Storage" class="block w-full mx-auto" style="max-width: 930px; min-width: 720px; aspect-ratio: 930 / 844;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">YouTube digest tool architecture &middot; <a href="https://github.com/GHOST8787/youtube-ai-digest-legacy" target="_blank" rel="noopener" class="text-accent-purple hover:underline">V1 GitHub repo</a></figcaption>
+            </figure>
+
             <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Mid-Build Pivot: Execution Location Is a Design Decision
             </h3>
@@ -367,6 +374,18 @@
 
             <div class="mt-8 text-sm font-mono text-gray-500 border-l-2 border-accent-purple pl-4">
                 The real change from V1 to V2: treating "input dimensions, execution location, output layer" as three separate design decisions, each reconsidered. The model is one variable among the three.
+            </div>
+
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Update &middot; 2026-12-13</div>
+                <p class="m-0 mb-3">The V2 core is unchanged: the cloud takes jobs and shows results, a desktop on a home IP does downloading and inference. The worker still runs on that one desktop; the installer has not been built. What grew in the meantime are the layers needed for several users at once:</p>
+                <ul class="list-none pl-0 m-0 space-y-2">
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">No duplicate jobs:</strong> enqueueing now runs in a Firestore transaction, so a video submitted twice at once is queued once.</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Two kinds of failure:</strong> permanent errors (private, removed, age-restricted, members-only) are marked permanent and never auto-retried; other failures are picked up again when the worker detects a network switch.</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Visible local worker:</strong> the worker writes a heartbeat and the admin page shows ONLINE/OFFLINE; Windows Task Scheduler runs a daily report of offline periods and pending retries.</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Bring your own API key:</strong> users supply their own LLM and transcription keys, stored encrypted server-side; GPT-4.1 mini and Claude Sonnet 5 were added as model options.</li>
+                    <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Account approval in Discord:</strong> sign-up requests arrive with an interactive button; the Vercel endpoint verifies the Ed25519 signature, enables the account and sends an email.</li>
+                </ul>
             </div>
 
             <h3 id="sec-start" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Getting started</h3>

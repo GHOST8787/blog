@@ -1,0 +1,196 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Datasheet extraction pipeline",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   930,
+   844
+  ]
+ },
+ "components": [
+  {
+   "id": "pdf",
+   "type": "database",
+   "label": "Datasheet PDFs",
+   "sublabel": "input documents",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "ext",
+   "type": "backend",
+   "label": "pdf_extractor.py",
+   "sublabel": "PDF parsing module",
+   "pos": [
+    270,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "prompt",
+   "type": "database",
+   "label": "Prompt",
+   "sublabel": "extraction prompt template",
+   "pos": [
+    270,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "llmb",
+   "type": "backend",
+   "label": "llm_backend.py",
+   "sublabel": "model switching layer",
+   "pos": [
+    500,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "ollama",
+   "type": "backend",
+   "label": "Ollama",
+   "sublabel": "local model runtime",
+   "pos": [
+    730,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "azure",
+   "type": "external",
+   "label": "Azure AI Foundry",
+   "sublabel": "cloud model service",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "val",
+   "type": "backend",
+   "label": "validators.py",
+   "sublabel": "post-processing rules",
+   "pos": [
+    500,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "score",
+   "type": "backend",
+   "label": "Scorer",
+   "sublabel": "cell-by-cell comparison",
+   "pos": [
+    730,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "spec",
+   "type": "database",
+   "label": "specbook.xlsx",
+   "sublabel": "answer key sheet",
+   "pos": [
+    730,
+    640
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "pdf",
+   "to": "ext",
+   "label": "parse"
+  },
+  {
+   "id": "e2",
+   "from": "ext",
+   "to": "llmb",
+   "label": "plain text",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "prompt",
+   "to": "llmb",
+   "label": "12 design rules"
+  },
+  {
+   "id": "e4",
+   "from": "llmb",
+   "to": "ollama",
+   "label": "qwen2.5"
+  },
+  {
+   "id": "e5",
+   "from": "llmb",
+   "to": "azure",
+   "label": "GPT-4o etc."
+  },
+  {
+   "id": "e6",
+   "from": "llmb",
+   "to": "val",
+   "label": "11-field JSON",
+   "labelAt": [
+    580.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e7",
+   "from": "val",
+   "to": "score",
+   "label": "fixed"
+  },
+  {
+   "id": "e8",
+   "from": "spec",
+   "to": "score",
+   "label": "110-cell key"
+  }
+ ]
+}

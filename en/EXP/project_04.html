@@ -100,6 +100,13 @@
                 <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Structured Prompt Construction: </strong>Core behavior: synthesize the prompt dynamically. When a draw fires, the system extracts the domain parameter, the card array index, and the orientation boolean, then assembles them into a pre-defined Prompt Template. The result has strict system-boundary constraints &mdash; no idle chat, just precise attribute mapping and logical convergence.</li>
             </ul>
 
+            <figure class="mx-auto my-10">
+                <div class="overflow-x-auto rounded-xl border border-white/10">
+                    <object data="../../PNG/project_04.2.en.svg" type="image/svg+xml" role="img" aria-label="Tarot prompt tool architecture: in the browser, the domain menu leads to a draw from the card spread, the draw result passes index and orientation to the prompt composer, which applies the prompt template and hands SYSTEM_PROMPT to the copy button; the user pastes it into an external LLM" class="block w-full mx-auto" style="max-width: 930px; min-width: 720px; aspect-ratio: 930 / 484;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">Tarot prompt tool architecture &middot; <a href="https://github.com/GHOST8787/blog/tree/main/tarot" target="_blank" rel="noopener" class="text-accent-purple hover:underline">Source on GitHub</a></figcaption>
+            </figure>
+
             <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Domain Knowledge: Decomposing the Tarot System
             </h3>

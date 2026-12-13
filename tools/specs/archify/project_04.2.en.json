@@ -1,0 +1,179 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Tarot prompt module",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   930,
+   484
+  ]
+ },
+ "components": [
+  {
+   "id": "domain",
+   "type": "frontend",
+   "label": "Domain menu",
+   "sublabel": "form control",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "deck",
+   "type": "frontend",
+   "label": "Card spread",
+   "sublabel": "card grid component",
+   "pos": [
+    270,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "result",
+   "type": "frontend",
+   "label": "Draw result",
+   "sublabel": "index and orientation values",
+   "pos": [
+    500,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "template",
+   "type": "database",
+   "label": "Prompt template",
+   "sublabel": "prompt text template",
+   "pos": [
+    270,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "composer",
+   "type": "frontend",
+   "label": "Prompt composer",
+   "sublabel": "string assembly function",
+   "pos": [
+    500,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "copy",
+   "type": "frontend",
+   "label": "Copy button",
+   "sublabel": "clipboard output",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "llm",
+   "type": "external",
+   "label": "External LLM",
+   "sublabel": "ChatGPT and similar tools",
+   "pos": [
+    730,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "domain",
+   "to": "deck",
+   "label": "pick, then draw",
+   "labelAt": [
+    235.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e2",
+   "from": "deck",
+   "to": "result",
+   "label": "translate3d pull",
+   "labelAt": [
+    465.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e3",
+   "from": "result",
+   "to": "composer",
+   "label": "index · orientation",
+   "variant": "emphasis",
+   "labelAt": [
+    580.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e4",
+   "from": "template",
+   "to": "composer",
+   "label": "template"
+  },
+  {
+   "id": "e5",
+   "from": "composer",
+   "to": "copy",
+   "label": "SYSTEM_PROMPT"
+  },
+  {
+   "id": "e6",
+   "from": "copy",
+   "to": "llm",
+   "label": "user pastes",
+   "variant": "dashed"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Browser · front end only",
+   "wraps": [
+    "domain",
+    "deck",
+    "result",
+    "template",
+    "composer",
+    "copy"
+   ]
+  }
+ ]
+}

@@ -133,6 +133,13 @@
                 </table>
             </div>
 
+            <figure class="mx-auto my-10">
+                <div class="overflow-x-auto rounded-xl border border-white/10">
+                    <object data="../PNG/project_18.2.svg" type="image/svg+xml" role="img" aria-label="個資去識別化工具架構圖：公司本地，客戶來信表由 data_loader 讀檔，四個敏感欄位經去識別化換成代號並記錄到 anon_db，pii_detector 檢查後只把代號送給 AI 模型；代號版回覆由 validator 驗證，通過後 report 查 anon_db 還原並產出報表給主管核閱，APPROVED 才由 send_approved 寄出，三次不過進人工佇列" class="block w-full mx-auto" style="max-width: 930px; min-width: 720px; aspect-ratio: 930 / 844;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">個資去識別化工具架構圖 &middot; <a href="https://github.com/GHOST8787/ntust-pii-pipeline" target="_blank" rel="noopener" class="text-accent-purple hover:underline">GitHub repo</a></figcaption>
+            </figure>
+
             <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 代號雙策略：Legacy 與 HMAC
             </h3>

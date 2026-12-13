@@ -1,0 +1,182 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "LINE message analyzer",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   960,
+   664
+  ]
+ },
+ "components": [
+  {
+   "id": "debug",
+   "type": "backend",
+   "label": "debug.js",
+   "sublabel": "Node check script",
+   "pos": [
+    500,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "txt",
+   "type": "external",
+   "label": "LINE export",
+   "sublabel": "txt chat log",
+   "pos": [
+    40,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "upload",
+   "type": "frontend",
+   "label": "File input",
+   "sublabel": "file input element",
+   "pos": [
+    270,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "analyze",
+   "type": "frontend",
+   "label": "analyze.js",
+   "sublabel": "parse and stats module",
+   "pos": [
+    500,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "state",
+   "type": "database",
+   "label": "AppState",
+   "sublabel": "central state object",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "render",
+   "type": "frontend",
+   "label": "Render function",
+   "sublabel": "member card builder",
+   "pos": [
+    730,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "canvas",
+   "type": "frontend",
+   "label": "memberCanvas",
+   "sublabel": "Canvas charts",
+   "pos": [
+    500,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "txt",
+   "to": "upload",
+   "label": "upload"
+  },
+  {
+   "id": "e2",
+   "from": "upload",
+   "to": "analyze",
+   "label": "text"
+  },
+  {
+   "id": "e3",
+   "from": "analyze",
+   "to": "state",
+   "label": "register members",
+   "variant": "emphasis",
+   "labelAt": [
+    695.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e4",
+   "from": "state",
+   "to": "render",
+   "label": "members · memberStats",
+   "labelAt": [
+    810.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e5",
+   "from": "render",
+   "to": "canvas",
+   "label": "one per member",
+   "labelAt": [
+    695.0,
+    538.0
+   ]
+  },
+  {
+   "id": "e6",
+   "from": "debug",
+   "to": "analyze",
+   "label": "verified first",
+   "variant": "dashed",
+   "labelAt": [
+    580.0,
+    178.0
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Browser",
+   "wraps": [
+    "upload",
+    "analyze",
+    "state",
+    "render",
+    "canvas"
+   ]
+  }
+ ]
+}

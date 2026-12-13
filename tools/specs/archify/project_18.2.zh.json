@@ -1,0 +1,303 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "個資去識別化管線架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   930,
+   844
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "前端"
+    },
+    "backend": {
+     "label": "後端"
+    },
+    "database": {
+     "label": "資料庫"
+    },
+    "cloud": {
+     "label": "雲端服務"
+    },
+    "security": {
+     "label": "安全"
+    },
+    "messagebus": {
+     "label": "訊息匯流排"
+    },
+    "external": {
+     "label": "外部系統"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "xlsx",
+   "type": "database",
+   "label": "客戶來信表",
+   "sublabel": "Excel 輸入檔",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "loader",
+   "type": "backend",
+   "label": "data_loader",
+   "sublabel": "讀檔模組",
+   "pos": [
+    270,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "anon",
+   "type": "security",
+   "label": "去識別化",
+   "sublabel": "代號替換步驟",
+   "pos": [
+    500,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "pii",
+   "type": "security",
+   "label": "pii_detector",
+   "sublabel": "regex 偵測模組",
+   "pos": [
+    730,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "ai",
+   "type": "external",
+   "label": "AI 模型",
+   "sublabel": "雲端 LLM",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "map",
+   "type": "database",
+   "label": "anon_db",
+   "sublabel": "代號對照表",
+   "pos": [
+    500,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "val",
+   "type": "security",
+   "label": "validator",
+   "sublabel": "代號驗證模組",
+   "pos": [
+    730,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "restore",
+   "type": "backend",
+   "label": "report",
+   "sublabel": "還原與 Excel 報表模組",
+   "pos": [
+    500,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "manual",
+   "type": "frontend",
+   "label": "人工佇列",
+   "sublabel": "MANUAL_REVIEW 清單",
+   "pos": [
+    730,
+    640
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "manager",
+   "type": "frontend",
+   "label": "主管",
+   "sublabel": "核閱報表的人",
+   "pos": [
+    270,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "mailer",
+   "type": "backend",
+   "label": "send_approved",
+   "sublabel": "寄信腳本",
+   "pos": [
+    40,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "xlsx",
+   "to": "loader",
+   "label": "讀檔"
+  },
+  {
+   "id": "e2",
+   "from": "loader",
+   "to": "anon",
+   "label": "四個敏感欄位"
+  },
+  {
+   "id": "e3",
+   "from": "anon",
+   "to": "pii",
+   "label": "代號版內文"
+  },
+  {
+   "id": "e4",
+   "from": "pii",
+   "to": "ai",
+   "label": "只送代號",
+   "variant": "security",
+   "labelAt": [
+    810.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e5",
+   "from": "anon",
+   "to": "map",
+   "label": "記錄",
+   "labelAt": [
+    580.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e6",
+   "from": "ai",
+   "to": "val",
+   "label": "代號版回覆",
+   "labelAt": [
+    810.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e7",
+   "from": "val",
+   "to": "restore",
+   "label": "通過",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e8",
+   "from": "map",
+   "to": "restore",
+   "label": "查真值",
+   "labelAt": [
+    580.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e9",
+   "from": "val",
+   "to": "manual",
+   "label": "三次不過",
+   "variant": "dashed",
+   "labelAt": [
+    810.0,
+    538.0
+   ]
+  },
+  {
+   "id": "e10",
+   "from": "restore",
+   "to": "manager",
+   "label": "核閱"
+  },
+  {
+   "id": "e11",
+   "from": "manager",
+   "to": "mailer",
+   "label": "APPROVED 才寄"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "公司本地",
+   "wraps": [
+    "xlsx",
+    "loader",
+    "anon",
+    "pii",
+    "map",
+    "val",
+    "restore",
+    "manual",
+    "manager",
+    "mailer"
+   ]
+  }
+ ]
+}

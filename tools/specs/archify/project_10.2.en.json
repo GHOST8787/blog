@@ -1,0 +1,164 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Escape room sheet",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   700,
+   664
+  ]
+ },
+ "components": [
+  {
+   "id": "schema",
+   "type": "database",
+   "label": "Column schema",
+   "sublabel": "sheet field definition",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "cowork",
+   "type": "backend",
+   "label": "Claude CoWork",
+   "sublabel": "browser agent",
+   "pos": [
+    40,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "chrome",
+   "type": "frontend",
+   "label": "Chrome",
+   "sublabel": "browser",
+   "pos": [
+    270,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "blog",
+   "type": "external",
+   "label": "Roger Song blog",
+   "sublabel": "source website",
+   "pos": [
+    500,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "sheets",
+   "type": "database",
+   "label": "Google Sheets",
+   "sublabel": "spreadsheet",
+   "pos": [
+    40,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "filter",
+   "type": "frontend",
+   "label": "Filters",
+   "sublabel": "built-in Sheets filter",
+   "pos": [
+    270,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "user",
+   "type": "frontend",
+   "label": "Reader",
+   "sublabel": "sheet reader",
+   "pos": [
+    500,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "schema",
+   "to": "cowork",
+   "label": "9-column spec",
+   "labelAt": [
+    120.0,
+    178.0
+   ]
+  },
+  {
+   "id": "e2",
+   "from": "cowork",
+   "to": "chrome",
+   "label": "3–4 prompts"
+  },
+  {
+   "id": "e3",
+   "from": "chrome",
+   "to": "blog",
+   "label": "load page"
+  },
+  {
+   "id": "e4",
+   "from": "cowork",
+   "to": "sheets",
+   "label": "one room per row",
+   "variant": "emphasis",
+   "labelAt": [
+    120.0,
+    358.0
+   ]
+  },
+  {
+   "id": "e5",
+   "from": "filter",
+   "to": "sheets",
+   "label": "filter"
+  },
+  {
+   "id": "e6",
+   "from": "user",
+   "to": "filter",
+   "label": "rating · status · size",
+   "labelAt": [
+    465.0,
+    538.0
+   ]
+  }
+ ]
+}

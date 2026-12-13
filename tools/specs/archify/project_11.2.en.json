@@ -1,0 +1,200 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Device Tabs Opener",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   960,
+   844
+  ]
+ },
+ "components": [
+  {
+   "id": "manifest",
+   "type": "security",
+   "label": "manifest.json",
+   "sublabel": "extension manifest",
+   "pos": [
+    730,
+    460
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "sw",
+   "type": "backend",
+   "label": "background.js",
+   "sublabel": "Service Worker",
+   "pos": [
+    730,
+    640
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "phone",
+   "type": "external",
+   "label": "Mobile Chrome",
+   "sublabel": "source device",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "sync",
+   "type": "cloud",
+   "label": "Chrome sync",
+   "sublabel": "Google account sync",
+   "pos": [
+    270,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "sessions",
+   "type": "backend",
+   "label": "chrome.sessions",
+   "sublabel": "Chrome API",
+   "pos": [
+    500,
+    100
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "popup",
+   "type": "frontend",
+   "label": "popup.html + popup.js",
+   "sublabel": "extension popup",
+   "pos": [
+    730,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "windows",
+   "type": "backend",
+   "label": "chrome.windows",
+   "sublabel": "Chrome API",
+   "pos": [
+    500,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  },
+  {
+   "id": "newwin",
+   "type": "frontend",
+   "label": "New window",
+   "sublabel": "desktop Chrome window",
+   "pos": [
+    270,
+    280
+   ],
+   "size": [
+    160,
+    64
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e1",
+   "from": "phone",
+   "to": "sync",
+   "label": "sync tabs"
+  },
+  {
+   "id": "e2",
+   "from": "sync",
+   "to": "sessions",
+   "label": "device list"
+  },
+  {
+   "id": "e3",
+   "from": "popup",
+   "to": "sessions",
+   "label": "getDevices()",
+   "variant": "emphasis",
+   "fromSide": "top",
+   "toSide": "right"
+  },
+  {
+   "id": "e4",
+   "from": "popup",
+   "to": "windows",
+   "label": "create()",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5",
+   "from": "windows",
+   "to": "newwin",
+   "label": "open at once"
+  },
+  {
+   "id": "e6",
+   "from": "manifest",
+   "to": "popup",
+   "label": "entry + permissions",
+   "variant": "security"
+  },
+  {
+   "id": "e7",
+   "from": "manifest",
+   "to": "sw",
+   "label": "required by V3",
+   "variant": "dashed",
+   "labelAt": [
+    810.0,
+    538.0
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Chrome extension",
+   "wraps": [
+    "manifest",
+    "sw",
+    "popup"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Chrome API",
+   "wraps": [
+    "sessions",
+    "windows"
+   ]
+  }
+ ]
+}
