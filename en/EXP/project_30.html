@@ -111,7 +111,7 @@
                 My first draft kept everything under one tree and hid the pending items behind a field. That road is closed: read permission cascades downward, so opening the parent opens everything beneath it. The rewrite splits the data into three separate nodes, which turns approval into moving a record from one node to the next.
             </p>
 
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_30.2.en.svg"
                      alt="Whiteboard three data partitions: pending, public, done, with their read and write rules"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
@@ -136,7 +136,7 @@
                 Hearts are one per account, press again to take it back. Two fields and one rule do the work: a total that the rule only lets move by one in either direction, and a per-person cell that the rule only lets its own owner write. The count changes on screen the moment you press, and rolls back with the icon if the write fails.
             </p>
 
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_30.1.webp"
                      alt="Whiteboard home: the wish pool on top, the shipped list below"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -157,9 +157,7 @@
                 <span class="text-accent-purple">#</span> Where it got stuck
             </h3>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                Sign-in broke, and it took two fixes
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Sign-in broke, and it took two fixes</h4>
 
             <p>
                 The first version used Firebase's built-in popup sign-in. On a local Live Server everything worked; on GitHub Pages the popup refused to close and the page threw one line, &ldquo;The requested action is invalid&rdquo;, with no stack and no code.
@@ -173,13 +171,11 @@
                 That day I routed around it with redirect, which navigates the whole page away and back &mdash; it works, and it feels bad. The real fix landed three weeks later: Google Identity Services issues a credential inside the page, and the same page exchanges it for an identity the database recognises, with no second window at any point.
             </p>
 
-            <p class="text-gray-400">
+            <p>
                 This one is untestable locally. Production and localhost send different headers, which makes them two different runtimes.
             </p>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                Two database connections collided
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Two database connections collided</h4>
 
             <p>
                 The heart button on the home page had already opened a Firebase connection, and the whiteboard code opening a second one collided with it, because the default connection allows one instance per site. The fix is to pass a name at initialisation so it becomes an independent named connection &mdash; same config, two instances that leave each other alone.
@@ -201,23 +197,22 @@
                 <span class="text-accent-purple">#</span> Tech Stack
             </h3>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">Frontend</strong>: vanilla JavaScript and Tailwind, one file, no framework and no bundler</li>
-                <li><strong class="text-white">Hosting</strong>: GitHub Pages</li>
-                <li><strong class="text-white">Data and permissions</strong>: Firebase Realtime Database with Security Rules; owner status comes from matching one fixed account</li>
-                <li><strong class="text-white">Sign-in</strong>: Google Identity Services, in-page, no popup</li>
-                <li><strong class="text-white">Live updates</strong>: listeners on the public and shipped nodes redraw the page whenever the data moves</li>
-                <li><strong class="text-white">Votes</strong>: a transaction for the total, plus a per-person cell recording who has voted</li>
-                <li><strong class="text-white">Shared</strong>: same Firebase project and same rules file as Meet, one top-level node each</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Frontend</strong>: vanilla JavaScript and Tailwind, one file, no framework and no bundler</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Hosting</strong>: GitHub Pages</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Data and permissions</strong>: Firebase Realtime Database with Security Rules; owner status comes from matching one fixed account</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Sign-in</strong>: Google Identity Services, in-page, no popup</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Live updates</strong>: listeners on the public and shipped nodes redraw the page whenever the data moves</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Votes</strong>: a transaction for the total, plus a per-person cell recording who has voted</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Shared</strong>: same Firebase project and same rules file as Meet, one top-level node each</li>
             </ul>
 
         <h3 id="sec-start" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Getting started</h3>
-            <ol class="ar-steps"><li><span class="ar-step-n">1</span><div><strong>Open the board from the site</strong><p>Open the Whiteboard link on the site: wishes above, implemented list below.</p></div></li><li><span class="ar-step-n">2</span><div><strong>Post via bottom-right button</strong><p>Click the fixed bottom-right button and enter a one-line title; description is optional.</p></div></li><li><span class="ar-step-n">3</span><div><strong>Vote with hearts</strong><p>One heart per account, click again to withdraw; top votes rank first.</p></div></li></ol>
+            <ol class="list-none pl-0 my-6 space-y-3"><li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">Open the board from the site</strong>：Open the Whiteboard link on the site: wishes above, implemented list below.</li><li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">Post via bottom-right button</strong>：Click the fixed bottom-right button and enter a one-line title; description is optional.</li><li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">Vote with hearts</strong>：One heart per account, click again to withdraw; top votes rank first.</li></ol>
 
-            <h3 id="sec-7" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
                     <span class="text-accent-purple mr-2">&bull;</span>
@@ -245,7 +240,7 @@
                 </li>
             </ul>
 
-            </article>
+        </article>
 
         <aside class="ar-aside">
             <div class="ar-meta"><span class="ar-k">Type</span><span class="ar-v">Build</span></div>

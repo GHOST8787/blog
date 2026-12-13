@@ -89,7 +89,7 @@
                 </p>
             </div>
 
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_07.1.webp" 
                      alt="用不到五個小時就爆了的PRO帳號"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -106,7 +106,7 @@
                 此改寫過程揭示了一個結構性問題：Claude CLI 與 Claude Code 本質上是為工程師設計的工具鏈，其檔案存放邏輯與機制設定對非技術背景使用者並不直觀。「東西放在哪裡？」「為何如此設定？」成為常見的進入障礙。
             </p>
 
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_07.2.webp" 
                      alt="本地的網頁版機器人"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -138,12 +138,12 @@
                 Pro 方案下，單純透過問答方式進行開發，Token 消耗速度仍相當可觀。現階段採取的權衡方案為：透過 MCP (Model Context Protocol) 串接 Obsidian，定期自動更新 Markdown 檔案作為專案管理知識庫。此方式使開發過程中的上下文得以有效保存與追溯，避免每次重新建立語境。
             </p>
             
-            <figure class="my-10 mx-auto max-w-lg">
+            <figure class="max-w-lg mx-auto my-10">
                 <img src="../PNG/project_07.5.webp" 
                      alt="每天都在燒TOKEN"
                      loading="lazy" class="w-full rounded-2xl border border-red-500/20 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
-                <figcaption class="text-center text-xs text-red-400 mt-3 font-mono">
-                    每天都在燒TOKEN
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">
+                        每天都在燒TOKEN
                 </figcaption>
             </figure>
 
@@ -158,7 +158,7 @@
             <p>以下表格整理四種機制的本質差異，有助於開發者精準選擇適用工具：</p>
 
             <div class="w-full overflow-x-auto border border-white/10 rounded-xl bg-surface my-8 shadow-lg">
-                <table class="w-full table-fixed border-collapse min-w-[700px] md:min-w-full">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden table-fixed min-w-[700px] md:min-w-full">
                     <thead>
                         <tr>
                             <th class="bg-white/5 text-white font-mono text-[0.75rem] uppercase tracking-wider font-bold border-b border-white/10 p-3 sm:p-4 text-left align-top break-words w-[14%]">機制名稱</th>
@@ -245,47 +245,16 @@
                 <span class="text-accent-purple">#</span> 機制的本質定位分析
             </h3>
 
-            <div class="space-y-8 my-8">
-                <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-lg">
-                    <h4 class="text-white font-bold mb-3 flex items-center gap-2 text-lg">
-                        <i class="fas fa-brain text-accent-purple"></i> 1. Skills：程序性知識的主動應用
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        Skills 的關鍵設計差異在於：由 AI「主動判斷」何時使用，採用漸進式揭露 (Progressive Disclosure) 架構，僅在需要時載入相關上下文。使用者無需下達特定指令，Claude 會根據對話任務描述自動呼叫適用的 Skill。<br><br>
-                        本質上，Skills 是程序性知識的封裝單元，整合了工作流程、判斷邏輯、可執行程式碼腳本。其跨對話、跨專案的持久性，使其最適合建構 Claude 的「專業能力庫」。
-                    </p>
-                </div>
-
-                <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-lg">
-                    <h4 class="text-white font-bold mb-3 flex items-center gap-2 text-lg">
-                        <i class="fas fa-terminal text-blue-400"></i> 2. Custom Commands：用戶主動觸發的快捷指令
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        與 Skills 不同，Custom Commands 必須由用戶手動輸入特定指令（如 <code class="bg-white/10 px-1.5 py-0.5 rounded text-accent-purple">/review-pr</code>）觸發。持久性限於專案或用戶層級，內容為單一 Prompt 範本。<br><br>
-                        此機制適用於「用戶明確知道執行什麼操作」的情境，例如程式碼審查、特定格式文件生成等重複性任務。主動權始終在用戶端。
-                    </p>
-                </div>
-
-                <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-lg">
-                    <h4 class="text-white font-bold mb-3 flex items-center gap-2 text-lg">
-                        <i class="fas fa-network-wired text-green-400"></i> 3. MCP：外部世界的連接橋樑
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        MCP 的定位明確：連接外部服務的標準化協議，使 Claude 得以透過結構化工具安全存取外部系統與資源。無論是 API 存取、資料庫查詢，或本案例中串接 Obsidian 進行檔案讀寫，MCP 皆是 Claude 與外部世界溝通的通道。<br><br>
-                        其本質為工具方法的集合。此為與 Skills 最根本的差異：Skills 封裝「怎麼做」的程序知識，MCP 提供「能用什麼外部資源」的連接能力。
-                    </p>
-                </div>
-
-                <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-lg">
-                    <h4 class="text-white font-bold mb-3 flex items-center gap-2 text-lg">
-                        <i class="fas fa-sitemap text-yellow-400"></i> 4. Subagents：任務並行與上下文隔離
-                    </h4>
-                    <p class="text-sm text-gray-400 leading-relaxed m-0">
-                        Subagents 設計為解決複雜任務拆分需求。當 Claude 判斷子任務需要獨立上下文或可平行處理時，自動建立 Subagent 執行——子智能體擁有獨立狀態與工具權限，主智能體僅接收與整併最終結果，此架構可顯著降低 Token 負擔，任務完成後即回收。<br><br>
-                        此為動態建立的運算資源，持久性僅限任務期間。與 Skills 的最大差異：Skills 是「能力」，Subagents 是「執行個體」。
-                    </p>
-                </div>
-            </div>
+            <ol class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">Skills：程序性知識的主動應用</strong><br>Skills 的關鍵設計差異在於：由 AI「主動判斷」何時使用，採用漸進式揭露 (Progressive Disclosure) 架構，僅在需要時載入相關上下文。使用者無需下達特定指令，Claude 會根據對話任務描述自動呼叫適用的 Skill。<br><br>
+                        本質上，Skills 是程序性知識的封裝單元，整合了工作流程、判斷邏輯、可執行程式碼腳本。其跨對話、跨專案的持久性，使其最適合建構 Claude 的「專業能力庫」。</li>
+                <li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">Custom Commands：用戶主動觸發的快捷指令</strong><br>與 Skills 不同，Custom Commands 必須由用戶手動輸入特定指令（如 <code class="bg-white/10 px-1.5 py-0.5 rounded text-accent-purple">/review-pr</code>）觸發。持久性限於專案或用戶層級，內容為單一 Prompt 範本。<br><br>
+                        此機制適用於「用戶明確知道執行什麼操作」的情境，例如程式碼審查、特定格式文件生成等重複性任務。主動權始終在用戶端。</li>
+                <li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">MCP：外部世界的連接橋樑</strong><br>MCP 的定位明確：連接外部服務的標準化協議，使 Claude 得以透過結構化工具安全存取外部系統與資源。無論是 API 存取、資料庫查詢，或本案例中串接 Obsidian 進行檔案讀寫，MCP 皆是 Claude 與外部世界溝通的通道。<br><br>
+                        其本質為工具方法的集合。此為與 Skills 最根本的差異：Skills 封裝「怎麼做」的程序知識，MCP 提供「能用什麼外部資源」的連接能力。</li>
+                <li><span class="text-accent-purple font-mono mr-2">4.</span><strong class="text-white">Subagents：任務並行與上下文隔離</strong><br>Subagents 設計為解決複雜任務拆分需求。當 Claude 判斷子任務需要獨立上下文或可平行處理時，自動建立 Subagent 執行——子智能體擁有獨立狀態與工具權限，主智能體僅接收與整併最終結果，此架構可顯著降低 Token 負擔，任務完成後即回收。<br><br>
+                        此為動態建立的運算資源，持久性僅限任務期間。與 Skills 的最大差異：Skills 是「能力」，Subagents 是「執行個體」。</li>
+            </ol>
 
             <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 實務經驗的初步歸納
@@ -293,14 +262,14 @@
 
             <p>從 Pixel Agents 改寫經驗中，歸納出較為清晰的協作模式：</p>
             
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">1. Skills 用於建構核心能力庫</strong> —— 定義 Claude「具備何種能力」</li>
-                <li><strong class="text-white">2. MCP 用於連接外部世界</strong> —— 定義 Claude「能存取何種資源」</li>
-                <li><strong class="text-white">3. Custom Commands 用於標準化重複流程</strong> —— 定義用戶「能快速叫用何種操作」</li>
-                <li><strong class="text-white">4. Subagents 用於處理複雜拆分</strong> —— 定義任務「能如何平行處理」</li>
-            </ul>
+            <ol class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">Skills 用於建構核心能力庫</strong> —— 定義 Claude「具備何種能力」</li>
+                <li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">MCP 用於連接外部世界</strong> —— 定義 Claude「能存取何種資源」</li>
+                <li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">Custom Commands 用於標準化重複流程</strong> —— 定義用戶「能快速叫用何種操作」</li>
+                <li><span class="text-accent-purple font-mono mr-2">4.</span><strong class="text-white">Subagents 用於處理複雜拆分</strong> —— 定義任務「能如何平行處理」</li>
+            </ol>
 
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_07.6.webp" 
                      alt="可以監控機器人活動數據"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -317,17 +286,13 @@
                 <span class="text-accent-purple">#</span> 持續優化中的實驗場
             </h3>
 
-            <p class="mb-10">
+            <p>
                 此架構仍在持續調整中。Skills 與其他機制的邊界劃分、Custom Commands 與 Skills 的適用時機、MCP 服務設計的最佳化，皆有待進一步探索。若您也在嘗試類似 AI Agent 開發模式，歡迎交流討論。開源與協作的本質，在於工具與知識的持續演化。
             </p>
 
-            <hr class="border-white/10 my-10">
-
-            <div class="bg-gradient-to-r from-accent-purple/10 to-transparent p-6 rounded-2xl border-l-4 border-accent-purple shadow-xl">
-                <h4 class="text-white font-bold mb-4 flex items-center gap-2 text-lg">
-                    <i class="fas fa-tools text-accent-purple"></i> Tool Development & Token Optimization
-                </h4>
-                <p class="text-gray-300 text-sm leading-relaxed mb-4 font-light">
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10">
+                <h4 class="text-white font-bold mb-3">Tool Development & Token Optimization</h4>
+                <p class="text-sm text-gray-400 leading-relaxed m-0">
                     目前持續開發各類輔助小工具，如有需求可聯繫。<br>
                     關於 Token 優化，已初步撰寫對應 Skill，後續將釋出。考量 Pro 版帳號限制，預期仍有其他架構層面的優化空間可探討。
                 </p>

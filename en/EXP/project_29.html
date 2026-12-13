@@ -78,11 +78,11 @@
                 On a single laptop with an RTX 4060 (8GB VRAM), I walked the whole LLM deployment skill tree from scratch: a vLLM inference service, an Ollama comparison, MLflow experiment tracking, Docker containerisation, K8s orchestration, the PyTorch training framework, and finally a read-through of Phison's aiDAPTIV+ storage-side inference acceleration. Every block was actually run and verified on the machine, the benchmark numbers are logged in MLflow, and every pitfall I hit is collected here.
             </p>
 
-            <p class="text-sm text-gray-500 italic mb-10">
+            <p>
                 I was curious about the full path an LLM takes from training to production, and I wanted to walk it once on my own laptop to work out what problems inference engines, experiment tracking, containerisation and orchestration each solve, and how they connect. The hardware is a Windows 11 laptop with an RTX 4060 Laptop GPU (8GB VRAM) and Ubuntu on WSL2. Earlier coursework at NTUST MVC Lab already had me training DQN and U-Net in PyTorch, so the training end was covered; the gap was everything from inference to deployment.
             </p>
 
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_29.2.webp"
                      alt="The vLLM inference architecture on an RTX 4060 laptop"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -148,13 +148,13 @@
             <h4 class="text-lg font-bold text-white mt-10 mb-4">LLM inference engine &mdash; vLLM and Ollama</h4>
 
             <p>
-                Deploying vLLM on WSL2 breaks down into seven steps: create a Python 3.12 virtual environment with uv (the machine defaults to 3.13, and vLLM only supports 3.9 through 3.12), install the vllm package, download the Qwen2.5-1.5B-Instruct weights locally (about 3GB), install the missing gcc (needed to compile the C extension), then start the service with <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">vllm serve</code>. Running vLLM in 8GB of VRAM requires <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">--enforce-eager</code> to switch off CUDA graphs, so vLLM computes on the fly instead of pre-reserving the whole of VRAM, at the cost of throughput. Once it was up, curl against the OpenAI-compatible <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">/v1/chat/completions</code> endpoint returned a Traditional Chinese reply, so the service was live.
+                Deploying vLLM on WSL2 breaks down into seven steps: create a Python 3.12 virtual environment with uv (the machine defaults to 3.13, and vLLM only supports 3.9 through 3.12), install the vllm package, download the Qwen2.5-1.5B-Instruct weights locally (about 3GB), install the missing gcc (needed to compile the C extension), then start the service with <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">vllm serve</code>. Running vLLM in 8GB of VRAM requires <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">--enforce-eager</code> to switch off CUDA graphs, so vLLM computes on the fly instead of pre-reserving the whole of VRAM, at the cost of throughput. Once it was up, <code>curl</code> against the OpenAI-compatible <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">/v1/chat/completions</code> endpoint returned a Traditional Chinese reply, so the service was live.
             </p>
             <p>
                 Re-running the startup flow turned up two basic bash traps: <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">@~</code> does not expand to the home path in some shell environments, so the full path or <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">$HOME</code> has to be written out; and the line-continuation <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">\</code> in a multi-line command cannot be followed by whitespace, or the next line is treated as a new command.
             </p>
             <p>
-                Ollama is installed on the Windows side (0.30.11), with <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">qwen2.5:1.5b</code> already pulled (986MB, Q4_K_M quantisation), and a single <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">ollama run qwen2.5:1.5b</code> is enough to start chatting. It serves the same OpenAI-compatible API (<code class="text-accent-purple bg-accent-purple/10 px-1 rounded">localhost:11434</code>), so moving a program from vLLM to Ollama only means swapping the URL and the model name, with no code changes.
+                Ollama is installed on the Windows side (0.30.11), with <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">qwen2.5:1.5b</code> already pulled (986MB, <code>Q4_K_M</code> quantisation), and a single <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">ollama run qwen2.5:1.5b</code> is enough to start chatting. It serves the same OpenAI-compatible API (<code class="text-accent-purple bg-accent-purple/10 px-1 rounded">localhost:11434</code>), so moving a program from vLLM to Ollama only means swapping the URL and the model name, with no code changes.
             </p>
             <p>
                 Both sides ran the same Qwen2.5-1.5B over the same API, measured on two metrics: throughput (tok/s) and time to first token (TTFT). Results logged in MLflow:
@@ -208,7 +208,7 @@
             <p>
                 One Windows pitfall: the MLflow web server starts several worker processes by default, Windows handles multiprocessing differently from Linux, and running it straight hangs. Capping it at a single process with <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">--workers 1</code> fixed it.
             </p>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_29.1.webp"
                      alt="MLflow UI parallel coordinates plot comparing tokens_per_s for vLLM and Ollama"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -220,7 +220,7 @@
             <h4 class="text-lg font-bold text-white mt-10 mb-4">Containerisation &mdash; Docker</h4>
 
             <p>
-                Docker 29.1.3 is installed inside WSL2's Ubuntu, with the daemon managed by systemd. The practice route was: get <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">docker run hello-world</code> working to confirm the environment &rarr; write a small Flask API with a Dockerfile &rarr; <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">docker build</code> it into an image &rarr; <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">docker run</code> it as a container &rarr; curl the endpoint &rarr; clean up the container and the image.
+                Docker 29.1.3 is installed inside WSL2's Ubuntu, with the daemon managed by systemd. The practice route was: get <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">docker run hello-world</code> working to confirm the environment &rarr; write a small Flask API with a Dockerfile &rarr; <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">docker build</code> it into an image &rarr; <code class="text-accent-purple bg-accent-purple/10 px-1 rounded">docker run</code> it as a container &rarr; <code>curl</code> the endpoint &rarr; clean up the container and the image.
             </p>
             <p>
                 Walking the whole flow once is walking "develop &rarr; package &rarr; deploy &rarr; verify" once. Stretch that route out and swap the small Flask API for a vLLM inference service, and it is the same set of moves used to deploy a real AI model.
@@ -271,22 +271,21 @@
                 <span class="text-accent-purple">#</span> Tech Stack
             </h3>
 
-            <ul class="list-none space-y-2 text-sm text-gray-400 font-light border-l-2 border-white/10 pl-5 my-6">
-                <li><strong class="text-gray-200">OS</strong> &mdash; Windows 11 + WSL2 Ubuntu 26.04</li>
-                <li><strong class="text-gray-200">GPU</strong> &mdash; NVIDIA RTX 4060 Laptop (8GB VRAM, driver 581.57)</li>
-                <li><strong class="text-gray-200">Python</strong> &mdash; 3.12 (vLLM venv, via uv) / 3.13 (Windows default)</li>
-                <li><strong class="text-gray-200">vLLM</strong> &mdash; 0.24 + Qwen2.5-1.5B-Instruct (native safetensors)</li>
-                <li><strong class="text-gray-200">Ollama</strong> &mdash; 0.30.11 + qwen2.5:1.5b (Q4_K_M, 986MB)</li>
-                <li><strong class="text-gray-200">MLflow</strong> &mdash; pip install, local SQLite store</li>
-                <li><strong class="text-gray-200">Docker</strong> &mdash; 29.1.3 (WSL2, systemd daemon)</li>
-                <li><strong class="text-gray-200">k3s</strong> &mdash; v1.36.2+k3s1 + kubectl v1.36.2</li>
-                <li><strong class="text-gray-200">PyTorch</strong> &mdash; 2.11 + CUDA 13.0 (bundled with vLLM)</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">OS</strong> &mdash; Windows 11 + WSL2 Ubuntu 26.04</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">GPU</strong> &mdash; NVIDIA RTX 4060 Laptop (8GB VRAM, driver 581.57)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">Python</strong> &mdash; 3.12 (vLLM venv, via uv) / 3.13 (Windows default)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">vLLM</strong> &mdash; 0.24 + Qwen2.5-1.5B-Instruct (native safetensors)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">Ollama</strong> &mdash; 0.30.11 + qwen2.5:1.5b (<code>Q4_K_M</code>, 986MB)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">MLflow</strong> &mdash; <code>pip install</code>, local SQLite store</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">Docker</strong> &mdash; 29.1.3 (WSL2, systemd daemon)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">k3s</strong> &mdash; v1.36.2+k3s1 + kubectl v1.36.2</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">PyTorch</strong> &mdash; 2.11 + CUDA 13.0 (bundled with vLLM)</li>
             </ul>
 
             <h3 id="sec-4" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
                     <span class="text-accent-purple mr-2">&bull;</span>

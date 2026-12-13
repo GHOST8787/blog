@@ -79,11 +79,11 @@
                 <span class="text-accent-purple">#</span> Symptom
             </h3>
 
-            <p class="mb-6">
+            <p>
                 LINE opened normally, chats and history loaded, and typed messages went out. Only images and files stalled on a spinner after pressing send. At the same time the browser loaded pages and played video without trouble, Wi-Fi showed connected, and both the gateway and a public DNS server answered.
             </p>
 
-            <p class="mb-6">
+            <p>
                 The first move was a web search. Most answers said the same thing: update LINE.
             </p>
 
@@ -92,41 +92,41 @@
                 <span class="text-accent-purple">#</span> How I narrowed it down
             </h3>
 
-            <p class="mb-6">
+            <p>
                 LINE's update log already showed the latest version, 26.6.0.4004, so updating led nowhere. From there I went down one layer at a time, and each result decided what to check next.
             </p>
 
             <div class="my-8">
                 <div class="flex flex-col gap-2">
-                    <div class="bg-white/5 rounded-xl border border-white/10 p-4">
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10">
                         <div class="text-xs font-mono text-accent-purple mb-2">01</div>
                         <div class="text-sm text-white font-bold mb-2">Can it reach the server?</div>
                         <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">Saw</span> gw.line.naver.jp connected over IPv4 after 106 s. DNS listed IPv6 addresses first.</div>
                         <div class="text-xs text-accent-purple leading-relaxed mt-2"><span class="font-mono">So</span> The server is up; the problem is delay. Check whether the whole network is slow.</div>
                     </div>
                     <i class="fas fa-arrow-down text-accent-purple self-center"></i>
-                    <div class="bg-white/5 rounded-xl border border-white/10 p-4">
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10">
                         <div class="text-xs font-mono text-accent-purple mb-2">02</div>
                         <div class="text-sm text-white font-bold mb-2">Is the network slow?</div>
                         <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">Saw</span> Gateway and public DNS answered instantly; web and video worked.</div>
                         <div class="text-xs text-accent-purple leading-relaxed mt-2"><span class="font-mono">So</span> IPv4 is fine. IPv4 won in the end, so the 106 s went to the IPv6 tries before it.</div>
                     </div>
                     <i class="fas fa-arrow-down text-accent-purple self-center"></i>
-                    <div class="bg-white/5 rounded-xl border border-white/10 p-4">
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10">
                         <div class="text-xs font-mono text-accent-purple mb-2">03</div>
                         <div class="text-sm text-white font-bold mb-2">Does IPv6 work?</div>
-                        <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">Saw</span> Two IPv6 addresses and a default route, so the OS tries IPv6 first. curl forced to IPv6 timed out at 15 s.</div>
+                        <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">Saw</span> Two IPv6 addresses and a default route, so the OS tries IPv6 first. <code>curl</code> forced to IPv6 timed out at 15 s.</div>
                         <div class="text-xs text-accent-purple leading-relaxed mt-2"><span class="font-mono">So</span> The 106 s is IPv6 timing out. Next: LINE's side or mine?</div>
                     </div>
                     <i class="fas fa-arrow-down text-accent-purple self-center"></i>
-                    <div class="bg-white/5 rounded-xl border border-white/10 p-4">
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10">
                         <div class="text-xs font-mono text-accent-purple mb-2">04</div>
                         <div class="text-sm text-white font-bold mb-2">LINE's side or mine?</div>
                         <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">Saw</span> Google and Cloudflare (by IP, skipping DNS) also failed over IPv6.</div>
                         <div class="text-xs text-accent-purple leading-relaxed mt-2"><span class="font-mono">So</span> Big sites don't all fail at once; the hotspot's IPv6 is broken. Stop using it.</div>
                     </div>
                     <i class="fas fa-arrow-down text-accent-purple self-center"></i>
-                    <div class="bg-white/5 rounded-xl border border-white/10 p-4">
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10">
                         <div class="text-xs font-mono text-accent-purple mb-2">05</div>
                         <div class="text-sm text-white font-bold mb-2">How to confirm the fix</div>
                         <div class="text-xs text-gray-400 leading-relaxed"><span class="font-mono text-gray-500">Saw</span> IPv6 off, step 1 rerun: 106 s down to 1.2 s, LINE all on IPv4, speed normal.</div>
@@ -140,11 +140,11 @@
                 <span class="text-accent-purple">#</span> IPv4 and IPv6
             </h3>
 
-            <p class="mb-6">
+            <p>
                 Every device on a network needs an address so packets know where to go. IPv4 has been in use for more than forty years. Its addresses are 32 bits long, written as four numbers like <code class="text-xs">203.0.113.25</code>, about 4.3 billion in total. Connected devices outgrew that long ago, and IANA, which hands out address blocks, allocated the last IPv4 blocks in February 2011.
             </p>
 
-            <p class="mb-6">
+            <p>
                 IPv6 is the successor. Addresses are 128 bits, written in colon-separated hex like <code class="text-xs">2001:db8::1</code>, enough for every device to have its own public address.
             </p>
 
@@ -167,41 +167,47 @@
                 </table>
             </div>
 
-            <p class="mb-6">
+            <p>
                 The two live side by side. A computer can hold IPv4 and IPv6 addresses at once, and a domain can publish both. Before connecting, a program asks DNS, DNS returns both kinds, and the operating system decides the order.
             </p>
 
-            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Side note: why the computer tries IPv6 first</div>
-                <p class="mb-4">The ordering rules live in RFC 6724, which defines a precedence table; higher numbers go first. Ordinary IPv6 addresses (<code class="text-xs">::/0</code> in the table) get 40, IPv4 addresses (<code class="text-xs">::ffff:0:0/96</code>) get 35, so IPv6 comes first. On Windows, <code class="text-xs">netsh interface ipv6 show prefixpolicies</code> prints the local copy of this table, with the same numbers as the RFC.</p>
-                <p class="m-0">The table looks only at the kind of address, never at whether the path works right now. As soon as the computer holds a normal-looking public IPv6 address, it treats IPv6 as usable and tries it first. That is exactly where the hotspot went wrong: address assigned, route assigned, everything valid on paper, and no packet getting out.</p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Side note: why the computer tries IPv6 first</h4>
 
-            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Side note: why IPv4 still works after running out</div>
-                <p class="m-0">NAT (network address translation). A home router gets a single public IPv4 address from the ISP; the phones, laptops, and TVs inside each get a private address like <code class="text-xs">192.168.x.x</code>. Outgoing traffic is rewritten to the one public address, and replies are mapped back to the right device. Mobile data works the same way, with the carrier adding another layer so many phones share one public address. That keeps IPv4 alive, at the cost of devices not being able to reach each other directly without the router in between. IPv6 has enough addresses for every device to get its own, so this layer is unnecessary.</p>
-            </div>
+            <p>
+                The ordering rules live in RFC 6724, which defines a precedence table; higher numbers go first. Ordinary IPv6 addresses (<code class="text-xs">::/0</code> in the table) get 40, IPv4 addresses (<code class="text-xs">::ffff:0:0/96</code>) get 35, so IPv6 comes first. On Windows, <code class="text-xs">netsh interface ipv6 show prefixpolicies</code> prints the local copy of this table, with the same numbers as the RFC.
+            </p>
+
+            <p>
+                The table looks only at the kind of address, never at whether the path works right now. As soon as the computer holds a normal-looking public IPv6 address, it treats IPv6 as usable and tries it first. That is exactly where the hotspot went wrong: address assigned, route assigned, everything valid on paper, and no packet getting out.
+            </p>
+
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Side note: why IPv4 still works after running out</h4>
+
+            <p>
+                NAT (network address translation). A home router gets a single public IPv4 address from the ISP; the phones, laptops, and TVs inside each get a private address like <code class="text-xs">192.168.x.x</code>. Outgoing traffic is rewritten to the one public address, and replies are mapped back to the right device. Mobile data works the same way, with the carrier adding another layer so many phones share one public address. That keeps IPv4 alive, at the cost of devices not being able to reach each other directly without the router in between. IPv6 has enough addresses for every device to get its own, so this layer is unnecessary.
+            </p>
 
             <!-- ===== Root cause ===== -->
             <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Root cause: IPv6 with an address and no way out
             </h3>
 
-            <p class="mb-6">
+            <p>
                 The hotspot was a Galaxy A22 5G. It could hand out IPv6 addresses but had no working IPv6 path to the outside. LINE followed the ordering and tried IPv6 first. <code class="text-xs">Get-NetTCPConnection</code> showed two connections stuck in <code class="text-xs">SynSent</code>: the connection request went out and nothing came back. One pointed at LINE's own <code class="text-xs">2400:dcc0:a3a1:1000::5</code>, the other at AWS CloudFront. LINE also had a connection already established over IPv4; text messages used that one, so they went through. Images and files need new connections, those tried IPv6 first, and they sat on these two.
             </p>
 
-            <p class="mb-6">
+            <p>
                 Windows tries addresses one at a time and waits for each to time out before moving on; IPv4 only gets its turn after every IPv6 address has failed. That is how the 106 seconds in step 1 of the chart added up. The connection test reported success in the end, so the result column alone makes the network look healthy; the time lost only shows up if you measure it.
             </p>
 
-            <div class="my-8 bg-white/5 p-5 rounded-xl border-l-4 border-accent-purple/50">
-                <strong class="text-white flex items-center gap-2 mb-2"><i class="fas fa-bolt"></i> Why the browser was fine</strong>
-                <p class="text-sm text-gray-400 m-0">Browsers and curl implement Happy Eyeballs (RFC 8305): if IPv6 doesn't answer within a short delay, they open an IPv4 connection in parallel and use whichever connects first. A broken IPv6 path is barely noticeable there. Programs that try one address at a time and wait out every timeout are the ones that freeze.</p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Why the browser was fine</h4>
 
-            <p class="mb-6">
-                The same problem showed up before on HiNet at home. A Python live-stream checker hitting youtube.com stalled for about 168 seconds on every request: DNS returned 8 IPv6 addresses, each timing out after about 21 seconds, 8 × 21 = 168, and only then did IPv4 get a turn. curl fetched the same URL in 0.3 to 0.8 seconds, which nearly led to the conclusion that YouTube was throttling.
+            <p>
+                Browsers and <code>curl</code> implement Happy Eyeballs (RFC 8305): if IPv6 doesn't answer within a short delay, they open an IPv4 connection in parallel and use whichever connects first. A broken IPv6 path is barely noticeable there. Programs that try one address at a time and wait out every timeout are the ones that freeze.
+            </p>
+
+            <p>
+                The same problem showed up before on HiNet at home. A Python live-stream checker hitting youtube.com stalled for about 168 seconds on every request: DNS returned 8 IPv6 addresses, each timing out after about 21 seconds, 8 × 21 = 168, and only then did IPv4 get a turn. <code>curl</code> fetched the same URL in 0.3 to 0.8 seconds, which nearly led to the conclusion that YouTube was throttling.
             </p>
 
             <!-- ===== Three commands ===== -->
@@ -209,7 +215,7 @@
                 <span class="text-accent-purple">#</span> Three commands to check it yourself
             </h3>
 
-            <p class="mb-6">
+            <p>
                 When a speed test looks fine but some program stalls, run these three steps in PowerShell to see whether it's the same cause.
             </p>
 
@@ -217,7 +223,7 @@
             <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
 <pre style="width:max-content;padding-right:1.5rem"><code class="language-powershell">Resolve-DnsName gw.line.naver.jp -Type AAAA</code></pre>
             </div>
-            <p class="mb-6">
+            <p>
                 If AAAA records come back, the program may try IPv6 first.
             </p>
 
@@ -226,7 +232,7 @@
 <pre style="width:max-content;padding-right:1.5rem"><code class="language-powershell">curl.exe -6 -m 15 -s -o NUL -w "%{time_connect}`n" https://www.google.com
 curl.exe -4 -m 15 -s -o NUL -w "%{time_connect}`n" https://www.google.com</code></pre>
             </div>
-            <p class="mb-6">
+            <p>
                 <code class="text-xs">-4</code> answers instantly and <code class="text-xs">-6</code> times out: IPv6 can't get out. Try a few sites such as Google and Cloudflare; if all of them time out, it isn't one site's problem.
             </p>
 
@@ -234,7 +240,7 @@ curl.exe -4 -m 15 -s -o NUL -w "%{time_connect}`n" https://www.google.com</code>
             <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
 <pre style="width:max-content;padding-right:1.5rem"><code class="language-powershell">Get-NetTCPConnection -State SynSent -OwningProcess (Get-Process LINE).Id</code></pre>
             </div>
-            <p class="mb-6">
+            <p>
                 Remote addresses containing colons are connections stuck on IPv6.
             </p>
 
@@ -243,7 +249,7 @@ curl.exe -4 -m 15 -s -o NUL -w "%{time_connect}`n" https://www.google.com</code>
                 <span class="text-accent-purple">#</span> The fix and its cost
             </h3>
 
-            <p class="mb-6">
+            <p>
                 On the laptop, I removed IPv6 from the Wi-Fi adapter. Run as administrator:
             </p>
 
@@ -255,11 +261,11 @@ Disable-NetAdapterBinding -Name 'Wi-Fi' -ComponentID ms_tcpip6
 Enable-NetAdapterBinding -Name 'Wi-Fi' -ComponentID ms_tcpip6</code></pre>
             </div>
 
-            <p class="mb-6">
+            <p>
                 The setting belongs to the adapter, so it applies to every Wi-Fi network from now on and survives a reboot. The cost is losing IPv6 on networks where it does work; most services also offer IPv4, so day-to-day use feels the same. <code class="text-xs">Get-NetAdapter</code> lists adapter names; on a laptop it's usually <code class="text-xs">Wi-Fi</code>.
             </p>
 
-            <p class="mb-6">
+            <p>
                 Microsoft's documentation, read afterwards, advises against removing IPv6 from adapters, because some Windows components use IPv6 internally and may misbehave. The recommended approach is to keep IPv6 and prefer IPv4 instead: set the registry value <code class="text-xs">DisabledComponents</code> to <code class="text-xs">0x20</code> and reboot. That effectively moves IPv4 above IPv6 in the precedence table; programs try IPv4 first and IPv6 stays available as a fallback.
             </p>
 
@@ -270,7 +276,7 @@ New-ItemProperty -Path $key -Name DisabledComponents `
     -PropertyType DWord -Value 0x20 -Force</code></pre>
             </div>
 
-            <p class="mb-6">
+            <p>
                 Your own programs can be fixed without touching the system. In Python, wrap <code class="text-xs">socket.getaddrinfo</code> so it keeps only IPv4 results and falls back to the original list when there is no IPv4. That is how the live-stream checker above was fixed: requests went from 168 seconds to 0.15.
             </p>
 
@@ -298,7 +304,7 @@ New-ItemProperty -Path $key -Name DisabledComponents `
                 </table>
             </div>
 
-            <p class="mb-6">
+            <p>
                 Once LINE switched to IPv4, all its server connections came up and images and files sent normally again.
             </p>
 
@@ -307,19 +313,19 @@ New-ItemProperty -Path $key -Name DisabledComponents `
                 <span class="text-accent-purple">#</span> After the fix
             </h3>
 
-            <p class="mb-6">
+            <p>
                 Turning IPv6 off stops the bleeding and leaves three things. First, this laptop now uses only IPv4 on every Wi-Fi network. Anything that needs IPv6, including IPv6-related development or testing, needs the restore command above first.
             </p>
 
-            <p class="mb-6">
+            <p>
                 Second, the steadier long-term setup is Microsoft's prefer-IPv4 option. The hotspot's IPv6 stays broken, but programs go to IPv4 first and never touch it; on networks where IPv6 works, it is still there when needed.
             </p>
 
-            <p class="mb-6">
+            <p>
                 Third, why IPv6 fails on the hotspot and on HiNet was not chased with the carriers this time. On a new network, run step 2 of the three commands once; if <code class="text-xs">curl -6</code> answers instantly, that network's IPv6 works.
             </p>
 
-            <p class="mb-6">
+            <p>
                 Next time a speed test looks fine but part of some program stalls, consider measuring how long its domain takes over IPv4 and over IPv6. It's much faster than reinstalling the program.
             </p>
 

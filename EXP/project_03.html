@@ -85,7 +85,7 @@
                 </p>
             </div>
 
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_03.1.webp"
                      alt="AI 助理 Google Workspace 整合流程"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -120,9 +120,9 @@ clawdbot skills install steipete/gog</code></pre>
             </h3>
 
             <p>為了安全連接您的 Gmail 與日曆，我們需要透過 Google Cloud 設定 OAuth 憑證：</p>
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li>在 Google Cloud Console 建立專案並啟用 API (Gmail, Calendar, Drive 等)。</li>
-                <li>建立「桌面應用程式」類型的 OAuth 用戶端 ID，並下載 JSON。</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span>在 Google Cloud Console 建立專案並啟用 API (Gmail, Calendar, Drive 等)。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span>建立「桌面應用程式」類型的 OAuth 用戶端 ID，並下載 JSON。</li>
             </ul>
             
             <p>將下載的憑證透過 SCP 上傳到 VM：</p>
@@ -161,10 +161,10 @@ gog calendar events primary --from $(date -I) --to $(date -I)</code></pre>
             </h3>
 
             <p>維持系統穩定運作，請留意以下幾點原則：</p>
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">保持 SSH 隧道開啟：</strong>只要需要訪問 Control UI，就必須保持本機的 SSH 隧道視窗開啟，關閉隧道等於斷開連線。</li>
-                <li><strong class="text-white">安全性提醒：</strong>絕對不要在任何地方輸入您的 Google 密碼（僅限官方登入頁面）。Token 相當於您的服務鑰匙，請妥善保存。</li>
-                <li><strong class="text-white">除錯起手式：</strong>如果遇到機器人不理人，請先查看服務狀態與日誌：</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">保持 SSH 隧道開啟：</strong>只要需要訪問 Control UI，就必須保持本機的 SSH 隧道視窗開啟，關閉隧道等於斷開連線。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">安全性提醒：</strong>絕對不要在任何地方輸入您的 Google 密碼（僅限官方登入頁面）。Token 相當於您的服務鑰匙，請妥善保存。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">除錯起手式：</strong>如果遇到機器人不理人，請先查看服務狀態與日誌：</li>
             </ul>
 
             <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
@@ -175,13 +175,9 @@ systemctl --user status clawdbot-gateway.service
 journalctl --user -u clawdbot-gateway.service -n 50</code></pre>
             </div>
 
-            <hr class="border-white/10 my-12">
-            
-            <div class="bg-surface p-6 rounded-2xl border border-white/5 shadow-xl">
-                <h4 class="text-white font-bold mb-4 flex items-center gap-2">
-                    <i class="fas fa-lightbulb text-accent-purple"></i> 結論
-                </h4>
-                <p class="text-gray-300 leading-relaxed mb-0">
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10">
+                <h4 class="text-white font-bold mb-3">結論</h4>
+                <p class="text-sm text-gray-400 leading-relaxed m-0">
                     完成以上步驟後，雲端伺服器上已具備一個完全整合 Google 生態的 AI 助理。從安裝 Gog 技能、完成 OAuth 授權到日常維護，整條流程皆可在終端機內完成。後續可依需求擴充至 Drive、Contacts、Sheets 等更多 Google 服務。
                 </p>
             </div>

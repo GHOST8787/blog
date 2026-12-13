@@ -72,7 +72,7 @@
             <p class="text-xl text-gray-400 font-light mb-8 leading-relaxed">
                 過去六個月，我大量用 AI 工作。我想了解這些工具在我的工作流程中能扮演什麼角色，以及它們的使用邊界。以下是觀察紀錄。
             </p>
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/article_22.1.webp"
                      alt="從高處俯瞰大學校園與分岔的道路"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -90,9 +90,9 @@
                 先看我自己的紀錄。Claude Code 的洞察報告統計，2026 年 3 月 25 日到 4 月 7 日這兩週，我傳了 2,720 則訊息、開了 268 個 session。報告列的主要阻礙是：Claude 常給出錯的修正，接著連成好幾輪除錯，包括診斷錯、方案過度設計、畫面退化。當時我的主觀感受是快了不少，後來找到一份研究，讓我重新校正這個判斷。
             </p>
 
-            <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-xl my-8">
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10">
                 <h4 class="text-white font-bold mb-4 flex items-center gap-2">
-                    <i class="fas fa-flask text-accent-purple"></i> METR 2025 隨機對照試驗
+                    METR 2025 隨機對照試驗
                 </h4>
                 <ul class="list-none space-y-3 text-sm text-gray-400 font-light m-0 pl-0">
                     <li class="flex justify-between items-center border-b border-white/5 pb-2"><span>受試者</span><span class="text-white font-mono">16 位資深開發者，平均 5 年專案經驗</span></li>
@@ -118,7 +118,7 @@
                 這跟我自己的經驗吻合。我之前重構一個開源專案的時候，讓 AI 自由發揮的結果是：功能過度擴張、渲染層解耦失敗、控制流被破壞，導致修正一處又破壞另一處，進入無窮迴圈。最後我強制收回全局修改權限，改成只讓 AI 執行明確受限的子任務，速度反而穩定下來。<strong class="text-white">體感的快，在實測裡會被審查與等待的時間抵銷。</strong>
             </p>
 
-            <div class="bg-white/5 p-5 rounded-xl border border-white/10 my-8 text-sm text-gray-400">
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400">
                 <p class="m-0">
                     <strong class="text-white">補充：</strong>MIT Sloan 聯合 Microsoft 與 Accenture 的研究指出，AI 對初級工程師的產出提升約 27–39%，但對資深工程師僅 8–13%。越熟悉自己的領域，AI 能給的邊際效益越低。這符合直覺。<strong class="text-white">AI 在填補知識差距方面效果顯著；對於已經擁有深度經驗的領域，它的邊際效益有限。</strong>
                 </p>
@@ -135,9 +135,9 @@
                 AI 回答問題的速度極快，解釋通常也結構清晰。但我注意到一個模式：用 AI 快速理解一個概念之後，真正要應用的時候，那個理解經常是空的。
             </p>
 
-            <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-xl my-8">
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10">
                 <h4 class="text-white font-bold mb-4 flex items-center gap-2">
-                    <i class="fas fa-brain text-accent-purple"></i> AI 輔助學習的短期與長期
+                    AI 輔助學習的短期與長期
                 </h4>
                 <ul class="list-none space-y-3 text-sm text-gray-400 font-light m-0 pl-0">
                     <li class="flex justify-between items-center border-b border-white/5 pb-2"><span>趨勢</span><span class="text-white text-xs">用 AI 讓短期表現變好，不一定能換成長期記得住</span></li>
@@ -173,11 +173,11 @@
                 AI 在我的工作流裡有固定的位置。根據半年的實際使用，以下是我認為有效的場景：
             </p>
 
-            <ul class="list-disc pl-5 space-y-3 text-gray-300 my-6 font-light">
-                <li><strong class="text-white">快速建立輪廓：</strong>碰到不熟的概念或技術時，用 AI 快速取得結構化的初步理解。這是起點，後面還是要自己驗證。</li>
-                <li><strong class="text-white">受限子任務的執行：</strong>明確定義輸入、輸出和邊界條件的任務。讓 AI 執行，人類驗收。全局架構決策不能交給它。</li>
-                <li><strong class="text-white">草稿起點：</strong>用 AI 的輸出作為初稿，在上面修改比從零開始寫快。但最終版本的品質取決於我自己的判斷力。</li>
-                <li><strong class="text-white">加速查找：</strong>替代 Google 搜尋的部分場景。問一個具體問題、拿到結構化的回答，比翻十頁搜尋結果快。但需要交叉驗證。</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">快速建立輪廓：</strong>碰到不熟的概念或技術時，用 AI 快速取得結構化的初步理解。這是起點，後面還是要自己驗證。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">受限子任務的執行：</strong>明確定義輸入、輸出和邊界條件的任務。讓 AI 執行，人類驗收。全局架構決策不能交給它。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">草稿起點：</strong>用 AI 的輸出作為初稿，在上面修改比從零開始寫快。但最終版本的品質取決於我自己的判斷力。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">加速查找：</strong>替代 Google 搜尋的部分場景。問一個具體問題、拿到結構化的回答，比翻十頁搜尋結果快。但需要交叉驗證。</li>
             </ul>
 
             <p class="no-indent">
@@ -196,39 +196,35 @@
                 我覺得要先找到要做的事，清楚、明確、具體地講出要達到什麼成果，再去找自己跟 AI 之間的平衡。
             </p>
 
-            <hr class="border-white/10 my-12">
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Links
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://www.nature.com/articles/s41586-024-07146-0" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">Nature (2024)</a> — AI 可能讓研究者產生理解的錯覺
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://mitsloan.mit.edu/ideas-made-to-matter/how-generative-ai-affects-highly-skilled-workers" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">MIT Sloan / MS / Accenture (2024)</a> — AI 對初級工程師效果顯著，資深者有限
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">METR 2025 RCT (2025.07)</a> — AI 讓資深開發者慢 19%，但主觀感覺快 20%
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://blogs.worldbank.org/en/education/is-ai-making-us-smarter-or-just-making-us-look-smart-" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">World Bank (2025.11)</a> — 短期表現進步，不等於長期記住
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">METR 2026 更新 (2026.02)</a> — 追蹤研究改估為變快，但數據受選擇偏差影響
+                </li>
+            </ul>
 
-            <div class="bg-surface p-6 rounded-2xl border border-white/10 shadow-xl">
-                <h4 class="text-white font-bold mb-4 flex items-center gap-2">
-                    <i class="fas fa-bookmark text-accent-purple"></i> 本文數據來源
-                </h4>
-                <ul class="list-none space-y-3 text-sm text-gray-400 font-light m-0 pl-0">
-                    <li class="flex justify-between items-start border-b border-white/5 pb-2 gap-4">
-                        <a href="https://www.nature.com/articles/s41586-024-07146-0" target="_blank" class="text-accent-purple/70 hover:text-accent-purple transition-colors shrink-0">Nature (2024)</a>
-                        <span class="text-right">AI 可能讓研究者產生理解的錯覺</span>
-                    </li>
-                    <li class="flex justify-between items-start border-b border-white/5 pb-2 gap-4">
-                        <a href="https://mitsloan.mit.edu/ideas-made-to-matter/how-generative-ai-affects-highly-skilled-workers" target="_blank" class="text-accent-purple/70 hover:text-accent-purple transition-colors shrink-0">MIT Sloan / MS / Accenture (2024)</a>
-                        <span class="text-right">AI 對初級工程師效果顯著，資深者有限</span>
-                    </li>
-                    <li class="flex justify-between items-start border-b border-white/5 pb-2 gap-4">
-                        <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" class="text-accent-purple/70 hover:text-accent-purple transition-colors shrink-0">METR 2025 RCT (2025.07)</a>
-                        <span class="text-right">AI 讓資深開發者慢 19%，但主觀感覺快 20%</span>
-                    </li>
-                    <li class="flex justify-between items-start gap-4">
-                        <a href="https://blogs.worldbank.org/en/education/is-ai-making-us-smarter-or-just-making-us-look-smart-" target="_blank" class="text-accent-purple/70 hover:text-accent-purple transition-colors shrink-0">World Bank (2025.11)</a>
-                        <span class="text-right">短期表現進步，不等於長期記住</span>
-                    </li>
-                    <li class="flex justify-between items-start border-b border-white/5 pb-2 gap-4">
-                        <a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" class="text-accent-purple/70 hover:text-accent-purple transition-colors shrink-0">METR 2026 更新 (2026.02)</a>
-                        <span class="text-right">追蹤研究改估為變快，但數據受選擇偏差影響</span>
-                    </li>
-</ul>
-            </div>
-
-            <div class="bg-surface p-4 rounded-xl border border-white/10 mt-6 text-xs text-gray-500">
+            <p class="text-sm text-gray-500 font-mono mt-4">
                 <strong class="text-gray-400">關於排除的數據：</strong>本文刻意排除網路上流傳的「IBM 95% AI 試點失敗率」數據——因其原始來源無法核實，屬於反覆轉引的二手資料。
-            </div>
+            </p>
 
         </article>
 
@@ -237,7 +233,7 @@
             <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">AI &amp; Automation</span></div>
             <div class="ar-meta"><span class="ar-k">閱讀時間</span><span class="ar-v">約 4 分鐘</span></div>
             <div class="ar-meta"><span class="ar-k">分享</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="已複製">複製連結</button></div>
-            <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">效率幻覺：體感與實測的落差</a></li><li><a href="#sec-2">理解幻覺：「覺得懂了」和「真的會了」的鴻溝</a></li><li><a href="#sec-3">通用模型的邊界：我的 know-how 不在訓練資料裡</a></li><li><a href="#sec-4">校正後的定位：AI 在我工作流裡的實際位置</a></li></ol></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">效率幻覺：體感與實測的落差</a></li><li><a href="#sec-2">理解幻覺：「覺得懂了」和「真的會了」的鴻溝</a></li><li><a href="#sec-3">通用模型的邊界：我的 know-how 不在訓練資料裡</a></li><li><a href="#sec-4">校正後的定位：AI 在我工作流裡的實際位置</a></li><li><a href="#sec-5">Links</a></li></ol></div>
         </aside>
         </div>
 

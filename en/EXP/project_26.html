@@ -74,7 +74,7 @@
                 Anthropic publishes four prompt engineering guides in its official documentation: three covering a single model each (Sonnet 5, Opus 4.8, Fable 5), and one covering the general techniques shared across all models. Each stands as its own document, and using them in practice means jumping back and forth between pages. This entry pulls them into one working map, ordered by the decisions actually made when a new task arrives: pick the model, set the parameters, apply the prompting techniques, then check what breaks when carrying a prompt over from an older model.
             </p>
 
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_26.1.webp"
                      alt="Map of Claude's official prompting guides: model choice, parameters, prompting techniques, migration traps"
                      class="w-full rounded-2xl border border-white/10 shadow-2xl">
@@ -99,7 +99,7 @@
             </p>
 
             <div class="w-full overflow-x-auto my-6">
-                <table class="w-full text-left border-collapse min-w-[640px]">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden min-w-[640px]">
                     <thead>
                         <tr class="text-white font-mono text-xs uppercase tracking-wider">
                             <th class="py-3 pr-4 border-b border-white/20 w-2/12">Model</th>
@@ -139,10 +139,10 @@
                 All three models share the same set of effort levels: <code class="text-accent-purple">max</code> &gt; <code class="text-accent-purple">xhigh</code> &gt; <code class="text-accent-purple">high</code> &gt; <code class="text-accent-purple">medium</code> &gt; <code class="text-accent-purple">low</code>. The levels match, and the starting points differ considerably:
             </p>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">Sonnet 5</strong>: defaults to <code class="text-accent-purple">high</code> (same as 4.6); raise the hardest coding and agentic tasks to <code class="text-accent-purple">xhigh</code>.</li>
-                <li><strong class="text-white">Opus 4.8</strong>: start coding and agentic tasks at <code class="text-accent-purple">xhigh</code>; intelligence-sensitive tasks at <code class="text-accent-purple">high</code> or above. <code class="text-accent-purple">max</code> may see diminishing returns as tokens grow, and it overthinks readily.</li>
-                <li><strong class="text-white">Fable 5</strong>: most tasks on the <code class="text-accent-purple">high</code> default, the most sensitive on <code class="text-accent-purple">xhigh</code>, routine work down to <code class="text-accent-purple">medium</code> or <code class="text-accent-purple">low</code>. The documentation states outright that its low effort usually already exceeds the xhigh performance of earlier models.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Sonnet 5</strong>: defaults to <code class="text-accent-purple">high</code> (same as 4.6); raise the hardest coding and agentic tasks to <code class="text-accent-purple">xhigh</code>.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Opus 4.8</strong>: start coding and agentic tasks at <code class="text-accent-purple">xhigh</code>; intelligence-sensitive tasks at <code class="text-accent-purple">high</code> or above. <code class="text-accent-purple">max</code> may see diminishing returns as tokens grow, and it overthinks readily.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Fable 5</strong>: most tasks on the <code class="text-accent-purple">high</code> default, the most sensitive on <code class="text-accent-purple">xhigh</code>, routine work down to <code class="text-accent-purple">medium</code> or <code class="text-accent-purple">low</code>. The documentation states outright that its low effort usually already exceeds the xhigh performance of earlier models.</li>
             </ul>
 
             <p>
@@ -153,17 +153,18 @@
                 All three models share one behaviour at <code class="text-accent-purple">low</code> and <code class="text-accent-purple">medium</code>: they hold the work strictly inside what was asked for. A task of moderate complexity on <code class="text-accent-purple">low</code> carries a risk of underthinking; the documentation lists "raise the effort" as the correct answer, with prompting as a patch for when latency is constrained. Where staying on <code class="text-accent-purple">low</code> is genuinely necessary, add this line:
             </p>
 
-            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 text-sm text-gray-300 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Low-effort reinforcement prompt</div>
-                <p class="m-0">This task requires multi-step reasoning. Think through the problem thoroughly before answering.</p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Low-effort reinforcement prompt</h4>
+
+            <p>
+                This task requires multi-step reasoning. Think through the problem thoroughly before answering.
+            </p>
 
             <p>
                 The default state of thinking goes its own way on each of the three, and this is the cell most easily misjudged when carrying a prompt across:
             </p>
 
             <div class="w-full overflow-x-auto my-6">
-                <table class="w-full text-left border-collapse min-w-[640px]">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden min-w-[640px]">
                     <thead>
                         <tr class="text-white font-mono text-xs uppercase tracking-wider">
                             <th class="py-3 pr-4 border-b border-white/20 w-2/12">Model</th>
@@ -209,7 +210,7 @@ output_config={"effort": "high"}   # max_tokens acts as the hard ceiling</code><
             </div>
 
             <p>
-                Token ceilings and sampling parameters follow their own rules per model: Sonnet 5 ships a new tokenizer, so the same text runs about 30% more tokens, and at high effort <code class="text-accent-purple">max_tokens</code> has to leave room for thinking and tools, with too little room producing "all thinking, truncated answer, <code class="text-accent-purple">stop_reason: "max_tokens"</code>"; sampling parameters (temperature, top_p, top_k) return 400 when set to anything other than the default. Opus 4.8 starts max_tokens at 64k on the max and xhigh tiers before adjusting; sampling restrictions are not itemised in that document. Fable 5 gives no max_tokens figure, its sampling restrictions are absent from the documentation, and a single request may run for minutes with autonomous execution running for hours, so client timeouts have to be extended to match.
+                Token ceilings and sampling parameters follow their own rules per model: Sonnet 5 ships a new tokenizer, so the same text runs about 30% more tokens, and at high effort <code class="text-accent-purple">max_tokens</code> has to leave room for thinking and tools, with too little room producing "all thinking, truncated answer, <code class="text-accent-purple">stop_reason: "max_tokens"</code>"; sampling parameters (temperature, <code>top_p</code>, <code>top_k</code>) return 400 when set to anything other than the default. Opus 4.8 starts <code>max_tokens</code> at 64k on the max and xhigh tiers before adjusting; sampling restrictions are not itemised in that document. Fable 5 gives no <code>max_tokens</code> figure, its sampling restrictions are absent from the documentation, and a single request may run for minutes with autonomous execution running for hours, so client timeouts have to be extended to match.
             </p>
 
             <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
@@ -220,11 +221,11 @@ output_config={"effort": "high"}   # max_tokens acts as the hard ceiling</code><
                 The general document states the basics plainly: think of Claude as a bright new hire who lacks context. The golden rule in one line &mdash; show your prompt to a colleague, and whatever confuses them will confuse Claude. Four fundamentals follow:
             </p>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">Be clear and direct.</strong> Spell out any behaviour that goes beyond the expected; use a numbered list when the order of steps matters.</li>
-                <li><strong class="text-white">Explain the reason.</strong> State the motivation behind an instruction, and the model generalises more precise behaviour from the explanation.</li>
-                <li><strong class="text-white">Give examples.</strong> Three to five works best; they should be relevant, varied (covering edge cases), and wrapped in <code class="text-accent-purple">&lt;example&gt;</code> tags.</li>
-                <li><strong class="text-white">Structure with XML.</strong> When instructions, background, examples and input sit mixed together, separate them with <code class="text-accent-purple">&lt;instructions&gt;</code>, <code class="text-accent-purple">&lt;context&gt;</code> and <code class="text-accent-purple">&lt;input&gt;</code>.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Be clear and direct.</strong> Spell out any behaviour that goes beyond the expected; use a numbered list when the order of steps matters.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Explain the reason.</strong> State the motivation behind an instruction, and the model generalises more precise behaviour from the explanation.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Give examples.</strong> Three to five works best; they should be relevant, varied (covering edge cases), and wrapped in <code class="text-accent-purple">&lt;example&gt;</code> tags.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Structure with XML.</strong> When instructions, background, examples and input sit mixed together, separate them with <code class="text-accent-purple">&lt;instructions&gt;</code>, <code class="text-accent-purple">&lt;context&gt;</code> and <code class="text-accent-purple">&lt;input&gt;</code>.</li>
             </ul>
 
             <p>
@@ -239,16 +240,17 @@ output_config={"effort": "high"}   # max_tokens acts as the hard ceiling</code><
                 Tools and subagents: the three models have completely different temperaments, and this section is worth committing to memory whole:
             </p>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">Sonnet 5</strong> uses tools more aggressively than 4.6 and carries a self-verification loop. With thinking disabled its tool use drops in frequency, so turning thinking off while still depending on tools requires an explicit instruction in the system prompt.</li>
-                <li><strong class="text-white">Opus 4.8</strong> tends to reason first and reach for tools second, and raising the effort is the effective way to increase tool use; it leans towards fewer subagents by default, so when to delegate needs spelling out.</li>
-                <li><strong class="text-white">Fable 5</strong> dispatches parallel subagents more aggressively than earlier models, and the documentation recommends designing for asynchronous communication so the main flow does not block waiting.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Sonnet 5</strong> uses tools more aggressively than 4.6 and carries a self-verification loop. With thinking disabled its tool use drops in frequency, so turning thinking off while still depending on tools requires an explicit instruction in the system prompt.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Opus 4.8</strong> tends to reason first and reach for tools second, and raising the effort is the effective way to increase tool use; it leans towards fewer subagents by default, so when to delegate needs spelling out.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Fable 5</strong> dispatches parallel subagents more aggressively than earlier models, and the documentation recommends designing for asynchronous communication so the main flow does not block waiting.</li>
             </ul>
 
-            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 text-sm text-gray-300 font-light leading-relaxed space-y-3">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-1">Opus 4.8 subagent guidance</div>
-                <p class="m-0">Do not spawn subagents for work you can complete directly within a single response. When several items need handling separately, or several files need reading at once, spawn multiple subagents in the same turn.</p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Opus 4.8 subagent guidance</h4>
+
+            <p>
+                Do not spawn subagents for work you can complete directly within a single response. When several items need handling separately, or several files need reading at once, spawn multiple subagents in the same turn.
+            </p>
 
             <p>
                 One change here is worth recording: within the same model family, one version apart, the default inclination on "should subtasks (subagents) be spawned automatically" flips entirely. The previous generation, Opus 4.6, preferred spawning subtasks aggressively, even where a simple query would have sufficed, and the official documentation asks you to state when they should be used; by Opus 4.8 the default turned conservative, requiring active guidance before it delegates; and Fable 5 after it swings back to the aggressive end. Carrying the same prompt across versions makes the behaviour drift &mdash; <strong class="text-white">4.6 leans many, 4.8 leans few, Fable 5 leans many again</strong>.
@@ -266,12 +268,21 @@ output_config={"effort": "high"}   # max_tokens acts as the hard ceiling</code><
                 For coding there are four directly reusable guard passages:
             </p>
 
-            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 text-sm text-gray-300 font-light leading-relaxed space-y-3">
-                <p class="m-0"><span class="text-accent-purple font-mono mr-2">Passage 1</span>Clear away every temporary file or script created along the way when the work finishes.</p>
-                <p class="m-0"><span class="text-accent-purple font-mono mr-2">Passage 2</span>Avoid over-engineering: hold the scope to what was asked; add documentation, defensive code and abstraction layers only when asked or when clearly necessary.</p>
-                <p class="m-0"><span class="text-accent-purple font-mono mr-2">Passage 3</span>Write a high-quality, general solution. Never hard-code values for a specific test; the solution must be correct for all valid inputs, and passing the tests follows from that naturally.</p>
-                <p class="m-0"><span class="text-accent-purple font-mono mr-2">Passage 4</span>Investigate before answering: always read a file before discussing it; when the user mentions a specific file, open it first, and never describe code from guesswork.</p>
-            </div>
+            <p>
+                <span class="text-accent-purple font-mono mr-2">Passage 1</span>Clear away every temporary file or script created along the way when the work finishes.
+            </p>
+
+            <p>
+                <span class="text-accent-purple font-mono mr-2">Passage 2</span>Avoid over-engineering: hold the scope to what was asked; add documentation, defensive code and abstraction layers only when asked or when clearly necessary.
+            </p>
+
+            <p>
+                <span class="text-accent-purple font-mono mr-2">Passage 3</span>Write a high-quality, general solution. Never hard-code values for a specific test; the solution must be correct for all valid inputs, and passing the tests follows from that naturally.
+            </p>
+
+            <p>
+                <span class="text-accent-purple font-mono mr-2">Passage 4</span>Investigate before answering: always read a file before discussing it; when the user mentions a specific file, open it first, and never describe code from guesswork.
+            </p>
 
             <p>
                 Frontend design is the one section where the model holds a fixed aesthetic. Opus 4.8's defaults are fairly stubborn: a warm off-white background (around <code class="text-accent-purple">#F4F1EA</code>), a serif display typeface, italic emphasis, terracotta and amber tones. Sonnet 5 also converges on a consistent default style (the documentation lists no specific colours), and the general document separately names the model's fondness for converging on the Space Grotesk typeface. Fable 5's guide has no section on design defaults. Two ways out: supply concrete specifications (explicit hex values and typeface names), or have the model propose four design directions before implementing. Generic adjectives ("clean and minimal" and the like) only make it jump to another fixed palette, which amounts to saying nothing.
@@ -286,7 +297,7 @@ output_config={"effort": "high"}   # max_tokens acts as the hard ceiling</code><
             </p>
 
             <div class="w-full overflow-x-auto my-6">
-                <table class="w-full text-left border-collapse min-w-[640px]">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden min-w-[640px]">
                     <thead>
                         <tr class="text-white font-mono text-xs uppercase tracking-wider">
                             <th class="py-3 pr-4 border-b border-white/20 w-3/12">Item</th>
@@ -337,44 +348,39 @@ output_config={"effort": "high"}   # max_tokens acts as the hard ceiling</code><
                 The last two address long autonomous runs. Against fabricated progress: "Before reporting progress, check every claim against tool results from this work session. Report only work you can point to evidence for; where something has not been verified, say so plainly." Against stopping early: "You are operating autonomously, and the user is not watching in real time. For actions that match the original request and are reversible, go ahead without asking again. Before ending the turn, check your final passage: if it is a plan, an analysis, a question, or a promise about work not yet done, complete it now with a tool call."
             </p>
 
-            <hr class="border-white/10 my-12">
-
             <div class="mt-8 text-sm font-mono text-gray-500 border-l-2 border-accent-purple pl-4">
                 The way to use this reduces to a few steps: read the relevant model's own page first to set effort and thinking, return to the general page to lift the skeleton passages (XML structure, format control, agent guards), then run the migration checklist. On a conflict, the model-specific guide decides.
             </div>
 
-            <hr class="border-white/10 my-12">
             <h3 id="sec-5" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         Claude prompting best practices (general)
                     </a>
                 </li>
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         Sonnet 5 prompting guide
                     </a>
                 </li>
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         Opus 4.8 prompting guide
                     </a>
                 </li>
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         Fable 5 prompting guide
                     </a>
                 </li>
             </ul>
-
             <p class="text-sm text-gray-500 font-mono mt-4">
                 Source: platform.claude.com official documentation ・ Scope: Sonnet 5 ・ Opus 4.8 ・ Fable 5 ・ general best practices
             </p>

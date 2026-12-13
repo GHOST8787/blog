@@ -87,7 +87,7 @@
                 </p>
             </div>
 
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_18.1.png"
                      alt="Codification before and after: original email, the coded version AI sees, restored before sending"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -98,29 +98,21 @@
                 <span class="text-accent-purple">#</span> Task Spec
             </h3>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Input</strong> &mdash; a 500-row table of customer emails, each row with 7 columns (id, name, phone, address, credit card number, category, email body), where the body is free text and personal data is scattered across the sentences.</li>
-                <li><strong class="text-white">Processing</strong> &mdash; for each email: de-identify → hand to AI for a reply draft → verify the codes are intact → restore the real personal data → enter supervisor review → send after approval.</li>
-                <li><strong class="text-white">Output</strong> &mdash; an Excel report with three worksheets (processing results, code lookup table, batch info), for the supervisor to review row by row and decide which ones can be sent.</li>
-                <li><strong class="text-white">Security floor</strong> &mdash; the AI side only ever touches codes; real personal data lives only in the company's local lookup table and the restored report, both of which are kept out of the version control repo.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Input</strong> &mdash; a 500-row table of customer emails, each row with 7 columns (id, name, phone, address, credit card number, category, email body), where the body is free text and personal data is scattered across the sentences.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Processing</strong> &mdash; for each email: de-identify → hand to AI for a reply draft → verify the codes are intact → restore the real personal data → enter supervisor review → send after approval.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Output</strong> &mdash; an Excel report with three worksheets (processing results, code lookup table, batch info), for the supervisor to review row by row and decide which ones can be sent.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Security floor</strong> &mdash; the AI side only ever touches codes; real personal data lives only in the company's local lookup table and the restored report, both of which are kept out of the version control repo.</li>
             </ul>
 
             <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Core Flow: A Four-Stage Pipeline
             </h3>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-                <div class="bg-white/5 p-6 rounded-2xl border border-accent-purple/20">
-                    <div class="text-xs font-mono text-accent-purple uppercase mb-3">Stages 1 &amp; 2</div>
-                    <h4 class="text-white font-bold mb-3">Read + De-identify</h4>
-                    <p class="text-sm text-gray-400 m-0">Read the emails from Excel, scan out the four sensitive columns, replace each with a code, and record "code → real value" in a lookup table. AI receives only the coded body.</p>
-                </div>
-                <div class="bg-white/5 p-6 rounded-2xl border border-accent-purple/20">
-                    <div class="text-xs font-mono text-accent-purple uppercase mb-3">Stages 3 &amp; 4</div>
-                    <h4 class="text-white font-bold mb-3">AI Generation + Verify and Restore</h4>
-                    <p class="text-sm text-gray-400 m-0">AI reads the coded email and writes a coded reply. The system checks whether the code format and origin in the reply are valid, and only then uses the lookup table to swap codes back to real values and hand off to the supervisor.</p>
-                </div>
-            </div>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Stages 1 &amp; 2 · Read + De-identify: </strong>Read the emails from Excel, scan out the four sensitive columns, replace each with a code, and record "code → real value" in a lookup table. AI receives only the coded body.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Stages 3 &amp; 4 · AI Generation + Verify and Restore: </strong>AI reads the coded email and writes a coded reply. The system checks whether the code format and origin in the reply are valid, and only then uses the lookup table to swap codes back to real values and hand off to the supervisor.</li>
+            </ul>
 
             <p>Each of the four sensitive columns has a fixed code prefix, so the supervisor knows at a glance what type of data has been masked:</p>
 
@@ -171,12 +163,11 @@
                 </table>
             </div>
 
-            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Why HMAC + Batch Salt</div>
-                <p class="m-0">
-                    A purely random code blocks "guessing the real value from the code," and leaves open the correlation analysis that comes from "the same value producing the same code every time." HMAC binds the key into the hash, so without the key an outsider cannot reverse it; the batch salt gives the same record a different code across batches, so cross-batch alignment fails. The key and the restored personal data both sit in the local <code class="text-accent-purple">.env</code> and <code class="text-accent-purple">reports/</code>, held outside the version control repo by <code class="text-accent-purple">.gitignore</code>.
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Why HMAC + Batch Salt</h4>
+
+            <p>
+                A purely random code blocks "guessing the real value from the code," and leaves open the correlation analysis that comes from "the same value producing the same code every time." HMAC binds the key into the hash, so without the key an outsider cannot reverse it; the batch salt gives the same record a different code across batches, so cross-batch alignment fails. The key and the restored personal data both sit in the local <code class="text-accent-purple">.env</code> and <code class="text-accent-purple">reports/</code>, held outside the version control repo by <code class="text-accent-purple">.gitignore</code>.
+            </p>
 
             <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Cross-Batch Isolation
@@ -210,39 +201,37 @@
                 <span class="text-accent-purple">#</span> Engineering Hardening Added Before the Demo
             </h3>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Email defaults to dry-run</strong> &mdash; <code class="text-accent-purple">mailer.py</code> defaults to not actually sending; you add <code class="text-accent-purple">--real</code> to send for real. The SMTP connection adds <code class="text-accent-purple">timeout=10</code> to keep the demo from hanging on an unreachable mail host.</li>
-                <li><strong class="text-white">Encoding tolerance on read</strong> &mdash; <code class="text-accent-purple">data_loader.py</code> tries utf-8 / utf-8-sig / big5 / cp950 in order, handling the Chinese Excel encoding differences common in Taiwan.</li>
-                <li><strong class="text-white">Two-stage approval</strong> &mdash; the AI draft enters the report and waits for supervisor approval; <code class="text-accent-purple">send_approved.py</code> only reads rows marked APPROVED in the report to send, splitting "generate" and "send" into two steps that each need a human nod.</li>
-                <li><strong class="text-white">Real / simulated toggle</strong> &mdash; <code class="text-accent-purple">ai_client.py</code> uses a switch to flip between the real API and simulated output, so the full pipeline can run for testing even with no key; the system prompt explicitly states codes must not be guessed.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Email defaults to dry-run</strong> &mdash; <code class="text-accent-purple">mailer.py</code> defaults to not actually sending; you add <code class="text-accent-purple">--real</code> to send for real. The SMTP connection adds <code class="text-accent-purple">timeout=10</code> to keep the demo from hanging on an unreachable mail host.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Encoding tolerance on read</strong> &mdash; <code class="text-accent-purple">data_loader.py</code> tries utf-8 / utf-8-sig / big5 / cp950 in order, handling the Chinese Excel encoding differences common in Taiwan.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Two-stage approval</strong> &mdash; the AI draft enters the report and waits for supervisor approval; <code class="text-accent-purple">send_approved.py</code> only reads rows marked APPROVED in the report to send, splitting "generate" and "send" into two steps that each need a human nod.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Real / simulated toggle</strong> &mdash; <code class="text-accent-purple">ai_client.py</code> uses a switch to flip between the real API and simulated output, so the full pipeline can run for testing even with no key; the system prompt explicitly states codes must not be guessed.</li>
             </ul>
 
             <h3 id="sec-8" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Tech Stack
             </h3>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">Language / main packages</strong> &mdash; Python, pandas, openpyxl, (optional) OpenAI SDK, python-dotenv</li>
-                <li><strong class="text-white">De-identification</strong> &mdash; HMAC-SHA256 dual-strategy codes (Legacy / HMAC) + batch salt isolation</li>
-                <li><strong class="text-white">Module structure</strong> &mdash; 13 src modules (including anon_db, classifier, pipeline, validator, pii_detector, mailer, data_loader, ai_client, report, send_approved, and others)</li>
-                <li><strong class="text-white">Tests</strong> &mdash; 28 pytest tests</li>
-                <li><strong class="text-white">Docs</strong> &mdash; PRD / SRS / SDD / TDD spec documents + design report</li>
-                <li><strong class="text-white">Fake data</strong> &mdash; 500 rows × 7 columns of synthetic customer emails (real personal data never enters the repo)</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Language / main packages</strong> &mdash; Python, pandas, openpyxl, (optional) OpenAI SDK, python-dotenv</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">De-identification</strong> &mdash; HMAC-SHA256 dual-strategy codes (Legacy / HMAC) + batch salt isolation</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Module structure</strong> &mdash; 13 src modules (including <code>anon_db</code>, classifier, pipeline, validator, <code>pii_detector</code>, mailer, <code>data_loader</code>, <code>ai_client</code>, report, <code>send_approved</code>, and others)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Tests</strong> &mdash; 28 pytest tests</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Docs</strong> &mdash; PRD / SRS / SDD / TDD spec documents + design report</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Fake data</strong> &mdash; 500 rows × 7 columns of synthetic customer emails (real personal data never enters the repo)</li>
             </ul>
 
             <h3 id="sec-9" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://github.com/GHOST8787/ntust-pii-pipeline" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         GitHub — GHOST8787/ntust-pii-pipeline
                     </a>
                 </li>
             </ul>
-
             <p class="text-sm text-gray-500 font-mono mt-4">
                 MIT License
             </p>

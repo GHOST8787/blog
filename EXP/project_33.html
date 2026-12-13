@@ -152,7 +152,7 @@
                 分類依據是「這張圖在描述哪一面」。結構圖看系統靜止時長什麼樣：有哪些類別、模組怎麼切、元件跑在哪台機器上。行為圖看系統動起來做什麼：流程怎麼走、狀態怎麼變、使用者能操作什麼。互動圖專注在物件之間的訊息怎麼傳、按什麼順序傳。
             </p>
 
-            <figure class="my-12">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 540" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML 2.0 fourteen diagram types taxonomy</title>
@@ -205,7 +205,7 @@
                 物件實例沿用同一個造型，名稱加底線並寫成 <code class="text-xs">實例名 : 類別名</code>，屬性區填的是實際值。介面在名稱上方加 <code class="text-xs">&laquo;interface&raquo;</code> 標記，通常只有方法區。封裝畫成資料夾造型，左上角標籤放封裝名稱。
             </p>
 
-            <figure class="my-12">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 531.08" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML basic notation: class, object, interface, package</title>
@@ -272,7 +272,7 @@
                 類別圖的資訊量集中在線上。同樣是兩個方塊相連，線的樣式與端點符號決定它們是什麼關係，這六種關係在程式碼裡各自對應一種寫法。
             </p>
 
-            <figure class="my-12">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 490" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML six relationship line types</title>
@@ -370,16 +370,19 @@
                 整體在建構時自己建立部分，部分的生命週期完全綁定整體。演員的建構子內部直接 <code class="text-xs">new 墨西哥帽子()</code> 和 <code class="text-xs">new 棒球衣服()</code>，帽子跟衣服由演員自己產生，演員被刪除時一起消失，也不會被其他整體共用。畫法是實心菱形放在整體那一端。
             </p>
 
-            <div class="bg-surface p-6 rounded-2xl border border-white/5 my-10">
-                <p class="text-sm text-gray-400 mb-3"><strong class="text-white">耦合強度由弱到強</strong></p>
-                <p class="font-mono text-sm text-accent-purple mb-5">依賴 &rarr; 關聯 &rarr; 聚合 &rarr; 組合 &rarr; 實現 &rarr; 繼承</p>
-                <p class="text-sm text-gray-400 mb-3"><strong class="text-white">實務上判斷只要問三題</strong></p>
-                <ol class="text-sm text-gray-400 space-y-1 list-decimal list-inside">
-                    <li>A 有沒有持有 B 的屬性欄位？</li>
-                    <li>B 是外部傳入的，還是 A 自己 <code class="text-xs">new</code> 出來的？</li>
-                    <li>A 消滅的時候 B 會不會跟著消滅？</li>
+            <p>
+                <strong class="text-white">耦合強度由弱到強：</strong>依賴 &rarr; 關聯 &rarr; 聚合 &rarr; 組合 &rarr; 實現 &rarr; 繼承
+            </p>
+
+            <p>
+                <strong class="text-white">實務上判斷只要問三題：</strong>
+            </p>
+
+            <ol class="list-none pl-0 my-6 space-y-3">
+                    <li><span class="text-accent-purple font-mono mr-2">1.</span>A 有沒有持有 B 的屬性欄位？</li>
+                    <li><span class="text-accent-purple font-mono mr-2">2.</span>B 是外部傳入的，還是 A 自己 <code class="text-xs">new</code> 出來的？</li>
+                    <li><span class="text-accent-purple font-mono mr-2">3.</span>A 消滅的時候 B 會不會跟著消滅？</li>
                 </ol>
-            </div>
 
             <!-- ===== 結構圖 ===== -->
             <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
@@ -390,7 +393,7 @@
             <p>
                 標示每個類別的欄位、方法、可見性，以及類別之間的六種關聯線。UML 裡使用頻率最高的一張，設計模式的書幾乎都靠它表達結構。開發前用它確認物件關係，開發後它就是系統文件。
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 310" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML class diagram example</title>
@@ -430,7 +433,7 @@
             <p>
                 類別圖的快照版，顯示某個時間點下已經被 <code class="text-xs">new</code> 出來的實例各自持有什麼值。類別圖畫的是規格，物件圖畫的是某一刻的實際資料。用來驗證類別圖的設計在真實資料跑起來時站不站得住。
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 200" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML object diagram example</title>
@@ -461,7 +464,7 @@
             <p>
                 把類別、介面、子套件分組打包，用虛線箭頭標示模組之間的依賴方向。大型系統靠它確認模組切分合理、沒有循環依賴。
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 220" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML package diagram example</title>
@@ -492,7 +495,7 @@
             <p>
                 比套件圖粗一級，描述系統由哪些可獨立部署的單元組成。一個 <code class="text-xs">.dll</code>、一個微服務、一個 API 模組都算一個元件。元件之間用棒棒糖符號（提供介面）接半圓符號（需要介面），確認部署單元的邊界與介面契約。
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 200" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML component diagram example</title>
@@ -524,7 +527,7 @@
             <p>
                 軟體元件實際跑在哪些硬體節點上，節點之間用什麼協定連線。節點是一台實體伺服器、一個 VM 或一個容器，元件放在節點內部，連線標上 HTTP、TCP、gRPC。跟維運團隊討論基礎架構時用這張。
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 230" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML deployment diagram example</title>
@@ -550,7 +553,7 @@
             <p>
                 對 UML 本身的語法做擴充，定義自訂的標記（Stereotype）、標籤值、約束，讓標準 UML 能描述特定領域的概念。例如定義一個 <code class="text-xs">&laquo;RESTful&raquo;</code> 標記套用在元件上，表示這個元件遵守 REST 規範。標準語彙不夠用的時候用它擴充。
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 200" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML profile diagram example</title>
@@ -579,7 +582,7 @@
             <p>
                 打開一個類別或元件的內部，顯示它的零件怎麼透過連接埠與連接器接線。類別圖看的是類別之間的關係，複合結構圖看的是一個類別內部的組裝方式。嵌入式系統與硬體建模常用。
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 230" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML composite structure diagram example</title>
@@ -608,7 +611,7 @@
             <p>
                 一個流程從起點到終點經過哪些步驟，包含判斷分支、平行分叉與迴圈。菱形是判斷，對應程式的 if/else；粗黑橫線是 Fork 與 Join，表示平行處理。業務流程、工作流程、演算法步驟都用它，功能上覆蓋傳統流程圖。
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 380" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML activity diagram example</title>
@@ -643,7 +646,7 @@
             <p>
                 一個物件在生命週期裡會經過哪些狀態，以及什麼事件觸發狀態轉換。圓角矩形是狀態，箭頭上標觸發事件。狀態可以巢狀（一個狀態內部再細分）也可以併發（同時處於多個子狀態）。訂單狀態機、連線協定、UI 元件的互動狀態都靠它描述。
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 290" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML state machine diagram example</title>
@@ -677,7 +680,7 @@
             <p>
                 從使用者角度描述系統提供哪些功能、哪些角色能操作哪些功能。火柴人是演員，可以是人、外部系統或排程器；橢圓是一個使用案例；矩形框起系統邊界。需求分析階段跟客戶確認「系統要做什麼」用這張，內容完全不涉及怎麼做。
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 300" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML use case diagram example</title>
@@ -719,7 +722,7 @@
             <p>
                 物件之間按時間順序傳遞訊息的過程。垂直軸是時間由上往下，水平軸是參與的物件，每個物件底下有一條生命線。實線箭頭是方法呼叫並標上方法名，虛線箭頭是回傳值。追一個操作從頭到尾經過哪些物件、呼叫哪些方法，這張最直接。
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 340" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML sequence diagram example</title>
@@ -759,7 +762,7 @@
             <p>
                 描述的事情跟時序圖一樣，改用空間佈局呈現。物件自由擺放，訊息標上巢狀編號（1、1.1、1.2、2）表示呼叫層級。時序圖強調先後順序，通訊圖強調誰跟誰有連線。物件多而互動順序單純的時候比時序圖好讀。
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 260" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML communication diagram example</title>
@@ -785,7 +788,7 @@
             <p>
                 活動圖與時序圖的混合體。外層是活動圖的控制流程，每個節點裡面放一張小型互動圖，判斷分支決定走哪條路。一個完整流程包含多段不同的互動場景時，用它串起全貌。
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 380" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML interaction overview diagram example</title>
@@ -823,7 +826,7 @@
             <p>
                 波形圖風格，橫軸是時間刻度，縱軸是狀態值。狀態圖畫狀態與轉換，時間圖多了每個狀態持續多久這層資訊，而且可以疊放多個物件的時間軸觀察同步狀況。即時系統與硬體協定的時序對齊靠這張檢查。
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 280" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML timing diagram example</title>
@@ -900,17 +903,19 @@
             </p>
 
             <!-- ===== 參考 ===== -->
-            <h3 id="sec-9" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+
+            <h3 id="sec-9" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://www.omg.org/spec/UML/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">OMG &mdash; Unified Modeling Language 規範</a>（官方規範本體，含各版本 PDF）
                 </li>
             </ul>
-            <p class="text-sm text-gray-500 font-mono mt-4">本篇 17 張示意圖為自製 inline SVG，配色跟著站上深淺主題切換</p>
+            <p class="text-sm text-gray-500 font-mono mt-4">
+                本篇 17 張示意圖為自製 inline SVG，配色跟著站上深淺主題切換
+            </p>
 
         </article>
 

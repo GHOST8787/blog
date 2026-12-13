@@ -154,7 +154,7 @@
                 The split follows what a diagram is describing. Structural diagrams show the system at rest: which classes exist, how modules are divided, which machine a component runs on. Behavioural diagrams show the system in motion: how a flow proceeds, how states change, what a user can do. Interaction diagrams focus on the messages objects send each other and the order they travel in.
             </p>
 
-            <figure class="my-12">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 540" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML 2.0 fourteen diagram types taxonomy</title>
@@ -207,7 +207,7 @@
                 An object instance reuses the same shape with the name underlined and written as <code class="text-xs">instance : Class</code>, and the attribute compartment holds actual values. An interface carries an <code class="text-xs">&laquo;interface&raquo;</code> marker above its name and usually shows methods only. A package is drawn as a folder with its name on the top-left tab.
             </p>
 
-            <figure class="my-12">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 531.08" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML basic notation: class, object, interface, package</title>
@@ -274,7 +274,7 @@
                 In a class diagram the information lives on the lines. Two boxes are joined the same way every time; the line style and the endpoint symbol decide what the relationship is, and each of the six maps to a specific shape in code.
             </p>
 
-            <figure class="my-12">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 490" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML six relationship line types</title>
@@ -372,16 +372,19 @@
                 The whole builds its parts during construction, and their lifetime is bound to it entirely. An actor&rsquo;s constructor runs <code class="text-xs">new SombreroHat()</code> and <code class="text-xs">new BaseballShirt()</code> directly, so the hat and the shirt come from the actor, vanish when the actor is deleted, and are never shared with another whole. Drawn with a filled diamond at the whole end.
             </p>
 
-            <div class="bg-surface p-6 rounded-2xl border border-white/5 my-10">
-                <p class="text-sm text-gray-400 mb-3"><strong class="text-white">Coupling, loosest to tightest</strong></p>
-                <p class="font-mono text-sm text-accent-purple mb-5">dependency &rarr; association &rarr; aggregation &rarr; composition &rarr; realization &rarr; generalization</p>
-                <p class="text-sm text-gray-400 mb-3"><strong class="text-white">Three questions settle it in practice</strong></p>
-                <ol class="text-sm text-gray-400 space-y-1 list-decimal list-inside">
-                    <li>Does A hold B in a field?</li>
-                    <li>Is B passed in from outside, or does A <code class="text-xs">new</code> it up itself?</li>
-                    <li>When A is destroyed, does B go with it?</li>
+            <p>
+                <strong class="text-white">Coupling, loosest to tightest: </strong>dependency &rarr; association &rarr; aggregation &rarr; composition &rarr; realization &rarr; generalization
+            </p>
+
+            <p>
+                <strong class="text-white">Three questions settle it in practice:</strong>
+            </p>
+
+            <ol class="list-none pl-0 my-6 space-y-3">
+                    <li><span class="text-accent-purple font-mono mr-2">1.</span>Does A hold B in a field?</li>
+                    <li><span class="text-accent-purple font-mono mr-2">2.</span>Is B passed in from outside, or does A <code class="text-xs">new</code> it up itself?</li>
+                    <li><span class="text-accent-purple font-mono mr-2">3.</span>When A is destroyed, does B go with it?</li>
                 </ol>
-            </div>
 
             <!-- ===== Structural ===== -->
             <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
@@ -392,7 +395,7 @@
             <p>
                 Shows each class with its fields, methods and visibility, plus the six relationship types between them. The most used diagram in UML, and the one design-pattern books lean on to express structure. Before writing code it settles how objects relate; afterwards it serves as the system documentation.
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 310" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML class diagram example</title>
@@ -432,7 +435,7 @@
             <p>
                 A snapshot of a class diagram, showing the instances that have been <code class="text-xs">new</code>-ed up at one moment and the values each holds. A class diagram draws the specification; an object diagram draws the data at a point in time. It is how you check that a design still makes sense once real data flows through it.
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 200" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML object diagram example</title>
@@ -463,7 +466,7 @@
             <p>
                 Groups classes, interfaces and sub-packages into modules, with dashed arrows marking which module depends on which. Large systems use it to confirm the module split holds up and that no dependency cycle exists.
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 220" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML package diagram example</title>
@@ -494,7 +497,7 @@
             <p>
                 One level coarser than a package diagram, describing which independently deployable units make up the system. A <code class="text-xs">.dll</code>, a microservice and an API module each count as a component. Components connect through a lollipop symbol (provided interface) meeting a socket symbol (required interface), which pins down deployment boundaries and interface contracts.
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 200" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML component diagram example</title>
@@ -526,7 +529,7 @@
             <p>
                 Which hardware nodes the software components actually run on, and what protocol links those nodes. A node is a physical server, a VM or a container; components sit inside nodes and the connections are labelled HTTP, TCP or gRPC. This is the one to bring to a conversation with the ops team.
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 230" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML deployment diagram example</title>
@@ -552,7 +555,7 @@
             <p>
                 Extends UML&rsquo;s own syntax by defining custom stereotypes, tagged values and constraints, so standard UML can describe concepts from a particular domain. Define a <code class="text-xs">&laquo;RESTful&raquo;</code> stereotype, apply it to a component, and the component now declares REST compliance. Reach for it when the standard vocabulary runs out.
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 200" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML profile diagram example</title>
@@ -581,7 +584,7 @@
             <p>
                 Opens up a class or component to show how its internal parts wire together through ports and connectors. A class diagram looks at relationships between classes; a composite structure diagram looks at the assembly inside one. Common in embedded and hardware modelling.
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 230" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML composite structure diagram example</title>
@@ -610,7 +613,7 @@
             <p>
                 The steps a flow passes through from start to finish, including decisions, parallel forks and loops. A diamond is a decision, matching an if/else in code; a thick horizontal bar is a fork or join for parallel work. Business processes, workflows and algorithm steps all use it, and it covers what a traditional flowchart does.
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 380" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML activity diagram example</title>
@@ -645,7 +648,7 @@
             <p>
                 The states an object passes through over its lifetime and the events that trigger each transition. A rounded rectangle is a state and the label on an arrow is the trigger. States nest (a state subdivided internally) and run concurrently (several sub-states at once). Order state machines, connection protocols and UI interaction states all live here.
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 290" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML state machine diagram example</title>
@@ -679,7 +682,7 @@
             <p>
                 What the system offers, seen from the user&rsquo;s side, and which roles can reach which features. A stick figure is an actor, which can be a person, an external system or a scheduler; an ellipse is a use case; a rectangle frames the system boundary. Requirements work uses it to agree with a client on what the system does, staying clear of how.
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 300" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML use case diagram example</title>
@@ -721,7 +724,7 @@
             <p>
                 Messages passing between objects in time order. The vertical axis is time running downward, the horizontal axis holds the participants, and each one drops a lifeline. A solid arrow is a method call labelled with its name; a dashed arrow is a return value. For tracing one operation end to end through the objects and calls it touches, this is the most direct view.
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 340" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML sequence diagram example</title>
@@ -761,7 +764,7 @@
             <p>
                 Describes the same thing as a sequence diagram, laid out in space instead. Objects sit freely and messages carry nested numbers (1, 1.1, 1.2, 2) to show the call hierarchy. A sequence diagram emphasises order; a communication diagram emphasises who is wired to whom. With many objects and a simple order, it reads better.
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 260" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML communication diagram example</title>
@@ -787,7 +790,7 @@
             <p>
                 A hybrid of activity and sequence diagrams. The outer layer is activity-diagram control flow, each node contains a small interaction diagram, and the decisions pick which path runs. Use it to string together a full flow made of several distinct interaction scenes.
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 380" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML interaction overview diagram example</title>
@@ -825,7 +828,7 @@
             <p>
                 A waveform view with time on the horizontal axis and state values on the vertical one. A state diagram draws states and transitions; a timing diagram adds how long each state lasts, and several objects can be stacked to watch whether their timelines line up. Real-time systems and hardware protocols use it to check timing alignment.
             </p>
-            <figure class="my-10">
+            <figure class="mx-auto my-10">
                 <div class="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
                     <svg class="uml" viewBox="0 0 680 280" style="min-width:560px" xmlns="http://www.w3.org/2000/svg">
 <title style="fill:var(--uml-ink);stroke:none">UML timing diagram example</title>
@@ -902,17 +905,19 @@
             </p>
 
             <!-- ===== Reference ===== -->
-            <h3 id="sec-9" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+
+            <h3 id="sec-9" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://www.omg.org/spec/UML/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">OMG &mdash; Unified Modeling Language specification</a> (the spec itself, with PDFs per version)
                 </li>
             </ul>
-            <p class="text-sm text-gray-500 font-mono mt-4">The 17 diagrams here are hand-built inline SVG; their colours follow the site&rsquo;s light and dark themes</p>
+            <p class="text-sm text-gray-500 font-mono mt-4">
+                The 17 diagrams here are hand-built inline SVG; their colours follow the site&rsquo;s light and dark themes
+            </p>
 
         </article>
 

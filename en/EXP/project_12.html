@@ -88,11 +88,11 @@
                 I watch a lot of YouTube. Replaying is inefficient. A 30-minute video might contain 5 actual takeaways. What I needed was <strong class="text-white">a compressed digest I can archive directly</strong>:
             </p>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li>Chapter jumping, so I can land on the exact moment a discussion happens</li>
-                <li>A structured summary of the whole video in a few paragraphs</li>
-                <li>Standalone takeaways that read on their own without rewatching</li>
-                <li>An Excel record so I can review what I watched each month</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span>Chapter jumping, so I can land on the exact moment a discussion happens</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span>A structured summary of the whole video in a few paragraphs</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span>Standalone takeaways that read on their own without rewatching</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span>An Excel record so I can review what I watched each month</li>
             </ul>
 
             <p>
@@ -114,7 +114,7 @@
                 &rarr; Google Sheets append</code></pre>
             </div>
 
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_12.1.png"
                      alt="V1 output: a Google Sheet with one row per video"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -123,12 +123,10 @@
                 </figcaption>
             </figure>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                V1 in Detail
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">V1 in Detail</h4>
 
             <div class="w-full overflow-x-auto my-6">
-                <table class="w-full text-left border-collapse min-w-[500px]">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden min-w-[500px]">
                     <thead>
                         <tr class="text-white font-mono text-xs uppercase tracking-wider">
                             <th class="py-3 pr-4 border-b border-white/20 w-1/3">Aspect</th>
@@ -160,19 +158,17 @@
                 </table>
             </div>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                What V1 Solved, What It Did Not
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">What V1 Solved, What It Did Not</h4>
 
             <p>
                 V1's value was <strong class="text-white">making the loop work</strong>. Going from handwritten notes to automated bullets saved a lot of downstream time. A few things stayed unsolved:
             </p>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">All visual information was lost.</strong> Slides, whiteboards, screenshots, tables &mdash; the transcript only captures speech. For technical content, this matters the most.</li>
-                <li><strong class="text-white">No chapter jumping.</strong> To revisit a specific discussion later, the only option was ctrl+F on the transcript.</li>
-                <li><strong class="text-white">The summary layer was flat.</strong> One-line summary plus bullets works for fast scanning, but takeaways worth keeping deserve a more structured presentation.</li>
-                <li><strong class="text-white">Editing a prompt meant editing n8n.</strong> A visual workflow editor is convenient at the prototype stage. Version control, rollback, and code review are awkward.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">All visual information was lost.</strong> Slides, whiteboards, screenshots, tables &mdash; the transcript only captures speech. For technical content, this matters the most.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">No chapter jumping.</strong> To revisit a specific discussion later, the only option was ctrl+F on the transcript.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">The summary layer was flat.</strong> One-line summary plus bullets works for fast scanning, but takeaways worth keeping deserve a more structured presentation.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Editing a prompt meant editing n8n.</strong> A visual workflow editor is convenient at the prototype stage. Version control, rollback, and code review are awkward.</li>
             </ul>
 
             <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
@@ -198,7 +194,7 @@
 [Vercel /v/[id]] onSnapshot &rarr; renders the full report</code></pre>
             </div>
 
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_12.2.png"
                      alt="V2 interface: a video page with embedded YouTube, chapter jumping, processing metadata"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -207,25 +203,23 @@
                 </figcaption>
             </figure>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                Core Change: a 2-Call Vision Pipeline
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Core Change: a 2-Call Vision Pipeline</h4>
 
             <p>
                 The key engineering call in V2 was <strong class="text-white">splitting the digest into two LLM calls</strong> instead of feeding the entire transcript to a model in one shot:
             </p>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">Call 1 (text-only):</strong> read the transcript, plan the chapter structure &mdash; minute ranges, topic per chapter, which timestamps need a visual lookup (a slide, a chart, a referenced image). Output is a ChapterPlan JSON.</li>
-                <li><strong class="text-white">Middle step:</strong> based on the timestamps from Call 1, extract the corresponding frames from the raw video with ffmpeg. One representative frame per chapter.</li>
-                <li><strong class="text-white">Call 2 (text + vision):</strong> feed the transcript, the chapter skeleton, and the frame images into the model. Output is the final structured digest &mdash; per-chapter highlights, standalone takeaways, frame descriptions, confidence notes.</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Call 1 (text-only):</strong> read the transcript, plan the chapter structure &mdash; minute ranges, topic per chapter, which timestamps need a visual lookup (a slide, a chart, a referenced image). Output is a ChapterPlan JSON.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Middle step:</strong> based on the timestamps from Call 1, extract the corresponding frames from the raw video with <code>ffmpeg</code>. One representative frame per chapter.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Call 2 (text + vision):</strong> feed the transcript, the chapter skeleton, and the frame images into the model. Output is the final structured digest &mdash; per-chapter highlights, standalone takeaways, frame descriptions, confidence notes.</li>
             </ul>
 
             <p>
                 The win here: <strong class="text-white">vision tokens get paid for only where they earn their cost</strong>, instead of sampling a frame per second across the whole video. If Call 1 plans well, a 30-minute video needs about 5&ndash;8 frames total.
             </p>
 
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_12.3.png"
                      alt="V2 content: structured digest paragraphs followed by numbered takeaways"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -234,19 +228,17 @@
                 </figcaption>
             </figure>
 
-            <h4 class="text-xl font-bold text-white mt-10 mb-4">
-                Metadata V2 Surfaces
-            </h4>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Metadata V2 Surfaces</h4>
 
             <p>
                 The lower-right of the UI shows the processing record per video:
             </p>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">Transcription:</strong> whisper-large-v3</li>
-                <li><strong class="text-white">Digest:</strong> claude-sonnet-4-6</li>
-                <li><strong class="text-white">Cost:</strong> roughly 0.10&ndash;0.20 USD per video</li>
-                <li><strong class="text-white">Runtime:</strong> around 3 minutes</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Transcription:</strong> whisper-large-v3</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Digest:</strong> claude-sonnet-4-6</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Cost:</strong> roughly 0.10&ndash;0.20 USD per video</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Runtime:</strong> around 3 minutes</li>
             </ul>
 
             <p>
@@ -262,7 +254,7 @@
             </p>
 
             <div class="w-full overflow-x-auto my-6">
-                <table class="w-full text-left border-collapse min-w-[500px]">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden min-w-[500px]">
                     <thead>
                         <tr class="text-white font-mono text-xs uppercase tracking-wider">
                             <th class="py-3 pr-4 border-b border-white/20 w-1/4">Attempt</th>
@@ -294,7 +286,7 @@
                 The lesson compresses into one line:
             </p>
 
-            <blockquote class="border-l-2 border-accent-purple pl-6 my-8 text-gray-300 italic">
+            <blockquote class="my-8 p-5 bg-white/5 rounded-xl border-l-4 border-accent-purple/50 not-italic">
                 For automation pipelines, "where the code runs" is a design decision tied to anti-bot policy. Some target sites restrict specific IP ranges. Pick the wrong hosting, and the architecture needs to be rebuilt.
             </blockquote>
 
@@ -307,7 +299,7 @@
             </h3>
 
             <div class="w-full overflow-x-auto my-6">
-                <table class="w-full text-left border-collapse min-w-[600px]">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden min-w-[600px]">
                     <thead>
                         <tr class="text-white font-mono text-xs uppercase tracking-wider">
                             <th class="py-3 pr-4 border-b border-white/20 w-1/4">Dimension</th>
@@ -373,32 +365,26 @@
                 V2's local worker is currently tied to one desktop. The next pivot is <strong class="text-white">packaging the worker as a distributable installer</strong>, so the home IP stops being tied to a single machine. That moves the stack one step closer to "shareable" from "personal tool."
             </p>
 
-            <hr class="border-white/10 my-12">
-
             <div class="mt-8 text-sm font-mono text-gray-500 border-l-2 border-accent-purple pl-4">
                 The real change from V1 to V2: treating "input dimensions, execution location, output layer" as three separate design decisions, each reconsidered. The model is one variable among the three.
             </div>
 
-            <hr class="border-white/10 my-12">
-
             <h3 id="sec-start" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Getting started</h3>
-            <ol class="ar-steps"><li><span class="ar-step-n">1</span><div><strong>Open beta and sign in</strong><p>Go to the yt-digest beta page and sign in.</p></div></li><li><span class="ar-step-n">2</span><div><strong>Paste a YouTube link</strong><p>Paste the video URL into the page.</p></div></li><li><span class="ar-step-n">3</span><div><strong>Read the summary</strong><p>Minutes later, get chapter jumps, key sections and takeaways.</p></div></li></ol>
+            <ol class="list-none pl-0 my-6 space-y-3"><li><span class="text-accent-purple font-mono mr-2">1.</span><strong class="text-white">Open beta and sign in</strong>：Go to the yt-digest beta page and sign in.</li><li><span class="text-accent-purple font-mono mr-2">2.</span><strong class="text-white">Paste a YouTube link</strong>：Paste the video URL into the page.</li><li><span class="text-accent-purple font-mono mr-2">3.</span><strong class="text-white">Read the summary</strong>：Minutes later, get chapter jumps, key sections and takeaways.</li></ol>
 
             <h3 id="sec-7" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://yt-digest-tau.vercel.app/feed" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         yt-digest open beta
                     </a>
                 </li>
             </ul>
-
             <p class="text-sm text-gray-500 font-mono mt-4">
-                Stack: Next.js 16 ・ Tailwind v4 ・ Firebase Auth + Firestore + Storage ・ Vercel ・ Claude Sonnet 4.6 ・ Whisper Large v3 ・ yt-dlp ・ ffmpeg
+                Stack: Next.js 16 ・ Tailwind v4 ・ Firebase Auth + Firestore + Storage ・ Vercel ・ Claude Sonnet 4.6 ・ Whisper Large v3 ・ <code>yt-dlp</code> ・ <code>ffmpeg</code>
             </p>
 
         </article>

@@ -71,7 +71,7 @@
                 Anthropic 在官方文件裡放了四份提示工程指南。三份講單一模型（Sonnet 5、Opus 4.8、Fable 5），一份講所有模型共用的通用技術。四份各自成篇，實務上要用得反覆跳頁。這篇把它們收攏成一張工作地圖，照拿到新任務時的決策順序排：先選模型，再調參數，然後套提示技巧，最後檢查從舊模型搬過來會踩什麼。
             </p>
 
-            <figure class="my-10 mx-auto">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_26.1.webp"
                      alt="Claude 官方提示指南地圖：選型、參數、提示技巧、遷移注意四層總覽"
                      class="w-full rounded-2xl border border-white/10 shadow-2xl">
@@ -96,7 +96,7 @@
             </p>
 
             <div class="w-full overflow-x-auto my-6">
-                <table class="w-full text-left border-collapse min-w-[640px]">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden min-w-[640px]">
                     <thead>
                         <tr class="text-white font-mono text-xs uppercase tracking-wider">
                             <th class="py-3 pr-4 border-b border-white/20 w-2/12">模型</th>
@@ -136,10 +136,10 @@
                 三個模型共用同一組 effort 等級：<code class="text-accent-purple">max</code> ＞ <code class="text-accent-purple">xhigh</code> ＞ <code class="text-accent-purple">high</code> ＞ <code class="text-accent-purple">medium</code> ＞ <code class="text-accent-purple">low</code>。等級一樣，各家的起跳點卻差很多：
             </p>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">Sonnet 5</strong>：預設 <code class="text-accent-purple">high</code>（與 4.6 相同）；最難的程式與代理任務提高到 <code class="text-accent-purple">xhigh</code>。</li>
-                <li><strong class="text-white">Opus 4.8</strong>：程式與代理任務從 <code class="text-accent-purple">xhigh</code> 起跳；對智慧敏感的任務至少 <code class="text-accent-purple">high</code>。<code class="text-accent-purple">max</code> 可能因 token 增加而報酬遞減，而且容易過度思考。</li>
-                <li><strong class="text-white">Fable 5</strong>：大多數任務用預設 <code class="text-accent-purple">high</code>，最敏感的用 <code class="text-accent-purple">xhigh</code>，例行工作降到 <code class="text-accent-purple">medium</code> 或 <code class="text-accent-purple">low</code>。文件明說它的低 effort 通常已超越先前模型的 xhigh 表現。</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Sonnet 5</strong>：預設 <code class="text-accent-purple">high</code>（與 4.6 相同）；最難的程式與代理任務提高到 <code class="text-accent-purple">xhigh</code>。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Opus 4.8</strong>：程式與代理任務從 <code class="text-accent-purple">xhigh</code> 起跳；對智慧敏感的任務至少 <code class="text-accent-purple">high</code>。<code class="text-accent-purple">max</code> 可能因 token 增加而報酬遞減，而且容易過度思考。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Fable 5</strong>：大多數任務用預設 <code class="text-accent-purple">high</code>，最敏感的用 <code class="text-accent-purple">xhigh</code>，例行工作降到 <code class="text-accent-purple">medium</code> 或 <code class="text-accent-purple">low</code>。文件明說它的低 effort 通常已超越先前模型的 xhigh 表現。</li>
             </ul>
 
             <p>
@@ -150,17 +150,18 @@
                 三個模型在 <code class="text-accent-purple">low</code> 和 <code class="text-accent-purple">medium</code> 有一個共同行為：嚴格把工作限定在被要求的範圍內。中等複雜度的任務用 <code class="text-accent-purple">low</code>，就有思考不足的風險；文件把「提高 effort」列為正解，提示只是延遲受限時的補強。真的必須停在 <code class="text-accent-purple">low</code>，就補這句：
             </p>
 
-            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 text-sm text-gray-300 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">低 effort 補強提示（中譯）</div>
-                <p class="m-0">這個任務需要多步驟推理。回答之前，先把問題想透徹。</p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">低 effort 補強提示（中譯）</h4>
+
+            <p>
+                這個任務需要多步驟推理。回答之前，先把問題想透徹。
+            </p>
 
             <p>
                 thinking 的預設狀態三家各走各的，這是搬提示時最容易誤判的一格：
             </p>
 
             <div class="w-full overflow-x-auto my-6">
-                <table class="w-full text-left border-collapse min-w-[640px]">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden min-w-[640px]">
                     <thead>
                         <tr class="text-white font-mono text-xs uppercase tracking-wider">
                             <th class="py-3 pr-4 border-b border-white/20 w-2/12">模型</th>
@@ -206,7 +207,7 @@ output_config={"effort": "high"}   # max_tokens 當硬性上限</code></pre>
             </div>
 
             <p>
-                token 上限與取樣參數各家的規矩：Sonnet 5 換了新分詞器，相同文字約多三成 token，高 effort 時 <code class="text-accent-purple">max_tokens</code> 要預留思考與工具空間，留不夠就出現「全思考＋截斷答案＋<code class="text-accent-purple">stop_reason: "max_tokens"</code>」；取樣參數（temperature、top_p、top_k）設非預設值回 400。Opus 4.8 在 max 和 xhigh 檔的 max_tokens 從 64k 起跳再調；取樣限制文件本身未明列。Fable 5 沒給 max_tokens 數字，取樣限制的敘述文件裡沒有，但單一請求可能跑數分鐘、自主執行數小時，用戶端逾時要跟著調長。
+                token 上限與取樣參數各家的規矩：Sonnet 5 換了新分詞器，相同文字約多三成 token，高 effort 時 <code class="text-accent-purple">max_tokens</code> 要預留思考與工具空間，留不夠就出現「全思考＋截斷答案＋<code class="text-accent-purple">stop_reason: "max_tokens"</code>」；取樣參數（temperature、<code>top_p</code>、<code>top_k</code>）設非預設值回 400。Opus 4.8 在 max 和 xhigh 檔的 <code>max_tokens</code> 從 64k 起跳再調；取樣限制文件本身未明列。Fable 5 沒給 <code>max_tokens</code> 數字，取樣限制的敘述文件裡沒有，但單一請求可能跑數分鐘、自主執行數小時，用戶端逾時要跟著調長。
             </p>
 
             <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
@@ -217,11 +218,11 @@ output_config={"effort": "high"}   # max_tokens 當硬性上限</code></pre>
                 通用文件把基本功講得很直白：把 Claude 想成聰明但缺背景的新進員工。黃金法則一句話——拿你的提示給同事看，同事會困惑，Claude 也會。往下是四件基本功：
             </p>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">清晰直接。</strong>要超出預期的行為就明講；步驟順序重要時用編號清單。</li>
-                <li><strong class="text-white">解釋原因。</strong>說明指令背後的動機，模型能從解釋歸納出更精準的行為。</li>
-                <li><strong class="text-white">給範例。</strong>3 到 5 個最佳；要相關、多樣（涵蓋邊緣案例）、包在 <code class="text-accent-purple">&lt;example&gt;</code> 標籤裡。</li>
-                <li><strong class="text-white">XML 結構化。</strong>指令、背景、範例、輸入混在一起時，用 <code class="text-accent-purple">&lt;instructions&gt;</code>、<code class="text-accent-purple">&lt;context&gt;</code>、<code class="text-accent-purple">&lt;input&gt;</code> 分隔。</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">清晰直接。</strong>要超出預期的行為就明講；步驟順序重要時用編號清單。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">解釋原因。</strong>說明指令背後的動機，模型能從解釋歸納出更精準的行為。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">給範例。</strong>3 到 5 個最佳；要相關、多樣（涵蓋邊緣案例）、包在 <code class="text-accent-purple">&lt;example&gt;</code> 標籤裡。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">XML 結構化。</strong>指令、背景、範例、輸入混在一起時，用 <code class="text-accent-purple">&lt;instructions&gt;</code>、<code class="text-accent-purple">&lt;context&gt;</code>、<code class="text-accent-purple">&lt;input&gt;</code> 分隔。</li>
             </ul>
 
             <p>
@@ -236,16 +237,17 @@ output_config={"effort": "high"}   # max_tokens 當硬性上限</code></pre>
                 工具與子代理，三個模型脾氣完全不同，這一段值得整段背下來：
             </p>
 
-            <ul class="list-disc pl-5 space-y-2 text-gray-300 font-light mb-6">
-                <li><strong class="text-white">Sonnet 5</strong> 相較於 4.6 更積極使用工具，並具備自我驗證迴圈。停用思考時工具使用頻率降低，若關閉思考但仍需依賴工具，需在系統提示中明確指示。</li>
-                <li><strong class="text-white">Opus 4.8</strong> 傾向先推理再動工具，提高 effort 是增加工具使用的有效手段；子代理預設偏少，要明確指引何時委派。</li>
-                <li><strong class="text-white">Fable 5</strong> 比先前模型更積極派遣平行子代理，文件建議設計成非同步溝通，避免主流程阻塞等待。</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Sonnet 5</strong> 相較於 4.6 更積極使用工具，並具備自我驗證迴圈。停用思考時工具使用頻率降低，若關閉思考但仍需依賴工具，需在系統提示中明確指示。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Opus 4.8</strong> 傾向先推理再動工具，提高 effort 是增加工具使用的有效手段；子代理預設偏少，要明確指引何時委派。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Fable 5</strong> 比先前模型更積極派遣平行子代理，文件建議設計成非同步溝通，避免主流程阻塞等待。</li>
             </ul>
 
-            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 text-sm text-gray-300 font-light leading-relaxed space-y-3">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-1">Opus 4.8 子代理指引（中譯）</div>
-                <p class="m-0">你能在單一回應內直接完成的工作，不要開子代理。需要對多個項目分頭處理、或一次讀多個檔案時，在同一回合開出多個子代理。</p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">Opus 4.8 子代理指引（中譯）</h4>
+
+            <p>
+                你能在單一回應內直接完成的工作，不要開子代理。需要對多個項目分頭處理、或一次讀多個檔案時，在同一回合開出多個子代理。
+            </p>
 
             <p>
                 這裡有一個值得記的變化：同一個模型家族，隔一個版本，對「要不要自動開子任務（subagent）」的預設傾向會整個對調。前一代的 Opus 4.6 偏好積極開子任務，連簡單查詢就能解決的場合也開，官方文件要你明講什麼時候才該用；到了 Opus 4.8 預設轉為保守，需要你主動指引才會委派工作；再往後的 Fable 5 又擺回積極那一端。同一份提示詞照搬到不同版本，效果就會跑掉——<strong class="text-white">4.6 偏多、4.8 偏少、Fable 5 又偏多</strong>。
@@ -263,12 +265,21 @@ output_config={"effort": "high"}   # max_tokens 當硬性上限</code></pre>
                 程式編寫有四段可直接複用的防呆片段，全部中譯如下：
             </p>
 
-            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 text-sm text-gray-300 font-light leading-relaxed space-y-3">
-                <p class="m-0"><span class="text-accent-purple font-mono mr-2">片段 1</span>過程中建立的暫存檔案或腳本，工作結束時全部清除。</p>
-                <p class="m-0"><span class="text-accent-purple font-mono mr-2">片段 2</span>避免過度工程化：範圍守在被要求的事情上；文件、防禦性程式碼、抽象層，只在被要求或明顯必要時才加。</p>
-                <p class="m-0"><span class="text-accent-purple font-mono mr-2">片段 3</span>寫高品質、通用的解法。禁止硬編碼特定測試的數值；解法要對所有合法輸入正確，通過測試只是自然結果。</p>
-                <p class="m-0"><span class="text-accent-purple font-mono mr-2">片段 4</span>回答前先調查：沒開過的檔案一律先讀再談；使用者提到特定檔案時，必須先打開它，禁止憑猜測描述程式碼。</p>
-            </div>
+            <p>
+                <span class="text-accent-purple font-mono mr-2">片段 1</span>過程中建立的暫存檔案或腳本，工作結束時全部清除。
+            </p>
+
+            <p>
+                <span class="text-accent-purple font-mono mr-2">片段 2</span>避免過度工程化：範圍守在被要求的事情上；文件、防禦性程式碼、抽象層，只在被要求或明顯必要時才加。
+            </p>
+
+            <p>
+                <span class="text-accent-purple font-mono mr-2">片段 3</span>寫高品質、通用的解法。禁止硬編碼特定測試的數值；解法要對所有合法輸入正確，通過測試只是自然結果。
+            </p>
+
+            <p>
+                <span class="text-accent-purple font-mono mr-2">片段 4</span>回答前先調查：沒開過的檔案一律先讀再談；使用者提到特定檔案時，必須先打開它，禁止憑猜測描述程式碼。
+            </p>
 
             <p>
                 前端設計是唯一一個「模型有固定審美」的段落。Opus 4.8 的預設相當頑固：溫暖米白背景（約 <code class="text-accent-purple">#F4F1EA</code>）、襯線展示字體、斜體強調、赤陶琥珀色調。Sonnet 5 也會收斂到一套一致的預設風格（文件未列具體顏色），通用文件另外點名模型愛收斂到 Space Grotesk 這個字體。Fable 5 的指南沒有設計預設值的段落。解決方法有兩種：提供具體規格（如明確的 hex 值與字體名稱），或讓模型先提出四種設計方向後再進行實作。通用形容詞（「乾淨簡約」這類）只會讓它跳到另一組固定配色，等於沒說。
@@ -283,7 +294,7 @@ output_config={"effort": "high"}   # max_tokens 當硬性上限</code></pre>
             </p>
 
             <div class="w-full overflow-x-auto my-6">
-                <table class="w-full text-left border-collapse min-w-[640px]">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden min-w-[640px]">
                     <thead>
                         <tr class="text-white font-mono text-xs uppercase tracking-wider">
                             <th class="py-3 pr-4 border-b border-white/20 w-3/12">項目</th>
@@ -334,45 +345,39 @@ output_config={"effort": "high"}   # max_tokens 當硬性上限</code></pre>
                 後兩點針對長時自主執行。防虛構進度（中譯）：「回報進度之前，把每一項聲稱對照本次工作階段裡的工具結果。只回報指得出證據的工作；還沒驗證的，明說還沒驗證。」防提前停止（中譯）：「你正在自主運作，使用者沒有即時盯著。對於符合原始要求且可逆的動作，直接執行不必再問。結束回合之前，檢查你的最後一段：如果那是一份計畫、一段分析、一個問題、或對還沒做的工作的承諾，現在就用工具呼叫把它做完。」
             </p>
 
-            <hr class="border-white/10 my-12">
-
             <div class="mt-8 text-sm font-mono text-gray-500 border-l-2 border-accent-purple pl-4">
                 使用方式可簡化為以下步驟：首先閱讀對應模型的專屬頁面以調整 effort 與 thinking，接著回到通用頁面提取骨架片段（如 XML 結構、格式控制、代理防呆），最後檢查遷移清單。衝突時，模型專屬指南說了算。
             </div>
 
-            <hr class="border-white/10 my-12">
-
             <h3 id="sec-5" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://platform.claude.com/docs/zh-TW/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         Claude 提示最佳實踐（通用篇）
                     </a>
                 </li>
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://platform.claude.com/docs/zh-TW/build-with-claude/prompt-engineering/prompting-claude-sonnet-5" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         Sonnet 5 提示指南
                     </a>
                 </li>
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://platform.claude.com/docs/zh-TW/build-with-claude/prompt-engineering/prompting-claude-opus-4-8" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         Opus 4.8 提示指南
                     </a>
                 </li>
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://platform.claude.com/docs/zh-TW/build-with-claude/prompt-engineering/prompting-claude-fable-5" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         Fable 5 提示指南
                     </a>
                 </li>
             </ul>
-
             <p class="text-sm text-gray-500 font-mono mt-4">
                 Source：platform.claude.com 官方文件（zh-TW）・整理範圍：Sonnet 5 ・ Opus 4.8 ・ Fable 5 ・ 通用最佳實踐
             </p>

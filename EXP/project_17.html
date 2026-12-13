@@ -79,18 +79,19 @@
                 上一篇 <a href="project_13.html" class="text-accent-purple hover:text-white transition-colors underline decoration-accent-purple/30 underline-offset-4">P13 NTUST AI 期末雙軸實驗</a> 寫到 V2 的 76.4%。這篇接著寫：V2 交完之後我又跑了 V3 到 V48 共 46 個版本，train 一路被我推到 95.5%。推到後段我停下來做了一次 overfit 稽核，結論翻過來：V37 之後那批衝分數的規則，都是對「只有 10 份」的評分集 overfit。所以最終交出去的是一個零 overfit 的整合版，100 格基準下對 91 格（91%）；train 衝到 95.5% 的那版我放掉了。這篇把 46 個版本怎麼變、95.5% 怎麼來、又為什麼最後不採它完整寫出來。
             </p>
 
-            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">先講清楚題目跟評分</div>
-                <p class="m-0 mb-3">
-                    題目：給 10 份電子零件 PDF，每份要抽 11 個欄位（零件型號、工作溫度、長寬高、腳位數量、電流、電壓等），再跟老師準備的標準答案 <code class="text-accent-purple">specbook.xlsx</code> 逐格比對，看答對幾格。
-                </p>
-                <p class="m-0 mb-3">
-                    <strong class="text-white">為什麼分母從 110 變 100：</strong>11 欄 × 10 份 = 110 格，但其中「零件型號」是題目<strong class="text-white">直接給的輸入</strong>（檔名就對應型號，不需要 AI 去抽），不該算進 AI 的成績。把這 10 格拿掉，真正要 AI 抽、要算分的是 <strong class="text-white">10 欄 × 10 份 = 100 格</strong>。最後交的報告就是用這個 100 格基準。
-                </p>
-                <p class="m-0">
-                    所以本文的數字這樣讀：中間每個版本的進度，沿用當時記錄的 110 格數字（含型號）當過程參考；<strong class="text-white">結論一律看 100 格</strong>。最終交出去的是一個「零 overfit」的整合版，<strong class="text-accent-purple">100 格對 91 格（91%）</strong>——中途衝最高的那一版我放掉了。下面就是怎麼一路試到高點、又為什麼最後不採它的完整過程。
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">先講清楚題目跟評分</h4>
+
+            <p>
+                題目：給 10 份電子零件 PDF，每份要抽 11 個欄位（零件型號、工作溫度、長寬高、腳位數量、電流、電壓等），再跟老師準備的標準答案 <code class="text-accent-purple">specbook.xlsx</code> 逐格比對，看答對幾格。
+            </p>
+
+            <p>
+                <strong class="text-white">為什麼分母從 110 變 100：</strong>11 欄 × 10 份 = 110 格，但其中「零件型號」是題目<strong class="text-white">直接給的輸入</strong>（檔名就對應型號，不需要 AI 去抽），不該算進 AI 的成績。把這 10 格拿掉，真正要 AI 抽、要算分的是 <strong class="text-white">10 欄 × 10 份 = 100 格</strong>。最後交的報告就是用這個 100 格基準。
+            </p>
+
+            <p>
+                所以本文的數字這樣讀：中間每個版本的進度，沿用當時記錄的 110 格數字（含型號）當過程參考；<strong class="text-white">結論一律看 100 格</strong>。最終交出去的是一個「零 overfit」的整合版，<strong class="text-accent-purple">100 格對 91 格（91%）</strong>——中途衝最高的那一版我放掉了。下面就是怎麼一路試到高點、又為什麼最後不採它的完整過程。
+            </p>
 
             <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Overfit 是什麼，我怎麼判斷
@@ -100,21 +101,20 @@
                 這篇文章每一個版本都會問一句「這版有沒有 overfit」，所以開頭先把 overfit 解釋清楚。
             </p>
 
-            <div class="my-6 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">白話定義</div>
-                <p class="m-0">
-                    Overfit 的意思是「規則寫到只對眼前這 10 顆有效，給第 11 顆新 PDF 就失靈」。極端例子：在程式裡直接寫「對 BAV99W 這顆強制 V_RRM = 150」。這條規則對 train set 答案會 +1，但對任何沒見過的 PDF 都沒用。這就是 overfit 的本質。
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">白話定義</h4>
+
+            <p>
+                Overfit 的意思是「規則寫到只對眼前這 10 顆有效，給第 11 顆新 PDF 就失靈」。極端例子：在程式裡直接寫「對 BAV99W 這顆強制 V_RRM = 150」。這條規則對 train set 答案會 +1，但對任何沒見過的 PDF 都沒用。這就是 overfit 的本質。
+            </p>
 
             <p>
                 判斷 overfit 有兩條互補的標準。第一條是看規則本身寫了什麼：
             </p>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">看規則內容</strong> &mdash; 規則裡寫了特定零件型號（BAV99W、DFLS160 之類）或寫死標準答案的數字 = overfit。規則只用比例、模式、文字 pattern 來觸發 = generic。</li>
-                <li><strong class="text-white">看規則來源</strong> &mdash; 規則從工業標準封裝慣例、JEDEC 規範、Specbook 統計屬性推導 = generic。從「翻 train set 答案反推哪題該套」推導 = overfit。</li>
-                <li><strong class="text-white">看觸發條件</strong> &mdash; trigger condition 是「比例落在某範圍」「PDF 有某關鍵字」這種對任何 PDF 都可一致套用的判斷 = generic。trigger 寫「對這 7 顆套，對另 3 顆不套」= overfit。</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">看規則內容</strong> &mdash; 規則裡寫了特定零件型號（BAV99W、DFLS160 之類）或寫死標準答案的數字 = overfit。規則只用比例、模式、文字 pattern 來觸發 = generic。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">看規則來源</strong> &mdash; 規則從工業標準封裝慣例、JEDEC 規範、Specbook 統計屬性推導 = generic。從「翻 train set 答案反推哪題該套」推導 = overfit。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">看觸發條件</strong> &mdash; trigger condition 是「比例落在某範圍」「PDF 有某關鍵字」這種對任何 PDF 都可一致套用的判斷 = generic。trigger 寫「對這 7 顆套，對另 3 顆不套」= overfit。</li>
             </ul>
 
             <p>
@@ -293,12 +293,11 @@
                 有意思的細節：<strong class="text-white">V12（GPT-4o）跟 V18（Llama）都拿 84.5%，但答對的 cells 不一樣</strong>。V18 對某些小封裝（例如 CD4148WTP）的 L / W / H 三軸都答對，V12 在這顆三軸都答錯。兩個模型各有專長，沒有「哪個模型整體比較強」這種事。這個觀察是後面 multi-model voting 的起點。
             </p>
 
-            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">這段為什麼這樣寫 prompt 還是過不去</div>
-                <p class="m-0">
-                    純 prompt engineering 的本質是「給 LLM 看一段文字描述、加幾個範例，希望它學會該怎麼看圖」。但 vision 模型對某些尺寸的判讀偏差是<strong class="text-white">模型架構層面的</strong>，根源在架構本身。你怎麼提示它，它對 1-2 mm 級的小封裝就是會偏。要解這個必須跳出 prompt 的層次，改在「答案生出來之後做什麼」這層動手。
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">這段為什麼這樣寫 prompt 還是過不去</h4>
+
+            <p>
+                純 prompt engineering 的本質是「給 LLM 看一段文字描述、加幾個範例，希望它學會該怎麼看圖」。但 vision 模型對某些尺寸的判讀偏差是<strong class="text-white">模型架構層面的</strong>，根源在架構本身。你怎麼提示它，它對 1-2 mm 級的小封裝就是會偏。要解這個必須跳出 prompt 的層次，改在「答案生出來之後做什麼」這層動手。
+            </p>
 
             <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> V20 &mdash; V28：multi-model voting，從 84.5% 跳到 88.2%
@@ -371,12 +370,12 @@
                 兩個關鍵發現：
             </p>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
+            <ul class="list-none pl-0 my-6 space-y-3">
                 <li>
-                    <strong class="text-white">V24 八模型投票退步</strong> &mdash; 八個版本裡六個都是 GPT-4o 的變種（V12 / V14 / V15 / V17 / V21 / V22），它們的答錯位置高度重疊。把它們全塞進投票池等於用六個一致的錯誤蓋過 V18（Llama）兩票對的答案。多模型投票要算的是「獨立架構有幾個」，跑了幾個版本不算數。
+                    <span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">V24 八模型投票退步</strong> &mdash; 八個版本裡六個都是 GPT-4o 的變種（V12 / V14 / V15 / V17 / V21 / V22），它們的答錯位置高度重疊。把它們全塞進投票池等於用六個一致的錯誤蓋過 V18（Llama）兩票對的答案。多模型投票要算的是「獨立架構有幾個」，跑了幾個版本不算數。
                 </li>
                 <li>
-                    <strong class="text-white">V26 三軸 Llama 一致 override 是 multi-model voting 階段的最大突破</strong> &mdash; +3 cells。觀察 CD4148WTP（SOD-523，body 1.65 × 0.9 mm）的 L / W / H 三軸，V12 跟 V22（都是 GPT-4o family）三軸都答錯，V18（Llama）三軸都答對。trigger 條件：「當 V18 跟其他模型在 L、W、H 三軸都不同時」用 V18 答案。這條規則不寫死任何零件型號，對任何 PDF 都套同樣判斷。
+                    <span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">V26 三軸 Llama 一致 override 是 multi-model voting 階段的最大突破</strong> &mdash; +3 cells。觀察 CD4148WTP（SOD-523，body 1.65 × 0.9 mm）的 L / W / H 三軸，V12 跟 V22（都是 GPT-4o family）三軸都答錯，V18（Llama）三軸都答對。trigger 條件：「當 V18 跟其他模型在 L、W、H 三軸都不同時」用 V18 答案。這條規則不寫死任何零件型號，對任何 PDF 都套同樣判斷。
                 </li>
             </ul>
 
@@ -548,21 +547,20 @@
                 V41 失敗在「LLM 自己判斷有沒有 Tamb」：LLM 太聰明，會把 "Ta=25" 這種 measurement condition 也算進 Tamb。V42 失敗在「純 regex 抓 Tamb range」：PyMuPDF 抽 multi-line 表格會漏字。V44 改成<strong class="text-white">兩個條件同時滿足</strong>才 trigger：
             </p>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">條件 1</strong> &mdash; LLM 判 Tj 是否 single value（語意判斷）</li>
-                <li><strong class="text-white">條件 2</strong> &mdash; Python regex grep PDF 文字內是否有字面上的 "Tamb" 或 "Ambient Temperature" 字串（字面判斷）</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">條件 1</strong> &mdash; LLM 判 Tj 是否 single value（語意判斷）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">條件 2</strong> &mdash; Python regex <code>grep</code> PDF 文字內是否有字面上的 "Tamb" 或 "Ambient Temperature" 字串（字面判斷）</li>
             </ul>
 
             <p>
                 BAV99W datasheet 沒有 "Tamb" literal 字串、BAS16 跟 CD4148WTP 都有。雙條件交集精準區分。V44 從 94.5% 推到 95.5%，<strong class="text-white">110 格答對 105 格</strong>。
             </p>
 
-            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">這段為什麼最難</div>
-                <p class="m-0">
-                    V44 是整篇文章最精緻的一條規則。同樣是「Tj single value」的三顆零件，specbook 用了三種不同欄位，唯一的 generic 區分點落在「PDF 文字內有沒有 Tamb 這四個字」這種乍看不像 ML feature 的東西。<strong class="text-white">寫一條規則的容易，找到正確的 trigger 邊界才難</strong>。這條經驗適用任何 schema 不一致的資料抽取任務。
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">這段為什麼最難</h4>
+
+            <p>
+                V44 是整篇文章最精緻的一條規則。同樣是「Tj single value」的三顆零件，specbook 用了三種不同欄位，唯一的 generic 區分點落在「PDF 文字內有沒有 Tamb 這四個字」這種乍看不像 ML feature 的東西。<strong class="text-white">寫一條規則容易，找到正確的 trigger 邊界才難</strong>。這條經驗適用任何 schema 不一致的資料抽取任務。
+            </p>
 
             <h3 id="sec-8" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> V45 &mdash; V48：最後微調
@@ -618,7 +616,7 @@
                 V47 = 從 V12 baseline 開始，疊加 6 條後處理規則。Pipeline 整體流程：
             </p>
 
-            <div class="bg-white/5 p-5 rounded-xl border border-white/10 font-mono text-sm text-gray-300 mb-8 overflow-x-auto">
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
 <pre class="m-0"><code>PDF
   &rarr; PyMuPDF 光柵化截圖（3.5x）+ Base64 編碼
   &rarr; 三層 keyword 篩頁（Package Outline / Electrical / Thermal）
@@ -634,7 +632,7 @@
   &rarr; 最終 11 欄位 JSON</code></pre>
             </div>
 
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../PNG/project_17.1.png"
                      alt="datasheet 抽取系統示範介面：10 顆逐格對照標答"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -697,12 +695,11 @@
                 寫到這裡，前面 V37 到 V44 那幾條規則我都用「generic」在描述它們&mdash;比例門檻、文字 pattern、不寫死型號。交作業前我停下來重新稽核了一次，判斷翻過來了：這些規則對「這次的評分集」是 overfit。
             </p>
 
-            <div class="my-6 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">關鍵在「評分集只有 10 份」</div>
-                <p class="m-0">
-                    這次作業沒有獨立測試集，算分的就是那 10 份 datasheet。V40 的 ratio 上限「刻意鎖在 1.8」是為了讓 1N4148W 不被改錯、V44 的「grep Tamb」是為了精準區分 BAV99W 跟 BAS16。這些門檻的數值，是我「看著那 10 顆裡哪幾格錯、再回頭調」調出來的。觸發條件形式上長得像 generic（比例、字串），但門檻的來源是評分集本身。換一批新的 datasheet，這些門檻不保證還是最佳。這就是對評分集 overfit。
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">關鍵在「評分集只有 10 份」</h4>
+
+            <p>
+                這次作業沒有獨立測試集，算分的就是那 10 份 datasheet。V40 的 ratio 上限「刻意鎖在 1.8」是為了讓 1N4148W 不被改錯、V44 的「<code>grep</code> Tamb」是為了精準區分 BAV99W 跟 BAS16。這些門檻的數值，是我「看著那 10 顆裡哪幾格錯、再回頭調」調出來的。觸發條件形式上長得像 generic（比例、字串），但門檻的來源是評分集本身。換一批新的 datasheet，這些門檻不保證還是最佳。這就是對評分集 overfit。
+            </p>
 
             <p>
                 按這個更嚴的標準重判，乾淨的天花板落在 <strong class="text-white">V23 三模型投票（約 85.5%）</strong>，加上不靠逐顆反推的通用規則大約到 <strong class="text-white">V31（89.1%）</strong>。V37 之後每一格的進步，都帶著「門檻是看著答案調出來的」這個性質。衝高分數跟保持 generic 在這裡是一組取捨，我選擇守住 generic。
@@ -771,9 +768,9 @@
                 這 5 個 cells 都是「specbook 用了某個特定的判讀規則，目前 prompt / extraction 還沒抓到那個規則」。要把它們救起來有兩條路：
             </p>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">路 A &mdash; 寫 part-specific override</strong>：直接在 code 寫「對 BAV99W 強制 V_RRM = 150」這種規則。一格 +1，但這是 overfit train set 的定義，對任何未見的 PDF 都沒用。</li>
-                <li><strong class="text-white">路 B &mdash; 找到一條 generic 規則同時對這 5 顆都對</strong>：例如「對 multi-product datasheet 強制選某個變體」「對 BAV99W 系列 V_RRM 取某種附註」。但我嘗試過的 generic rule 都會在其他零件誤觸發（trigger 太寬）或漏掉這顆（trigger 太窄）。</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">路 A &mdash; 寫 part-specific override</strong>：直接在 code 寫「對 BAV99W 強制 V_RRM = 150」這種規則。一格 +1，但這是 overfit train set 的定義，對任何未見的 PDF 都沒用。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">路 B &mdash; 找到一條 generic 規則同時對這 5 顆都對</strong>：例如「對 multi-product datasheet 強制選某個變體」「對 BAV99W 系列 V_RRM 取某種附註」。但我嘗試過的 generic rule 都會在其他零件誤觸發（trigger 太寬）或漏掉這顆（trigger 太窄）。</li>
             </ul>
 
             <p>
@@ -788,83 +785,68 @@
                 把 V37 之後那些「看著答案調門檻」的衝分規則全部拿掉，最終繳交的是一個只用通用成分組起來的整合版：
             </p>
 
-            <ul class="list-none space-y-3 text-gray-300 font-light border-l-2 border-accent-purple pl-5 my-6">
-                <li><strong class="text-white">三模型投票（V23）</strong> &mdash; GPT-4o 多模態 + Llama-4 vision + GPT-4o（TOC variant），逐欄取多數值</li>
-                <li><strong class="text-white">通用裁切尺寸表</strong> &mdash; 搜尋「Package Outline / Mechanical Dimensions」anchor 文字定位尺寸表，該區塊高解析光柵化再送 vision</li>
-                <li><strong class="text-white">通用物理規則</strong> &mdash; 長寬取含引腳最外緣、取 Max 欄、公差換算。不點名任何零件、不寫死任何數值</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">三模型投票（V23）</strong> &mdash; GPT-4o 多模態 + Llama-4 vision + GPT-4o（TOC variant），逐欄取多數值</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">通用裁切尺寸表</strong> &mdash; 搜尋「Package Outline / Mechanical Dimensions」anchor 文字定位尺寸表，該區塊高解析光柵化再送 vision</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">通用物理規則</strong> &mdash; 長寬取含引腳最外緣、取 Max 欄、公差換算。不點名任何零件、不寫死任何數值</li>
             </ul>
 
-            <div class="my-6 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
-                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">計分基準說明（兩個數字基準不同，不要直接相比）</div>
-                <p class="m-0">
-                    繳交報告改用 100 格基準：作業共 11 欄 &times; 10 件 = 110 格，其中 Part Number 是作業給定的輸入（執行前已知），不列入計分，扣掉後是 100 格。所以報告 headline 寫 100 格對 91 格（91%）。本文前面從 V2 76.4% 到 V47 95.5% 的歷程數字，是 110 格基準的 train 準確率（含 Part Number）。
-                </p>
-            </div>
+            <h4 class="text-lg font-bold text-white mt-10 mb-4">計分基準說明（兩個數字基準不同，不要直接相比）</h4>
+
+            <p>
+                繳交報告改用 100 格基準：作業共 11 欄 &times; 10 件 = 110 格，其中 Part Number 是作業給定的輸入（執行前已知），不列入計分，扣掉後是 100 格。所以報告 headline 寫 100 格對 91 格（91%）。本文前面從 V2 76.4% 到 V47 95.5% 的歷程數字，是 110 格基準的 train 準確率（含 Part Number）。
+            </p>
 
             <h3 id="sec-13" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 數字總結
             </h3>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-8">
-                <div class="bg-white/5 border border-accent-purple/20 rounded-2xl p-5 text-center">
-                    <div class="text-xl font-bold text-accent-purple mb-2">91 / 100</div>
-                    <div class="text-xs text-gray-500 font-mono uppercase">繳交版（零 overfit）</div>
-                </div>
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
-                    <div class="text-xl font-bold text-gray-300 mb-2">95.5%</div>
-                    <div class="text-xs text-gray-500 font-mono uppercase">V47 衝分峰值（未繳交）</div>
-                </div>
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
-                    <div class="text-xl font-bold text-gray-300 mb-2">46</div>
-                    <div class="text-xs text-gray-500 font-mono uppercase">V3 &mdash; V48 跑過版本</div>
-                </div>
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
-                    <div class="text-xl font-bold text-gray-300 mb-2">10</div>
-                    <div class="text-xs text-gray-500 font-mono uppercase">評分集 datasheet 份數</div>
-                </div>
-            </div>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">91 / 100</strong>：繳交版（零 overfit）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">95.5%</strong>：V47 衝分峰值（未繳交）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">46</strong>：V3 &mdash; V48 跑過版本</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">10</strong>：評分集 datasheet 份數</li>
+            </ul>
 
-            <ul class="list-none space-y-2 text-sm text-gray-400 font-light border-l-2 border-white/10 pl-5 my-6">
-                <li><strong class="text-gray-200">衝分峰值</strong> &mdash; V44 / V47，110 格 105 / 110 = 95.5%（含逐顆反推的門檻，判定對評分集 overfit，未繳交）</li>
-                <li><strong class="text-gray-200">乾淨天花板</strong> &mdash; V23 三模型投票約 85.5%，加上不靠反推的通用規則約到 V31 89.1%</li>
-                <li><strong class="text-gray-200">最終繳交</strong> &mdash; 零 overfit 整合版，100 格對 91 格（91%）</li>
-                <li><strong class="text-gray-200">跑過 46 個版本</strong>，過程全保留在 <code class="text-accent-purple">output/_archive/</code></li>
-                <li><strong class="text-gray-200">立場</strong> &mdash; 「不 overfit」是硬約束，凌駕單純衝高分數</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">衝分峰值</strong> &mdash; V44 / V47，110 格 105 / 110 = 95.5%（含逐顆反推的門檻，判定對評分集 overfit，未繳交）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">乾淨天花板</strong> &mdash; V23 三模型投票約 85.5%，加上不靠反推的通用規則約到 V31 89.1%</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">最終繳交</strong> &mdash; 零 overfit 整合版，100 格對 91 格（91%）</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">跑過 46 個版本</strong>，過程全保留在 <code class="text-accent-purple">output/_archive/</code></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">立場</strong> &mdash; 「不 overfit」是硬約束，凌駕單純衝高分數</li>
             </ul>
 
             <h3 id="sec-14" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 技術棧
             </h3>
 
-            <ul class="list-none space-y-2 text-sm text-gray-400 font-light border-l-2 border-white/10 pl-5 my-6">
-                <li><strong class="text-gray-200">語言 / 套件</strong> &mdash; Python 3.11、PyMuPDF (fitz)、pdfplumber、openpyxl、openai SDK、python-dotenv</li>
-                <li><strong class="text-gray-200">雲端推理</strong> &mdash; Azure AI Foundry V1 統一 API（OpenAI 相容 endpoint）&middot; GPT-4o 主模型、Llama-4-Maverick 副模型、Mistral-medium-2505 對照組</li>
-                <li><strong class="text-gray-200">multimodal extractor</strong> &mdash; PyMuPDF Matrix(3.5x) 光柵化 → Base64 PNG</li>
-                <li><strong class="text-gray-200">crop extractor</strong> &mdash; <code class="text-accent-purple">page.search_for(&quot;Package Outline&quot;)</code> + bbox expand → 5x crop</li>
-                <li><strong class="text-gray-200">推理設定</strong> &mdash; <code class="text-accent-purple">temperature=0</code>、<code class="text-accent-purple">num_ctx=16384</code>、<code class="text-accent-purple">format=json</code></li>
-                <li><strong class="text-gray-200">關鍵檔案</strong> &mdash; <code class="text-accent-purple">prompts.py</code> / <code class="text-accent-purple">pdf_extractor.py</code> / <code class="text-accent-purple">crop_extractor.py</code> / <code class="text-accent-purple">evaluate_all.py</code> / <code class="text-accent-purple">run_v47.py</code></li>
-                <li><strong class="text-gray-200">跑時統計</strong> &mdash; 一次完整 train 評估 5 &mdash; 8 分鐘；V44 後處理 11 個 LLM call 約 90 秒；V47 後處理 1 個 Llama call 約 30 秒</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">語言 / 套件</strong> &mdash; Python 3.11、PyMuPDF (fitz)、pdfplumber、openpyxl、openai SDK、python-dotenv</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">雲端推理</strong> &mdash; Azure AI Foundry V1 統一 API（OpenAI 相容 endpoint）&middot; GPT-4o 主模型、Llama-4-Maverick 副模型、Mistral-medium-2505 對照組</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">multimodal extractor</strong> &mdash; PyMuPDF Matrix(3.5x) 光柵化 → Base64 PNG</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">crop extractor</strong> &mdash; <code class="text-accent-purple">page.search_for(&quot;Package Outline&quot;)</code> + bbox expand → 5x crop</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">推理設定</strong> &mdash; <code class="text-accent-purple">temperature=0</code>、<code class="text-accent-purple">num_ctx=16384</code>、<code class="text-accent-purple">format=json</code></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">關鍵檔案</strong> &mdash; <code class="text-accent-purple">prompts.py</code> / <code class="text-accent-purple">pdf_extractor.py</code> / <code class="text-accent-purple">crop_extractor.py</code> / <code class="text-accent-purple">evaluate_all.py</code> / <code class="text-accent-purple">run_v47.py</code></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">跑時統計</strong> &mdash; 一次完整 train 評估 5 &mdash; 8 分鐘；V44 後處理 11 個 LLM call 約 90 秒；V47 後處理 1 個 Llama call 約 30 秒</li>
             </ul>
 
             <h3 id="sec-15" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="project_13.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         前情提要 — P13 NTUST AI 期末雙軸實驗
                     </a>
                 </li>
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://github.com/GHOST8787/ntust-datasheet-extractor" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         GitHub — GHOST8787/ntust-datasheet-extractor
                     </a>
                 </li>
             </ul>
-
             <p class="text-sm text-gray-500 font-mono mt-4">
                 MIT License
             </p>

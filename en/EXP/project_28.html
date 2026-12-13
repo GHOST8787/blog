@@ -87,7 +87,7 @@
                 </p>
             </div>
 
-            <p class="text-sm text-gray-500 italic mb-10">
+            <p>
                 The first eight weeks centred on recognition: classification, detection, segmentation, decision-making, where the model outputs a label, a box, an action. The models in these four weeks start producing things &mdash; looking up material to answer a question, describing an image, drawing a digit nobody wrote. The record of the first five assignments sits at <a href="project_16.html" class="text-accent-purple hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">EXP / P16</a>, and W6&ndash;W8 (open-set detection, semantic segmentation, reinforcement learning) sits in the previous entry.
             </p>
 
@@ -146,9 +146,9 @@
                 The first notebook does basic RAG: load, chunk, embed, retrieve, generate, all the way through. Two small experiments are worth recording: a single query at k=1 often pulls the wrong passage, and multi-query retrieval &mdash; having the LLM rewrite the question into several phrasings, retrieve on each, then merge &mdash; improved the hit rate visibly; query expansion rewrote "AI for farming" into a string of agricultural keywords before searching, which recovered passages the original query missed.
             </p>
             <p>
-                The second notebook wraps the retriever as a tool with LangGraph and hands the decision to the model. Four nodes on the flow graph: generate_query_or_respond first judges whether the question needs a lookup or a direct answer; a lookup goes to retrieve, and grade_documents assesses whether what came back is relevant; relevant goes to generate_answer to close out, and off-target goes to rewrite_question to rephrase and run again. Two scenarios verified: asking about the centre's research areas took the full retrieval path; on a conversational greeting the model generated an answer directly without retrieving.
+                The second notebook wraps the retriever as a tool with LangGraph and hands the decision to the model. Four nodes on the flow graph: <code>generate_query_or_respond</code> first judges whether the question needs a lookup or a direct answer; a lookup goes to retrieve, and <code>grade_documents</code> assesses whether what came back is relevant; relevant goes to <code>generate_answer</code> to close out, and off-target goes to <code>rewrite_question</code> to rephrase and run again. Two scenarios verified: asking about the centre's research areas took the full retrieval path; on a conversational greeting the model generated an answer directly without retrieving.
             </p>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_28.1.webp"
                      alt="W9 LangGraph agentic RAG flow graph: retrieve, grade, rewrite, answer across four nodes"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -170,7 +170,7 @@
             <p>
                 A VAE trained on MNIST: the encoder compresses 784 pixel dimensions into a 2-dimensional latent (outputting mean and variance), the decoder reconstructs the image from the latent, and the loss is reconstruction error plus KL divergence. After 15 epochs, per-sample loss converged from 187.8 to 150.9. The 2-dimensional latent is a deliberate choice &mdash; the whole latent space can be laid out flat and looked at.
             </p>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_28.2.webp"
                      alt="W11 the VAE's 2D latent manifold: digits morphing continuously across a 20x20 grid of decoded points"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -179,7 +179,7 @@
             <p>
                 The image above is the most worthwhile thing in this demo: decoding 20&times;20 grid points across the latent plane shows 7, 9, 8, 1, 3, 6, 0 morphing continuously, with neighbouring points giving almost identical glyphs. The image below encodes ten thousand test images and colours them by their true digit, where each digit gathers into a cluster and classes with similar glyphs sit next to each other &mdash; the smoothness of generation and the clustering structure are two sides of the same thing.
             </p>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_28.3.webp"
                      alt="W11 scatter plot of test images encoded into the 2D latent, coloured by digit class"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -188,9 +188,9 @@
 
             <h4 class="text-lg font-bold text-white mt-10 mb-4">W12 &mdash; DDPM: denoising step by step from pure noise</h4>
             <p>
-                Training the diffusion model splits in two. First, 2-dimensional two-moons toy data verifies the principle: the forward process adds noise over 200 steps on a cosine schedule, with alpha_bar down to 6&times;10<sup>-8</sup> by the final step and the data turned into pure noise; the reverse process trains a small network to predict the noise at each step, sampling back from Gaussian noise gradually until the two-moons shape returns. The demo also runs a contrast: switching the stochastic term off during sampling and taking only the mean at each step collapses the point cloud onto a handful of average paths &mdash; generation at its core is sampling from a distribution, and taking only the most likely value at each step cannot express the variety the distribution holds.
+                Training the diffusion model splits in two. First, 2-dimensional two-moons toy data verifies the principle: the forward process adds noise over 200 steps on a cosine schedule, with <code>alpha_bar</code> down to 6&times;10<sup>-8</sup> by the final step and the data turned into pure noise; the reverse process trains a small network to predict the noise at each step, sampling back from Gaussian noise gradually until the two-moons shape returns. The demo also runs a contrast: switching the stochastic term off during sampling and taking only the mean at each step collapses the point cloud onto a handful of average paths &mdash; generation at its core is sampling from a distribution, and taking only the most likely value at each step cannot express the variety the distribution holds.
             </p>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_28.4.webp"
                      alt="W12 DDPM reverse denoising: five stages from pure noise at t=199 to the two-moons distribution at t=0"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -199,7 +199,7 @@
             <p>
                 The second part moves to MNIST: a 1.37M parameter MiniUNet with time embedding, 20 epochs taking 528 seconds on an RTX 4060, with loss dropping from 0.0605 to around 0.04. Sampling 64 images from pure noise produced digits mostly legible on sight, varying in stroke weight and slant &mdash; drawn by the model itself, and absent from the dataset.
             </p>
-            <figure class="my-8">
+            <figure class="mx-auto my-10">
                 <img src="../../PNG/project_28.5.webp"
                      alt="W12 the 64 handwritten digits DDPM generated from pure noise after 20 epochs on MNIST"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
@@ -218,34 +218,32 @@
                 <span class="text-accent-purple">#</span> Tech Stack
             </h3>
 
-            <ul class="list-none space-y-2 text-sm text-gray-400 font-light border-l-2 border-white/10 pl-5 my-6">
-                <li><strong class="text-gray-200">Language</strong> &mdash; Python 3.11, PyTorch 2.6 (CUDA 12.4)</li>
-                <li><strong class="text-gray-200">W9</strong> &mdash; LangChain / LangGraph, Chroma, local LLM inference server + nomic-embed-text</li>
-                <li><strong class="text-gray-200">W10</strong> &mdash; HuggingFace Transformers (CLIP ViT-B/32, BLIP captioning / VQA)</li>
-                <li><strong class="text-gray-200">W11 / W12</strong> &mdash; torchvision (MNIST), matplotlib; the DDPM is a 1.37M parameter MiniUNet</li>
-                <li><strong class="text-gray-200">Hardware</strong> &mdash; RTX 4060 8GB (VAE 15 epochs in minutes; DDPM 20 epochs in 528 seconds)</li>
-                <li><strong class="text-gray-200">Notes for reproducing on Windows</strong> &mdash; DataLoader needs num_workers=0 (spawn mode cannot pickle a lambda transform); pin transformers to 4.x (from 5.x the return type of get_image_features changed)</li>
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">Language</strong> &mdash; Python 3.11, PyTorch 2.6 (CUDA 12.4)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">W9</strong> &mdash; LangChain / LangGraph, Chroma, local LLM inference server + nomic-embed-text</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">W10</strong> &mdash; HuggingFace Transformers (CLIP ViT-B/32, BLIP captioning / VQA)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">W11 / W12</strong> &mdash; torchvision (MNIST), matplotlib; the DDPM is a 1.37M parameter MiniUNet</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">Hardware</strong> &mdash; RTX 4060 8GB (VAE 15 epochs in minutes; DDPM 20 epochs in 528 seconds)</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-gray-200">Notes for reproducing on Windows</strong> &mdash; DataLoader needs <code>num_workers</code>=0 (spawn mode cannot pickle a lambda transform); pin transformers to 4.x (from 5.x the return type of <code>get_image_features</code> changed)</li>
             </ul>
 
             <h3 id="sec-5" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> Links
             </h3>
-
             <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="https://github.com/GHOST8787/ntust-mvclab-2026" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         GitHub &mdash; GHOST8787/ntust-mvclab-2026
                     </a>
                 </li>
                 <li>
-                    <span class="text-accent-purple mr-2">●</span>
+                    <span class="text-accent-purple mr-2">&bull;</span>
                     <a href="project_16.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
                         Record of the first five assignments &mdash; EXP / P16
                     </a>
                 </li>
             </ul>
-
             <p class="text-sm text-gray-500 font-mono mt-4">
                 MIT License
             </p>
