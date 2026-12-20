@@ -3,221 +3,635 @@
     "url": "EXP/project_01.html",
     "category": "dev",
     "date": "2026.01.31",
-    "kind": "Build Log"
+    "kind": "Build Log",
+    "card": {
+      "date": "2026.01.31",
+      "title": "Building This Site",
+      "sub": "Static Stack, GitHub Pages, AI Co-Development",
+      "tags": [
+        "Engineering",
+        "Web App",
+        "Vibe Coding"
+      ],
+      "summary": "A log of building this personal site (v1.0). I moved from heavily packaged CMS platforms like WordPress to a hand-written static stack — HTML, CSS, JS — hosted on GitHub Pages. The point was to take back control of the underlying structure and keep the door open for extension.",
+      "img": "../PNG/project_01.1.webp"
+    }
   },
   {
     "url": "EXP/project_02.html",
     "category": "dev",
     "date": "2026.02.19",
-    "kind": "Build Log"
+    "kind": "Build Log",
+    "card": {
+      "date": "2026.02.19",
+      "title": "Deploying an AI Assistant Framework (Part 1)",
+      "sub": "Infrastructure and Daemonized Services",
+      "tags": [
+        "Engineering",
+        "Deployment",
+        "Cloud Infrastructure"
+      ],
+      "summary": "A log of deploying the AI agent framework (Clawdbot) on a cloud VM. Part 1 focuses on infrastructure: environment setup, daemonized services, and a secure tunnel to the control dashboard. The goal is a 24/7 AI service node I can reach remotely.",
+      "img": "../PNG/project_02.1.webp"
+    }
   },
   {
     "url": "EXP/project_03.html",
     "category": "dev",
+    "cover": "../PNG/project_03.1.webp",
     "date": "2026.02.19",
-    "kind": "Build Log"
+    "kind": "Build Log",
+    "card": {
+      "date": "2026.02.19",
+      "title": "Deploying an AI Assistant Framework (Part 2)",
+      "sub": "Google Workspace Integration in Practice",
+      "tags": [
+        "AI & Automation",
+        "Automation",
+        "Google Workspace"
+      ],
+      "summary": "Picking up from Part 1, this part installs the Gog skill and wires the AI assistant to a Google account — so it can run Gmail and Calendar directly.",
+      "img": null
+    }
   },
   {
     "url": "EXP/project_04.html",
     "category": "dev",
     "date": "2026.02.19",
-    "kind": "Build"
+    "kind": "Build",
+    "card": {
+      "date": "2026.02.19",
+      "title": "The Tarot Prompt Alchemist",
+      "sub": "Dynamic Prompt Engineering for Generative AI",
+      "tags": [
+        "Engineering",
+        "Web App",
+        "Prompt Engineering"
+      ],
+      "summary": "This project is a lightweight, interactive frontend module. It simulates a random-draw mechanism, then automatically composes the relevant variables (card attributes, upright/reversed state, the user's intent domain) into a high-quality System Prompt.\n                The point: lower the technical barrier for end users to interact with a large language model in depth. Turn abstract psychological projection into a precise machine instruction.",
+      "img": "../PNG/project_04.1.webp"
+    }
   },
   {
     "url": "EXP/project_05.html",
     "category": "dev",
     "date": "2026.02.20",
-    "kind": "Build Log"
+    "kind": "Build Log",
+    "card": {
+      "date": "2026.02.20",
+      "title": "Building an AI Customer Service Automation",
+      "sub": "Integrating Make, an LLM, and a Knowledge Base",
+      "tags": [
+        "AI & Automation",
+        "Automation",
+        "LLM Application"
+      ],
+      "summary": "Running a physical retail business means high-volume, repetitive customer inquiries. Handling them with people burns hours. The usual rule-based bot has no semantic understanding and falls over on anything off-script. To free up staff while keeping service quality stable, I built an automation on Make that wires together LINE Messaging API, Google Workspace, and an LLM — with intent recognition and retrieval-augmented generation (RAG) built in.",
+      "img": "../PNG/project_05.1.webp"
+    }
   },
   {
     "url": "EXP/project_06.html",
     "category": "dev",
     "cover": "../PNG/project_06.2.webp",
     "date": "2026.02.23",
-    "kind": "Build Log"
+    "kind": "Build Log",
+    "card": {
+      "date": "2026.02.23",
+      "title": "LINE Message Analyzer",
+      "sub": "A Two-Day Deep Refactor Log",
+      "tags": [
+        "Engineering",
+        "Web App",
+        "Refactoring"
+      ],
+      "summary": "A deep refactor of the open-source tool line-message-analyzer — both the underlying architecture and the frontend. The original gave basic message stat visualization, but years of low maintenance left hardcoded limits and scaling ceilings. The job: a modern stack, fixed logic bugs, and code that holds up to maintenance.",
+      "img": "../PNG/project_06.1.webp"
+    }
   },
   {
     "url": "EXP/project_07.html",
     "category": "dev",
     "cover": "../PNG/project_07.2.webp",
     "date": "2026.03.02",
-    "kind": "Notes"
+    "kind": "Notes",
+    "card": {
+      "date": "2026.03.02",
+      "title": "Decomposing the AI Agent Ecosystem",
+      "sub": "From Rewriting Pixel Agents to Placing Skills",
+      "tags": [
+        "AI & Automation",
+        "Claude Code",
+        "System Design"
+      ],
+      "summary": "Coming out of an open-source rewrite, I want to draw a clear line between Skills, Custom Commands, MCP, and Subagents in the Claude ecosystem. They get mixed up. They are not the same thing.",
+      "img": "../PNG/project_07.1.webp"
+    }
   },
   {
     "url": "EXP/project_08.html",
     "category": "dev",
+    "cover": "../PNG/project_08.1.webp",
     "date": "2026.03.12",
-    "kind": "Notes"
+    "kind": "Notes",
+    "card": {
+      "date": "2026.03.12",
+      "title": "Claude Code Architecture, Part 1",
+      "sub": "System Layers, Context Boundaries, and Caching",
+      "tags": [
+        "AI & Automation",
+        "Claude Code",
+        "Context Engineering"
+      ],
+      "summary": "Written from six months of going in circles with Claude Code. At first it looks like a ChatBot. Then the context turns noisy, the toolbelt grows but the output gets worse, and the rules I wrote stop being followed. That is a system architecture problem. To get Claude Code to behave, I had to understand the underlying six-layer structure and where the context boundaries actually sit.",
+      "img": null
+    }
   },
   {
     "url": "EXP/project_09.html",
     "category": "dev",
+    "cover": "../PNG/project_09.1.webp",
     "date": "2026.04.03",
-    "kind": "Notes"
+    "kind": "Notes",
+    "card": {
+      "date": "2026.04.03",
+      "title": "Claude Code Architecture, Part 2",
+      "sub": "Engineering Practice, Tool Governance, and the Verification Loop",
+      "tags": [
+        "Engineering",
+        "Claude Code",
+        "Tool Design"
+      ],
+      "summary": "Part 1 set up the macro boundaries and the context rules. This part zooms into execution: how to design tools an agent picks correctly, the actual job of subagents, the engineering meaning behind a few high-frequency commands, and the three evolutionary stages every developer goes through.",
+      "img": null
+    }
   },
   {
     "url": "EXP/project_10.html",
     "category": "dev",
     "date": "2026.04.20",
-    "kind": "Build Log"
+    "kind": "Build Log",
+    "card": {
+      "date": "2026.04.20",
+      "title": "From Unstructured Text to a Queryable Table",
+      "sub": "Automating an Escape Room Rating List",
+      "tags": [
+        "AI & Automation",
+        "Automation",
+        "Web Scraping"
+      ],
+      "summary": "Taking a long-form blog review and using AI to turn it into a sortable, filterable structured table. A record of the process and the method.",
+      "img": "../PNG/project_10.1.webp"
+    }
   },
   {
     "url": "EXP/project_11.html",
     "category": "dev",
     "date": "2026.04.20",
-    "kind": "Build"
+    "kind": "Build",
+    "card": {
+      "date": "2026.04.20",
+      "title": "Closing the Gap in Chrome's Synced Tabs",
+      "sub": "Device Tabs Opener",
+      "tags": [
+        "Engineering",
+        "Chrome Extension",
+        "Open Source"
+      ],
+      "summary": "A Chrome Extension that solves one thing: opening tabs from other devices in batch. Covers Manifest V3, vanilla JS implementation, MIT licensing, and the Web Store submission flow.",
+      "img": "../PNG/project_11.1.png"
+    }
   },
   {
     "url": "EXP/project_12.html",
     "category": "dev",
-    "cover": "../PNG/project_12.2.png",
+    "cover": "../PNG/project_12.2.webp",
     "date": "2026.05.18",
-    "kind": "Build"
+    "kind": "Build",
+    "card": {
+      "date": "2026.05.18",
+      "title": "Two Generations of a YouTube Digest Tool",
+      "sub": "From n8n & Excel to a Vision Pipeline",
+      "tags": [
+        "AI & Automation",
+        "Automation",
+        "Vision Pipeline"
+      ],
+      "summary": "Same requirement — turn a YouTube video into a Chinese digest I can actually keep — built twice with two completely different engineering approaches. This is a log of what changed between the two generations, what V1 left unsolved, and how V2 picked it up.",
+      "img": "../PNG/project_12.1.webp"
+    }
   },
   {
     "url": "EXP/project_13.html",
     "category": "dev",
+    "cover": "../PNG/project_13.1.png",
     "date": "2026.05.10",
-    "kind": "Coursework"
+    "kind": "Coursework",
+    "card": {
+      "date": "2026.05.08 — 2026.05.10",
+      "title": "NTUST AI Final Project",
+      "sub": "Pushing 60.9% to 76.4% with a Two-Axis Experiment on School Azure Quota",
+      "tags": [
+        "AI & Automation",
+        "NTUST",
+        "Datasheet Extraction"
+      ],
+      "summary": "Final project for the National Taiwan University of Science and Technology (NTUST) Cloud Solution Architect training program, Spring 2026. The brief: build an LLM pipeline that extracts 10 electronic component datasheet PDFs into 11 structured fields. On top of the minimum bar, I used the Azure AI Foundry V1 API quota provided by the program to run a two-axis experiment (PDF extraction method × LLM model), pushing the V1 submission's 60.9% up to V2's 76.4%.",
+      "img": null
+    }
   },
   {
     "url": "EXP/project_14.html",
     "category": "dev",
     "cover": "../PNG/project_14.8.png",
     "date": "2026.05.19",
-    "kind": "Build"
+    "kind": "Build",
+    "card": {
+      "date": "2026.05.19",
+      "title": "Device Tabs Opener v2.2.0",
+      "sub": "UI Redesign, Bilingual, and Per-Tab Checkboxes",
+      "tags": [
+        "Engineering",
+        "Chrome Extension",
+        "UI Redesign"
+      ],
+      "summary": "v2.1.0 covered the functional ground: batch-opening synced tabs across devices. v2.2.0 reworks the visuals and interaction layer. The whole UI gets redesigned, bilingual switching ships, and \"open everything from one device\" splits into per-tab checkboxes. Currently in Chrome Web Store review.",
+      "img": "../PNG/project_14.1.png"
+    }
   },
   {
     "url": "EXP/project_15.html",
     "category": "dev",
     "date": "2023.08.01",
     "dateRaw": "2023.07 — 2023.08",
-    "kind": "Build Log"
+    "kind": "Build Log",
+    "card": {
+      "date": "2023.07 — 2023.08",
+      "title": "Internship at a Penghu Aquaculture Seedling Hatchery",
+      "sub": "The Full Record of Raising Swimming-Crab Seedlings and Releasing 14,531",
+      "tags": [
+        "Engineering",
+        "Internship",
+        "Aquaculture"
+      ],
+      "summary": "Summer internship in the second year (spring semester) of the Department of Aquaculture, National Taiwan Ocean University, held at the Penghu County Aquaculture Seedling Hatchery (a government institution). I was assigned to the snail-and-crab group, working with the blue swimming crab Portunus pelagicus. During the internship I followed the cycle from fertilized egg to juvenile-crab release, a complete 12-day period, releasing a total of 14,531 individuals into the seagrass beds of Penghu's waters. The campus final report was completed in December 2023.",
+      "img": "../PNG/project_15.1.webp"
+    }
   },
   {
     "url": "EXP/project_16.html",
     "category": "dev",
     "date": "2026.05.01",
     "dateRaw": "2026.04 — 2026.05",
-    "kind": "Coursework"
+    "kind": "Coursework",
+    "card": {
+      "date": "2026.04 — 2026.05",
+      "title": "NTUST MVC Lab, Five Assignments",
+      "sub": "From Classical Machine Learning Through Transformers to Object Detection",
+      "tags": [
+        "AI & Automation",
+        "NTUST",
+        "Deep Learning"
+      ],
+      "summary": "A collection of the five assignments from the National Taiwan University of Science and Technology MVC Lab (Multimedia and Computer Vision Lab) Spring 2025 course. Over one semester the topics start with classical machine learning, then move through convolutional neural networks, natural language processing, information retrieval, and close on object detection. This post organizes each assignment's topic, the model used, and the numbers it produced into one index. Every one has a verifiable metric and clears the course baseline on Kaggle or a dev set.",
+      "img": "../PNG/project_16.1.png"
+    }
   },
   {
     "url": "EXP/project_17.html",
     "category": "dev",
     "date": "2026.05.22",
-    "kind": "Coursework"
+    "kind": "Coursework",
+    "card": {
+      "date": "2026.05.10 — 2026.05.22",
+      "title": "NTUST AI Final Assignment",
+      "sub": "After pushing train to 95.5%, why I submitted the zero-overfit 91%",
+      "tags": [
+        "AI & Automation",
+        "NTUST",
+        "Datasheet Extraction"
+      ],
+      "summary": "The previous post, P13 NTUST AI Final Two-Axis Experiment, ended at V2's 76.4%. This one picks up from there: after submitting V2 I ran V3 through V48, 46 versions in total, and pushed train all the way to 95.5%. Late in that run I stopped and ran an overfit audit, and the conclusion flipped: the score-chasing rules from V37 onward all overfit a scoring set of \"only 10 datasheets\". So the final submission was a zero-overfit integrated version, 91 cells out of 100 (91%) on the 100-cell basis. I let go of the version that pushed train to 95.5%. This post writes out the full story of how the 46 versions changed, how 95.5% came about, and why I left it on the table.",
+      "img": "../PNG/project_17.1.png"
+    }
   },
   {
     "url": "EXP/project_18.html",
     "category": "dev",
     "date": "2026.06.01",
     "dateRaw": "2026.04 — 2026.06",
-    "kind": "Coursework"
+    "kind": "Coursework",
+    "card": {
+      "date": "2026.04 — 2026.06",
+      "title": "NTUST Information-Security Architecture Project",
+      "sub": "Letting AI Handle Customer Emails Without Seeing One Person's Real Personal Data",
+      "tags": [
+        "AI & Automation",
+        "NTUST",
+        "Security"
+      ],
+      "summary": "An information-security architecture project from the AI course at National Taiwan University of Science and Technology. The brief: build an automated pipeline for customer emails that reads an incoming message, hands it to AI to draft a reply, and sends it back to the customer. The hard part is that incoming emails are packed with real personal data (name, phone, address, credit card number), and once that data reaches a cloud AI model it counts as a leak. The core of the whole system: AI only ever sees codes, and never sees any single person's real name and numbers.",
+      "img": "../PNG/project_18.1.png"
+    }
   },
   {
     "url": "EXP/project_19.html",
     "category": "dev",
     "date": "2026.06.01",
     "dateRaw": "2026.06",
-    "kind": "Build"
+    "kind": "Build",
+    "card": {
+      "date": "2026.06",
+      "title": "Skills Progress Checker",
+      "sub": "A Chrome extension that lays out completion of 59 courses across three tracks on one page",
+      "tags": [
+        "Engineering",
+        "Chrome Extension",
+        "Open Source"
+      ],
+      "summary": "The \"Google Digital Talent Exploration Program\" requires finishing three tracks: AI workplace literacy, digital marketing, and Google Cloud, 59 courses in total, scattered across the various learning-path pages on skills.google. The platform shows a completion check on each page on its own, and the whole program has no single cross-track summary table. To find out \"which courses are still missing,\" I had to click into each page and count. This Chrome extension reads completion status silently on the course pages, cross-references the program's master list, and lays out which courses each of the three tracks still lacks in the toolbar popup. The only permission is storage, read-only, no clicking on the page, and no data sent out.",
+      "img": "../PNG/project_19.1.webp"
+    }
   },
   {
     "url": "EXP/project_20.html",
     "category": "dev",
     "date": "2026.06.01",
     "dateRaw": "2026.06",
-    "kind": "Coursework"
+    "kind": "Coursework",
+    "card": {
+      "date": "2026.06",
+      "title": "2026 Google Digital Talent Exploration Program",
+      "sub": "An overview and notes covering 59 courses across three tracks",
+      "tags": [
+        "AI & Automation",
+        "Google Skills",
+        "Self-Learning"
+      ],
+      "summary": "The \"Google Digital Talent Exploration Program\" is a free online learning program Google runs in Taiwan. Its courses split into three tracks — AI workplace literacy, digital marketing, and Google Cloud — 59 courses in total, hosted on the skills.google platform. I worked through all three tracks, turning every course into a systematic set of Traditional Chinese notes along the way. This entry is the map of the whole program, covering what gets taught, the registration and certification process, and the resources available. Three separate entries go into the detail of each track.",
+      "img": "../PNG/project_20.1.webp"
+    }
   },
   {
     "url": "EXP/project_21.html",
     "category": "dev",
     "date": "2026.06.01",
     "dateRaw": "2026.06",
-    "kind": "Coursework"
+    "kind": "Coursework",
+    "card": {
+      "date": "2026.06",
+      "title": "Google Digital Talent — AI Workplace Literacy Track",
+      "sub": "33 courses that fit generative AI into daily work",
+      "tags": [
+        "AI & Automation",
+        "Google Skills",
+        "Gemini"
+      ],
+      "summary": "The AI Workplace Literacy track carries the largest course count in the Google Digital Talent Exploration Program, at 33 courses. Its focus is putting generative AI to actual use in daily work, and it states outright that no technical background is required. The content builds AI fundamentals from zero, covering Gemini across each Workspace app, advanced NotebookLM usage, and strategic scenarios at management level. This entry groups the 33 courses into four clusters and pulls out the core points of each course.",
+      "img": "../PNG/project_21.1.webp"
+    }
   },
   {
     "url": "EXP/project_22.html",
     "category": "dev",
     "date": "2026.06.01",
     "dateRaw": "2026.06",
-    "kind": "Coursework"
+    "kind": "Coursework",
+    "card": {
+      "date": "2026.06",
+      "title": "Google Digital Talent — Digital Marketing Track",
+      "sub": "15 courses on doing marketing with Gemini and NotebookLM",
+      "tags": [
+        "AI & Automation",
+        "Google Skills",
+        "Marketing"
+      ],
+      "summary": "The Digital Marketing track is one of the three tracks in the Google Digital Talent Exploration Program, at 15 courses. It teaches marketers how to use Gemini and NotebookLM in daily work, aimed mainly at marketers without a technical background. Ten of them carry full course content, mostly Google short courses, each paired with a hands-on challenge that earns a badge on completion; the other five are Skillshop ads and analytics certifications, completed manually on a separate platform.",
+      "img": "../PNG/project_22.1.webp"
+    }
   },
   {
     "url": "EXP/project_23.html",
     "category": "dev",
     "date": "2026.06.01",
     "dateRaw": "2026.06",
-    "kind": "Coursework"
+    "kind": "Coursework",
+    "card": {
+      "date": "2026.06",
+      "title": "Google Digital Talent — Google Cloud Track",
+      "sub": "11 courses building an overall view of cloud and digital transformation",
+      "tags": [
+        "AI & Automation",
+        "Google Skills",
+        "Google Cloud"
+      ],
+      "summary": "The Google Cloud track is one of the three tracks in the Google Digital Talent Exploration Program, at 11 courses. Its direction follows Cloud Digital Leader, focused on cloud application and business drivers, weighted towards the conceptual level. The audience spans business decision-makers without a technical background and technical people wanting an entry point, and several courses state outright that no technical experience is needed. This entry groups the courses into five clusters and pulls out the core concepts of each.",
+      "img": "../PNG/project_23.1.webp"
+    }
   },
   {
     "url": "EXP/project_24.html",
     "category": "dev",
+    "cover": "../PNG/project_24.1.webp",
     "date": "2026.06.25",
-    "kind": "Build Log"
+    "kind": "Build Log",
+    "card": {
+      "date": "2026.06.25",
+      "title": "Building a Memory System to Block AI Hallucination",
+      "sub": "Three Gates, Checked Against the Same Reports on GitHub",
+      "tags": [
+        "AI & Automation",
+        "Claude Code",
+        "Memory System"
+      ],
+      "summary": "A common reliability problem with generative AI tools is that they output unverified content as fact: generating numbers that do not exist, claiming to have read a file they never opened. Putting these tools to real work calls for a layer of structure outside the model to intercept this kind of output. This piece records a memory and safeguard mechanism I built for the Claude Code I use day to day, checked against a cluster of reports about the same class of problem on GitHub in June 2026.",
+      "img": null
+    }
   },
   {
     "url": "EXP/project_25.html",
     "category": "dev",
+    "cover": "../PNG/project_25.1.webp",
     "date": "2026.06.25",
-    "kind": "Build Log"
+    "kind": "Build Log",
+    "card": {
+      "date": "2026.06.25",
+      "title": "Vetting AI Video Summaries",
+      "sub": "Transcript Cross-Checking and Overfit-Proof Validation",
+      "tags": [
+        "AI & Automation",
+        "Automation",
+        "Verification"
+      ],
+      "summary": "yt-digest turns a single YouTube link into a structured Chinese summary. When handling interviews over an hour long, the one thing most worth watching is whether the model writes things the speaker never said as if they were real. This piece records the three moves I made this round to vet the output, tightening with general rules, validating by cross-checking the transcript line by line, and confirming with cross-genre samples that the fix has no overfit, along with a concurrency bug I cleaned up on the way that would charge twice.",
+      "img": null
+    }
   },
   {
     "url": "EXP/project_26.html",
     "category": "dev",
     "date": "2026.07.05",
-    "kind": "Notes"
+    "kind": "Notes",
+    "card": {
+      "date": "2026.07.05",
+      "title": "One Map of Claude's Official Prompting Guides",
+      "sub": "Model choice, parameters, prompting techniques, migration traps",
+      "tags": [
+        "AI & Automation",
+        "Prompt Engineering",
+        "Reference"
+      ],
+      "summary": "Anthropic publishes four prompt engineering guides in its official documentation: three covering a single model each (Sonnet 5, Opus 4.8, Fable 5), and one covering the general techniques shared across all models. Each stands as its own document, and using them in practice means jumping back and forth between pages. This entry pulls them into one working map, ordered by the decisions actually made when a new task arrives: pick the model, set the parameters, apply the prompting techniques, then check what breaks when carrying a prompt over from an older model.",
+      "img": "../PNG/project_26.1.webp"
+    }
   },
   {
     "url": "EXP/project_27.html",
     "category": "dev",
     "date": "2026.07.01",
     "dateRaw": "2026.06 — 2026.07",
-    "kind": "Coursework"
+    "kind": "Coursework",
+    "card": {
+      "date": "2026.06 — 2026.07",
+      "title": "NTUST MVC Lab W6–8",
+      "sub": "Open-set detection, semantic segmentation and reinforcement learning",
+      "tags": [
+        "AI & Automation",
+        "NTUST",
+        "Deep Learning"
+      ],
+      "summary": "The previous entry indexed the first five MVC Lab assignments; this one records weeks six through eight. The work splits two ways: HW7 and HW8 train models from scratch, one a U-Net for semantic segmentation and one a DQN playing Ms. Pac-Man; HW6 takes an off-the-shelf pre-trained model for zero-shot detection, with the focus on researching how the prompt gets written. All three carry verifiable numbers, and the heaviest of them, the DQN, ran 1.5 million steps and scored 2990 on evaluation, clearing the 2000 full-marks threshold.",
+      "img": "../PNG/project_27.1.webp"
+    }
   },
   {
     "url": "EXP/project_28.html",
     "category": "dev",
     "date": "2026.07.01",
     "dateRaw": "2026.06 — 2026.07",
-    "kind": "Coursework"
+    "kind": "Coursework",
+    "card": {
+      "date": "2026.06 — 2026.07",
+      "title": "NTUST MVC Lab W9–12",
+      "sub": "From Agentic RAG to diffusion models",
+      "tags": [
+        "AI & Automation",
+        "NTUST",
+        "Generative AI"
+      ],
+      "summary": "Weeks nine through twelve of the MVC Lab course turn wholesale towards generative AI: W9 assembles retrieval into an agent that decides for itself with LangGraph, W10 runs image-text inference with CLIP and BLIP, and W11 and W12 cover two generative models — a VAE decoding from latent space and a DDPM denoising step by step from pure noise. All four units ran locally start to finish, with verifiable output from model downloads, training and generation, and the digits the DDPM generated after 20 epochs on MNIST are already legible on sight.",
+      "img": "../PNG/project_28.1.webp"
+    }
   },
   {
     "url": "EXP/project_29.html",
     "category": "dev",
     "date": "2026.07.01",
     "dateRaw": "2026.06 — 2026.07",
-    "kind": "Build Log"
+    "kind": "Build Log",
+    "card": {
+      "date": "2026.06 — 2026.07",
+      "title": "Running the LLM deployment stack on one RTX 4060 laptop",
+      "sub": "A self-study log from vLLM inference to K8s orchestration",
+      "tags": [
+        "AI & Automation",
+        "Deployment",
+        "Infrastructure"
+      ],
+      "summary": "On a single laptop with an RTX 4060 (8GB VRAM), I walked the whole LLM deployment skill tree from scratch: a vLLM inference service, an Ollama comparison, MLflow experiment tracking, Docker containerisation, K8s orchestration, the PyTorch training framework, and finally a read-through of Phison's aiDAPTIV+ storage-side inference acceleration. Every block was actually run and verified on the machine, the benchmark numbers are logged in MLflow, and every pitfall I hit is collected here.",
+      "img": "../PNG/project_29.2.webp"
+    }
   },
   {
     "url": "EXP/project_30.html",
     "category": "dev",
     "date": "2026.09.25",
-    "kind": "Build"
+    "kind": "Build",
+    "card": {
+      "date": "2026.09.25",
+      "title": "A Public Wish Board",
+      "sub": "Idea Whiteboard",
+      "tags": [
+        "Engineering",
+        "Web App",
+        "Firebase"
+      ],
+      "summary": "How the wish board on this site came about: the original idea, how the data got split up, where I got stuck, and why it is still running.",
+      "img": "../PNG/project_30.2.en.svg"
+    }
   },
   {
     "url": "EXP/project_31.html",
     "category": "dev",
     "date": "2026.09.25",
-    "kind": "Build"
+    "kind": "Build",
+    "card": {
+      "date": "2026.09.25",
+      "title": "Settling a Meeting Time",
+      "sub": "Meet Poll",
+      "tags": [
+        "Engineering",
+        "Web App",
+        "Firebase"
+      ],
+      "summary": "Booking a meeting for five people, the time actually goes into the thread asking “which day works for you”. This is how I compressed that into a single URL: the original idea, how the permissions were designed, and what I ran into.",
+      "img": "../PNG/project_31.2.en.svg"
+    }
   },
   {
     "url": "EXP/project_32.html",
     "category": "dev",
     "date": "2026.09.27",
-    "kind": "Build"
+    "kind": "Build",
+    "card": {
+      "date": "2026.09.27",
+      "title": "Meet user guide",
+      "sub": "one link, everyone’s time",
+      "tags": [
+        "Engineering",
+        "Web App",
+        "User Guide"
+      ],
+      "summary": "Meet is the meeting-time poll on this site, unrelated to Google Meet. The organizer creates a meeting, lists candidate slots and gets a URL. Whoever opens that URL marks each slot as available, needs notice, or unavailable. The organizer comes back to the same page, reads the result and locks one slot in. It replaces asking people one by one in a group chat.",
+      "img": "../PNG/project_32.6.en.svg"
+    }
   },
   {
     "url": "EXP/project_33.html",
     "category": "dev",
     "cover": "../PNG/project_33.1.en.webp",
     "date": "2026.10.03",
-    "kind": "Notes"
+    "kind": "Notes",
+    "card": {
+      "date": "2026.10.03",
+      "title": "UML study notes",
+      "sub": "14 diagrams and six relationship types",
+      "tags": [
+        "Engineering",
+        "System Design",
+        "UML"
+      ],
+      "summary": "The architecture and flow diagrams I draw at work stop at boxes and lines: which modules exist, what connects to what. Whether two classes sit in an inheritance or a composition relationship, how an order moves between states, which side calls which first along a timeline — a box diagram has no symbol for any of that. UML 2.0 cuts those views into 14 diagrams, one concern each. This piece draws all 14 plus the six relationship types, and ends with a table for picking one.",
+      "img": null
+    }
   },
   {
     "url": "EXP/project_34.html",
     "category": "dev",
     "cover": "../PNG/project_34.1.en.webp",
     "date": "2026.11.17",
-    "kind": "Build Log"
+    "kind": "Build Log",
+    "card": {
+      "date": "2026.11.17",
+      "title": "LINE Desktop could not send images or files",
+      "sub": "IPv4, IPv6, and a hotspot whose IPv6 went nowhere",
+      "tags": [
+        "Engineering",
+        "Network",
+        "Debug"
+      ],
+      "summary": "With the laptop on a phone hotspot, LINE Desktop sent text messages fine, while images and files spun forever. The hotspot handed out IPv6 addresses, but IPv6 could not reach anything outside, so every new LINE connection waited on IPv6 until it timed out before falling back to IPv4. After turning off IPv6 on the Wi-Fi adapter, connecting to the LINE server went from 106 seconds to 1.2.",
+      "img": null
+    }
   }
 ]

@@ -24,12 +24,12 @@
     <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_16.html">
     <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_16.html">
 
-    <link rel="icon" type="image/png" href="../PNG/pixelS2.png">
-    <link rel="apple-touch-icon" href="../PNG/pixelS2.png">
+    <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
+    <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
 
     <script src="../theme.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"></noscript>
+    <link href="../fonts/fa.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="../fonts/fa.css" rel="stylesheet"></noscript>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet"></noscript>
 
@@ -159,7 +159,7 @@
                 用 scikit-learn 做兩個經典 Kaggle 競賽：房價預測（迴歸）與鐵達尼生還預測（分類）。房價題以對數空間的 RMSE 評分，拿到 0.12615；鐵達尼題以準確率評分，拿到 0.76555。這份是整學期的暖身，把資料清理、特徵處理、交叉驗證這套基本流程跑順。
             </p>
             <figure class="mx-auto my-10">
-                <img src="../PNG/project_16.1.png"
+                <img src="../PNG/project_16.1.png" width="1200" height="400" decoding="async"
                      alt="HW1 房價取對數後的目標分布"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW1：房價取 log 後接近常態分布，迴歸目標較好學</figcaption>
@@ -170,13 +170,13 @@
                 自己搭一個三層卷積（Conv + BatchNorm）的網路，認 CIFAR-10 的十類 32×32 小圖，準確率 0.8001、F1 0.7997，超過課程基準線的 0.6397。另外做影像形態學操作（侵蝕、膨脹這類），並把中間各層的特徵圖視覺化輸出，看卷積層實際學到的紋理長什麼樣。
             </p>
             <figure class="mx-auto my-10">
-                <img src="../PNG/project_16.2.png"
+                <img src="../PNG/project_16.2.png" width="1189" height="390" decoding="async"
                      alt="HW2 CIFAR-10 CNN 訓練與驗證的 loss、accuracy 曲線"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW2：訓練 / 驗證的 loss 與 accuracy 曲線，收斂到 0.80</figcaption>
             </figure>
             <figure class="mx-auto my-10">
-                <img src="../PNG/project_16.3.png"
+                <img src="../PNG/project_16.3.png" width="1378" height="690" decoding="async"
                      alt="HW2 各卷積層對一張貓圖的特徵圖視覺化"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW2：Conv1 / Conv2 / Conv3 各層的特徵圖，看模型逐層抓到的紋理</figcaption>
@@ -187,7 +187,7 @@
                 兩個同時訓練的任務：判斷一句話的整體意圖（意圖分類），以及標出句中每個詞的角色（槽位標註）。模型用雙向 LSTM 配 GloVe 840B 300 維詞向量。意圖準確率 0.822，槽位以實體層級的 F1 評分拿到 0.8021，詞層級準確率達 0.9659。
             </p>
             <figure class="mx-auto my-10">
-                <img src="../PNG/project_16.4.png"
+                <img src="../PNG/project_16.4.png" width="640" height="480" decoding="async"
                      alt="HW3 意圖辨識的訓練與驗證準確率曲線"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW3：意圖辨識的 train / eval accuracy，eval 收斂在 0.82</figcaption>
@@ -228,13 +228,13 @@
                 </table>
             </div>
             <figure class="mx-auto my-10">
-                <img src="../PNG/project_16.5.jpg"
+                <img src="../PNG/project_16.5.webp" width="1400" height="869" decoding="async"
                      alt="HW5 YOLO11n 在驗證集照片上的實際偵測框與類別信心"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW5：模型在驗證集照片上的實際偵測結果（框 + 類別 + 信心值）</figcaption>
             </figure>
             <figure class="mx-auto my-10">
-                <img src="../PNG/project_16.6.png"
+                <img src="../PNG/project_16.6.png" width="2250" height="1500" decoding="async"
                      alt="HW5 四類動物的 Precision-Recall 曲線與各類 AP"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW5：四類的 PR 曲線，buffalo 0.959 / elephant 0.954 / rhino 0.969 / zebra 0.949、整體 mAP@0.5 0.958</figcaption>

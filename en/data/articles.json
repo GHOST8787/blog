@@ -4,112 +4,303 @@
     "title": "The Rational Case for an Unconventional Pet",
     "subtitle": "BlogBlog Roundtable: Hooking You In",
     "date": "2026.01.31",
-    "category": "Lifestyle"
+    "category": "Lifestyle",
+    "card": {
+      "date": "2026.01.31",
+      "title": "The Rational Case for an Unconventional Pet",
+      "sub": "BlogBlog Roundtable: Hooking You In",
+      "tags": [
+        "Lifestyle",
+        "Observation",
+        "BB"
+      ],
+      "summary": "Keeping a snake gets filed as fringe in most social settings. Drop the fear filter and the cultural baggage, look at it through plain cost-of-ownership and ROI, and snakes turn out to be one of the most logical pieces of modern living gear.",
+      "img": "../PNG/article_01.1.webp"
+    }
   },
   {
     "url": "EXP/article_02.html",
     "title": "Social Dynamics as a Game:",
     "subtitle": "Trust Evolution, System Noise, and Tit for Tat",
     "date": "2026.02.08",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.02.08",
+      "title": "Social Dynamics as a Game",
+      "sub": "Trust Evolution, System Noise, and Tit for Tat",
+      "tags": [
+        "Thinking",
+        "Game Theory",
+        "Social Dynamics"
+      ],
+      "summary": "Information overload, dense social graphs. How do I build a survival strategy with a positive long-run expected value?",
+      "img": "../PNG/article_02.1.webp"
+    }
   },
   {
     "url": "EXP/article_03.html",
     "title": "Swimming Against the Current:",
     "subtitle": "Entropy, Negentropy, and Reading the Universe, AI, and Relationships",
     "date": "2026.02.08",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.02.08",
+      "title": "Swimming Against the Current",
+      "sub": "Entropy, Negentropy, and Reading the Universe, AI, and Relationships",
+      "tags": [
+        "Thinking",
+        "Thermodynamics",
+        "Philosophy"
+      ],
+      "summary": "Hot water cools. Rooms drift into mess. Friendships fade out. Same physics, every time. Watching these patterns pushed me to rethink what \"letting it go\" actually means at the bottom of the stack.",
+      "img": "../PNG/article_03.1.webp"
+    }
   },
   {
     "url": "EXP/article_04.html",
     "title": "Why I Only Built a Prompt Generator:",
     "subtitle": "Architecture Choices and Product Philosophy Behind an AI Tarot Tool",
     "date": "2026.02.19",
-    "category": "AI &amp; Automation"
+    "category": "AI &amp; Automation",
+    "card": {
+      "date": "2026.02.19",
+      "title": "Why I Only Built a Prompt Generator",
+      "sub": "Architecture Choices and Product Philosophy Behind an AI Tarot Tool",
+      "tags": [
+        "AI & Automation",
+        "Prompt Engineering",
+        "Product Strategy"
+      ],
+      "summary": "After \"Tarot Prompt Alchemist\" went live, the most common architecture question I got was: why not just wire it up to an API and ship a one-click closed tarot platform?\n                The answer comes from how I think about product architecture in the generative-AI era, plus a cold look at compute cost and the operational logic underneath.",
+      "img": "../PNG/article_04.1.webp"
+    }
   },
   {
     "url": "EXP/article_05.html",
     "title": "Stress-Testing the Edges of AI-Assisted Development:",
     "subtitle": "Refactoring an Open-Source Project and Rethinking Engineering Discipline",
     "date": "2026.02.21",
-    "category": "Engineering"
+    "category": "Engineering",
+    "card": {
+      "date": "2026.02.21",
+      "title": "Stress-Testing the Edges of AI-Assisted Development",
+      "sub": "Refactoring an Open-Source Project and Rethinking Engineering Discipline",
+      "tags": [
+        "Engineering",
+        "AI Collaboration",
+        "System Design"
+      ],
+      "summary": "Stepping into the line-message-analyzer open-source refactor started as a fix for a legacy parsing bug. The actual goal ran wider. I wanted a live environment to validate four technical bets:",
+      "img": "../PNG/article_05.1.webp"
+    }
   },
   {
     "url": "EXP/article_06.html",
     "title": "The Bathroom Time Timer",
     "subtitle": "BlogBlog Roundtable: Is It Just Me?",
     "date": "2026.02.24",
-    "category": "Lifestyle"
+    "category": "Lifestyle",
+    "card": {
+      "date": "2026.02.24",
+      "title": "The Bathroom Time Timer",
+      "sub": "BlogBlog Roundtable: Is It Just Me?",
+      "tags": [
+        "Lifestyle",
+        "Time Management",
+        "BB"
+      ],
+      "summary": "Taking a shower is a high-frequency daily routine, but the bathroom is a textbook blind spot for time perception. I run a setup that uses a music playlist as an external timing signal — it turns invisible time into a progress bar I can actually feel.",
+      "img": "../PNG/article_06.1.webp"
+    }
   },
   {
     "url": "EXP/article_07.html",
     "title": "If Life Ran Like a Stable System",
     "subtitle": "BlogBlog Roundtable: The Ideal Daily",
     "date": "2026.03.12",
-    "category": "Lifestyle"
+    "category": "Lifestyle",
+    "card": {
+      "date": "2026.03.12",
+      "title": "If Life Ran Like a Stable System",
+      "sub": "BlogBlog Roundtable: The Ideal Daily",
+      "tags": [
+        "Lifestyle",
+        "Systems Thinking",
+        "BB"
+      ],
+      "summary": "An ideal daily is a living system that holds its shape with low maintenance. I wrote it out as a building spec and an operating runtime.",
+      "img": "../PNG/article_07.1.webp"
+    }
   },
   {
     "url": "EXP/article_08.html",
     "title": "The Structural Contradiction in Anonymity:",
     "subtitle": "Observations on Online Identity and Accountability",
     "date": "2026.03.13",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.03.13",
+      "title": "The Structural Contradiction in Anonymity",
+      "sub": "Observations on Online Identity and Accountability",
+      "tags": [
+        "Thinking",
+        "Digital Ethics",
+        "Social Dynamics"
+      ],
+      "summary": "Had a conversation with friends recently about anonymous online communities. Afterwards I wrote out some of the observations. No conclusions to push — the mechanism just has a few structural contradictions that I find interesting enough to log.",
+      "img": "../PNG/article_08.1.webp"
+    }
   },
   {
     "url": "EXP/article_09.html",
     "title": "The House Never Wanted Big Wins:",
     "subtitle": "Reflections on \"With 1 Million, We Uncovered the Casino's Secrets\"",
     "date": "2026.04.11",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.04.11",
+      "title": "The House Never Wanted Big Wins",
+      "sub": "Reflections on \"With 1 Million, We Uncovered the Casino's Secrets\"",
+      "tags": [
+        "Thinking",
+        "Systems Thinking",
+        "Behavioral Economics"
+      ],
+      "summary": "System observation notes after watching Mediastorm's \"With 1 Million, We Uncovered the Casino's Secrets\". I am skipping the moral question about gambling and focusing on one structural prompt: when an industry has to depend on \"a large mass of players losing money over the long run\" to stay stable, how is that system engineered?",
+      "img": "../PNG/article_09.1.webp"
+    }
   },
   {
     "url": "EXP/article_10.html",
     "title": "When Emotional Sensitivity Only Activates with a Few:",
     "subtitle": "From Perception to Vigilance to Imbalanced Relational Weight",
     "date": "2026.05.22",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.05.22",
+      "title": "When Emotional Sensitivity Only Activates with a Few",
+      "sub": "From Perception to Vigilance to Imbalanced Relational Weight",
+      "tags": [
+        "Thinking",
+        "Relationships",
+        "Self-Observation"
+      ],
+      "summary": "Two states often surface together: oversensitivity to one specific person's emotions, and difficulty building stable relationships. They look like separate issues. The underlying mechanism is shared — when the brain keeps a person on a continuous-monitoring slot, interaction turns into surveillance, and the energy drains out. This entry documents the internal structure of that state and a workable self-assessment process.",
+      "img": "../PNG/article_10.1.webp"
+    }
   },
   {
     "url": "EXP/article_11.html",
     "title": "AI Did Not Make This Easier:",
     "subtitle": "Drafting Got Faster, Checking Stayed the Same",
     "date": "2026.04.28",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.04.28",
+      "title": "AI Did Not Make This Easier",
+      "sub": "Drafting Got Faster, Checking Stayed the Same",
+      "tags": [
+        "Thinking",
+        "AI Workflow",
+        "Decision Making"
+      ],
+      "summary": "After AI tools had been woven deep into the workflow for a while, the total workload stayed where it was. Drafting speed went up. The volume of checking and judgement stayed the same. This entry records what that actually feels like, the side effects nobody plans for, the tolerance for imperfection that quietly got raised, and a correction to the whole \"human vs AI\" comparison model.",
+      "img": "../PNG/article_11.1.webp"
+    }
   },
   {
     "url": "EXP/article_12.html",
     "title": "Are Humans More Trustworthy Than AI,",
     "subtitle": "Working Down From a 91% Assignment",
     "date": "2026.06.05",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.06.05",
+      "title": "Are Humans More Trustworthy Than AI,",
+      "sub": "Working Down From a 91% Assignment",
+      "tags": [
+        "Thinking",
+        "AI Collaboration",
+        "Trust"
+      ],
+      "summary": "This entry records one chain of questions from two angles side by side. Each question splits into two blocks: how the question got reached and what was observed, and the factual content of what AI answered at the time. All five questions came out of a datasheet assignment. My accuracy was 91%, the highest in the class was 95%, and under the constraint of avoiding overfitting nobody got everything right.",
+      "img": "../PNG/article_12.1.webp"
+    }
   },
   {
     "url": "EXP/article_13.html",
     "title": "Crime Gets Raised by Success",
     "subtitle": "Three Podcast Episodes With Professor Dai Shen-feng, Rebuilt as One Causal Chain",
     "date": "2026.06.16",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.06.16",
+      "title": "Crime Gets Raised by Success",
+      "sub": "Three Podcast Episodes With Professor Dai Shen-feng, Rebuilt as One Causal Chain",
+      "tags": [
+        "Thinking",
+        "Psychology",
+        "Criminology"
+      ],
+      "summary": "Ask most people what separates someone who commits a crime from everyone else and the instinctive answer runs along the lines of worse, harder, colder. After three interview episodes with Professor Dai Shen-feng on the Bo-Yin podcast, I came out with something different: the most unsettling thing about crime is how close its psychology sits to ordinary psychology. The difference is that certain people crossed a line at a certain point. This entry rebuilds the three episodes (crime genes, drugs, sexual offences) into a single causal chain. The section on sexual offences covers cases and the cognitive distortions of offenders, so go in knowing that.",
+      "img": "../PNG/article_13.1.webp"
+    }
   },
   {
     "url": "EXP/article_14.html",
     "title": "The Structure of Well-being",
     "subtitle": "Six Independent Dimensions, Each Running on Its Own",
     "date": "2026.07.09",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.07.09",
+      "title": "The Structure of Well-being",
+      "sub": "Six Independent Dimensions, Each Running on Its Own",
+      "tags": [
+        "Thinking",
+        "Psychology",
+        "Well-being"
+      ],
+      "summary": "\"Feeling happy\" tends to get treated as a single whole, as though one switch governs it and flipping that switch turns everything on. Mainstream psychology holds that well-being is built from several independent dimensions, each with its own source, and the gaps between them can be substantial. When one dimension has been missing for a long time, raising the others cannot fully cover for it. This entry lays out the internal structure of those dimensions and how they act on each other.",
+      "img": "../PNG/article_14.1.webp"
+    }
   },
   {
     "url": "EXP/article_15.html",
     "title": "Three Variables of Happiness",
     "subtitle": "18 Rules for Ages 20–25",
     "date": "2026.10.23",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.10.23",
+      "title": "Three Variables of Happiness",
+      "sub": "18 Rules for Ages 20–25",
+      "tags": [
+        "Thinking",
+        "Well-being",
+        "Systems Thinking"
+      ],
+      "summary": "On his 27th birthday, the YouTuber 本子在隔壁 Benzi posted a 19-minute video that turns happiness into a formula: happiness = doing what you like + earning a decent amount of money + good relationships, then breaks it down into 18 rules. This post records all 18, weaves them into three sections by variable, and marks how they connect: which rule is a precondition, which one corrects a side effect of the one before it, and why rule 18 loops back to rule 1.",
+      "img": "../PNG/article_15.1.webp"
+    }
   },
   {
     "url": "EXP/article_16.html",
     "title": "Following Is Voluntary:",
     "subtitle": "Two Talks by Simon Sinek",
     "date": "2026.10.25",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.10.25",
+      "title": "Following Is Voluntary",
+      "sub": "Two Talks by Simon Sinek",
+      "tags": [
+        "Thinking",
+        "Leadership"
+      ],
+      "summary": "Simon Sinek has two talks that get shared a lot. The first is an 18-minute TED talk that introduces the Golden Circle: leaders and organizations that people follow all start with Why when they speak. The second runs only 3 minutes 46 seconds and covers the step after a promotion: the thing you are responsible for changes from \"the job\" to \"the people who do the job.\" This post lays out the argument of both talks as they were given. Both end up at the same place — people follow someone for the sake of what they themselves believe.",
+      "img": "../PNG/article_16.1.webp"
+    }
   },
   {
     "url": "EXP/article_17.html",
@@ -117,69 +308,188 @@
     "subtitle": "New Things Only Appear in Execution",
     "date": "2026.10.31",
     "category": "Thinking",
-    "cover": "../PNG/article_17.2.webp"
+    "cover": "../PNG/article_17.2.webp",
+    "card": {
+      "date": "2026.10.31",
+      "title": "AI Looks Real Because It Looks Like the Past",
+      "sub": "New Things Only Appear in Execution",
+      "tags": [
+        "Thinking",
+        "AI",
+        "Education"
+      ],
+      "summary": "AI output looks real. Every sentence it produces comes out of probability, and that probability comes from how people have spoken, written, and acted in the past. What AI is best at giving you is the past.",
+      "img": null
+    }
   },
   {
     "url": "EXP/article_18.html",
     "title": "Project Management in a Startup Team:",
     "subtitle": "One Grant, Several Competitions, and the Deadlines I Tracked",
     "date": "2022.10.01",
-    "category": "Lifestyle"
+    "category": "Lifestyle",
+    "card": {
+      "date": "2022.10.01",
+      "title": "Project Management in a Startup Team",
+      "sub": "One Grant, Several Competitions, and the Deadlines I Tracked",
+      "tags": [
+        "Lifestyle",
+        "Entrepreneurship",
+        "Competition"
+      ],
+      "summary": "In early 2022, in the second semester of my freshman year, I joined a student startup team called Mi Le, with members from three schools: NYCU, NTOU and NIU. Every competition and every grant came with things to submit and dates to submit them by. The team had no one doing this job, so when I noticed the gap I took it on: track those dates so everyone does the right thing at the right time.",
+      "img": "../PNG/article_18.1.webp"
+    }
   },
   {
     "url": "EXP/article_19.html",
     "title": "My Internship at the Penghu Aquaculture Seedling Hatchery:",
     "subtitle": "From the Coral Unit to Releasing Blue Swimming Crabs",
     "date": "2023.08.01",
-    "category": "Lifestyle"
+    "category": "Lifestyle",
+    "card": {
+      "date": "2023.08.01",
+      "title": "My Internship at the Penghu Aquaculture Seedling Hatchery",
+      "sub": "From the Coral Unit to Releasing Blue Swimming Crabs",
+      "tags": [
+        "Lifestyle",
+        "Field Research",
+        "Aquaculture"
+      ],
+      "summary": "From June 30 to August 23, 2023, I did my summer internship after the second semester of my sophomore year. After pushing hard for it, I was lucky enough to land an internship at the Penghu County Aquaculture Seedling Hatchery. The hatchery is divided into units by the species it raises: fish, shrimp, crab, bivalves, sea snails, coral and algae. I spent July in the coral unit and moved to the crab unit in August, and my final report covered the blue swimming crab.",
+      "img": "../PNG/article_19.1.webp"
+    }
   },
   {
     "url": "EXP/article_20.html",
     "title": "President of the 37th Tropical Biology Club:",
     "subtitle": "Running a 38-Member University Club with a Project Management Mindset",
     "date": "2024.12.01",
-    "category": "Lifestyle"
+    "category": "Lifestyle",
+    "card": {
+      "date": "2024.12.01",
+      "title": "President of the 37th Tropical Biology Club",
+      "sub": "Running a 38-Member University Club with a Project Management Mindset",
+      "tags": [
+        "Lifestyle",
+        "Project Management",
+        "Leadership"
+      ],
+      "summary": "After I became president of the Tropical Biology Club, people often asked me: \"Why take on such a hassle?\" A university club changes leadership every year, and the most common outcome is that the previous cohort's accounts, files and processes graduate along with the people, leaving the next cohort to figure everything out from scratch. That was the problem I wanted to address: run the club as a small organization with an external brand, internal SOPs and measurable performance, so it could be handed over.",
+      "img": "../PNG/article_20.2.webp"
+    }
   },
   {
     "url": "EXP/article_21.html",
     "title": "Four Years of University:",
     "subtitle": "Clubs, Internships, Part-Time Jobs, and Everything That Filled Those Years",
     "date": "2026.04.01",
-    "category": "Lifestyle"
+    "category": "Lifestyle",
+    "card": {
+      "date": "2026.04.01",
+      "title": "Four Years of University",
+      "sub": "Clubs, Internships, Part-Time Jobs, and Everything That Filled Those Years",
+      "tags": [
+        "Lifestyle",
+        "University"
+      ],
+      "summary": "In September 2021, I started in the Department of Aquaculture at National Taiwan Ocean University. Over the next four years I joined several clubs, did three internships, worked a few part-time jobs, and earned a few certifications. Everything I did is laid out in the timeline below, and the text covers the more important parts.",
+      "img": "../PNG/article_21.1.webp"
+    }
   },
   {
     "url": "EXP/article_22.html",
     "title": "Six Months of Heavy AI Use:",
     "subtitle": "The Efficiency Illusion, Blind Spots in Understanding, and Where the Tool Belongs",
     "date": "2026.04.01",
-    "category": "AI &amp; Automation"
+    "category": "AI &amp; Automation",
+    "card": {
+      "date": "2026.04.01",
+      "title": "Six Months of Heavy AI Use",
+      "sub": "The Efficiency Illusion, Blind Spots in Understanding, and Where the Tool Belongs",
+      "tags": [
+        "AI & Automation",
+        "Observation",
+        "Calibration"
+      ],
+      "summary": "For the past six months I have used AI heavily in my work. I wanted to understand what role these tools can play in my workflow and where their limits are. These are my notes.",
+      "img": "../PNG/article_22.1.webp"
+    }
   },
   {
     "url": "EXP/article_23.html",
     "title": "Forum Observations (Part 1):",
     "subtitle": "A Public Space Should Say It Is Public from the Start",
     "date": "2026.06.12",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.06.12",
+      "title": "Forum Observations (Part 1)",
+      "sub": "A Public Space Should Say It Is Public from the Start",
+      "tags": [
+        "Thinking",
+        "Platform",
+        "Communication"
+      ],
+      "summary": "I regularly read an anonymous community forum. One day I clicked in and the whole forum was gone. None of the boards or threads would open, and the homepage had been replaced with a single page: one line saying \"settling, catching a breath,\" eight questions below it, a comment box, and a final line of small text linking back to the main site. None of the original content could be read, and every entry point redirected to the same questionnaire. To me, if a place is going to be a public space, it should make that clear from the start. It should not use the name of a public space for one person's convenience, and it should not put one person's emotions onto a public platform.",
+      "img": "../PNG/article_23.1.webp"
+    }
   },
   {
     "url": "EXP/article_24.html",
     "title": "Forum Observations (Part 2):",
     "subtitle": "A Community Sign, Personal-Website Rules",
     "date": "2026.06.19",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.06.19",
+      "title": "Forum Observations (Part 2)",
+      "sub": "A Community Sign, Personal-Website Rules",
+      "tags": [
+        "Thinking",
+        "Platform",
+        "Communication"
+      ],
+      "summary": "The forum that said goodbye with a questionnaire later added the site owner's own statement and several hundred comments. After rereading it, I withdrew part of my legal objections. The other problems remain. The law can limit what he is allowed to say, but it cannot explain the way he chose to wind things down. In the end, the question is whether a place that calls itself a community counts as a community or as a personal website.",
+      "img": "../PNG/article_24.1.webp"
+    }
   },
   {
     "url": "EXP/article_25.html",
     "title": "What Does \"Putting Your Heart Into It\" Really Mean",
     "subtitle": "My Personal Take",
     "date": "2026.07.01",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.07.01",
+      "title": "What Does \"Putting Your Heart Into It\" Really Mean",
+      "sub": "My Personal Take",
+      "tags": [
+        "Thinking",
+        "Language",
+        "Self-Observation"
+      ],
+      "summary": "I usually hear the phrase \"putting your heart into it\" from other people. I rarely use it myself. One day in July 2026, I wanted to figure out what it actually means, so I asked Gemini, and I asked Claude too.",
+      "img": "../PNG/article_25.1.webp"
+    }
   },
   {
     "url": "EXP/article_26.html",
     "title": "What Abilities Do People Have Left Under AI",
     "subtitle": "Losing Control of Details, Laziness on Deferred Payment, and Three Kinds of People Pulling Apart",
     "date": "2026.08.13",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.08.13",
+      "title": "What Abilities Do People Have Left Under AI",
+      "sub": "Losing Control of Details, Laziness on Deferred Payment, and Three Kinds of People Pulling Apart",
+      "tags": [
+        "Thinking",
+        "AI",
+        "Self-Observation"
+      ],
+      "summary": "For me, differentiation and keeping my own distinctiveness and ability to think matter. Conversations with AI are the medium I use to hold on to my thinking: I record what I asked, and I'm also curious why I asked those questions. This exchange on the morning of August 13, 2026 started from a big-data angle and went all the way to laziness, and to what people who want to keep improving and stay in that 20% should hold on to. Below is the record.",
+      "img": "../PNG/article_26.1.webp"
+    }
   }
 ]

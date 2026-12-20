@@ -12,11 +12,11 @@
     <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/articles.html">
     <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/articles.html">
     <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/articles.html">
-    <link rel="icon" type="image/png" href="PNG/pixelS2.png">
-    <link rel="apple-touch-icon" href="PNG/pixelS2.png">
+    <link rel="icon" type="image/png" href="PNG/favicon-64.png">
+    <link rel="apple-touch-icon" href="PNG/favicon-180.png">
     <script src="theme.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"></noscript>
+    <link href="fonts/fa.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="fonts/fa.css" rel="stylesheet"></noscript>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="style.css">
@@ -217,9 +217,11 @@
                 // 一進頁面就先排好佔位框（is-skel），第一張先給精選卡的 2/3 寬，資料到了才各自淡入（樣式見 style.css）
                 card.className = 'project-card-vertical group block is-skel' + (container.children.length === 0 ? ' lc-featured' : '');
                 const number = parseNumberFromUrl(article.url, 'A');
+                // 前 5 張（桌機第一排精選卡＋第二排三張，1280px 進頁就看得到）照常載入，其餘捲到附近才下載
+                const lazy = container.children.length >= 5 ? 'loading="lazy" decoding="async" ' : '';
                 card.innerHTML = `
                     <div class="lc-cover relative aspect-video overflow-hidden rounded-t-3xl bg-white/5">
-                        <img src="" alt="Loading..." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <img src="" alt="Loading..." ${lazy}class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                     </div>
                     <div class="flex flex-col flex-grow text-left">
                         <div class="lc-top">
@@ -236,7 +238,11 @@
                 `;
                 container.appendChild(card);
 
-                await fetchAndFillCard(card, article.url, article.cover);
+                // json 有 card（建置時預先抽好）就直接填，不再抓文章 HTML；缺了才退回逐篇 fetch
+
+                if (article.card) fillCard(card, article.card, article.cover);
+
+                else await fetchAndFillCard(card, article.url, article.cover);
                 card.classList.remove('is-skel');
             }));
 
@@ -290,90 +296,106 @@
         }
     });
 
+    // 後備路徑：json 沒有 card 欄位（新文章還沒跑 tools/build-articles-meta.js）才逐篇抓 HTML
     async function fetchAndFillCard(card, url, cover) {
         try {
             const response = await fetch(url);
             const htmlText = await response.text();
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(htmlText, 'text/html');
-
-            // 抓日期
-            const dateIcon = doc.querySelector('header .fa-calendar');
-            const cardDateBox = card.querySelector('.date-box');
-            if (dateIcon && dateIcon.parentElement && cardDateBox) {
-                const dateText = dateIcon.parentElement.textContent.trim();
-                cardDateBox.textContent = dateText;
-            }
-
-            // 文章 h1 是「主標<br><span>副標</span>」：主標、副標各自一行，主標尾端的冒號拿掉
-            const titleEl = doc.querySelector('header h1');
-            if (titleEl) {
-                const h4 = card.querySelector('h4');
-                const sub = titleEl.querySelector('span');
-                const subText = sub ? sub.textContent.replace(/\s+/g, ' ').trim() : '';
-                let main = titleEl.textContent.replace(/\s+/g, ' ').trim();
-                if (subText && main.endsWith(subText)) main = main.slice(0, -subText.length);
-                main = main.trim().replace(/[：:]+$/, '').trim();
-                h4.textContent = '';
-                const mainEl = document.createElement('span');
-                mainEl.className = 'block';
-                mainEl.textContent = main;
-                h4.appendChild(mainEl);
-                if (subText) {
-                    const subEl = document.createElement('span');
-                    subEl.className = 'lc-sub block text-sm font-medium text-gray-400 mt-1 line-clamp-2';
-                    subEl.textContent = subText;
-                    h4.appendChild(subEl);
-                }
-            }
-
-            // 抓圖、修正路徑
-            // cover（articles.json 指定）優先，否則抓文章第一張；全 inline SVG 的文章靠 cover 才有封面
-            const cardImg = card.querySelector('img');
-            const firstImg = cover ? null : (doc.querySelector('article img') || doc.querySelector('figure img'));
-            if (cover) {
-                cardImg.src = cover;
-            } else if (firstImg) {
-                let imgSrc = firstImg.getAttribute('src');
-                if (imgSrc && imgSrc.startsWith('../')) imgSrc = imgSrc.substring(3);
-                cardImg.src = imgSrc;
-            } else {
-                cardImg.remove();
-                const placeholder = card.querySelector('.aspect-video');
-                if (placeholder) {
-                    placeholder.classList.add('flex', 'items-center', 'justify-center');
-                    placeholder.innerHTML = '<span class="text-gray-600 text-xs font-mono uppercase tracking-wider">No Image</span>';
-                }
-            }
-
-            // 抓標籤，依第一個（紫色主標）推導 category
-            const sourceTags = doc.querySelectorAll('header .flex.gap-3 span');
-            const cardTagBox = card.querySelector('.tag-box');
-            if (sourceTags.length > 0) {
-                const primary = sourceTags[0].textContent.trim();
-                const slug = primary.toLowerCase()
-                    .replace(/&/g, 'and')
-                    .replace(/[^a-z0-9]+/g, '-')
-                    .replace(/^-|-$/g, '');
-                card.setAttribute('data-category', slug);
-            }
-            if (sourceTags.length > 0 && cardTagBox) {
-                cardTagBox.innerHTML = '';
-                sourceTags.forEach(tag => {
-                    const newTag = document.createElement('span');
-                    if (cardTagBox.children.length === 0) newTag.className = 'lc-tag-main';
-                    newTag.textContent = tag.textContent.trim();
-                    cardTagBox.appendChild(newTag);
-                });
-            }
-
-            // 抓摘要
-            const summaryEl = doc.querySelector('article .text-xl') || doc.querySelector('article p');
-            if (summaryEl) card.querySelector('p').textContent = summaryEl.innerText.trim();
-
+            const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+            fillCard(card, metaFromDoc(doc), cover);
         } catch (err) {
             console.warn(`文章抓取失敗: ${url}`, err);
         }
+    }
+
+    // 從文章 HTML 抽卡片資料。tools/build-articles-meta.js 的 extractCard() 用同一套規則在建置時先抽好，改這裡要一起改
+    function metaFromDoc(doc) {
+        const meta = { tags: [], img: null };
+        // 日期：.fa-calendar 那個 icon 的父元素
+        const dateIcon = doc.querySelector('header .fa-calendar');
+        if (dateIcon && dateIcon.parentElement) meta.date = dateIcon.parentElement.textContent.trim();
+        // 文章 h1 是「主標<br><span>副標</span>」：主標、副標各自一行，主標尾端的冒號拿掉
+        const titleEl = doc.querySelector('header h1');
+        if (titleEl) {
+            const sub = titleEl.querySelector('span');
+            const subText = sub ? sub.textContent.replace(/\s+/g, ' ').trim() : '';
+            let main = titleEl.textContent.replace(/\s+/g, ' ').trim();
+            if (subText && main.endsWith(subText)) main = main.slice(0, -subText.length);
+            meta.title = main.trim().replace(/[：:]+$/, '').trim();
+            meta.sub = subText;
+        }
+        // 標籤：第一個是紫色主標
+        doc.querySelectorAll('header .flex.gap-3 span').forEach(tag => meta.tags.push(tag.textContent.trim()));
+        // 摘要
+        const summaryEl = doc.querySelector('article .text-xl') || doc.querySelector('article p');
+        if (summaryEl) meta.summary = summaryEl.innerText.trim();
+        // 文章第一張圖、修正路徑（json 有 cover 時 fillCard 用 cover）
+        const firstImg = doc.querySelector('article img') || doc.querySelector('figure img');
+        let imgSrc = firstImg ? firstImg.getAttribute('src') : null;
+        if (imgSrc && imgSrc.startsWith('../')) imgSrc = imgSrc.substring(3);
+        meta.img = imgSrc;
+        return meta;
+    }
+
+    function fillCard(card, meta, cover) {
+        const cardDateBox = card.querySelector('.date-box');
+        if (meta.date != null && cardDateBox) cardDateBox.textContent = meta.date;
+
+        if (meta.title != null) {
+            const h4 = card.querySelector('h4');
+            h4.textContent = '';
+            const mainEl = document.createElement('span');
+            mainEl.className = 'block';
+            mainEl.textContent = meta.title;
+            h4.appendChild(mainEl);
+            if (meta.sub) {
+                const subEl = document.createElement('span');
+                subEl.className = 'lc-sub block text-sm font-medium text-gray-400 mt-1 line-clamp-2';
+                subEl.textContent = meta.sub;
+                h4.appendChild(subEl);
+            }
+        }
+
+        // cover（json 指定）優先，否則用文章第一張；全 inline SVG 的文章靠 cover 才有封面
+        const cardImg = card.querySelector('img');
+        const imgSrc = cover || meta.img;
+        if (imgSrc) {
+            // 封面改用 PNG/thumb/ 的縮圖（tools/build-thumbs.py 產生）；第一張精選卡與 SVG 封面用原圖，縮圖缺了退回原圖
+            const isRaster = /\.(webp|png|jpe?g)$/i.test(imgSrc);
+            const thumb = isRaster && !card.classList.contains('lc-featured') ? imgSrc.replace(/PNG\/([^/]+)\.\w+$/, 'PNG/thumb/$1.webp') : imgSrc;
+            if (thumb !== imgSrc) cardImg.onerror = () => { cardImg.onerror = null; cardImg.src = imgSrc; };
+            if (card.classList.contains('lc-featured')) cardImg.fetchPriority = 'high';
+            cardImg.src = thumb;
+        } else {
+            cardImg.remove();
+            const placeholder = card.querySelector('.aspect-video');
+            if (placeholder) {
+                placeholder.classList.add('flex', 'items-center', 'justify-center');
+                placeholder.innerHTML = '<span class="text-gray-600 text-xs font-mono uppercase tracking-wider">No Image</span>';
+            }
+        }
+
+        // 依第一個（紫色主）標籤推導 category，覆蓋 json 寫死的值
+        const tags = meta.tags || [];
+        if (tags.length > 0) {
+            const slug = tags[0].toLowerCase()
+                .replace(/&/g, 'and')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-|-$/g, '');
+            card.setAttribute('data-category', slug);
+            const cardTagBox = card.querySelector('.tag-box');
+            if (cardTagBox) {
+                cardTagBox.innerHTML = '';
+                tags.forEach(text => {
+                    const newTag = document.createElement('span');
+                    if (cardTagBox.children.length === 0) newTag.className = 'lc-tag-main';
+                    newTag.textContent = text;
+                    cardTagBox.appendChild(newTag);
+                });
+            }
+        }
+
+        if (meta.summary != null) card.querySelector('p').textContent = meta.summary;
     }
 </script>
 

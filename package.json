@@ -3,9 +3,10 @@
   "private": true,
   "description": "GHOST.ouo 部落格。純靜態站，這支 package.json 只放 Tailwind 的 build 指令，沒有執行期相依。",
   "scripts": {
-    "lint": "node tools/check-build.mjs",
+    "lint": "node tools/check-build.mjs && python tools/build-fa-subset.py --check && node tools/build-seo.mjs --check && python tools/build-thumbs.py --check",
     "build:css": "pnpm dlx tailwindcss@3 -i tools/tailwind-input.css -o tw.css --minify",
     "build:pagemeta": "node tools/build-pagemeta.mjs",
-    "build:seo": "node tools/build-seo.mjs"
+    "build:seo": "node tools/build-seo.mjs",
+    "build:thumbs": "python tools/build-thumbs.py"
   }
 }

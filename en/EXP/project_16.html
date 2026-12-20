@@ -24,12 +24,12 @@
     <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_16.html">
     <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_16.html">
 
-    <link rel="icon" type="image/png" href="../../PNG/pixelS2.png">
-    <link rel="apple-touch-icon" href="../../PNG/pixelS2.png">
+    <link rel="icon" type="image/png" href="../../PNG/favicon-64.png">
+    <link rel="apple-touch-icon" href="../../PNG/favicon-180.png">
 
     <script src="../../theme.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"></noscript>
+    <link href="../../fonts/fa.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="../../fonts/fa.css" rel="stylesheet"></noscript>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet"></noscript>
 
@@ -160,7 +160,7 @@
                 Two classic Kaggle competitions with scikit-learn: house price prediction (regression) and Titanic survival prediction (classification). The house price task is scored by RMSE in log space, landing at 0.12615; the Titanic task is scored by accuracy, landing at 0.76555. This one is the semester warm-up, getting the basic flow of data cleaning, feature processing, and cross-validation running smoothly.
             </p>
             <figure class="mx-auto my-10">
-                <img src="../../PNG/project_16.1.png"
+                <img src="../../PNG/project_16.1.png" width="1200" height="400" decoding="async"
                      alt="HW1 target distribution of house prices after log transform"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW1: house prices after log transform approach a normal distribution, an easier regression target to learn</figcaption>
@@ -171,13 +171,13 @@
                 A three-layer convolutional network (Conv + BatchNorm) built by hand, recognizing the ten classes of 32×32 CIFAR-10 images, accuracy 0.8001 and F1 0.7997, clearing the course baseline of 0.6397. It also does image morphology operations (erosion, dilation, and the like), and visualizes the feature maps of each intermediate layer to see the textures the convolutional layers actually learn.
             </p>
             <figure class="mx-auto my-10">
-                <img src="../../PNG/project_16.2.png"
+                <img src="../../PNG/project_16.2.png" width="1189" height="390" decoding="async"
                      alt="HW2 CIFAR-10 CNN training and validation loss and accuracy curves"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW2: train / validation loss and accuracy curves, converging to 0.80</figcaption>
             </figure>
             <figure class="mx-auto my-10">
-                <img src="../../PNG/project_16.3.png"
+                <img src="../../PNG/project_16.3.png" width="1378" height="690" decoding="async"
                      alt="HW2 feature map visualization of each convolutional layer on a cat image"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW2: feature maps of Conv1 / Conv2 / Conv3, showing the textures the model picks up layer by layer</figcaption>
@@ -188,7 +188,7 @@
                 Two tasks trained together: judging the overall intent of a sentence (intent classification), and tagging the role of each word in the sentence (slot tagging). The model uses a bidirectional LSTM with GloVe 840B 300-dimensional word vectors. Intent accuracy is 0.822, slot tagging scored by entity-level F1 reaches 0.8021, and token-level accuracy reaches 0.9659.
             </p>
             <figure class="mx-auto my-10">
-                <img src="../../PNG/project_16.4.png"
+                <img src="../../PNG/project_16.4.png" width="640" height="480" decoding="async"
                      alt="HW3 intent recognition training and validation accuracy curves"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW3: intent recognition train / eval accuracy, eval converging at 0.82</figcaption>
@@ -229,13 +229,13 @@
                 </table>
             </div>
             <figure class="mx-auto my-10">
-                <img src="../../PNG/project_16.5.jpg"
+                <img src="../../PNG/project_16.5.webp" width="1400" height="869" decoding="async"
                      alt="HW5 YOLO11n actual detection boxes and class confidence on validation set photos"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW5: actual detection results on validation set photos (boxes + class + confidence)</figcaption>
             </figure>
             <figure class="mx-auto my-10">
-                <img src="../../PNG/project_16.6.png"
+                <img src="../../PNG/project_16.6.png" width="2250" height="1500" decoding="async"
                      alt="HW5 Precision-Recall curves and per-class AP for the four animal classes"
                      loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl opacity-90 hover:opacity-100 transition-opacity">
                 <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">HW5: PR curves for the four classes, buffalo 0.959 / elephant 0.954 / rhino 0.969 / zebra 0.949, overall mAP@0.5 0.958</figcaption>
