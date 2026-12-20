@@ -3,7 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EXP / P8 | GHOST.ouo</title>
+    <title>Claude Code 架構解構 (上)：系統分層、上下文邊界與緩存機制 | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="整理 Claude Code 的六層架構、上下文分層策略與 Prompt Caching 前綴順序，為系列上篇，參考 Tw93 的文章。本篇整理自近半年深度使用 Claude Code 的踩坑經驗。剛開始容易將其視為 ChatBot…">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="Claude Code 架構解構 (上)：系統分層、上下文邊界與緩存機制 | GHOST.ouo">
+    <meta property="og:description" content="整理 Claude Code 的六層架構、上下文分層策略與 Prompt Caching 前綴順序，為系列上篇，參考 Tw93 的文章。本篇整理自近半年深度使用 Claude Code 的踩坑經驗。剛開始容易將其視為 ChatBot…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_08.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_08.1.webp">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Claude Code 架構解構 (上)：系統分層、上下文邊界與緩存機制 | GHOST.ouo">
+    <meta name="twitter:description" content="整理 Claude Code 的六層架構、上下文分層策略與 Prompt Caching 前綴順序，為系列上篇，參考 Tw93 的文章。本篇整理自近半年深度使用 Claude Code 的踩坑經驗。剛開始容易將其視為 ChatBot…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_08.1.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Claude Code 架構解構 (上)","alternativeHeadline":"系統分層、上下文邊界與緩存機制","description":"整理 Claude Code 的六層架構、上下文分層策略與 Prompt Caching 前綴順序，為系列上篇，參考 Tw93 的文章。本篇整理自近半年深度使用 Claude Code 的踩坑經驗。剛開始容易將其視為 ChatBot…","image":"https://ghost8787.github.io/blog/PNG/project_08.1.webp","datePublished":"2026-03-12","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_08.html"}</script>
+    <!-- seo:end -->
     <link rel="canonical" href="https://ghost8787.github.io/blog/EXP/project_08.html">
     <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_08.html">
     <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_08.html">
