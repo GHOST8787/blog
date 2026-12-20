@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- tools/build-seo.mjs 產生，勿手改 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
-  <!-- 中文版（zh-Hant，預設語言）-->
   <url>
     <loc>https://ghost8787.github.io/blog/</loc>
     <priority>1.0</priority>
@@ -11,11 +10,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/"/>
   </url>
   <url>
-    <loc>https://ghost8787.github.io/blog/projects.html</loc>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/projects.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/projects.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/projects.html"/>
+    <loc>https://ghost8787.github.io/blog/en/</loc>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/"/>
   </url>
   <url>
     <loc>https://ghost8787.github.io/blog/articles.html</loc>
@@ -25,38 +24,906 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/articles.html"/>
   </url>
   <url>
+    <loc>https://ghost8787.github.io/blog/en/articles.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/articles.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/articles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/articles.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/meet.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/meet.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/meet.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/meet.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/meet.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/meet.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/meet.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/meet.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/projects.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/projects.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/projects.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/projects.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/sequence.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/sequence.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/sequence.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/sequence.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/sequence.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/sequence.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/sequence.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/sequence.html"/>
+  </url>
+  <url>
     <loc>https://ghost8787.github.io/blog/whiteboard.html</loc>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/whiteboard.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/whiteboard.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/whiteboard.html"/>
   </url>
-
-  <!-- Project pages -->
-  <url><loc>https://ghost8787.github.io/blog/EXP/project_01.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_01.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_01.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/project_02.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_02.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_02.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/project_03.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_03.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_03.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/project_04.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_04.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_04.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/project_05.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_05.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_05.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/project_06.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_06.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_06.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/project_07.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_07.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_07.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/project_08.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_08.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_08.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/project_09.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_09.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_09.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/project_10.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_10.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_10.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/project_11.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_11.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_11.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/project_12.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_12.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_12.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/project_13.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_13.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_13.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/project_14.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_14.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_14.html"/></url>
-
-  <!-- Article pages -->
-  <url><loc>https://ghost8787.github.io/blog/EXP/article_01.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_01.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_01.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/article_02.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_02.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_02.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/article_03.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_03.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_03.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/article_04.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_04.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_04.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/article_05.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_05.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_05.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/article_06.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_06.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_06.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/article_07.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_07.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_07.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/article_08.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_08.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_08.html"/></url>
-  <url><loc>https://ghost8787.github.io/blog/EXP/article_09.html</loc><priority>0.6</priority><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_09.html"/><xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_09.html"/></url>
-
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/whiteboard.html</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/whiteboard.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/whiteboard.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/whiteboard.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_01.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_01.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_01.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_01.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_01.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_01.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_01.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_01.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_02.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_02.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_02.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_02.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_02.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_02.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_02.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_02.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_03.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_03.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_03.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_03.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_03.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_03.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_03.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_03.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_04.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_04.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_04.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_04.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_04.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_04.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_04.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_04.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_05.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_05.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_05.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_05.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_05.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_05.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_05.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_05.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_06.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_06.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_06.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_06.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_06.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_06.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_06.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_06.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_07.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_07.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_07.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_07.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_07.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_07.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_07.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_07.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_08.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_08.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_08.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_08.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_08.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_08.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_08.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_08.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_09.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_09.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_09.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_09.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_09.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_09.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_09.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_09.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_10.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_10.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_10.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_10.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_10.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_10.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_10.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_10.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_11.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_11.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_11.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_11.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_11.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_11.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_11.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_11.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_12.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_12.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_12.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_12.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_12.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_12.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_12.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_12.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_13.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_13.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_13.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_13.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_13.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_13.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_13.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_13.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_14.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_14.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_14.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_14.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_14.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_14.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_14.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_14.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_15.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_15.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_15.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_15.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_15.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_15.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_15.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_15.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_16.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_16.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_16.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_16.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_16.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_16.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_16.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_16.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_17.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_17.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_17.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_17.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_17.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_17.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_17.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_17.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_18.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_18.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_18.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_18.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_18.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_18.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_18.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_18.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_19.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_19.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_19.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_19.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_19.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_19.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_19.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_19.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_20.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_20.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_20.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_20.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_20.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_20.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_20.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_20.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_21.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_21.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_21.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_21.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_21.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_21.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_21.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_21.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_22.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_22.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_22.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_22.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_22.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_22.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_22.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_22.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_23.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_23.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_23.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_23.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_23.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_23.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_23.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_23.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_24.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_24.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_24.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_24.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_24.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_24.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_24.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_24.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_25.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_25.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_25.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_25.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_25.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_25.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_25.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_25.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/article_26.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_26.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_26.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_26.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/article_26.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/article_26.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/article_26.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/article_26.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_01.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_01.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_01.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_01.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_01.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_01.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_01.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_01.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_02.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_02.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_02.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_02.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_02.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_02.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_02.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_02.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_03.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_03.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_03.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_03.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_03.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_03.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_03.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_03.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_04.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_04.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_04.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_04.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_04.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_04.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_04.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_04.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_05.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_05.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_05.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_05.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_05.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_05.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_05.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_05.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_06.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_06.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_06.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_06.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_06.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_06.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_06.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_06.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_07.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_07.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_07.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_07.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_07.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_07.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_07.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_07.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_08.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_08.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_08.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_08.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_08.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_08.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_08.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_08.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_09.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_09.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_09.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_09.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_09.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_09.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_09.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_09.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_10.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_10.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_10.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_10.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_10.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_10.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_10.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_10.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_11.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_11.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_11.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_11.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_11.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_11.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_11.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_11.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_12.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_12.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_12.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_12.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_12.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_12.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_12.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_12.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_13.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_13.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_13.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_13.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_13.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_13.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_13.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_13.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_14.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_14.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_14.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_14.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_14.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_14.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_14.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_14.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_15.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_15.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_15.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_15.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_15.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_15.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_15.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_15.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_16.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_16.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_16.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_16.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_16.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_16.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_16.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_16.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_17.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_17.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_17.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_17.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_17.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_17.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_17.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_17.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_18.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_18.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_18.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_18.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_18.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_18.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_18.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_18.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_19.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_19.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_19.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_19.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_19.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_19.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_19.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_19.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_20.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_20.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_20.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_20.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_20.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_20.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_20.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_20.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_21.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_21.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_21.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_21.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_21.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_21.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_21.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_21.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_22.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_22.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_22.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_22.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_22.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_22.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_22.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_22.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_23.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_23.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_23.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_23.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_23.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_23.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_23.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_23.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_24.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_24.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_24.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_24.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_24.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_24.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_24.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_24.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_25.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_25.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_25.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_25.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_25.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_25.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_25.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_25.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_26.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_26.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_26.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_26.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_26.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_26.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_26.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_26.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_27.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_27.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_27.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_27.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_27.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_27.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_27.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_27.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_28.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_28.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_28.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_28.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_28.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_28.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_28.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_28.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_29.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_29.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_29.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_29.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_29.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_29.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_29.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_29.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_30.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_30.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_30.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_30.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_30.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_30.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_30.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_30.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_31.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_31.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_31.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_31.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_31.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_31.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_31.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_31.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_32.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_32.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_32.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_32.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_32.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_32.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_32.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_32.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_33.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_33.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_33.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_33.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_33.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_33.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_33.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_33.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/EXP/project_34.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_34.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_34.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_34.html"/>
+  </url>
+  <url>
+    <loc>https://ghost8787.github.io/blog/en/EXP/project_34.html</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_34.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_34.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_34.html"/>
+  </url>
 </urlset>

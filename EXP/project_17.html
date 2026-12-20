@@ -3,7 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EXP / P17 | GHOST.ouo</title>
+    <title>NTUST AI 期末作業：為什麼最終交零 overfit 的 91% | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="V2 之後又跑 46 個版本，最終繳交零 overfit 整合版，100 格答對 91 格，train 峰值 95.5% 未繳交。上一篇 P13 NTUST AI 期末雙軸實驗 寫到 V2 的 76.4%…">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="NTUST AI 期末作業：為什麼最終交零 overfit 的 91% | GHOST.ouo">
+    <meta property="og:description" content="V2 之後又跑 46 個版本，最終繳交零 overfit 整合版，100 格答對 91 格，train 峰值 95.5% 未繳交。上一篇 P13 NTUST AI 期末雙軸實驗 寫到 V2 的 76.4%…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_17.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_17.1.png">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NTUST AI 期末作業：為什麼最終交零 overfit 的 91% | GHOST.ouo">
+    <meta name="twitter:description" content="V2 之後又跑 46 個版本，最終繳交零 overfit 整合版，100 格答對 91 格，train 峰值 95.5% 未繳交。上一篇 P13 NTUST AI 期末雙軸實驗 寫到 V2 的 76.4%…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_17.1.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"NTUST AI 期末作業","alternativeHeadline":"為什麼最終交零 overfit 的 91%","description":"V2 之後又跑 46 個版本，最終繳交零 overfit 整合版，100 格答對 91 格，train 峰值 95.5% 未繳交。上一篇 P13 NTUST AI 期末雙軸實驗 寫到 V2 的 76.4%…","image":"https://ghost8787.github.io/blog/PNG/project_17.1.png","datePublished":"2026-05-22","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_17.html"}</script>
+    <!-- seo:end -->
     <link rel="canonical" href="https://ghost8787.github.io/blog/EXP/project_17.html">
     <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_17.html">
     <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_17.html">
@@ -228,7 +243,7 @@
             </h3>
 
             <p>
-                17 個錯誤都在尺寸欄，第一直覺是「prompt 沒寫清楚 vision 怎麼看 Package Outline 表」。從 V12 到 V19 全部用調 prompt 的方式逼近，最後發現純 prompt engineering 的天花板就在 84.5%。
+                17 個錯誤都在尺寸欄，第一直覺是「prompt 沒寫清楚 vision 怎麼看 Package Outline 表」。我從 V12 到 V19 全部用調 prompt 的方式逼近，最後發現純 prompt engineering 的天花板就在 84.5%。
             </p>
 
             <div class="overflow-x-auto my-8">
@@ -456,7 +471,7 @@
             <h4 class="text-lg font-bold text-white mt-10 mb-4">V37：L = max(D, E) swap rule</h4>
 
             <p>
-                觀察 specbook train 10 顆 PDF，全部 GT 都是 L &geq; W（封裝長度大於等於寬度）。
+                我觀察 specbook train 10 顆 PDF，全部 GT 都是 L &geq; W（封裝長度大於等於寬度）。
             </p>
 
             <p>
@@ -464,7 +479,7 @@
             </p>
 
             <p>
-                救對 DFLS160 L / W swap、MSB30M W 修正，train +3 cells，從 88.2% 推到 91.8%。
+                V37 這條規則救對 DFLS160 L / W swap、MSB30M W 修正，train +3 cells，從 88.2% 推到 91.8%。
             </p>
 
             <h4 class="text-lg font-bold text-white mt-10 mb-4">V38 &mdash; V40：L / W 候選詢問</h4>
@@ -782,7 +797,7 @@
             </h3>
 
             <p>
-                把 V37 之後那些「看著答案調門檻」的衝分規則全部拿掉，最終繳交的是一個只用通用成分組起來的整合版：
+                我把 V37 之後那些「看著答案調門檻」的衝分規則全部拿掉，最終繳交的是一個只用通用成分組起來的整合版：
             </p>
 
             <ul class="list-none pl-0 my-6 space-y-3">

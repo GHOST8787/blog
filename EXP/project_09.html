@@ -3,7 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EXP / P9 | GHOST.ouo</title>
+    <title>Claude Code 架構解構 (下)：工程實踐、工具治理與驗證閉環 | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="系列下篇，整理工具設計原則、Subagents 的四項配置、高頻指令與三個演化階段，內容參考 Tw93 的文章。本篇是「Claude Code 架構解構」系列下篇，視角轉向執行層面…">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="Claude Code 架構解構 (下)：工程實踐、工具治理與驗證閉環 | GHOST.ouo">
+    <meta property="og:description" content="系列下篇，整理工具設計原則、Subagents 的四項配置、高頻指令與三個演化階段，內容參考 Tw93 的文章。本篇是「Claude Code 架構解構」系列下篇，視角轉向執行層面…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_09.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_09.1.webp">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Claude Code 架構解構 (下)：工程實踐、工具治理與驗證閉環 | GHOST.ouo">
+    <meta name="twitter:description" content="系列下篇，整理工具設計原則、Subagents 的四項配置、高頻指令與三個演化階段，內容參考 Tw93 的文章。本篇是「Claude Code 架構解構」系列下篇，視角轉向執行層面…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_09.1.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Claude Code 架構解構 (下)","alternativeHeadline":"工程實踐、工具治理與驗證閉環","description":"系列下篇，整理工具設計原則、Subagents 的四項配置、高頻指令與三個演化階段，內容參考 Tw93 的文章。本篇是「Claude Code 架構解構」系列下篇，視角轉向執行層面…","image":"https://ghost8787.github.io/blog/PNG/project_09.1.webp","datePublished":"2026-04-03","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_09.html"}</script>
+    <!-- seo:end -->
     <link rel="canonical" href="https://ghost8787.github.io/blog/EXP/project_09.html">
     <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_09.html">
     <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_09.html">

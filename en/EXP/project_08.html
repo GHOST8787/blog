@@ -3,7 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EXP / P8 | GHOST.ouo</title>
+    <title>Claude Code Architecture, Part 1: System Layers, Context Boundaries, and Caching | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="Notes on Claude Code's six-layer architecture, context layering strategy and Prompt Caching prefix order, the first part of a series, based on articles by Tw93…">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="Claude Code Architecture, Part 1: System Layers, Context Boundaries, and Caching | GHOST.ouo">
+    <meta property="og:description" content="Notes on Claude Code's six-layer architecture, context layering strategy and Prompt Caching prefix order, the first part of a series, based on articles by Tw93…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/en/EXP/project_08.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_08.1.webp">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Claude Code Architecture, Part 1: System Layers, Context Boundaries, and Caching | GHOST.ouo">
+    <meta name="twitter:description" content="Notes on Claude Code's six-layer architecture, context layering strategy and Prompt Caching prefix order, the first part of a series, based on articles by Tw93…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_08.1.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Claude Code Architecture, Part 1","alternativeHeadline":"System Layers, Context Boundaries, and Caching","description":"Notes on Claude Code's six-layer architecture, context layering strategy and Prompt Caching prefix order, the first part of a series, based on articles by Tw93…","image":"https://ghost8787.github.io/blog/PNG/project_08.1.webp","datePublished":"2026-03-12","inLanguage":"en","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/en/EXP/project_08.html"}</script>
+    <!-- seo:end -->
     <link rel="canonical" href="https://ghost8787.github.io/blog/en/EXP/project_08.html">
     <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_08.html">
     <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_08.html">

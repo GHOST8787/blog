@@ -5,6 +5,7 @@
   "scripts": {
     "lint": "node tools/check-build.mjs",
     "build:css": "pnpm dlx tailwindcss@3 -i tools/tailwind-input.css -o tw.css --minify",
-    "build:pagemeta": "node tools/build-pagemeta.mjs"
+    "build:pagemeta": "node tools/build-pagemeta.mjs",
+    "build:seo": "node tools/build-seo.mjs"
   }
 }
