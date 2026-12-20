@@ -14,6 +14,8 @@ const BRAND = 'GHOST.ouo';
 const CHECK = process.argv.includes('--check');
 const START = '<!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->';
 const END = '<!-- seo:end -->';
+const DRAFT_NOINDEX = '<meta name="robots" content="noindex" data-draft>';
+const DRAFT_NOINDEX_RE = /[ \t]*<meta name="robots" content="noindex" data-draft>[ \t]*\r?\n/;
 const LANGS = [
     { dir: '', hreflang: 'zh-Hant', locale: 'zh_TW', inLanguage: 'zh-Hant', sep: '：' },
     { dir: 'en/', hreflang: 'en', locale: 'en_US', inLanguage: 'en', sep: ': ' },
@@ -177,12 +179,31 @@ for (const lang of LANGS) {
         if (!lang.dir) zhImage[entry.url] = page.img;
         if (!page.img) page.img = zhImage[entry.url] || '';
         if (!page.img) { page.img = 'PNG/pixelS2.png'; noImage.push(where); }
-        const next = buildPage(src, lang, { ...entry, ...page }, problems);
+        // 草稿上線改名後，草稿用的 noindex 要拿掉，否則文章不會被收錄
+        const next = buildPage(src.replace(DRAFT_NOINDEX_RE, ''), lang, { ...entry, ...page }, problems);
         pages++;
         if (next !== src) { changed++; if (!CHECK) writeFileSync(file, next, 'utf8'); }
     }
 }
 for (const u of zhUrls) if (!enUrls.has(u)) problems.push(`${u}：中文有、英文沒有`);
+// 草稿頁（EXP/NA_NN、NP_NN）公開抓得到但還沒寫完，一律標 noindex，不讓搜尋引擎收錄半成品
+let drafts = 0;
+let draftsChanged = 0;
+for (const lang of LANGS) {
+    const dir = join(ROOT, lang.dir, 'EXP');
+    if (!existsSync(dir)) continue;
+    for (const name of readdirSync(dir)) {
+        if (!/^N[AP]_\d+\.html$/.test(name)) continue;
+        drafts++;
+        const file = join(dir, name);
+        const src = readFileSync(file, 'utf8');
+        if (DRAFT_NOINDEX_RE.test(src)) continue;
+        const m = src.match(/([ \t]*)<meta name="viewport"[^>]*>(\r?\n)/) || src.match(/([ \t]*)<meta charset=[^>]*>(\r?\n)/);
+        if (!m) { problems.push(`${lang.dir}EXP/${name}：找不到 viewport／charset，沒辦法標 noindex`); continue; }
+        draftsChanged++;
+        if (!CHECK) writeFileSync(file, src.replace(m[0], () => m[0] + m[1] + DRAFT_NOINDEX + m[2]), 'utf8');
+    }
+}
 
 const sitemapPaths = [
     ...staticPages().map((p) => ({ path: p, priority: p === '' ? '1.0' : '0.8' })),
@@ -195,7 +216,8 @@ if (sitemapStale && !CHECK) writeFileSync(sitemapFile, sitemap, 'utf8');
 
 const verb = CHECK ? '需要更新' : '已更新';
 console.log(`文章頁 ${pages} 頁，${verb} ${changed} 頁；sitemap ${sitemapPaths.length * LANGS.length} 個網址${sitemapStale ? `（${verb}）` : '（無變動）'}`);
+console.log(`草稿頁 ${drafts} 頁，${verb} noindex ${draftsChanged} 頁`);
 if (noImage.length) console.log(`內文沒有點陣圖、預覽圖改用站台頭像的 ${noImage.length} 頁：${noImage.join('、')}`);
 if (unknownEntities.size) problems.push(`有不認得的 HTML 實體，原樣留在標題或摘要裡：${[...unknownEntities].join(' ')}`);
 for (const p of problems) console.log('注意：' + p);
-if (CHECK && (changed || sitemapStale)) process.exit(1);
+if (CHECK && (changed || sitemapStale || draftsChanged)) process.exit(1);

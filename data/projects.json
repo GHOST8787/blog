@@ -3,221 +3,629 @@
     "url": "EXP/project_01.html",
     "category": "dev",
     "date": "2026.01.31",
-    "kind": "實作紀錄"
+    "kind": "實作紀錄",
+    "card": {
+      "date": "2026.01.31",
+      "title": "個人網站建置紀實",
+      "sub": "靜態架構部署與 AI 協作開發",
+      "tags": [
+        "Engineering",
+        "Web App",
+        "Vibe Coding"
+      ],
+      "summary": "本專案紀錄個人網站 (v1.0) 的建置與部署過程。從早期依賴 WordPress 等高度封裝的 CMS 系統，轉向以 HTML/CSS/JS 實作的半手刻靜態網頁，並最終託管於 GitHub Pages。此轉變旨在提升對底層架構的掌控度與系統擴展性。",
+      "img": "PNG/project_01.1.webp"
+    }
   },
   {
     "url": "EXP/project_02.html",
     "category": "dev",
     "date": "2026.02.19",
-    "kind": "實作紀錄"
+    "kind": "實作紀錄",
+    "card": {
+      "date": "2026.02.19",
+      "title": "AI 助理框架部署 (上)",
+      "sub": "基礎設施建置與服務常駐化配置",
+      "tags": [
+        "Engineering",
+        "Deployment",
+        "Cloud Infrastructure"
+      ],
+      "summary": "本專案把一套開源 AI 代理框架（Clawdbot）裝到雲端虛擬機，變成 24 小時待命的個人 AI 助理。這是上篇，聚焦基礎設施：環境配置、服務常駐化，以及從本機安全存取控制面板。服務常駐化 (Daemonize) 指的是讓程式在背景持續運行，關掉終端機也不會停。目標是建立一個穩定運行、遠端可控的獨立 AI 服務節點。",
+      "img": "PNG/project_02.3.webp"
+    }
   },
   {
     "url": "EXP/project_03.html",
     "category": "dev",
     "date": "2026.02.19",
-    "kind": "實作紀錄"
+    "kind": "實作紀錄",
+    "card": {
+      "date": "2026.02.19",
+      "title": "AI 助理框架部署 (下)",
+      "sub": "Google Workspace 整合與實戰",
+      "tags": [
+        "AI & Automation",
+        "Automation",
+        "Google Workspace"
+      ],
+      "summary": "這篇把雲端上的 AI 助理 Clawdbot 接上 Google 服務。做三件事：安裝「Gog」技能模組、用 Google 帳號授權、讓它直接接管 Gmail 與行事曆。Clawdbot 本身的安裝在上篇 P2 已完成。",
+      "img": "PNG/project_03.1.webp"
+    }
   },
   {
     "url": "EXP/project_04.html",
     "category": "dev",
     "date": "2026.02.19",
-    "kind": "成品"
+    "kind": "成品",
+    "card": {
+      "date": "2026.02.19",
+      "title": "塔羅 Prompt 煉金術師",
+      "sub": "生成式 AI 之動態提示詞工程實作",
+      "tags": [
+        "Engineering",
+        "Web App",
+        "Prompt Engineering"
+      ],
+      "summary": "一個在網頁上抽塔羅牌、把結果組成 System Prompt 的前端模組。抽牌之後，系統把對應的變數（卡牌屬性、正逆位狀態、使用者意圖領域）自動組裝成一段可以直接貼進 LLM 的提示詞。這個做法降低使用者與大型語言模型深度交互的技術門檻，把抽象的心理投射轉成精準的機器指令。",
+      "img": "PNG/project_04.1.webp"
+    }
   },
   {
     "url": "EXP/project_05.html",
     "category": "dev",
     "date": "2026.02.20",
-    "kind": "實作紀錄"
+    "kind": "實作紀錄",
+    "card": {
+      "date": "2026.02.20",
+      "title": "AI 客服自動化系統建置",
+      "sub": "Make、LLM 與知識庫之整合架構",
+      "tags": [
+        "AI & Automation",
+        "Automation",
+        "LLM Application"
+      ],
+      "summary": "本專案用 Make 平台搭了一套自動化客服系統，整合 LINE Messaging API、Google Workspace 與 LLM。場景是實體零售的進線諮詢：量大、重複性高，純靠人力處理會嚴重耗損資源，而規則導向 (Rule-based) 的機器人缺乏語意理解能力，碰到非標準化提問就停住。這套系統具備意圖識別 (Intent Recognition) 與檢索增強生成 (RAG) 能力，目標是最佳化人力配置並維持服務品質。",
+      "img": "PNG/project_05.1.webp"
+    }
   },
   {
     "url": "EXP/project_06.html",
     "category": "dev",
     "cover": "PNG/project_06.2.webp",
     "date": "2026.02.23",
-    "kind": "實作紀錄"
+    "kind": "實作紀錄",
+    "card": {
+      "date": "2026.02.23",
+      "title": "LINE 訊息分析器",
+      "sub": "兩天深度重構全記錄",
+      "tags": [
+        "Engineering",
+        "Web App",
+        "Refactoring"
+      ],
+      "summary": "本專案針對開源工具 line-message-analyzer 進行底層架構與前端介面的深度重構。該工具原具備基礎的訊息統計視覺化功能，但在長期缺乏維護下，暴露出硬編碼 (Hardcoding) 限制與系統擴展性瓶頸。本次介入旨在透過現代化技術棧，解決核心邏輯缺陷並提升程式碼的可維護性。",
+      "img": "PNG/project_06.1.webp"
+    }
   },
   {
     "url": "EXP/project_07.html",
     "category": "dev",
     "cover": "PNG/project_07.2.webp",
     "date": "2026.03.02",
-    "kind": "整理筆記"
+    "kind": "整理筆記",
+    "card": {
+      "date": "2026.03.02",
+      "title": "AI Agent 生態系的機制解構",
+      "sub": "從 Pixel Agents 改寫經驗談 Skills 的定位",
+      "tags": [
+        "AI & Automation",
+        "Claude Code",
+        "System Design"
+      ],
+      "summary": "從開源專案改寫經驗出發，釐清 Claude 生態系中 Skills 與 Custom Commands、MCP、Subagents 的本質差異。",
+      "img": "PNG/project_07.1.webp"
+    }
   },
   {
     "url": "EXP/project_08.html",
     "category": "dev",
     "date": "2026.03.12",
-    "kind": "整理筆記"
+    "kind": "整理筆記",
+    "card": {
+      "date": "2026.03.12",
+      "title": "Claude Code 架構解構 (上)",
+      "sub": "系統分層、上下文邊界與緩存機制",
+      "tags": [
+        "AI & Automation",
+        "Claude Code",
+        "Context Engineering"
+      ],
+      "summary": "本篇整理自近半年深度使用 Claude Code 的踩坑經驗。剛開始容易將其視為 ChatBot，但很快會發現：上下文越來越亂、工具越來越多但效果變差、規則越長越不遵守。這是系統架構設計的本質問題。要駕馭它，必須先理解其底層的「六層架構」與「上下文邊界」。",
+      "img": "PNG/project_08.1.webp"
+    }
   },
   {
     "url": "EXP/project_09.html",
     "category": "dev",
     "date": "2026.04.03",
-    "kind": "整理筆記"
+    "kind": "整理筆記",
+    "card": {
+      "date": "2026.04.03",
+      "title": "Claude Code 架構解構 (下)",
+      "sub": "工程實踐、工具治理與驗證閉環",
+      "tags": [
+        "Engineering",
+        "Claude Code",
+        "Tool Design"
+      ],
+      "summary": "本篇是「Claude Code 架構解構」系列下篇，視角轉向執行層面。涵蓋四塊：工具設計的核心原則、Subagents 的正確用法、高頻指令的工程意義，以及每個開發者都會經歷的三個演化階段。上篇 P8 先確立了宏觀的系統邊界與六層架構。",
+      "img": "PNG/project_09.1.webp"
+    }
   },
   {
     "url": "EXP/project_10.html",
     "category": "dev",
     "date": "2026.04.20",
-    "kind": "實作紀錄"
+    "kind": "實作紀錄",
+    "card": {
+      "date": "2026.04.20",
+      "title": "從非結構到可查詢",
+      "sub": "密室逃脫評級表的自動化整理",
+      "tags": [
+        "AI & Automation",
+        "Automation",
+        "Web Scraping"
+      ],
+      "summary": "將一篇長篇部落格心得，透過 AI 自動化爬梳為可排序、可篩選的結構化資料表。過程紀錄與方法說明。",
+      "img": "PNG/project_10.1.webp"
+    }
   },
   {
     "url": "EXP/project_11.html",
     "category": "dev",
     "date": "2026.04.20",
-    "kind": "成品"
+    "kind": "成品",
+    "card": {
+      "date": "2026.04.20",
+      "title": "補上 Chrome 同步分頁的操作缺口",
+      "sub": "Device Tabs Opener",
+      "tags": [
+        "Engineering",
+        "Chrome Extension",
+        "Open Source"
+      ],
+      "summary": "一支解決「從其他裝置批次開啟分頁」需求的 Chrome Extension。涵蓋 Manifest V3、Vanilla JS 實作、MIT 開源授權與 Web Store 上架流程紀錄。",
+      "img": "PNG/project_11.1.png"
+    }
   },
   {
     "url": "EXP/project_12.html",
     "category": "dev",
-    "cover": "PNG/project_12.2.png",
+    "cover": "PNG/project_12.2.webp",
     "date": "2026.05.18",
-    "kind": "成品"
+    "kind": "成品",
+    "card": {
+      "date": "2026.05.18",
+      "title": "YouTube 整理工具的兩個世代",
+      "sub": "從 n8n Excel 到 Vision Pipeline",
+      "tags": [
+        "AI & Automation",
+        "Automation",
+        "Vision Pipeline"
+      ],
+      "summary": "同一個需求，把 YouTube 影片轉成可以帶走的中文整理，用兩種完全不同的工程方法各做了一次。這篇紀錄兩個世代的架構差異，以及 V1 留下了什麼問題、V2 是用什麼方法接手。",
+      "img": "PNG/project_12.1.webp"
+    }
   },
   {
     "url": "EXP/project_13.html",
     "category": "dev",
     "date": "2026.05.10",
-    "kind": "課程作業"
+    "kind": "課程作業",
+    "card": {
+      "date": "2026.05.08 — 2026.05.10",
+      "title": "NTUST AI 期末作業",
+      "sub": "V2 雙軸實驗 60.9%→76.4%",
+      "tags": [
+        "AI & Automation",
+        "NTUST",
+        "Datasheet Extraction"
+      ],
+      "summary": "國立臺灣科技大學「Cloud Solution Architect 培訓班」2026 春季期末作業。題目核心是「跑通一條 LLM pipeline 把 10 份電子元件 datasheet PDF 抽成 11 個結構化欄位」。在培訓班基本要求之外，我用培訓班提供的 Azure AI Foundry V1 API quota 額外設計了雙軸實驗（PDF 抽取方法 × LLM 模型），把 V1 交件版的 60.9% 推到 V2 的 76.4%。",
+      "img": "PNG/project_13.1.png"
+    }
   },
   {
     "url": "EXP/project_14.html",
     "category": "dev",
     "cover": "PNG/project_14.8.png",
     "date": "2026.05.19",
-    "kind": "成品"
+    "kind": "成品",
+    "card": {
+      "date": "2026.05.19",
+      "title": "Device Tabs Opener v2.2.0",
+      "sub": "UI 重整、中英雙語與勾選式互動",
+      "tags": [
+        "Engineering",
+        "Chrome Extension",
+        "UI Redesign"
+      ],
+      "summary": "Device Tabs Opener v2.1.0 上架後，功能面已完成跨裝置分頁的批次開啟。v2.2.0 這一輪集中處理視覺與互動：整套 UI 重做、加上中英雙語切換、把「整裝置一鍵」拆成「分頁層級勾選」。送 Chrome Web Store 審核中。",
+      "img": "PNG/project_14.1.png"
+    }
   },
   {
     "url": "EXP/project_15.html",
     "category": "dev",
     "date": "2023.08.01",
     "dateRaw": "2023.07 — 2023.08",
-    "kind": "實作紀錄"
+    "kind": "實作紀錄",
+    "card": {
+      "date": "2023.07 — 2023.08",
+      "title": "澎湖水產種苗繁殖場實習",
+      "sub": "遠海梭子蟹育苗到放流 14,531 隻的全紀錄",
+      "tags": [
+        "Engineering",
+        "Internship",
+        "Aquaculture"
+      ],
+      "summary": "國立臺灣海洋大學水產養殖學系大二下的暑期實習紀錄。地點在澎湖縣水產種苗繁殖場（公家機構），任務分配在螺蟹組，物種是遠海梭子蟹 Portunus pelagicus。實習期間走完從受精卵培養到稚蟹放流的 12 天週期，放流到澎湖海域海草床合計 14,531 隻。校內結報於 2023 年 12 月完成。",
+      "img": "PNG/project_15.1.webp"
+    }
   },
   {
     "url": "EXP/project_16.html",
     "category": "dev",
     "date": "2026.05.01",
     "dateRaw": "2026.04 — 2026.05",
-    "kind": "課程作業"
+    "kind": "課程作業",
+    "card": {
+      "date": "2026.04 — 2026.05",
+      "title": "NTUST MVC Lab HW1–5",
+      "sub": "從傳統 ML 到 Transformer 與物件偵測",
+      "tags": [
+        "AI & Automation",
+        "NTUST",
+        "Deep Learning"
+      ],
+      "summary": "國立臺灣科技大學 MVC Lab（多媒體與電腦視覺實驗室）2025 春季課程的五份作業合集。一學期下來，題目從傳統機器學習開始，依序經過卷積神經網路、自然語言處理、資訊檢索，最後收在物件偵測。這篇把五份作業各自的題目、用的模型、跑出的數字整理成一份索引。每一份都有可驗證的指標，並在 Kaggle 或 dev set 上超過課程基準線。",
+      "img": "PNG/project_16.1.png"
+    }
   },
   {
     "url": "EXP/project_17.html",
     "category": "dev",
     "date": "2026.05.22",
-    "kind": "課程作業"
+    "kind": "課程作業",
+    "card": {
+      "date": "2026.05.10 — 2026.05.22",
+      "title": "NTUST AI 期末作業",
+      "sub": "為什麼最終交零 overfit 的 91%",
+      "tags": [
+        "AI & Automation",
+        "NTUST",
+        "Datasheet Extraction"
+      ],
+      "summary": "上一篇 P13 NTUST AI 期末雙軸實驗 寫到 V2 的 76.4%。這篇接著寫：V2 交完之後我又跑了 V3 到 V48 共 46 個版本，train 一路被我推到 95.5%。推到後段我停下來做了一次 overfit 稽核，結論翻過來：V37 之後那批衝分數的規則，都是對「只有 10 份」的評分集 overfit。所以最終交出去的是一個零 overfit 的整合版，100 格基準下對 91 格（91%）；train 衝到 95.5% 的那版我放掉了。這篇把 46 個版本怎麼變、95.5% 怎麼來、又為什麼最後不採它完整寫出來。",
+      "img": "PNG/project_17.1.png"
+    }
   },
   {
     "url": "EXP/project_18.html",
     "category": "dev",
     "date": "2026.06.01",
     "dateRaw": "2026.04 — 2026.06",
-    "kind": "課程作業"
+    "kind": "課程作業",
+    "card": {
+      "date": "2026.04 — 2026.06",
+      "title": "NTUST 資安架構專題",
+      "sub": "讓 AI 處理客戶來信，又看不到任何一個人的真實個資",
+      "tags": [
+        "AI & Automation",
+        "NTUST",
+        "Security"
+      ],
+      "summary": "國立臺灣科技大學 AI 課程的資安架構專題。題目是做一條客戶來信自動處理流程：讀進客戶寄來的信，交給 AI 生成回覆草稿，再寄回給客戶。難點在於來信裡塞滿真實個資（姓名、電話、地址、信用卡號），而這些資料一旦進到雲端 AI 模型就等於外流。整個系統的核心，是讓 AI 全程只看得到代號，看不到任何一個人的真名與號碼。",
+      "img": "PNG/project_18.1.png"
+    }
   },
   {
     "url": "EXP/project_19.html",
     "category": "dev",
     "date": "2026.06.01",
     "dateRaw": "2026.06",
-    "kind": "成品"
+    "kind": "成品",
+    "card": {
+      "date": "2026.06",
+      "title": "Skills Progress Checker",
+      "sub": "把三學程 59 門課的完成度一頁攤開的 Chrome 擴充",
+      "tags": [
+        "Engineering",
+        "Chrome Extension",
+        "Open Source"
+      ],
+      "summary": "一支把「Google 數位人才探索計畫」完成度一頁攤開的 Chrome 擴充。那個計畫要修三個學程、59 門課，散在 skills.google 的各條學習路徑頁裡，平台只在每一頁各自顯示完成勾，想知道還差哪幾門就得一頁頁點進去數。這支擴充在課程頁靜默讀完成狀態，對照計畫的母清單，在工具列彈窗把三學程各缺哪幾門攤開。權限只有 storage，純讀取，不點擊頁面，也不送出任何資料。",
+      "img": "PNG/project_19.1.webp"
+    }
   },
   {
     "url": "EXP/project_20.html",
     "category": "dev",
     "date": "2026.06.01",
     "dateRaw": "2026.06",
-    "kind": "課程作業"
+    "kind": "課程作業",
+    "card": {
+      "date": "2026.06",
+      "title": "2026 Google 數位人才探索計畫",
+      "sub": "三學程 59 門課的總覽與筆記",
+      "tags": [
+        "AI & Automation",
+        "Google Skills",
+        "Self-Learning"
+      ],
+      "summary": "「Google 數位人才探索計畫」是 Google 在台灣辦的免費線上學習計畫。課程分成三個學程——AI 職場通識、數位行銷、Google Cloud——共計 59 門課，掛在 skills.google 平台。我把三學程都修過一輪，過程中把每一門課整理成一套繁體中文的系統化筆記。這篇文章是整個計畫的地圖，涵蓋學習內容、報名與認證流程，以及可用資源。三個學程的細節另有三篇文章分別詳述。",
+      "img": "PNG/project_20.1.webp"
+    }
   },
   {
     "url": "EXP/project_21.html",
     "category": "dev",
     "date": "2026.06.01",
     "dateRaw": "2026.06",
-    "kind": "課程作業"
+    "kind": "課程作業",
+    "card": {
+      "date": "2026.06",
+      "title": "Google 數位人才 AI 職場通識學程",
+      "sub": "33 門課把生成式 AI 裝進日常工作",
+      "tags": [
+        "AI & Automation",
+        "Google Skills",
+        "Gemini"
+      ],
+      "summary": "AI 職場通識學程是「Google 數位人才探索計畫」中課程數量最多的學程，共有 33 門課。主軸是把生成式 AI 實際用進日常工作，明說不要求技術背景。內容從零開始建立 AI 基礎觀念，涵蓋 Gemini 在各個 Workspace App 的操作、NotebookLM 的進階用法，以及主管級的策略應用情境。本文將 33 門課程分為四大類，並整理出每門課程的核心重點。",
+      "img": "PNG/project_21.1.webp"
+    }
   },
   {
     "url": "EXP/project_22.html",
     "category": "dev",
     "date": "2026.06.01",
     "dateRaw": "2026.06",
-    "kind": "課程作業"
+    "kind": "課程作業",
+    "card": {
+      "date": "2026.06",
+      "title": "Google 數位人才 數位行銷學程",
+      "sub": "用 Gemini 與 NotebookLM 做行銷的 15 門課",
+      "tags": [
+        "AI & Automation",
+        "Google Skills",
+        "Marketing"
+      ],
+      "summary": "數位行銷學程是「Google 數位人才探索計畫」三學程之一，共 15 門課。教行銷人員如何在日常工作中使用 Gemini 與 NotebookLM，主要針對非技術背景的行銷人。其中 10 門有完整課程內容，多屬 Google 的短課，每門搭配一個動手挑戰，完成可拿徽章；另外 5 門是 Skillshop 的廣告與分析認證，在另一個平台手動完成。",
+      "img": "PNG/project_22.1.webp"
+    }
   },
   {
     "url": "EXP/project_23.html",
     "category": "dev",
     "date": "2026.06.01",
     "dateRaw": "2026.06",
-    "kind": "課程作業"
+    "kind": "課程作業",
+    "card": {
+      "date": "2026.06",
+      "title": "Google 數位人才 Google Cloud 學程",
+      "sub": "11 門課建立雲端與數位轉型的整體視角",
+      "tags": [
+        "AI & Automation",
+        "Google Skills",
+        "Google Cloud"
+      ],
+      "summary": "Google Cloud 學程是「Google 數位人才探索計畫」三學程之一，共 11 門課。方向以 Cloud Digital Leader（雲端數位領袖）為主，聚焦於雲端的應用與業務驅動，重視概念層面。對象橫跨非技術背景的商業決策者與想入門的技術人，多門課明說不需要技術經驗。本文將課程分為五群，並整理每門課的核心觀念。",
+      "img": "PNG/project_23.1.webp"
+    }
   },
   {
     "url": "EXP/project_24.html",
     "category": "dev",
     "date": "2026.06.25",
-    "kind": "實作紀錄"
+    "kind": "實作紀錄",
+    "card": {
+      "date": "2026.06.25",
+      "title": "為 AI 搭一套擋幻覺的記憶系統",
+      "sub": "三道關卡，對照 GitHub 上一樣的回報",
+      "tags": [
+        "AI & Automation",
+        "Claude Code",
+        "Memory System"
+      ],
+      "summary": "這篇記錄替日常使用的 Claude Code 搭的一套記憶與防護機制，共三道關卡。要擋的是它把沒查證的內容當成事實輸出：生成不存在的數值、宣稱讀過沒開啟的檔案。模型本身擋不住這類輸出，得在它之外補一層結構來攔。文章最後對照 2026 年 6 月 GitHub 上一批同類問題的回報。",
+      "img": "PNG/project_24.1.webp"
+    }
   },
   {
     "url": "EXP/project_25.html",
     "category": "dev",
     "date": "2026.06.25",
-    "kind": "實作紀錄"
+    "kind": "實作紀錄",
+    "card": {
+      "date": "2026.06.25",
+      "title": "替 AI 影片摘要把關",
+      "sub": "逐字稿對照與防 overfit 驗證",
+      "tags": [
+        "AI & Automation",
+        "Automation",
+        "Verification"
+      ],
+      "summary": "yt-digest 把一條 YouTube 連結變成一份結構化的中文整理。處理一小時以上的訪談時，最需要盯的一件事是：模型會不會把講者沒講過的東西，寫得像真的一樣。這篇紀錄這一輪替輸出把關的三個動作——用通用規則收緊、用逐字稿逐句對照驗證、用跨類型樣本確認修法沒有 overfit——以及順手修掉的一個會重複收費的併發 bug。",
+      "img": "PNG/project_25.1.webp"
+    }
   },
   {
     "url": "EXP/project_26.html",
     "category": "dev",
     "date": "2026.07.05",
-    "kind": "整理筆記"
+    "kind": "整理筆記",
+    "card": {
+      "date": "2026.07.05",
+      "title": "Claude 官方提示指南的一張地圖",
+      "sub": "選型、參數、提示技巧、遷移注意",
+      "tags": [
+        "AI & Automation",
+        "Prompt Engineering",
+        "Reference"
+      ],
+      "summary": "Anthropic 在官方文件裡放了四份提示工程指南。三份講單一模型（Sonnet 5、Opus 4.8、Fable 5），一份講所有模型共用的通用技術。四份各自成篇，實務上要用得反覆跳頁。這篇把它們收攏成一張工作地圖，照拿到新任務時的決策順序排：先選模型，再調參數，然後套提示技巧，最後檢查從舊模型搬過來會踩什麼。",
+      "img": "PNG/project_26.1.webp"
+    }
   },
   {
     "url": "EXP/project_27.html",
     "category": "dev",
     "date": "2026.07.01",
     "dateRaw": "2026.06 — 2026.07",
-    "kind": "課程作業"
+    "kind": "課程作業",
+    "card": {
+      "date": "2026.06 — 2026.07",
+      "title": "NTUST MVC Lab W6–8",
+      "sub": "開集偵測、語意分割與強化學習",
+      "tags": [
+        "AI & Automation",
+        "NTUST",
+        "Deep Learning"
+      ],
+      "summary": "上一篇整理了 MVC Lab 前五份作業的索引，這篇記錄第六到第八週的三份作業。路線分成兩條：HW7 與 HW8 從零訓練模型，一個是 U-Net 語意分割、一個是 DQN 玩 Ms. Pac-Man；HW6 拿現成的預訓練模型做 zero-shot 偵測，重點放在 prompt 寫法的研究。三份都有可驗證的數字，訓練量最大的 DQN 跑了 150 萬步，評估拿到 2990 分，站上滿分門檻的 2000。",
+      "img": "PNG/project_27.1.webp"
+    }
   },
   {
     "url": "EXP/project_28.html",
     "category": "dev",
     "date": "2026.07.01",
     "dateRaw": "2026.06 — 2026.07",
-    "kind": "課程作業"
+    "kind": "課程作業",
+    "card": {
+      "date": "2026.06 — 2026.07",
+      "title": "NTUST MVC Lab W9–12",
+      "sub": "從 Agentic RAG 到擴散模型",
+      "tags": [
+        "AI & Automation",
+        "NTUST",
+        "Generative AI"
+      ],
+      "summary": "MVC Lab 課程的第九到十二週，主題整批轉向生成式 AI。四個單元：W9 用 LangGraph 把檢索組成會自己判斷的 agent，W10 用 CLIP 和 BLIP 做圖文推論，W11 和 W12 是兩種生成模型——VAE 從潛在空間解碼、DDPM 從純雜訊一步步去噪。四個單元全部在本機跑完，模型下載、訓練、生成都有可驗證的輸出，其中 DDPM 在 MNIST 上訓練 20 個 epoch 後生成的手寫數字已經可以直接辨認。",
+      "img": "PNG/project_28.1.webp"
+    }
   },
   {
     "url": "EXP/project_29.html",
     "category": "dev",
     "date": "2026.07.01",
     "dateRaw": "2026.06 — 2026.07",
-    "kind": "實作紀錄"
+    "kind": "實作紀錄",
+    "card": {
+      "date": "2026.06 — 2026.07",
+      "title": "一台 RTX 4060 筆電跑 LLM 部署",
+      "sub": "從 vLLM 推論到 K8s 編排的自學紀錄",
+      "tags": [
+        "AI & Automation",
+        "Deployment",
+        "Infrastructure"
+      ],
+      "summary": "用一台搭載 RTX 4060（8GB 顯存）的筆電，從零走了一遍 LLM 部署的技能樹。七站：vLLM 推論服務、Ollama 選型對照、MLflow 實驗追蹤、Docker 容器化、K8s 容器編排、PyTorch 訓練框架，最後是群聯 aiDAPTIV+ 的儲存推論加速架構。每一站都在本機實際操作驗證過，benchmark 數據用 MLflow 記錄，踩到的坑全部收在這篇。",
+      "img": "PNG/project_29.2.webp"
+    }
   },
   {
     "url": "EXP/project_30.html",
     "category": "dev",
     "date": "2026.09.25",
-    "kind": "成品"
+    "kind": "成品",
+    "card": {
+      "date": "2026.09.25",
+      "title": "公開許願板小工具",
+      "sub": "Idea Whiteboard",
+      "tags": [
+        "Engineering",
+        "Web App",
+        "Firebase"
+      ],
+      "summary": "這個站上有一面許願板。任何人都能貼一個想法上去。其他人按愛心，票數高的排前面。這篇寫它怎麼來的。",
+      "img": "PNG/project_30.1.webp"
+    }
   },
   {
     "url": "EXP/project_31.html",
     "category": "dev",
     "date": "2026.09.25",
-    "kind": "成品"
+    "kind": "成品",
+    "card": {
+      "date": "2026.09.25",
+      "title": "快速敲定會議小工具",
+      "sub": "Meet Poll",
+      "tags": [
+        "Engineering",
+        "Web App",
+        "Firebase"
+      ],
+      "summary": "Meet 是一個約會議時間的小工具：發起人填一張表單拿到網址，收到的人點進去勾時段，發起人回來看結果。整套跑在 GitHub Pages 上，沒有後端。這篇寫它怎麼做出來，重點放在權限——瀏覽器直接對資料庫讀寫的站，要讓參與者看不到別人的答案，只能從資料結構下手。",
+      "img": "PNG/project_31.1.webp"
+    }
   },
   {
     "url": "EXP/project_32.html",
     "category": "dev",
     "date": "2026.09.27",
-    "kind": "成品"
+    "kind": "成品",
+    "card": {
+      "date": "2026.09.27",
+      "title": "Meet 使用說明",
+      "sub": "一個網址收齊每個人的時間",
+      "tags": [
+        "Engineering",
+        "Web App",
+        "User Guide"
+      ],
+      "summary": "Meet 是這個站上的會議時段投票工具，跟 Google Meet 沒有關係。發起人建立一場會議、列出候選時段，拿到一個網址；收到網址的人對每個時段選「可參加」「需事先通知」「無法參加」；發起人回到同一頁看結果，挑一個時段定案。全程不需要在群組裡一個一個問。",
+      "img": "PNG/project_32.6.svg"
+    }
   },
   {
     "url": "EXP/project_33.html",
     "category": "dev",
     "cover": "PNG/project_33.1.webp",
     "date": "2026.10.03",
-    "kind": "整理筆記"
+    "kind": "整理筆記",
+    "card": {
+      "date": "2026.10.03",
+      "title": "UML 學習筆記",
+      "sub": "14 種圖與六種關聯線",
+      "tags": [
+        "Engineering",
+        "System Design",
+        "UML"
+      ],
+      "summary": "工作上畫的架構圖與流程圖停在方塊與連線這一層：有哪些模組、誰連誰。兩個類別之間是繼承還是組合、一張訂單的狀態怎麼轉、前後端在時間軸上誰先呼叫誰，這些資訊在方塊圖裡沒有對應的符號可以表達。UML 2.0 把這些視角切成 14 種圖，每種管一件事。這篇把 14 種圖與六種關聯線各畫一張示意圖，最後附一張選圖對照表。",
+      "img": null
+    }
   },
   {
     "url": "EXP/project_34.html",
     "category": "dev",
     "cover": "PNG/project_34.1.webp",
     "date": "2026.11.17",
-    "kind": "實作紀錄"
+    "kind": "實作紀錄",
+    "card": {
+      "date": "2026.11.17",
+      "title": "LINE 電腦版圖片與檔案傳不出去",
+      "sub": "IPv4、IPv6 與熱點的 IPv6 斷路",
+      "tags": [
+        "Engineering",
+        "Network",
+        "Debug"
+      ],
+      "summary": "筆電接手機熱點後，LINE 電腦版的文字訊息傳得出去，圖片和檔案一直轉圈送不出去。原因是熱點配發了 IPv6 位址，IPv6 卻完全連不到外面，LINE 新開的連線先在 IPv6 上等到逾時才改走 IPv4。關掉 Wi-Fi 的 IPv6 之後，連到 LINE 伺服器的時間從 106 秒降到 1.2 秒。",
+      "img": null
+    }
   }
 ]

@@ -4,112 +4,303 @@
     "title": "非常規伴侶動物的理性抉擇",
     "subtitle": "BlogBlog 同樂會：推坑",
     "date": "2026.01.31",
-    "category": "Lifestyle"
+    "category": "Lifestyle",
+    "card": {
+      "date": "2026.01.31",
+      "title": "非常規伴侶動物的理性抉擇",
+      "sub": "BlogBlog 同樂會：推坑",
+      "tags": [
+        "Lifestyle",
+        "Observation",
+        "BB"
+      ],
+      "summary": "這篇從維護成本與投入產出比 (ROI)，說明為什麼蛇適合當現代人的伴侶動物。把蛇養在家裡，在多數社會認知裡算邊緣選擇。屏除恐懼濾鏡與文化偏見之後，單看牠的代謝需求、環境相容性與空間佔用，這個選擇相當有邏輯。",
+      "img": "PNG/article_01.1.webp"
+    }
   },
   {
     "url": "EXP/article_02.html",
     "title": "社群動態的賽局分析：",
     "subtitle": "信任演化、系統雜訊與一報還一報",
     "date": "2026.02.08",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.02.08",
+      "title": "社群動態的賽局分析",
+      "sub": "信任演化、系統雜訊與一報還一報",
+      "tags": [
+        "Thinking",
+        "Game Theory",
+        "Social Dynamics"
+      ],
+      "summary": "在資訊過載與人際網絡高度複雜的環境中，如何建立具備高期望值的生存策略？",
+      "img": "PNG/article_02.1.webp"
+    }
   },
   {
     "url": "EXP/article_03.html",
     "title": "逆流而上的奇蹟：",
     "subtitle": "從熵與負熵看透宇宙、AI 與人際關係",
     "date": "2026.02.08",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.02.08",
+      "title": "逆流而上的奇蹟",
+      "sub": "從熵與負熵看透宇宙、AI 與人際關係",
+      "tags": [
+        "Thinking",
+        "Thermodynamics",
+        "Philosophy"
+      ],
+      "summary": "日常現象中，熱水冷卻、空間趨於混亂、人際連結的自然衰退，皆遵循著同一套底層物理邏輯。觀察這些現象，促使我重新審視「順其自然」的本質。",
+      "img": "PNG/article_03.1.webp"
+    }
   },
   {
     "url": "EXP/article_04.html",
     "title": "為什麼只做「提示詞產生器」？",
     "subtitle": "關於 AI 塔羅占卜的架構決策與產品哲學",
     "date": "2026.02.19",
-    "category": "AI &amp; Automation"
+    "category": "AI &amp; Automation",
+    "card": {
+      "date": "2026.02.19",
+      "title": "為什麼只做「提示詞產生器」？",
+      "sub": "關於 AI 塔羅占卜的架構決策與產品哲學",
+      "tags": [
+        "AI & Automation",
+        "Prompt Engineering",
+        "Product Strategy"
+      ],
+      "summary": "專案「塔羅 Prompt 煉金術師」上線後，最常被問的一件事是為何不直接串接 API，做成一鍵輸出的封閉式占卜平台。這篇寫這個架構決策的依據：算力成本由誰承擔、塔羅解讀需要多輪對話這兩件事，決定了它只做提示詞產生器。",
+      "img": "PNG/article_04.1.webp"
+    }
   },
   {
     "url": "EXP/article_05.html",
     "title": "AI 輔助開發的邊界測試：",
     "subtitle": "開源專案重構與工程紀律反思",
     "date": "2026.02.21",
-    "category": "Engineering"
+    "category": "Engineering",
+    "card": {
+      "date": "2026.02.21",
+      "title": "AI 輔助開發的邊界測試",
+      "sub": "開源專案重構與工程紀律反思",
+      "tags": [
+        "Engineering",
+        "AI Collaboration",
+        "System Design"
+      ],
+      "summary": "這篇記錄重構 line-message-analyzer 這個開源專案的過程。起手是修兩個歷史遺留的解析缺陷，真正的目的是拿真實場景驗證以下四項技術目標：",
+      "img": "PNG/article_05.1.webp"
+    }
   },
   {
     "url": "EXP/article_06.html",
     "title": "浴室裡的聽覺計時器",
     "subtitle": "BlogBlog 同樂會：只有我這樣嗎？",
     "date": "2026.02.24",
-    "category": "Lifestyle"
+    "category": "Lifestyle",
+    "card": {
+      "date": "2026.02.24",
+      "title": "浴室裡的聽覺計時器",
+      "sub": "BlogBlog 同樂會：只有我這樣嗎？",
+      "tags": [
+        "Lifestyle",
+        "Time Management",
+        "BB"
+      ],
+      "summary": "洗澡是每天的例行事，但浴室偏偏是個會讓人忘記時間的地方——太舒服，一不小心就洗很久。這篇記錄我自己的小方法：洗澡時放一份歌單，用歌曲當計時器，邊洗邊知道大概過了多久，免得拖太久擠到後面的事。",
+      "img": "PNG/article_06.1.webp"
+    }
   },
   {
     "url": "EXP/article_07.html",
     "title": "如果生活像一個穩定運作的系統",
     "subtitle": "BlogBlog 同樂會：理想的日常",
     "date": "2026.03.12",
-    "category": "Lifestyle"
+    "category": "Lifestyle",
+    "card": {
+      "date": "2026.03.12",
+      "title": "如果生活像一個穩定運作的系統",
+      "sub": "BlogBlog 同樂會：理想的日常",
+      "tags": [
+        "Lifestyle",
+        "Systems Thinking",
+        "BB"
+      ],
+      "summary": "理想的日常是一個很少需要操心的生活狀態。我的版本具體長這樣：一棟五層樓的房子、一套安靜的管家系統，以及一條從房間走到頂樓、再走回床上的日常路線。本文把它當成一份規格紀錄。",
+      "img": "PNG/article_07.1.webp"
+    }
   },
   {
     "url": "EXP/article_08.html",
     "title": "匿名機制的結構性矛盾：",
     "subtitle": "一次關於網路責任與身份的觀察筆記",
     "date": "2026.03.13",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.03.13",
+      "title": "匿名機制的結構性矛盾",
+      "sub": "一次關於網路責任與身份的觀察筆記",
+      "tags": [
+        "Thinking",
+        "Digital Ethics",
+        "Social Dynamics"
+      ],
+      "summary": "前陣子和朋友聊到匿名社群的事，聊完之後我把一些觀察整理了下來。不是要下什麼結論，純粹是覺得這個機制本身有幾個很有意思的結構性矛盾，值得記錄一下。",
+      "img": "PNG/article_08.1.webp"
+    }
   },
   {
     "url": "EXP/article_09.html",
     "title": "莊家要的從來不是大贏：",
     "subtitle": "《帶著 100 萬，我們揭開了賭場的秘密》觀後感",
     "date": "2026.04.11",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.04.11",
+      "title": "莊家要的從來不是大贏",
+      "sub": "《帶著 100 萬，我們揭開了賭場的秘密》觀後感",
+      "tags": [
+        "Thinking",
+        "Systems Thinking",
+        "Behavioral Economics"
+      ],
+      "summary": "觀看影視颶風 〈帶著 100 萬，我們揭開了賭場的秘密〉 後的系統觀察紀錄。本篇聚焦一個結構性提問：當一個產業必須仰賴「大量玩家長期輸錢」才能穩定運作，這個系統是如何被設計出來的。",
+      "img": "PNG/article_09.1.webp"
+    }
   },
   {
     "url": "EXP/article_10.html",
     "title": "當你只對少數人情緒敏感：",
     "subtitle": "從感知、警戒到關係權重失衡",
     "date": "2026.05.22",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.05.22",
+      "title": "當你只對少數人情緒敏感",
+      "sub": "從感知、警戒到關係權重失衡",
+      "tags": [
+        "Thinking",
+        "Relationships",
+        "Self-Observation"
+      ],
+      "summary": "兩個常常一起出現的狀態：對特定人的情緒過度敏感、很難建立穩定的關係。表面看是兩件事，底層共用同一個機制——當大腦長期把某個人放在「需要持續監測」的位置，互動就變成監控，能量就會被耗光。本篇紀錄這個狀態的內部結構，以及一個能用的自我判別流程。",
+      "img": "PNG/article_10.1.webp"
+    }
   },
   {
     "url": "EXP/article_11.html",
     "title": "AI 沒有讓我更輕鬆：",
     "subtitle": "整理變快，但檢查沒少",
     "date": "2026.04.28",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.04.28",
+      "title": "AI 沒有讓我更輕鬆",
+      "sub": "整理變快，但檢查沒少",
+      "tags": [
+        "Thinking",
+        "AI Workflow",
+        "Decision Making"
+      ],
+      "summary": "AI 工具深度融入工作流一段時間後，整體工作負擔並未減少。整理速度提升，但檢查與判斷的工作量依然存在。本篇紀錄實際感受、未預期的副作用、被拉高的不完美忍受度，以及對「人 vs AI」這個比較模型的修正。",
+      "img": "PNG/article_11.1.webp"
+    }
   },
   {
     "url": "EXP/article_12.html",
     "title": "人比 AI 更值得信任嗎，",
     "subtitle": "從一份 91% 的作業往下推",
     "date": "2026.06.05",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.06.05",
+      "title": "人比 AI 更值得信任嗎，",
+      "sub": "從一份 91% 的作業往下推",
+      "tags": [
+        "Thinking",
+        "AI Collaboration",
+        "Trust"
+      ],
+      "summary": "這篇從一份 datasheet 作業往下推五個問題。那份作業我的正確率是 91%，同學最高 95%，在避免過擬合的前提下沒有人能做到全對——錯誤率接近時，信任人和信任 AI 的風險是否相同，成為第一個問題。五個問題用兩個視角並排記錄：一塊是我怎麼推到這個問題、觀察到什麼，一塊是 AI 當時回答的事實內容。",
+      "img": "PNG/article_12.1.webp"
+    }
   },
   {
     "url": "EXP/article_13.html",
     "title": "犯罪，是被成功養出來的",
     "subtitle": "戴伸峰教授三集 Podcast 整理成一條邏輯鏈",
     "date": "2026.06.16",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.06.16",
+      "title": "犯罪，是被成功養出來的",
+      "sub": "戴伸峰教授三集 Podcast 整理成一條邏輯鏈",
+      "tags": [
+        "Thinking",
+        "Psychology",
+        "Criminology"
+      ],
+      "summary": "如果問大多數人：犯罪的人跟一般人有什麼不同？直覺答案大概是——他們比較壞、比較狠、比較冷血。聽完戴伸峰教授在博音 Podcast 的三集訪談後，我得到一個不太一樣的結論：犯罪最讓人不安的地方，在於它和一般人的心理機制其實很接近。差別在某些人在某個地方跨過了界線。這篇把三集（犯罪基因、毒品、性犯罪）整理成一條因果鏈。文中性犯罪段落涉及案件與加害者的認知扭曲，讀之前先有個底。",
+      "img": "PNG/article_13.1.webp"
+    }
   },
   {
     "url": "EXP/article_14.html",
     "title": "幸福感的結構",
     "subtitle": "六個獨立維度，各自運作",
     "date": "2026.07.09",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.07.09",
+      "title": "幸福感的結構",
+      "sub": "六個獨立維度，各自運作",
+      "tags": [
+        "Thinking",
+        "Psychology",
+        "Well-being"
+      ],
+      "summary": "「覺得幸福」常被視為一個整體，好像只有一個開關，打開就全開。但主流心理學認為，幸福感由幾個獨立的維度構成，各有其來源，彼此之間可能有顯著差異。某個維度長期缺失時，其他維度的提升無法完全彌補。本篇整理這些維度的內部結構，以及它們之間怎麼互相影響。",
+      "img": "PNG/article_14.1.webp"
+    }
   },
   {
     "url": "EXP/article_15.html",
     "title": "快樂的三個變數",
     "subtitle": "20–25 歲的 18 條人生規律",
     "date": "2026.10.23",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.10.23",
+      "title": "快樂的三個變數",
+      "sub": "20–25 歲的 18 條人生規律",
+      "tags": [
+        "Thinking",
+        "Well-being",
+        "Systems Thinking"
+      ],
+      "summary": "「本子在隔壁 Benzi」在 27 歲生日發了一支 19 分鐘的影片，把快樂寫成一條公式：快樂 = 喜歡的事 + 賺不少的錢 + 良好的人際關係，再往下拆成 18 條規律。這篇把 18 條全部記下來，依變數串成三段，並標出規律之間的關係：哪一條是前提、哪一條在修正前一條的副作用，以及第 18 條為什麼繞回第 1 條。",
+      "img": "PNG/article_15.1.webp"
+    }
   },
   {
     "url": "EXP/article_16.html",
     "title": "跟隨是自願的：",
     "subtitle": "Simon Sinek 的兩段談話",
     "date": "2026.10.25",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.10.25",
+      "title": "跟隨是自願的",
+      "sub": "Simon Sinek 的兩段談話",
+      "tags": [
+        "Thinking",
+        "Leadership"
+      ],
+      "summary": "Simon Sinek 有兩段常被轉傳的談話。第一段是 18 分鐘的 TED 演講，提出黃金圈：受人追隨的領導者與組織，說話都從 Why 開始。第二段只有 3 分 46 秒，談的是升遷之後的那一步：你要負責的對象，會從「工作」變成「做這份工作的人」。這篇照原文整理兩段談話的論證。兩段最後其實落在同一件事上——人跟隨一個人，為的是自己相信的東西。",
+      "img": "PNG/article_16.1.webp"
+    }
   },
   {
     "url": "EXP/article_17.html",
@@ -117,69 +308,188 @@
     "subtitle": "新的東西，只在執行裡出現",
     "date": "2026.10.31",
     "category": "Thinking",
-    "cover": "PNG/article_17.1.webp"
+    "cover": "PNG/article_17.1.webp",
+    "card": {
+      "date": "2026.10.31",
+      "title": "AI 看起來很真，因為它長得像過去",
+      "sub": "新的東西，只在執行裡出現",
+      "tags": [
+        "Thinking",
+        "AI",
+        "Education"
+      ],
+      "summary": "AI 的產出看起來很真。它的每一句話都是機率下的結果，而那個機率來自人類過去怎麼說、怎麼寫、怎麼做。AI 最擅長給你的，是過去。",
+      "img": null
+    }
   },
   {
     "url": "EXP/article_18.html",
     "title": "創業團隊的專案管理：",
     "subtitle": "一份補助、好幾場比賽，和我盯的那些期限",
     "date": "2022.10.01",
-    "category": "Lifestyle"
+    "category": "Lifestyle",
+    "card": {
+      "date": "2022.10.01",
+      "title": "創業團隊的專案管理",
+      "sub": "一份補助、好幾場比賽，和我盯的那些期限",
+      "tags": [
+        "Lifestyle",
+        "Entrepreneurship",
+        "Competition"
+      ],
+      "summary": "2022 年初，大一下的我加入學生創業團隊「Mi 樂」，成員來自交大、海大、宜大三所學校。每一場比賽、每一筆補助都有要交的東西和交的日期，團隊原本缺人做這件事，我看到了就接起來：盯住這些日期，讓大家在對的時間做對的事。",
+      "img": "PNG/article_18.1.webp"
+    }
   },
   {
     "url": "EXP/article_19.html",
     "title": "澎湖水產種苗繁殖場實習全紀錄：",
     "subtitle": "從珊瑚組到遠海梭子蟹放流",
     "date": "2023.08.01",
-    "category": "Lifestyle"
+    "category": "Lifestyle",
+    "card": {
+      "date": "2023.08.01",
+      "title": "澎湖水產種苗繁殖場實習全紀錄",
+      "sub": "從珊瑚組到遠海梭子蟹放流",
+      "tags": [
+        "Lifestyle",
+        "Field Research",
+        "Aquaculture"
+      ],
+      "summary": "2023 年 6 月 30 日到 8 月 23 日，是我大二下的暑期實習。積極爭取之後，我有幸拿到澎湖縣水產種苗繁殖場的實習機會。種苗場依照養的生物分組，有魚、蝦、蟹、貝、螺、珊瑚和藻組；我 7 月在珊瑚組，8 月轉進蟹組，最後的報告做的是遠海梭子蟹。",
+      "img": "PNG/article_19.1.webp"
+    }
   },
   {
     "url": "EXP/article_20.html",
     "title": "37th 熱研社社長：",
     "subtitle": "用專案管理思維經營一個 38 人的大學社團",
     "date": "2024.12.01",
-    "category": "Lifestyle"
+    "category": "Lifestyle",
+    "card": {
+      "date": "2024.12.01",
+      "title": "37th 熱研社社長",
+      "sub": "用專案管理思維經營一個 38 人的大學社團",
+      "tags": [
+        "Lifestyle",
+        "Project Management",
+        "Leadership"
+      ],
+      "summary": "當上熱研社社長之後，我常被問：「為什麼要接這件麻煩的事？」大學社團每年換一次屆，最常見的結局是上一屆的帳號、檔案、流程跟著人一起畢業，下一屆從頭摸索。我想處理的就是這件事：把熱研社當成一個有對外品牌、對內 SOP、可量化績效的小組織來經營，讓它交接得下去。",
+      "img": "PNG/article_20.2.webp"
+    }
   },
   {
     "url": "EXP/article_21.html",
     "title": "大學四年回顧：",
     "subtitle": "社團、實習、打工，和把四年過滿的那些事",
     "date": "2026.04.01",
-    "category": "Lifestyle"
+    "category": "Lifestyle",
+    "card": {
+      "date": "2026.04.01",
+      "title": "大學四年回顧",
+      "sub": "社團、實習、打工，和把四年過滿的那些事",
+      "tags": [
+        "Lifestyle",
+        "University"
+      ],
+      "summary": "2021 年 9 月，我進了海洋大學水產養殖學系。接下來四年，我待過好幾個社團，做過三段實習，打過幾份工，也考了幾張證照。四年做過的事整理在下面這張時間圖，正文挑幾件比較重要的講。",
+      "img": "PNG/article_21.1.webp"
+    }
   },
   {
     "url": "EXP/article_22.html",
     "title": "半年 AI 重度使用觀察：",
     "subtitle": "效率幻覺、理解盲區、與工具的正確定位",
     "date": "2026.04.01",
-    "category": "AI &amp; Automation"
+    "category": "AI &amp; Automation",
+    "card": {
+      "date": "2026.04.01",
+      "title": "半年 AI 重度使用觀察",
+      "sub": "效率幻覺、理解盲區、與工具的正確定位",
+      "tags": [
+        "AI & Automation",
+        "Observation",
+        "Calibration"
+      ],
+      "summary": "過去六個月，我大量用 AI 工作。我想了解這些工具在我的工作流程中能扮演什麼角色，以及它們的使用邊界。以下是觀察紀錄。",
+      "img": "PNG/article_22.1.webp"
+    }
   },
   {
     "url": "EXP/article_23.html",
     "title": "論壇觀察（上）：",
     "subtitle": "公共設施，一開始就要說清楚是公共的",
     "date": "2026.06.12",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.06.12",
+      "title": "論壇觀察（上）",
+      "sub": "公共設施，一開始就要說清楚是公共的",
+      "tags": [
+        "Thinking",
+        "Platform",
+        "Communication"
+      ],
+      "summary": "我平常會看一個匿名的社群論壇。某天點進去，整個論壇不見了：看板、討論串全部進不去，首頁被換成一張頁：一句「沈澱、喘息中」，底下八個問題、一個留言框，最後一行小字連回主站。原本的內容全部讀不到，每個入口都被導去同一份問卷。對我來說，一個地方要當公共設施，一開始就要講清楚它是公共設施；不能打著公共設施的名義圖個人的方便，也不能把個人的情緒放到公共平台上。",
+      "img": "PNG/article_23.1.webp"
+    }
   },
   {
     "url": "EXP/article_24.html",
     "title": "論壇觀察（下）：",
     "subtitle": "掛社群的招牌，用個人網站的規則",
     "date": "2026.06.19",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.06.19",
+      "title": "論壇觀察（下）",
+      "sub": "掛社群的招牌，用個人網站的規則",
+      "tags": [
+        "Thinking",
+        "Platform",
+        "Communication"
+      ],
+      "summary": "那個用問卷告別的論壇後來補上了站長的自白和幾百則留言。重看後，我收回了部分法律相關的質疑，其他問題依然存在。法律能限定他不能說什麼，無法解釋他選擇的收場方式。說到底，這是一個自稱社群的地方，到底算社群，還是個人網站。",
+      "img": "PNG/article_24.1.webp"
+    }
   },
   {
     "url": "EXP/article_25.html",
     "title": "「用心」到底是什麼",
     "subtitle": "我的個人思考",
     "date": "2026.07.01",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.07.01",
+      "title": "「用心」到底是什麼",
+      "sub": "我的個人思考",
+      "tags": [
+        "Thinking",
+        "Language",
+        "Self-Observation"
+      ],
+      "summary": "「用心」這個詞，我通常是從別人口中聽到的。我自己比較少用這個詞。2026 年 7 月的某天，我想搞清楚它到底在說什麼，問了 Gemini，也問了 Claude。",
+      "img": "PNG/article_25.1.webp"
+    }
   },
   {
     "url": "EXP/article_26.html",
     "title": "AI 之下，人還剩下什麼能力",
     "subtitle": "細節失控、惰性的延遲付款，和會被拉開的三種人",
     "date": "2026.08.13",
-    "category": "Thinking"
+    "category": "Thinking",
+    "card": {
+      "date": "2026.08.13",
+      "title": "AI 之下，人還剩下什麼能力",
+      "sub": "細節失控、惰性的延遲付款，和會被拉開的三種人",
+      "tags": [
+        "Thinking",
+        "AI",
+        "Self-Observation"
+      ],
+      "summary": "對我來說，差異化、保持自己的特殊性跟思考性是重要的。跟 AI 的對話是我留住思考的介質：記下自己問了什麼，也好奇自己為什麼會問出這些問題。2026 年 8 月 13 日早上這一段，從大數據的角度切進去，一路問到惰性，以及想持續進步、留在那 20% 的人，要保留什麼。以下是紀錄。",
+      "img": "PNG/article_26.1.webp"
+    }
   }
 ]
