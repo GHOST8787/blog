@@ -76,6 +76,9 @@ module.exports = {
                 sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                 mono: ['"JetBrains Mono"', 'monospace'],
             },
+            // 沒指定時的過場：跟 style.css 的 --ease／--t-fast 一致
+            transitionTimingFunction: { DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+            transitionDuration: { DEFAULT: '200ms' },
             animation: {
                 'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
             }

@@ -33,7 +33,7 @@ body {
     border: none !important;
     /* 3. 移除陰影（只在懸停時出現） */
     box-shadow: none !important;
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease), border-color var(--t-base) var(--ease), background-color var(--t-base) var(--ease);
 }
 
 /* --- 愛心噴發特效 --- */
@@ -66,7 +66,7 @@ body {
 .contact-card-bento {
     background: rgb(var(--c-surface));
     border: 1.5px solid rgb(var(--c-purple) / 0); 
-    transition: all 0.5s ease;
+    transition: transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease), border-color var(--t-base) var(--ease), background-color var(--t-base) var(--ease);
 }
 
 .contact-card-bento:hover {
@@ -78,7 +78,7 @@ body {
 .project-card-vertical {
     background: rgb(var(--c-surface)) !important;
     border: none;
-    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease), border-color var(--t-base) var(--ease), background-color var(--t-base) var(--ease);
     display: flex;
     flex-direction: column;
     border-radius: 1.5rem;
@@ -259,7 +259,7 @@ a:focus-visible {
     border-radius:1.25rem;
     padding:1.5rem;
     display:flex; flex-direction:column; justify-content:space-between;
-    transition:all .5s cubic-bezier(.23,1,.32,1);
+    transition:transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease), border-color var(--t-base) var(--ease), background-color var(--t-base) var(--ease);
     position:relative; overflow:hidden;
     cursor:pointer;
 }
@@ -269,7 +269,7 @@ a:focus-visible {
 .battle::before{
     content:''; position:absolute; inset:0;
     background:radial-gradient(circle at 30% 0%, rgb(var(--c-purple) / .08), transparent 60%);
-    opacity:0; transition:opacity .5s; pointer-events:none;
+    opacity:0; transition:opacity var(--t-base) var(--ease); pointer-events:none;
 }
 .battle:hover{
     transform:translateY(-4px);
@@ -473,8 +473,8 @@ a:focus-visible {
 .stagger-parent .stagger-item {
     opacity: 0;
     transform: translateY(16px);
-    transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1),
-                transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: opacity var(--t-slow) var(--ease),
+                transform var(--t-slow) var(--ease);
 }
 .stagger-parent.in .stagger-item { opacity: 1; transform: translateY(0); }
 .stagger-parent.in .stagger-item:nth-child(1) { transition-delay: 0.08s; }
@@ -486,9 +486,9 @@ a:focus-visible {
 
 /* Featured Project card hover lift（參考 wt-chen.com 與既有 project-card-vertical 一致） */
 .featured-project-card {
-    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
-                box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1),
-                border-color 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: transform var(--t-base) var(--ease),
+                box-shadow var(--t-base) var(--ease),
+                border-color var(--t-base) var(--ease);
 }
 .featured-project-card:hover {
     transform: translateY(-6px);
@@ -558,7 +558,7 @@ a:focus-visible {
 .ar-related { margin-top: 5rem; padding-top: 3rem; border-top: 1px solid var(--c-border); }
 .ar-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 @media (min-width: 768px) { .ar-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.ar-card { display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem; border: 1px solid var(--c-border); border-radius: 1rem; background: rgb(var(--c-ink) / .03); text-decoration: none; transition: border-color .2s, background .2s; }
+.ar-card { display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem; border: 1px solid var(--c-border); border-radius: 1rem; background: rgb(var(--c-ink) / .03); text-decoration: none; transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease); }
 .ar-card:hover { border-color: rgb(var(--c-purple) / .6); background: rgb(var(--c-ink) / .05); }
 .ar-card-top { display: flex; justify-content: space-between; gap: .5rem; font-family: "JetBrains Mono", monospace; font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--c-g400)); }
 .ar-card h4 { margin: 0; font-size: 1rem; line-height: 1.4; color: rgb(var(--c-ink)); }
@@ -637,8 +637,8 @@ a:focus-visible {
 .skel-line { display: block; height: .8rem; border-radius: 6px; margin-bottom: .55rem; }
 .project-card-vertical:not(.is-skel) .skel-line { display: none; }
 .project-card-vertical.is-skel .lc-real { display: none; }
-.project-card-vertical .lc-real { animation: skel-in .5s cubic-bezier(.22, 1, .36, 1) both; }
-.project-card-vertical .lc-cover img { transition: opacity .6s ease, transform .7s; }
+.project-card-vertical .lc-real { animation: skel-in var(--t-slow) var(--ease) both; }
+.project-card-vertical .lc-cover img { transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); }
 @keyframes skel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .project-card-vertical.is-skel .lc-cover::after, .project-card-vertical.is-skel .skel-line::after { animation: none; } .project-card-vertical .lc-real { animation: none; } }
 
@@ -658,9 +658,10 @@ a:focus-visible {
 
 /* 圖片點擊放大（main.js 的 data-zoom-gallery） */
 .zoomable{cursor:zoom-in}
-.zoom-box{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:1rem;cursor:zoom-out}
+.zoom-box{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem;cursor:zoom-out}
+.zoom-back{position:absolute;inset:0;background:rgba(0,0,0,.9)}
 .zoom-box[hidden]{display:none}
-.zoom-box img{max-width:100%;max-height:100%;object-fit:contain;border-radius:.5rem;cursor:default}
+.zoom-box img{position:relative;max-width:100%;max-height:100%;object-fit:contain;border-radius:.5rem}
 .zoom-close{position:absolute;top:1rem;right:1rem;width:2.5rem;height:2.5rem;border-radius:9999px;background:rgba(255,255,255,.15);color:#fff;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
 .zoom-close:hover{background:rgba(255,255,255,.3)}
 html.zoom-open{overflow:hidden}
@@ -704,3 +705,22 @@ main article.prose.prose :not(pre) > code {
 }
 main article.prose.prose :not(pre) > code::before,
 main article.prose.prose :not(pre) > code::after { content: none; }
+
+/* ===== 動作統一（2026-12-27）=====
+   主要動作共用一條曲線、三種時間；愛心噴發、複製成功的彈跳、長按刪除等有特定用途的動畫不套。
+   main.js 的 EASE 與 tailwind.config.js 的預設曲線要跟 --ease 一致。 */
+:root {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --t-fast: .2s;
+    --t-base: .4s;
+    --t-slow: .6s;
+}
+.reveal-wait { opacity: 0; }
+@media print { .reveal-wait { opacity: 1; } }
+
+/* 換頁時新舊畫面淡入淡出，導覽列留在原位。不支援的瀏覽器照舊直接換頁 */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    #navbar-placeholder > nav { view-transition-name: site-nav; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .25s; }
+}
