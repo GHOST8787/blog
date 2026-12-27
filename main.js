@@ -25,26 +25,29 @@ async function loadComponent(elementId, filePath, callback) {
  * 2. 初始化視覺動畫
  */
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 全站主要動作共用的曲線，跟 style.css 的 --ease 同一條
+const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 window.initAnimations = () => {
     if (prefersReducedMotion) return;
 
+    // 首屏已經看得到的卡片不藏，免得畫出來又消失再浮現；只有還沒捲到的才進場。
+    // 動畫播完不在元素上留任何 inline 樣式，之後 hover 走 CSS 自己的速度。
     const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
+        entries.filter(e => e.isIntersecting).forEach((entry, i) => {
+            const el = entry.target;
+            observer.unobserve(el);
+            el.classList.remove('reveal-wait');
+            el.animate(
+                [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
+                { duration: 600, easing: EASE, delay: Math.min(i, 3) * 60, fill: 'backwards' }
+            );
         });
     }, { threshold: 0.05 });
 
-    const animItems = document.querySelectorAll('.bento-item, .project-card-vertical');
-    animItems.forEach((el, i) => {
-        if (el.style.opacity === '1') return;
-
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = `all 0.8s cubic-bezier(0.22, 1, 0.36, 1) ${i * 0.1}s`;
+    document.querySelectorAll('.bento-item, .project-card-vertical').forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
+        el.classList.add('reveal-wait');
         observer.observe(el);
     });
 };
@@ -55,9 +58,11 @@ window.initAnimations = () => {
 document.addEventListener('DOMContentLoaded', () => {
     const rootPath = window.siteRoot || '';
 
-    // 載入 Navbar
-    loadComponent('navbar-placeholder', `${rootPath}components/navbar.html`, () => {
-        if (rootPath) {
+    // 導覽列平常已經由 tools/build-nav.mjs 寫在頁面裡；還沒跑過 build 的頁面（草稿）才用抓的
+    const navSlot = document.getElementById('navbar-placeholder');
+    const navReady = !!(navSlot && navSlot.querySelector('nav'));
+    const setupNav = () => {
+        if (rootPath && !navReady) {
             const navLinks = document.querySelectorAll('#navbar-placeholder a');
             navLinks.forEach(link => {
                 const href = link.getAttribute('href');
@@ -72,7 +77,9 @@ document.addEventListener('DOMContentLoaded', () => {
         initScrollFlash();
         initSmartNav(); // 👈 新增：Article 智慧防呆跳轉
         initActiveNav(); // 👈 新增：根據 URL 自動標出當前 nav 項目
-    });
+    };
+    if (navReady) setupNav();
+    else loadComponent('navbar-placeholder', `${rootPath}components/navbar.html`, setupNav);
 
     // 載入 Footer
     loadComponent('footer-placeholder', `${rootPath}components/footer.html`);
@@ -446,9 +453,10 @@ document.addEventListener('DOMContentLoaded', () => {
     map.forEach((a, el) => io.observe(el));
 });
 
-// 圖片點擊放大：容器加 data-zoom-gallery，裡面的 img 都能點開看原尺寸
+// 圖片點擊放大：文章內文的圖，以及容器加了 data-zoom-gallery 的圖。
+// 從原位置放大、關掉飛回原位置；包在連結裡的圖維持原本的連結行為。
 (() => {
-    const imgs = document.querySelectorAll('[data-zoom-gallery] img');
+    const imgs = Array.from(document.querySelectorAll('[data-zoom-gallery] img, .ar-grid article img')).filter(img => !img.closest('a, button'));
     if (!imgs.length) return;
     const en = (document.documentElement.lang || '').startsWith('en');
     const box = document.createElement('div');
@@ -456,36 +464,97 @@ document.addEventListener('DOMContentLoaded', () => {
     box.hidden = true;
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
-    box.innerHTML = `<button type="button" class="zoom-close" aria-label="${en ? 'Close' : '關閉'}"><i class="fa-solid fa-xmark"></i></button>`;
+    box.innerHTML = `<div class="zoom-back"></div><button type="button" class="zoom-close" aria-label="${en ? 'Close' : '關閉'}"><i class="fa-solid fa-xmark"></i></button>`;
     document.body.appendChild(box);
-    const big = document.createElement('img');
+    const back = box.querySelector('.zoom-back');
     const btn = box.querySelector('.zoom-close');
+    const big = document.createElement('img');
     let last = null;
-    const close = () => {
+    let closing = false;
+
+    // 放大後的尺寸：塞得進視窗、不超過原始像素（SVG 不會糊，不設上限）；沒有比頁面上大就不給點
+    const zoomSize = img => {
+        const nw = img.naturalWidth, nh = img.naturalHeight, shown = img.getBoundingClientRect().width;
+        if (!nw || !nh || !shown) return null;
+        const cap = /\.svg(\?|$)/.test(img.currentSrc || img.src) ? Infinity : nw;
+        const w = Math.min(window.innerWidth - 32, (window.innerHeight - 32) * nw / nh, cap);
+        return w > shown * 1.05 ? { w, h: w * nh / nw } : null;
+    };
+    const mark = img => {
+        const ok = !!zoomSize(img);
+        img.classList.toggle('zoomable', ok);
+        if (ok) img.tabIndex = 0; else img.removeAttribute('tabindex');
+    };
+
+    // 放大後的圖要縮成多小、移到哪，才會剛好蓋在原圖上
+    const atOrigin = () => {
+        const a = last.getBoundingClientRect();
+        const b = big.getBoundingClientRect();
+        if (!a.width || !b.width) return 'scale(.96)';
+        const dx = a.left + a.width / 2 - (b.left + b.width / 2);
+        const dy = a.top + a.height / 2 - (b.top + b.height / 2);
+        return `translate(${dx}px, ${dy}px) scale(${a.width / b.width}, ${a.height / b.height})`;
+    };
+    const play = (reverse) => {
+        const opt = { duration: reverse ? 350 : 450, easing: EASE, fill: 'both' };
+        const seq = frames => (reverse ? frames.reverse() : frames);
+        back.animate(seq([{ opacity: 0 }, { opacity: 1 }]), opt);
+        btn.animate(seq([{ opacity: 0 }, { opacity: 1 }]), opt);
+        return big.animate(seq([{ transform: atOrigin() }, { transform: 'none' }]), opt);
+    };
+    const finish = () => {
+        [back, btn, big].forEach(el => el.getAnimations().forEach(a => a.cancel()));
         box.hidden = true;
+        closing = false;
         document.documentElement.classList.remove('zoom-open');
-        if (last) last.focus();
+        if (last) { last.style.visibility = ''; last.focus({ preventScroll: true }); }
+    };
+    const close = () => {
+        if (box.hidden || closing) return;
+        if (prefersReducedMotion) { finish(); return; }
+        closing = true;
+        // 還在放大途中就關：先停在完整大小再量，位置才不會算錯
+        big.getAnimations().forEach(a => a.cancel());
+        play(true).finished.then(finish, () => {});
     };
     imgs.forEach(img => {
-        img.tabIndex = 0;
-        img.classList.add('zoomable');
-        const open = () => {
+        if (img.complete) mark(img);
+        img.addEventListener('load', () => mark(img));
+        const open = async () => {
+            const size = zoomSize(img);
+            if (!box.hidden || !size) return;
             last = img;
-            if (!big.isConnected) box.prepend(big);
+            if (!big.isConnected) back.after(big);
             big.src = img.currentSrc || img.src;
             big.alt = img.alt;
+            big.style.width = `${size.w}px`;
+            big.style.height = `${size.h}px`;
+            try { await big.decode(); } catch (e) { /* 解碼失敗就照常打開 */ }
+            if (!box.hidden) return;
             box.hidden = false;
             document.documentElement.classList.add('zoom-open');
-            btn.focus();
+            btn.focus({ preventScroll: true });
+            if (prefersReducedMotion) return;
+            play(false);
+            img.style.visibility = 'hidden';
         };
         img.addEventListener('click', open);
         img.addEventListener('keydown', e => {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
         });
     });
-    box.addEventListener('click', e => { if (e.target !== big) close(); });
+    window.addEventListener('resize', () => imgs.forEach(mark), { passive: true });
+    box.addEventListener('click', close);
     document.addEventListener('keydown', e => { if (!box.hidden && e.key === 'Escape') close(); });
 })();
+
+// 滑鼠停在站內連結上就先抓下一頁（只抓 HTML、不執行，不會多算瀏覽數）。不支援的瀏覽器會忽略
+if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+    const rules = document.createElement('script');
+    rules.type = 'speculationrules';
+    rules.textContent = JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] });
+    document.head.appendChild(rules);
+}
 
 // 草稿前端編輯：只在本機開 EXP/NA_xx、NP_xx 草稿時載入，線上不會跑（tools/draft-editor.js）
 if (['127.0.0.1', 'localhost'].includes(location.hostname) && /\/EXP\/N[AP]_\d+\.html$/.test(location.pathname)) {

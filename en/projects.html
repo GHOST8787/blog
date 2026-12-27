@@ -41,11 +41,11 @@
             align-items: center;
             gap: 10px;
             backdrop-filter: blur(5px);
-            transition: all 0.3s ease;
+            transition: all var(--t-fast) var(--ease);
             user-select: none;
         }
         .pj-filter-trigger .pj-current { color: rgb(var(--c-ink)); font-weight: 700; letter-spacing: 0.05em; }
-        .pj-filter-trigger .pj-caret { font-size: 10px; opacity: 0.6; transition: transform 0.3s ease; }
+        .pj-filter-trigger .pj-caret { font-size: 10px; opacity: 0.6; transition: transform var(--t-base) var(--ease); }
         .pj-filter:hover .pj-filter-trigger, .pj-filter.open .pj-filter-trigger {
             background: rgb(var(--c-purple)/0.15);
             border-color: rgb(var(--c-purple));
@@ -68,7 +68,7 @@
             opacity: 0;
             visibility: hidden;
             transform: translateY(-10px);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all var(--t-base) var(--ease);
             box-shadow: 0 10px 30px -10px rgb(var(--c-ink-inv)/0.8);
         }
         .pj-filter:hover .pj-filter-menu, .pj-filter.open .pj-filter-menu { opacity: 1; visibility: visible; transform: translateY(0); }
@@ -81,7 +81,7 @@
             cursor: pointer;
             font-size: 11px;
             color: var(--c-dim2);
-            transition: all 0.2s;
+            transition: all var(--t-fast) var(--ease);
             border: 1px solid transparent;
             letter-spacing: 0.05em;
         }
@@ -103,7 +103,7 @@
         <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-600/10 rounded-full blur-[120px] animate-pulse-slow" style="animation-delay: 2s;"></div>
     </div>
 
-    <div id="navbar-placeholder"></div>
+    <div id="navbar-placeholder"><!--nav--><nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl" aria-label="Primary navigation"><div class="glass rounded-full px-6 py-3 flex items-center justify-between shadow-2xl"><div class="flex items-center gap-2"><span class="text-white font-bold tracking-tighter text-lg">GHOST<span class="text-accent-purple">.ouo</span></span></div><div class="hidden md:flex items-center gap-6 text-sm font-medium tracking-wide"><a href="index.html#about" data-nav-key="about" class="hover:text-white transition-colors">About</a><a href="projects.html" data-nav-key="projects" aria-current="page" class="bg-accent-purple/20 border border-accent-purple/40 px-3 py-1 rounded-full text-white hover:text-white transition-colors">Projects</a><a href="articles.html" data-nav-key="articles" class="hover:text-white transition-colors">Articles</a><a href="index.html#contact" data-nav-key="contact" class="hover:text-white transition-colors text-accent-purple">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-[11px]" role="group" aria-label="Language"><button type="button" onclick="window.switchLang && window.switchLang('zh')" aria-label="切換到中文版" class="px-2 py-0.5 text-gray-400 hover:text-white transition-colors">中</button><button type="button" aria-current="page" aria-label="Current language: English" class="px-2 py-0.5 bg-accent-purple text-black font-bold cursor-default">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="Toggle light / dark" title="Toggle light / dark" class="w-6 h-6 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-[11px] leading-none"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><button id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="md:hidden text-gray-400 p-1 hover:text-white transition-colors"><i class="fas fa-bars text-xl"></i></button></div></nav><div id="mobile-overlay" role="dialog" aria-hidden="true" aria-label="Menu" class="fixed inset-0 bg-black/95 z-[60] hidden flex flex-col items-center justify-center gap-10 text-2xl font-bold tracking-tighter text-white transition-opacity duration-300"><button id="close-menu" aria-label="Close menu" class="absolute top-8 right-8 text-gray-400 p-2 hover:text-white transition-colors"><i class="fas fa-times text-2xl"></i></button><a href="index.html#about" data-nav-key="about" class="hover:text-accent-purple transition-colors">About</a><a href="projects.html" data-nav-key="projects" aria-current="page" class="bg-accent-purple/20 border border-accent-purple/40 px-3 py-1 rounded-full text-white hover:text-accent-purple transition-colors">Projects</a><a href="articles.html" data-nav-key="articles" class="hover:text-accent-purple transition-colors">Articles</a><a href="index.html#contact" data-nav-key="contact" class="hover:text-accent-purple transition-colors">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-sm" role="group" aria-label="Language"><button type="button" onclick="window.switchLang && window.switchLang('zh')" aria-label="切換到中文版" class="px-3 py-1 text-gray-400 hover:text-white transition-colors">中</button><button type="button" aria-current="page" aria-label="Current language: English" class="px-3 py-1 bg-accent-purple text-black font-bold cursor-default">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="Toggle light / dark" class="w-10 h-10 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-base"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><!--/nav--></div>
 
     <main class="relative z-10 max-w-7xl mx-auto px-8 md:px-12 pt-32 pb-24">
 
