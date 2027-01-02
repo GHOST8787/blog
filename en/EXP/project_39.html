@@ -15,13 +15,14 @@
     <meta property="og:title" content="Recovering when all of Kubernetes is gone: Three things to back up, and what happens when one is missing | GHOST.ouo">
     <meta property="og:description" content="I set up a separate k3s, backed it up, lost it on purpose, and restored it in three attempts. Leaving out the key file or the service's own data gave a different result each time…">
     <meta property="og:url" content="https://ghost8787.github.io/blog/en/EXP/project_39.html">
-    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_39.4.webp">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Recovering when all of Kubernetes is gone: Three things to back up, and what happens when one is missing | GHOST.ouo">
     <meta name="twitter:description" content="I set up a separate k3s, backed it up, lost it on purpose, and restored it in three attempts. Leaving out the key file or the service's own data gave a different result each time…">
-    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Recovering when all of Kubernetes is gone","alternativeHeadline":"Three things to back up, and what happens when one is missing","description":"I set up a separate k3s, backed it up, lost it on purpose, and restored it in three attempts. Leaving out the key file or the service's own data gave a different result each time…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-27","inLanguage":"en","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/en/EXP/project_39.html"}</script>
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_39.4.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Recovering when all of Kubernetes is gone","alternativeHeadline":"Three things to back up, and what happens when one is missing","description":"I set up a separate k3s, backed it up, lost it on purpose, and restored it in three attempts. Leaving out the key file or the service's own data gave a different result each time…","image":"https://ghost8787.github.io/blog/PNG/project_39.4.webp","datePublished":"2026-12-27","inLanguage":"en","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/en/EXP/project_39.html"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GHOST.ouo","item":"https://ghost8787.github.io/blog/en/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ghost8787.github.io/blog/en/projects.html"},{"@type":"ListItem","position":3,"name":"Recovering when all of Kubernetes is gone"}]}</script>
     <!-- seo:end -->
     <link rel="icon" type="image/png" href="../../PNG/favicon-64.png">
     <link rel="apple-touch-icon" href="../../PNG/favicon-180.png">
@@ -126,6 +127,11 @@ cp -a server/db server/token storage &lt;backup folder&gt;/</code></pre>
 
             <p>With the backup done, I shut everything down, moved the <code>server</code> and <code>storage</code> folders away, and started k3s again. It started without trouble, but only the default Kubernetes namespaces were left. My service, settings, and password were all gone.</p>
 
+            <figure class="mx-auto my-10">
+                <img src="../../PNG/project_39.2.webp" alt="After the restart only the default namespaces are left, and the note service is gone" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">After the restart only the default namespaces are left, and the note service is gone</figcaption>
+            </figure>
+
             <p>To k3s, a missing database means a new computer, so it simply creates an empty one. If I had only checked whether it started, I would have thought nothing was wrong.</p>
 
             <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Without the key file: it will not start</h3>
@@ -154,6 +160,11 @@ cp -a server/db server/token storage &lt;backup folder&gt;/</code></pre>
             <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Putting all three back</h3>
 
             <p>The third time, I put all three back and started k3s. About 11 seconds after startup the service responded, and it returned the same sentence I had saved before the backup.</p>
+
+            <figure class="mx-auto my-10">
+                <img src="../../PNG/project_39.3.webp" alt="With all three restored, the sentence saved before the backup can be read again" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">With all three restored, the sentence saved before the backup can be read again</figcaption>
+            </figure>
 
             <p>These are the restore commands. Shut k3s down completely first, and rename the original folders so they are still there until the recovery is confirmed:</p>
 

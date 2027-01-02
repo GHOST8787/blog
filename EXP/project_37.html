@@ -15,13 +15,14 @@
     <meta property="og:title" content="把模型服務放上 Kubernetes：從啟動 vLLM 到對外提供 API | GHOST.ouo">
     <meta property="og:description" content="我在筆電的 k3s 上放了一個用顯卡跑的 vLLM 服務。這篇記錄我怎麼讓容器用到顯卡、補上缺少的工具，以及讓問題等到模型準備好再送進來。上一篇看過整套架構之後，我從第一步開始做，把模型服務放上 Kubernetes，並且用顯卡來跑…">
     <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_37.html">
-    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_37.4.webp">
     <meta property="og:locale" content="zh_TW">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="把模型服務放上 Kubernetes：從啟動 vLLM 到對外提供 API | GHOST.ouo">
     <meta name="twitter:description" content="我在筆電的 k3s 上放了一個用顯卡跑的 vLLM 服務。這篇記錄我怎麼讓容器用到顯卡、補上缺少的工具，以及讓問題等到模型準備好再送進來。上一篇看過整套架構之後，我從第一步開始做，把模型服務放上 Kubernetes，並且用顯卡來跑…">
-    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"把模型服務放上 Kubernetes","alternativeHeadline":"從啟動 vLLM 到對外提供 API","description":"我在筆電的 k3s 上放了一個用顯卡跑的 vLLM 服務。這篇記錄我怎麼讓容器用到顯卡、補上缺少的工具，以及讓問題等到模型準備好再送進來。上一篇看過整套架構之後，我從第一步開始做，把模型服務放上 Kubernetes，並且用顯卡來跑…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_37.html"}</script>
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_37.4.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"把模型服務放上 Kubernetes","alternativeHeadline":"從啟動 vLLM 到對外提供 API","description":"我在筆電的 k3s 上放了一個用顯卡跑的 vLLM 服務。這篇記錄我怎麼讓容器用到顯卡、補上缺少的工具，以及讓問題等到模型準備好再送進來。上一篇看過整套架構之後，我從第一步開始做，把模型服務放上 Kubernetes，並且用顯卡來跑…","image":"https://ghost8787.github.io/blog/PNG/project_37.4.webp","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_37.html"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GHOST.ouo","item":"https://ghost8787.github.io/blog/"},{"@type":"ListItem","position":2,"name":"作品","item":"https://ghost8787.github.io/blog/projects.html"},{"@type":"ListItem","position":3,"name":"把模型服務放上 Kubernetes"}]}</script>
     <!-- seo:end -->
     <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
     <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
@@ -274,6 +275,11 @@ curl http://&lt;節點 IP&gt;:30801/v1/chat/completions \
             <p>
                 要讓 Kubernetes 先停舊的再開新的，我要在 Deployment 裡寫上 <code>strategy: Recreate</code>。如果沒有寫，Kubernetes 會先開新的，確認新的正常之後才停掉舊的，這樣會有一段時間，兩份服務一起擠在同一張顯卡上。
             </p>
+
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_37.3.webp" alt="退回上一版之後重新部署，再測一次速度" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">退回上一版之後重新部署，再測一次速度</figcaption>
+            </figure>
 
             <p>
                 用 WSL2 還要注意一件事。我把所有終端機視窗都關掉之後，WSL 會自動關機，Kubernetes 也會跟著停掉，所以我練習的時候會留著一個視窗。

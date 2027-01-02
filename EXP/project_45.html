@@ -15,13 +15,14 @@
     <meta property="og:title" content="十個熱門的 AI 開源專案：它們的架構，和各自解決問題的方法 | GHOST.ouo">
     <meta property="og:description" content="從給 AI 的工作規則，到管理一整組 AI 的系統，逐一看它們怎麼組成、怎麼運作。我整理了 GitHub 上十個熱門的 AI 開源專案，讀它們的說明文件、架構文件和部分核心檔案，記下每一個要解決什麼問題、程式怎麼組成、用什麼方法解決。">
     <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_45.html">
-    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_45.9.webp">
     <meta property="og:locale" content="zh_TW">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="十個熱門的 AI 開源專案：它們的架構，和各自解決問題的方法 | GHOST.ouo">
     <meta name="twitter:description" content="從給 AI 的工作規則，到管理一整組 AI 的系統，逐一看它們怎麼組成、怎麼運作。我整理了 GitHub 上十個熱門的 AI 開源專案，讀它們的說明文件、架構文件和部分核心檔案，記下每一個要解決什麼問題、程式怎麼組成、用什麼方法解決。">
-    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"十個熱門的 AI 開源專案","alternativeHeadline":"它們的架構，和各自解決問題的方法","description":"從給 AI 的工作規則，到管理一整組 AI 的系統，逐一看它們怎麼組成、怎麼運作。我整理了 GitHub 上十個熱門的 AI 開源專案，讀它們的說明文件、架構文件和部分核心檔案，記下每一個要解決什麼問題、程式怎麼組成、用什麼方法解決。","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2027-01-02","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_45.html"}</script>
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_45.9.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"十個熱門的 AI 開源專案","alternativeHeadline":"它們的架構，和各自解決問題的方法","description":"從給 AI 的工作規則，到管理一整組 AI 的系統，逐一看它們怎麼組成、怎麼運作。我整理了 GitHub 上十個熱門的 AI 開源專案，讀它們的說明文件、架構文件和部分核心檔案，記下每一個要解決什麼問題、程式怎麼組成、用什麼方法解決。","image":"https://ghost8787.github.io/blog/PNG/project_45.9.webp","datePublished":"2027-01-02","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_45.html"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GHOST.ouo","item":"https://ghost8787.github.io/blog/"},{"@type":"ListItem","position":2,"name":"作品","item":"https://ghost8787.github.io/blog/projects.html"},{"@type":"ListItem","position":3,"name":"十個熱門的 AI 開源專案"}]}</script>
     <!-- seo:end -->
     <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
     <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
@@ -202,6 +203,11 @@
                 出圖之前，驗證器會檢查格式、版面、連線路徑和文字間距。沒通過的時候，它會指出是哪個元件、量到多少、可以怎麼改，AI 照著修正再送一次。通過之後輸出一個 HTML 檔，用瀏覽器就能打開。這篇的四張架構圖都是用它畫的。
             </p>
 
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_45.6.webp" alt="Archify 的官方介紹圖" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">Archify 的官方介紹圖，來源：<a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">tt-a1i/archify</a></figcaption>
+            </figure>
+
             <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 執行與管理 AI
             </h3>
@@ -236,6 +242,11 @@
             <p>
                 它的中心是一個叫 runtime 的程式，專案、工作目錄、終端機和 AI 都由它管理。桌面視窗、手機和命令列都是連到它的操作介面，所以同一件工作可以在電腦上開始，再用手機接著看。終端機另外放在獨立的背景程式裡，Orca 重新啟動時，正在跑的工作不會中斷。
             </p>
+
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_45.7.webp" alt="Orca 的操作畫面：左邊是各個 AI，右邊是改了哪些程式" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">Orca 的操作畫面：左邊是各個 AI，右邊是改了哪些程式，來源：<a href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">stablyai/orca</a></figcaption>
+            </figure>
 
             <h4 class="text-lg font-bold text-white mt-10 mb-4">Paperclip：像公司一樣分派工作</h4>
 
@@ -276,6 +287,11 @@
                 每次實驗固定訓練五分鐘，用同一個分數比較。分數進步就留下這次修改，沒有進步就用 git 退回，接著試下一個想法，一小時大約能做 12 次。它需要一張 NVIDIA 顯卡，作者是在 H100 上測試的。
             </p>
 
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_45.8.webp" alt="作者公布的結果：83 次實驗，留下 15 次改進" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">作者公布的結果：83 次實驗，留下 15 次改進，來源：<a href="https://github.com/karpathy/autoresearch" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">karpathy/autoresearch</a></figcaption>
+            </figure>
+
             <h4 class="text-lg font-bold text-white mt-10 mb-4">REA：每個結論都附證據</h4>
 
             <p>
@@ -303,6 +319,11 @@
             <p>
                 航班資料每 15 到 30 秒才更新一次，直接畫的話飛機會一格一格跳。它的方法是讓畫面跟著資料一起延後，資料晚多久，畫面就慢多久，這樣就能在兩個已知位置之間畫出平滑的路線。地圖上也有估計值：車流是模擬的，監視器的拍攝角度是估算的，官方文件都有註明。
             </p>
+
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_45.9.webp" alt="God's Eye View 的官方畫面" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">God's Eye View 的官方畫面，來源：<a href="https://github.com/bilawalsidhu/gods-eye-view" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">bilawalsidhu/gods-eye-view</a></figcaption>
+            </figure>
 
             <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 官方數字的測試條件

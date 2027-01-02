@@ -15,13 +15,14 @@
     <meta property="og:title" content="Kubernetes 在做什麼：在筆電上從零開始學 K8s | GHOST.ouo">
     <meta property="og:description" content="我想在自己的筆電上跑模型，所以先認識負責管理服務的 Kubernetes。我實際刪掉服務、改壞設定，看它能幫我補救到哪裡。雲端 AI 按 token（模型處理文字的單位）計費，用得越多，費用越高。隨著這筆費用增加…">
     <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_35.html">
-    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_35.6.webp">
     <meta property="og:locale" content="zh_TW">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Kubernetes 在做什麼：在筆電上從零開始學 K8s | GHOST.ouo">
     <meta name="twitter:description" content="我想在自己的筆電上跑模型，所以先認識負責管理服務的 Kubernetes。我實際刪掉服務、改壞設定，看它能幫我補救到哪裡。雲端 AI 按 token（模型處理文字的單位）計費，用得越多，費用越高。隨著這筆費用增加…">
-    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kubernetes 在做什麼","alternativeHeadline":"在筆電上從零開始學 K8s","description":"我想在自己的筆電上跑模型，所以先認識負責管理服務的 Kubernetes。我實際刪掉服務、改壞設定，看它能幫我補救到哪裡。雲端 AI 按 token（模型處理文字的單位）計費，用得越多，費用越高。隨著這筆費用增加…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_35.html"}</script>
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_35.6.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kubernetes 在做什麼","alternativeHeadline":"在筆電上從零開始學 K8s","description":"我想在自己的筆電上跑模型，所以先認識負責管理服務的 Kubernetes。我實際刪掉服務、改壞設定，看它能幫我補救到哪裡。雲端 AI 按 token（模型處理文字的單位）計費，用得越多，費用越高。隨著這筆費用增加…","image":"https://ghost8787.github.io/blog/PNG/project_35.6.webp","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_35.html"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GHOST.ouo","item":"https://ghost8787.github.io/blog/"},{"@type":"ListItem","position":2,"name":"作品","item":"https://ghost8787.github.io/blog/projects.html"},{"@type":"ListItem","position":3,"name":"Kubernetes 在做什麼"}]}</script>
     <!-- seo:end -->
     <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
     <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
@@ -267,6 +268,11 @@ llm-574c9d95c9-n6jzz   1/1     Running   0          10s</code></pre>
             <p>
                 舊的 Pod 刪掉之後，大約過了 7 秒，新的 Pod 就把模型載入完成，服務也恢復了，這段時間我什麼都沒做。Pod 名字的最後一段從 <code>hvd7r</code> 變成 <code>n6jzz</code>，可以看出這是另外開的一份。我連線的網址沒有變，因為我連的是 Service。
             </p>
+
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_35.5.webp" alt="先問模型一句話，再把 Pod 刪掉，10 秒內就有新的一份接手" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">先問模型一句話，再把 Pod 刪掉，10 秒內就有新的一份接手</figcaption>
+            </figure>
 
             <p>
                 不過這 7 秒裡面，使用者是連不上的。我在設定檔裡只要求一份，所以那一份被刪掉的時候，沒有別的 Pod 可以先頂著。

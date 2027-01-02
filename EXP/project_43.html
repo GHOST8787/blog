@@ -15,13 +15,14 @@
     <meta property="og:title" content="KV cache 放在哪裡：顯示記憶體與 DRAM 的實測差別 | GHOST.ouo">
     <meta property="og:description" content="KV cache 是模型讀過內容之後留下的計算結果。結果留在顯示記憶體裡，模型就不用重讀同一份文件。就算結果被擠掉，也可以從 DRAM 搬回來。我在學地端 AI 的時候，常常看到 KV cache 這個詞。很多人問同一份文件的時候…">
     <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_43.html">
-    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_43.4.webp">
     <meta property="og:locale" content="zh_TW">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="KV cache 放在哪裡：顯示記憶體與 DRAM 的實測差別 | GHOST.ouo">
     <meta name="twitter:description" content="KV cache 是模型讀過內容之後留下的計算結果。結果留在顯示記憶體裡，模型就不用重讀同一份文件。就算結果被擠掉，也可以從 DRAM 搬回來。我在學地端 AI 的時候，常常看到 KV cache 這個詞。很多人問同一份文件的時候…">
-    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"KV cache 放在哪裡","alternativeHeadline":"顯示記憶體與 DRAM 的實測差別","description":"KV cache 是模型讀過內容之後留下的計算結果。結果留在顯示記憶體裡，模型就不用重讀同一份文件。就算結果被擠掉，也可以從 DRAM 搬回來。我在學地端 AI 的時候，常常看到 KV cache 這個詞。很多人問同一份文件的時候…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_43.html"}</script>
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_43.4.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"KV cache 放在哪裡","alternativeHeadline":"顯示記憶體與 DRAM 的實測差別","description":"KV cache 是模型讀過內容之後留下的計算結果。結果留在顯示記憶體裡，模型就不用重讀同一份文件。就算結果被擠掉，也可以從 DRAM 搬回來。我在學地端 AI 的時候，常常看到 KV cache 這個詞。很多人問同一份文件的時候…","image":"https://ghost8787.github.io/blog/PNG/project_43.4.webp","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_43.html"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GHOST.ouo","item":"https://ghost8787.github.io/blog/"},{"@type":"ListItem","position":2,"name":"作品","item":"https://ghost8787.github.io/blog/projects.html"},{"@type":"ListItem","position":3,"name":"KV cache 放在哪裡"}]}</script>
     <!-- seo:end -->
     <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
     <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
@@ -183,6 +184,11 @@
             <p>
                 如果只有顯示記憶體，被擠掉的文件就跟全新的文件一樣慢，模型之前算過的結果等於白算了。加上 DRAM 之後，16 個人各問一份被擠掉的舊文件，等最久的人只要等原本大約十分之一的時間。我也對過 vLLM 自己的統計，這些文件的內容全部是從 DRAM 拿回來的，模型沒有重新算。
             </p>
+
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_43.3.webp" alt="16 個人問被擠掉的文件，上面四次只有顯示記憶體，下面四次加上 DRAM，ttft_max 是等最久的秒數" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">16 個人問被擠掉的文件，上面四次只有顯示記憶體，下面四次加上 DRAM，ttft_max 是等最久的秒數</figcaption>
+            </figure>
 
             <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 內容沒有重複就沒有幫助

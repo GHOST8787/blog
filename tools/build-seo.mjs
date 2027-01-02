@@ -2,6 +2,7 @@
 // 標題、摘要、首圖直接從文章頁本身抽（h1、導言 ar-standfirst、第一張圖），產生
 //   1. 每篇的 <title>、摘要、社群預覽標籤、結構化資料（JSON-LD）；缺 canonical／hreflang 的補上
 //   2. sitemap.xml（中英全列，含語言對應）
+//   3. 列表頁的靜態清單（noscript）與 llms.txt，給不執行 JavaScript 的爬蟲讀
 // 重複跑結果不變。發布新文章、改標題或摘要之後跑一次：pnpm run build:seo
 // 加 --check 只檢查不寫檔，有落差就以非零結束。
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
@@ -47,7 +48,7 @@ function loadEntries(dir) {
     for (const name of ['articles.json', 'projects.json']) {
         const raw = JSON.parse(readFileSync(join(ROOT, dir, 'data', name), 'utf8'));
         const list = Array.isArray(raw) ? raw : Object.values(raw).find(Array.isArray);
-        for (const it of list) out.push({ url: it.url, date: String(it.date || '').replace(/\./g, '-') });
+        for (const it of list) out.push({ url: it.url, date: String(it.date || '').replace(/\./g, '-'), cover: String(it.cover || '').replace(/^(\.\.\/)+/, '') });
     }
     return out;
 }
@@ -85,6 +86,18 @@ function buildPage(src, lang, e, problems) {
     if (!m) { problems.push(`${lang.dir}${e.url}：找不到 <title>`); return src; }
     const indent = m[1];
 
+    const isArticle = /article_/.test(e.url);
+    const listName = isArticle ? (lang.dir ? 'Articles' : '文章') : (lang.dir ? 'Projects' : '作品');
+    const listUrl = SITE + lang.dir + (isArticle ? 'articles.html' : 'projects.html');
+    const crumbs = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: BRAND, item: SITE + lang.dir },
+            { '@type': 'ListItem', position: 2, name: listName, item: listUrl },
+            { '@type': 'ListItem', position: 3, name: e.title },
+        ],
+    };
     const ld = {
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
@@ -121,6 +134,7 @@ function buildPage(src, lang, e, problems) {
         `<meta name="twitter:description" content="${attr(desc)}">`,
         `<meta name="twitter:image" content="${image}">`,
         `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
+        `<script type="application/ld+json">${JSON.stringify(crumbs).replace(/</g, '\\u003c')}</script>`,
         END,
     );
     const block = `${indent}<title>${text(fullTitle)}</title>${eol}` + lines.map((l) => indent + l).join(eol) + eol;
@@ -163,6 +177,7 @@ const problems = [];
 let changed = 0;
 let pages = 0;
 const noImage = [];
+const listed = { '': [], 'en/': [] }; // 給列表頁與 llms.txt 用
 const zhImage = {}; // 英文頁自己沒放圖時，沿用中文版那一張
 const zhUrls = loadEntries('').map((e) => e.url);
 const enUrls = new Set(loadEntries('en/').map((e) => e.url));
@@ -176,12 +191,15 @@ for (const lang of LANGS) {
         const page = readPage(src, lang);
         if (!page || !page.title) { problems.push(`${where}：抽不到 h1 標題，略過`); continue; }
         if (!page.hasLead) problems.push(`${where}：沒有導言（ar-standfirst），摘要改用內文第一段`);
+        // 預覽圖優先用列表頁的封面，內文沒有點陣圖的文章才不會退回站台頭像
+        if (entry.cover && /\.(webp|png|jpe?g)$/.test(entry.cover)) page.img = entry.cover;
         if (!lang.dir) zhImage[entry.url] = page.img;
         if (!page.img) page.img = zhImage[entry.url] || '';
         if (!page.img) { page.img = 'PNG/pixelS2.png'; noImage.push(where); }
         // 草稿上線改名後，草稿用的 noindex 要拿掉，否則文章不會被收錄
         const next = buildPage(src.replace(DRAFT_NOINDEX_RE, ''), lang, { ...entry, ...page }, problems);
         pages++;
+        listed[lang.dir].push({ url: entry.url, title: page.title, sub: page.sub, summary: page.summary, date: entry.date });
         if (next !== src) { changed++; if (!CHECK) writeFileSync(file, next, 'utf8'); }
     }
 }
@@ -214,10 +232,47 @@ const sitemapFile = join(ROOT, 'sitemap.xml');
 const sitemapStale = !existsSync(sitemapFile) || readFileSync(sitemapFile, 'utf8') !== sitemap;
 if (sitemapStale && !CHECK) writeFileSync(sitemapFile, sitemap, 'utf8');
 
+// 列表頁的卡片是 JavaScript 畫的，不執行 JavaScript 的爬蟲（多數 AI 爬蟲）看不到任何文章，
+// 所以在 <noscript> 放一份靜態清單；一般讀者的畫面不變。
+const LIST_START = '<!-- static-list:start（tools/build-seo.mjs 產生，勿手改） -->';
+const LIST_END = '<!-- static-list:end -->';
+const newestFirst = (list, kind) => list.filter((x) => x.url.includes(kind)).slice().reverse();
+const label = (x, lang) => `${x.title}${x.sub ? (/[：:，,、—–-]$/.test(x.title) ? (lang.dir ? ' ' : '') : lang.sep) + x.sub : ''}`;
+let listsChanged = 0;
+for (const lang of LANGS) {
+    for (const [name, kind] of [['projects.html', 'project_'], ['articles.html', 'article_']]) {
+        const file = join(ROOT, lang.dir, name);
+        const src = readFileSync(file, 'utf8');
+        const eol = src.includes('\r\n') ? '\r\n' : '\n';
+        const bare = src.replace(new RegExp(`[ \\t]*${escapeRe(LIST_START)}[\\s\\S]*?${escapeRe(LIST_END)}[ \\t]*\\r?\\n`), '');
+        const anchor = bare.match(/^[ \t]*<div id="project-container"/m);
+        if (!anchor) { problems.push(`${lang.dir}${name}：找不到 project-container，沒放靜態清單`); continue; }
+        const items = newestFirst(listed[lang.dir], kind).map((x) =>
+            `                <li><a href="${x.url}">${text(label(x, lang))}</a><p>${text(x.summary)}</p></li>`);
+        const block = [`        ${LIST_START}`, '        <noscript>', '            <ul>', ...items, '            </ul>', '        </noscript>', `        ${LIST_END}`, ''].join(eol);
+        const next = bare.slice(0, anchor.index) + block + bare.slice(anchor.index);
+        if (next !== src) { listsChanged++; if (!CHECK) writeFileSync(file, next, 'utf8'); }
+    }
+}
+
+// llms.txt：給 AI 讀的全站目錄，每篇一行網址加一句摘要
+const llms = [`# ${BRAND}`, '',
+    '> 個人技術部落格，繁體中文為主、每篇都有英文版。內容是自己動手做過的紀錄：AI 自動化、地端模型與 Kubernetes、Chrome 擴充功能、網頁工具，以及工作與學習的觀察。', '',
+    `- [作品列表](${SITE}projects.html)`, `- [文章列表](${SITE}articles.html)`, `- [English](${SITE}en/)`, `- [Sitemap](${SITE}sitemap.xml)`, ''];
+for (const [head, dir, kind] of [['作品', '', 'project_'], ['文章', '', 'article_'], ['Projects (English)', 'en/', 'project_'], ['Articles (English)', 'en/', 'article_']]) {
+    const lang = LANGS.find((l) => l.dir === dir);
+    llms.push(`## ${head}`, '', ...newestFirst(listed[dir], kind).map((x) => `- [${label(x, lang).replace(/[\[\]]/g, '')}](${SITE}${dir}${x.url}): ${x.summary}`), '');
+}
+const llmsText = llms.join('\n');
+const llmsFile = join(ROOT, 'llms.txt');
+const llmsStale = !existsSync(llmsFile) || readFileSync(llmsFile, 'utf8').replace(/\r\n/g, '\n') !== llmsText;
+if (llmsStale && !CHECK) writeFileSync(llmsFile, llmsText, 'utf8');
+
 const verb = CHECK ? '需要更新' : '已更新';
 console.log(`文章頁 ${pages} 頁，${verb} ${changed} 頁；sitemap ${sitemapPaths.length * LANGS.length} 個網址${sitemapStale ? `（${verb}）` : '（無變動）'}`);
+console.log(`列表頁靜態清單${verb} ${listsChanged} 頁；llms.txt ${llmsStale ? verb : '無變動'}`);
 console.log(`草稿頁 ${drafts} 頁，${verb} noindex ${draftsChanged} 頁`);
 if (noImage.length) console.log(`內文沒有點陣圖、預覽圖改用站台頭像的 ${noImage.length} 頁：${noImage.join('、')}`);
 if (unknownEntities.size) problems.push(`有不認得的 HTML 實體，原樣留在標題或摘要裡：${[...unknownEntities].join(' ')}`);
 for (const p of problems) console.log('注意：' + p);
-if (CHECK && (changed || sitemapStale || draftsChanged)) process.exit(1);
+if (CHECK && (changed || sitemapStale || draftsChanged || listsChanged || llmsStale)) process.exit(1);

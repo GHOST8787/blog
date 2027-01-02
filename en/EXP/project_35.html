@@ -15,13 +15,14 @@
     <meta property="og:title" content="What Kubernetes does: Learning K8s from scratch on a laptop | GHOST.ouo">
     <meta property="og:description" content="I want to run models on my own laptop, so I started with Kubernetes, the system that looks after services. I deleted the service and broke its settings to see how much it could recover for me…">
     <meta property="og:url" content="https://ghost8787.github.io/blog/en/EXP/project_35.html">
-    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_35.6.webp">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="What Kubernetes does: Learning K8s from scratch on a laptop | GHOST.ouo">
     <meta name="twitter:description" content="I want to run models on my own laptop, so I started with Kubernetes, the system that looks after services. I deleted the service and broke its settings to see how much it could recover for me…">
-    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What Kubernetes does","alternativeHeadline":"Learning K8s from scratch on a laptop","description":"I want to run models on my own laptop, so I started with Kubernetes, the system that looks after services. I deleted the service and broke its settings to see how much it could recover for me…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-26","inLanguage":"en","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/en/EXP/project_35.html"}</script>
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_35.6.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What Kubernetes does","alternativeHeadline":"Learning K8s from scratch on a laptop","description":"I want to run models on my own laptop, so I started with Kubernetes, the system that looks after services. I deleted the service and broke its settings to see how much it could recover for me…","image":"https://ghost8787.github.io/blog/PNG/project_35.6.webp","datePublished":"2026-12-26","inLanguage":"en","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/en/EXP/project_35.html"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GHOST.ouo","item":"https://ghost8787.github.io/blog/en/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ghost8787.github.io/blog/en/projects.html"},{"@type":"ListItem","position":3,"name":"What Kubernetes does"}]}</script>
     <!-- seo:end -->
     <link rel="icon" type="image/png" href="../../PNG/favicon-64.png">
     <link rel="apple-touch-icon" href="../../PNG/favicon-180.png">
@@ -214,6 +215,11 @@ llm-574c9d95c9-n6jzz   1/1     Running   0          10s</code></pre>
 </div>
 
             <p>About 7 seconds after the old Pod was deleted, a new one had loaded the model and the service was back, with nothing done on my side. The last part of the Pod name went from <code>hvd7r</code> to <code>n6jzz</code>, which shows it is a separate copy. The URL I used did not change, because I connect to the Service.</p>
+
+            <figure class="mx-auto my-10">
+                <img src="../../PNG/project_35.5.webp" alt="Asking the model one question, then deleting the Pod: a new one takes over within 10 seconds" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">Asking the model one question, then deleting the Pod: a new one takes over within 10 seconds</figcaption>
+            </figure>
 
             <p>During those 7 seconds, though, users could not connect. My configuration asks for only one copy, so when it was deleted there was no other Pod to take over.</p>
 

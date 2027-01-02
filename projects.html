@@ -175,6 +175,57 @@
         </div>
         </div>
 
+        <!-- static-list:start（tools/build-seo.mjs 產生，勿手改） -->
+        <noscript>
+            <ul>
+                <li><a href="EXP/project_45.html">十個熱門的 AI 開源專案：它們的架構，和各自解決問題的方法</a><p>從給 AI 的工作規則，到管理一整組 AI 的系統，逐一看它們怎麼組成、怎麼運作。我整理了 GitHub 上十個熱門的 AI 開源專案，讀它們的說明文件、架構文件和部分核心檔案，記下每一個要解決什麼問題、程式怎麼組成、用什麼方法解決。</p></li>
+                <li><a href="EXP/project_44.html">模型服務上線後要看哪些數字：流量變大時，哪個指標先示警</a><p>我讓每秒送進來的問題越來越多，同時記錄六種數字。健康檢查和顯示記憶體從頭到尾都沒有變化，最早變差的是每個人看到回答的速度。我把地端 AI 的服務架在自己的電腦上，服務的狀況也要自己看。最常見的做法是健康檢查…</p></li>
+                <li><a href="EXP/project_43.html">KV cache 放在哪裡：顯示記憶體與 DRAM 的實測差別</a><p>KV cache 是模型讀過內容之後留下的計算結果。結果留在顯示記憶體裡，模型就不用重讀同一份文件。就算結果被擠掉，也可以從 DRAM 搬回來。我在學地端 AI 的時候，常常看到 KV cache 這個詞。很多人問同一份文件的時候…</p></li>
+                <li><a href="EXP/project_42.html">一張顯卡能給幾個人用：RTX 4060 上的實測與估算方法</a><p>我用 8 GB 的 RTX 4060 測了 1 到 64 個人同時使用。大家都問短問題的時候，64 個人都撐得住，每個人送進 3,000 token 的時候，保守只能算 4 個人。我開始學地端 AI 之後，很快就碰到硬體的上限…</p></li>
+                <li><a href="EXP/project_41.html">推上 GitHub，筆電自己換新版：測試沒過不放行，跑不起來就留在舊版</a><p>我把程式推上 GitHub 之後，筆電上的 k3s 會自己換成新版。我故意推了兩次有問題的版本，再手動改壞設定，看它會怎麼處理。這是我學習地端 AI 的第七篇。前面每次要更新服務，我都要自己打 kubectl apply…</p></li>
+                <li><a href="EXP/project_40.html">在 Kubernetes 上管使用者的權限：誰可以動服務，誰可以跟模型聊天</a><p>我在 k3s 上做了一個只能看 log 的帳號，再給聊天服務加上每人一把金鑰。這篇記錄兩種權限各要在哪裡設定，以及怎麼收回來。這是我學習地端 AI 的第六篇。前面我都是用管理員的身分在操作，看 log 和刪掉整個服務用的是同一個帳號…</p></li>
+                <li><a href="EXP/project_39.html">整套 Kubernetes 不見了怎麼救：要備份的三樣東西，少一樣會怎麼樣</a><p>我另外開了一套 k3s，備份之後把它弄丟，再分三次救回來。只要少了金鑰檔或服務自己的資料，結果都不一樣。這是我學習地端 AI 的第五篇。前面遇到的故障，不管是設定寫錯還是記憶體不夠，Kubernetes 本身都還在，退回上一版就好…</p></li>
+                <li><a href="EXP/project_38.html">模型服務在 Kubernetes 上壞掉時怎麼查：三種故障，三個找原因的地方</a><p>我在 k3s 上放了一個聊天服務，然後故意把它弄壞三次。路徑寫錯要看程式的 log，記憶體不夠要看 Kubernetes 的紀錄，連不上則要看 Service 有沒有接到 Pod。這是我學習地端 AI 的第四篇…</p></li>
+                <li><a href="EXP/project_37.html">把模型服務放上 Kubernetes：從啟動 vLLM 到對外提供 API</a><p>我在筆電的 k3s 上放了一個用顯卡跑的 vLLM 服務。這篇記錄我怎麼讓容器用到顯卡、補上缺少的工具，以及讓問題等到模型準備好再送進來。上一篇看過整套架構之後，我從第一步開始做，把模型服務放上 Kubernetes，並且用顯卡來跑…</p></li>
+                <li><a href="EXP/project_36.html">一台筆電上的地端模型服務架構：每個選擇的理由和代價</a><p>動手之前，我先用一張圖說明整套服務，包含為什麼要用 Kubernetes、模型檔為什麼放在容器外面、為什麼只開一份服務，以及我還沒做到的部分。上一篇認識了 Kubernetes 的基本名詞，在動手之前，我想先把整套架構說明一次…</p></li>
+                <li><a href="EXP/project_35.html">Kubernetes 在做什麼：在筆電上從零開始學 K8s</a><p>我想在自己的筆電上跑模型，所以先認識負責管理服務的 Kubernetes。我實際刪掉服務、改壞設定，看它能幫我補救到哪裡。雲端 AI 按 token（模型處理文字的單位）計費，用得越多，費用越高。隨著這筆費用增加…</p></li>
+                <li><a href="EXP/project_34.html">LINE 電腦版圖片與檔案傳不出去：IPv4、IPv6 與熱點的 IPv6 斷路</a><p>熱點的 IPv6 有位址、連不到外網，LINE 電腦版的圖片和檔案因此送不出去；關掉 Wi-Fi 的 IPv6 後，連線時間從 106 秒降到 1.2 秒。筆電接手機熱點後，LINE 電腦版的文字訊息傳得出去，圖片和檔案一直轉圈送不出去…</p></li>
+                <li><a href="EXP/project_33.html">UML 學習筆記：14 種圖與六種關聯線</a><p>UML 2.0 的 14 種圖與六種關聯線各附一張自製示意圖，文末有選圖對照表，日常最常畫的是其中四種。工作上畫的架構圖與流程圖停在方塊與連線這一層：有哪些模組、誰連誰…</p></li>
+                <li><a href="EXP/project_32.html">Meet 使用說明：一個網址收齊每個人的時間</a><p>Meet 使用說明依操作順序編排，涵蓋三種身分權限、十格建立表單、時段碼匯入實測結果與使用前的五項限制。Meet 是這個站上的會議時段投票工具，跟 Google Meet 沒有關係。發起人建立一場會議、列出候選時段，拿到一個網址…</p></li>
+                <li><a href="EXP/project_31.html">快速敲定會議小工具：Meet Poll</a><p>Meet Poll 於 2026-09-24 定稿，跑在 GitHub Pages 與 Firebase 免費方案，參與者只讀得到自己的票。Meet 是一個約會議時間的小工具：發起人填一張表單拿到網址，收到的人點進去勾時段…</p></li>
+                <li><a href="EXP/project_30.html">公開許願板小工具：Idea Whiteboard</a><p>Idea Whiteboard 已掛在站上，任何人可貼想法、按愛心排序，資料存在 Firebase，原始碼公開在 GitHub。這個站上有一面許願板。任何人都能貼一個想法上去。其他人按愛心，票數高的排前面。這篇寫它怎麼來的。</p></li>
+                <li><a href="EXP/project_29.html">一台 RTX 4060 筆電跑 LLM 部署：從 vLLM 推論到 K8s 編排的自學紀錄</a><p>RTX 4060 筆電上走完七站 LLM 部署，單一請求吞吐 Ollama 為 47.3 tok/s，vLLM 為 31.5 tok/s。用一台搭載 RTX 4060（8GB 顯存）的筆電，從零走了一遍 LLM 部署的技能樹…</p></li>
+                <li><a href="EXP/project_28.html">NTUST MVC Lab W9–12：從 Agentic RAG 到擴散模型</a><p>W9 到 W12 四個生成式 AI 單元都在本機跑完，DDPM 訓練 20 個 epoch 後生成的數字多數可辨認。MVC Lab 課程的第九到十二週，主題整批轉向生成式 AI…</p></li>
+                <li><a href="EXP/project_27.html">NTUST MVC Lab W6–8：開集偵測、語意分割與強化學習</a><p>W6 到 W8 三份作業皆有數字，DQN 訓練 150 萬步後評估 2990 分，程式採 MIT 授權。上一篇整理了 MVC Lab 前五份作業的索引，這篇記錄第六到第八週的三份作業。路線分成兩條：HW7 與 HW8 從零訓練模型…</p></li>
+                <li><a href="EXP/project_26.html">Claude 官方提示指南的一張地圖：選型、參數、提示技巧、遷移注意</a><p>四份 Anthropic 官方提示指南依選型、參數、提示技巧、遷移注意四層收成一張地圖，文件未提及的部分標註為「文件裡沒有」。Anthropic 在官方文件裡放了四份提示工程指南…</p></li>
+                <li><a href="EXP/project_25.html">替 AI 影片摘要把關：逐字稿對照與防 overfit 驗證</a><p>yt-digest 的輸出以通用規則、逐字稿對照、跨類型樣本三步把關，並修掉一個會讓同一支影片重複收費的併發問題。yt-digest 把一條 YouTube 連結變成一份結構化的中文整理。處理一小時以上的訪談時…</p></li>
+                <li><a href="EXP/project_24.html">為 AI 搭一套擋幻覺的記憶系統：三道關卡，對照 GitHub 上一樣的回報</a><p>記憶、強制檢查、心跳三道關卡已用在日常，GitHub 回報的 5 項失敗模式中有 4 項被涵蓋。這篇記錄替日常使用的 Claude Code 搭的一套記憶與防護機制，共三道關卡…</p></li>
+                <li><a href="EXP/project_23.html">Google 數位人才 Google Cloud 學程：11 門課建立雲端與數位轉型的整體視角</a><p>Google Cloud 學程共 11 門課，分五群整理核心觀念，另收錄三個記憶點。Google Cloud 學程是「Google 數位人才探索計畫」三學程之一，共 11 門課…</p></li>
+                <li><a href="EXP/project_22.html">Google 數位人才 數位行銷學程：用 Gemini 與 NotebookLM 做行銷的 15 門課</a><p>數位行銷學程共 15 門課，10 門為 Gemini 與 NotebookLM 課程，另 5 門是 Skillshop 手動認證。數位行銷學程是「Google 數位人才探索計畫」三學程之一，共 15 門課…</p></li>
+                <li><a href="EXP/project_21.html">Google 數位人才 AI 職場通識學程：33 門課把生成式 AI 裝進日常工作</a><p>AI 職場通識學程共 33 門課，分成四大類整理，其中 5 門生成式 AI 課程屬 Gen AI Leader 認證學習路徑。AI 職場通識學程是「Google 數位人才探索計畫」中課程數量最多的學程，共有 33 門課…</p></li>
+                <li><a href="EXP/project_20.html">2026 Google 數位人才探索計畫：三學程 59 門課的總覽與筆記</a><p>總覽篇整理 Google 數位人才探索計畫三學程共 59 門課，附官方活動頁入口、三層測驗規則與三個加快進度的技巧。「Google 數位人才探索計畫」是 Google 在台灣辦的免費線上學習計畫…</p></li>
+                <li><a href="EXP/project_19.html">Skills Progress Checker：把三學程 59 門課的完成度一頁攤開的 Chrome 擴充</a><p>Skills Progress Checker 是 MIT 授權的開源 Chrome 擴充，在彈窗一頁列出三學程 59 門課的完成狀態。一支把「Google 數位人才探索計畫」完成度一頁攤開的 Chrome 擴充…</p></li>
+                <li><a href="EXP/project_18.html">NTUST 資安架構專題：讓 AI 處理客戶來信，又看不到任何一個人的真實個資</a><p>客戶來信專題讓 AI 全程只看到代號，輸出三工作表 Excel 供主管審核；repo 公開採 MIT 授權。國立臺灣科技大學 AI 課程的資安架構專題。題目是做一條客戶來信自動處理流程：讀進客戶寄來的信，交給 AI 生成回覆草稿…</p></li>
+                <li><a href="EXP/project_17.html">NTUST AI 期末作業：為什麼最終交零 overfit 的 91%</a><p>V2 之後又跑 46 個版本，最終繳交零 overfit 整合版，100 格答對 91 格，train 峰值 95.5% 未繳交。上一篇 P13 NTUST AI 期末雙軸實驗 寫到 V2 的 76.4%…</p></li>
+                <li><a href="EXP/project_16.html">NTUST MVC Lab HW1–5：從傳統 ML 到 Transformer 與物件偵測</a><p>五份 MVC Lab 作業索引，涵蓋 Kaggle、CNN、BiLSTM、BERT 與 YOLO11n，附各項指標，repo 公開。國立臺灣科技大學 MVC Lab（多媒體與電腦視覺實驗室）2025 春季課程的五份作業合集。一學期下來…</p></li>
+                <li><a href="EXP/project_15.html">澎湖水產種苗繁殖場實習：遠海梭子蟹育苗到放流 14,531 隻的全紀錄</a><p>2023 年暑期在澎湖縣水產種苗繁殖場實習，走完遠海梭子蟹 12 天育苗週期，放流 14,531 隻稚蟹到海草床海域。國立臺灣海洋大學水產養殖學系大二下的暑期實習紀錄。地點在澎湖縣水產種苗繁殖場（公家機構），任務分配在螺蟹組…</p></li>
+                <li><a href="EXP/project_14.html">Device Tabs Opener v2.2.0：UI 重整、中英雙語與勾選式互動</a><p>Device Tabs Opener v2.2.0 已送 Chrome Web Store 審核，審核期間線上 v2.1.0 持續運作。Device Tabs Opener v2.1.0 上架後，功能面已完成跨裝置分頁的批次開啟…</p></li>
+                <li><a href="EXP/project_13.html">NTUST AI 期末作業：V2 雙軸實驗 60.9%→76.4%</a><p>期末作業的 V2 以 15 種工具與模型組合，把 10 份規格書的抽取準確率從 60.9% 推到 76.4%。國立臺灣科技大學「 Cloud Solution Architect 培訓班 」2026 春季期末作業…</p></li>
+                <li><a href="EXP/project_12.html">YouTube 整理工具的兩個世代：從 n8n Excel 到 Vision Pipeline</a><p>yt-digest 第二代已開放公測，貼上 YouTube 連結幾分鐘後取得含章節跳轉的中文整理，每支約 0.10 至 0.20 美元。同一個需求，把 YouTube 影片轉成可以帶走的中文整理，用兩種完全不同的工程方法各做了一次…</p></li>
+                <li><a href="EXP/project_11.html">補上 Chrome 同步分頁的操作缺口：Device Tabs Opener</a><p>Device Tabs Opener 已通過 Chrome Web Store 審核上架，採 MIT 授權，可把手機分頁批次開到桌面新視窗。一支解決「從其他裝置批次開啟分頁」需求的 Chrome Extension…</p></li>
+                <li><a href="EXP/project_10.html">從非結構到可查詢：密室逃脫評級表的自動化整理</a><p>Roger Song 的密室逃脫心得已整理成分地區 Google Sheets，含 9 個欄位，整理日期 2026.03.21。將一篇長篇部落格心得，透過 AI 自動化爬梳為可排序、可篩選的結構化資料表。過程紀錄與方法說明。</p></li>
+                <li><a href="EXP/project_09.html">Claude Code 架構解構 (下)：工程實踐、工具治理與驗證閉環</a><p>系列下篇，整理工具設計原則、Subagents 的四項配置、高頻指令與三個演化階段，內容參考 Tw93 的文章。本篇是「Claude Code 架構解構」系列下篇，視角轉向執行層面…</p></li>
+                <li><a href="EXP/project_08.html">Claude Code 架構解構 (上)：系統分層、上下文邊界與緩存機制</a><p>整理 Claude Code 的六層架構、上下文分層策略與 Prompt Caching 前綴順序，為系列上篇，參考 Tw93 的文章。本篇整理自近半年深度使用 Claude Code 的踩坑經驗。剛開始容易將其視為 ChatBot…</p></li>
+                <li><a href="EXP/project_07.html">AI Agent 生態系的機制解構：從 Pixel Agents 改寫經驗談 Skills 的定位</a><p>以 Pixel Agents 改寫經驗為起點，用一張表比較 Skills、Custom Commands、MCP 與 Subagents。從開源專案改寫經驗出發…</p></li>
+                <li><a href="EXP/project_06.html">LINE 訊息分析器：兩天深度重構全記錄</a><p>line-message-analyzer 已重構為支援任意人數與響應式版面並移除 jQuery，尚有 Issue #2、#4 待解。本專案針對開源工具 line-message-analyzer 進行底層架構與前端介面的深度重構…</p></li>
+                <li><a href="EXP/project_05.html">AI 客服自動化系統建置：Make、LLM 與知識庫之整合架構</a><p>以 Make 串接 LINE、Google 文件與 LLM 的客服流程已完成設計，含意圖識別、RAG 與人工轉接，文中的成效數字為設計目標。本專案用 Make 平台搭了一套自動化客服系統…</p></li>
+                <li><a href="EXP/project_04.html">塔羅 Prompt 煉金術師：生成式 AI 之動態提示詞工程實作</a><p>塔羅抽牌網頁模組已可使用，單張抽牌後依領域、牌號與正逆位自動合成可貼進 LLM 的提示詞，文中說明 78 張牌的資料集。一個在網頁上抽塔羅牌、把結果組成 System Prompt 的前端模組。抽牌之後…</p></li>
+                <li><a href="EXP/project_03.html">AI 助理框架部署 (下)：Google Workspace 整合與實戰</a><p>雲端上的 Clawdbot 已安裝 Gog 技能並完成 Google OAuth 授權，可用自然語言操作 Gmail 與行事曆。這篇把雲端上的 AI 助理 Clawdbot 接上 Google 服務…</p></li>
+                <li><a href="EXP/project_02.html">AI 助理框架部署 (上)：基礎設施建置與服務常駐化配置</a><p>Clawdbot 已部署在 Azure 虛擬機並註冊為 systemd 背景服務，經 SSH 隧道存取後台，Telegram 收發測試通過。本專案把一套開源 AI 代理框架（Clawdbot）裝到雲端虛擬機…</p></li>
+                <li><a href="EXP/project_01.html">個人網站建置紀實：靜態架構部署與 AI 協作開發</a><p>個人網站 v1.0 以手刻 HTML、CSS、JS 建成靜態站，託管於 GitHub Pages，後續加入中英雙語與資料驅動列表。本專案紀錄個人網站 (v1.0) 的建置與部署過程…</p></li>
+            </ul>
+        </noscript>
+        <!-- static-list:end -->
         <div id="project-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
         </div>
         <p id="pj-empty" class="list-empty" hidden>沒有符合的專案。</p>

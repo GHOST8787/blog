@@ -32,7 +32,7 @@ import sys
 import threading
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent   # blog/
-PORT = 8791
+PORT = 0  # 0＝每次自動取一個空的埠，可以同時跑好幾份
 
 BANNED = re.compile(r'並非|不是.{0,12}而是|不只是|而不(是|靠|用|在|由|為)')
 EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-➿]')
@@ -133,7 +133,7 @@ async def run(files, shot):
                 page.on('pageerror', lambda e: errors.append(str(e)))
                 page.on('response', lambda r: bad.append('%d %s' % (r.status, r.url.split('/')[-1]))
                         if r.status >= 400 and 'favicon' not in r.url else None)
-                await page.goto('http://127.0.0.1:%d/%s' % (PORT, rel.replace('\\', '/')),
+                await page.goto('http://127.0.0.1:%d/%s' % (httpd.server_address[1], rel.replace('\\', '/')),
                                 wait_until='networkidle')
                 await page.wait_for_timeout(1300)
                 # 捲到底再回頂，逼 loading="lazy" 的圖真的發請求，

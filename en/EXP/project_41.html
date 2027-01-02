@@ -15,13 +15,14 @@
     <meta property="og:title" content="Push to GitHub and the laptop updates itself: Failed tests stop the release, a broken start keeps the old version | GHOST.ouo">
     <meta property="og:description" content="After I push code to GitHub, k3s on my laptop switches to the new version by itself. I pushed two faulty versions on purpose and then broke a setting by hand to see how it would react…">
     <meta property="og:url" content="https://ghost8787.github.io/blog/en/EXP/project_41.html">
-    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_41.4.webp">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Push to GitHub and the laptop updates itself: Failed tests stop the release, a broken start keeps the old version | GHOST.ouo">
     <meta name="twitter:description" content="After I push code to GitHub, k3s on my laptop switches to the new version by itself. I pushed two faulty versions on purpose and then broke a setting by hand to see how it would react…">
-    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Push to GitHub and the laptop updates itself","alternativeHeadline":"Failed tests stop the release, a broken start keeps the old version","description":"After I push code to GitHub, k3s on my laptop switches to the new version by itself. I pushed two faulty versions on purpose and then broke a setting by hand to see how it would react…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-27","inLanguage":"en","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/en/EXP/project_41.html"}</script>
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_41.4.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Push to GitHub and the laptop updates itself","alternativeHeadline":"Failed tests stop the release, a broken start keeps the old version","description":"After I push code to GitHub, k3s on my laptop switches to the new version by itself. I pushed two faulty versions on purpose and then broke a setting by hand to see how it would react…","image":"https://ghost8787.github.io/blog/PNG/project_41.4.webp","datePublished":"2026-12-27","inLanguage":"en","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/en/EXP/project_41.html"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GHOST.ouo","item":"https://ghost8787.github.io/blog/en/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ghost8787.github.io/blog/en/projects.html"},{"@type":"ListItem","position":3,"name":"Push to GitHub and the laptop updates itself"}]}</script>
     <!-- seo:end -->
     <link rel="icon" type="image/png" href="../../PNG/favicon-64.png">
     <link rel="apple-touch-icon" href="../../PNG/favicon-180.png">
@@ -160,6 +161,11 @@ spec:
 
             <p>Next I pushed a faulty version on purpose. My test requires the answer to start with <code>hello</code>, and I changed it to <code>hi v3</code>. The test failed on GitHub, <code>live</code> stayed where it was, the laptop never learned of the change, and the service kept answering <code>hello v2</code>.</p>
 
+            <figure class="mx-auto my-10">
+                <img src="../../PNG/project_41.2.webp" alt="GitHub Actions run history: only the v3 run failed its tests" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">GitHub Actions run history: only the v3 run failed its tests</figcaption>
+            </figure>
+
             <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Tests pass, but it will not run</h3>
 
             <p>The tests check only the program, not whether the Kubernetes settings are valid. So I changed the answer to <code>hello v4</code>, which passes, and at the same time changed the port in the settings from <code>8000</code> to <code>8000x</code>. The tests passed and the new version reached the laptop. The new Pod crashed as soon as it started:</p>
@@ -171,6 +177,11 @@ hello-cf776b476-7ffm2   0/1     CrashLoopBackOff   3</code></pre>
 </div>
 
             <p>The upper one is the old Pod and the lower one is the new. Since the new one was never ready, Kubernetes did not stop the old one, and users still saw <code>hello v2</code>. I set Flux to wait at most 40 seconds, after which it marked the update as failed.</p>
+
+            <figure class="mx-auto my-10">
+                <img src="../../PNG/project_41.3.webp" alt="The new version keeps crashing while the old one serves, and the URL still answers hello v2" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">The new version keeps crashing while the old one serves, and the URL still answers hello v2</figcaption>
+            </figure>
 
             <p>It does not roll back by itself. It only retries the same version at intervals until I push a fixed one. I corrected the port and pushed again, and about a minute later the service switched to <code>hello v4</code>.</p>
 
