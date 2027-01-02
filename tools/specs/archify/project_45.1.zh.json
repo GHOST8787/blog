@@ -1,0 +1,244 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "改變 AI 做事習慣的兩個專案",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   878,
+   386
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "人與操作介面"
+    },
+    "backend": {
+     "label": "執行工作的程式"
+    },
+    "database": {
+     "label": "存放資料"
+    },
+    "cloud": {
+     "label": "執行環境"
+    },
+    "messagebus": {
+     "label": "轉送與排隊"
+    },
+    "security": {
+     "label": "登入與驗證"
+    },
+    "external": {
+     "label": "外部服務"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "r0n0",
+   "type": "frontend",
+   "label": "使用者",
+   "sublabel": "提出需求的人",
+   "pos": [
+    44,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r0n1",
+   "type": "backend",
+   "label": "grill-with-docs",
+   "sublabel": "反問需求的技能",
+   "pos": [
+    261,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r0n2",
+   "type": "database",
+   "label": "規格與工作單",
+   "sublabel": "確認後的文件",
+   "pos": [
+    477,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r0n3",
+   "type": "backend",
+   "label": "implement-spec",
+   "sublabel": "分派工作的技能",
+   "pos": [
+    694,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n0",
+   "type": "backend",
+   "label": "啟動掛鉤",
+   "sublabel": "開工時執行的程式",
+   "pos": [
+    44,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n1",
+   "type": "database",
+   "label": "SKILL.md",
+   "sublabel": "寫程式的規則",
+   "pos": [
+    261,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n2",
+   "type": "backend",
+   "label": "AI 代理程式",
+   "sublabel": "Claude Code 等",
+   "pos": [
+    477,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n3",
+   "type": "database",
+   "label": "程式碼",
+   "sublabel": "這次的修改",
+   "pos": [
+    694,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Skills",
+   "wraps": [
+    "r0n0",
+    "r0n1",
+    "r0n2",
+    "r0n3"
+   ],
+   "pad": 24
+  },
+  {
+   "kind": "region",
+   "label": "Ponytail",
+   "wraps": [
+    "r1n0",
+    "r1n1",
+    "r1n2",
+    "r1n3"
+   ],
+   "pad": 24
+  }
+ ],
+ "connections": [
+  {
+   "id": "r0e0",
+   "from": "r0n0",
+   "to": "r0n1",
+   "label": "說需求",
+   "variant": "emphasis",
+   "labelAt": [
+    222.5,
+    80
+   ]
+  },
+  {
+   "id": "r0e1",
+   "from": "r0n1",
+   "to": "r0n2",
+   "label": "整理",
+   "variant": "emphasis",
+   "labelAt": [
+    439.0,
+    80
+   ]
+  },
+  {
+   "id": "r0e2",
+   "from": "r0n2",
+   "to": "r0n3",
+   "label": "交辦",
+   "variant": "emphasis",
+   "labelAt": [
+    655.5,
+    80
+   ]
+  },
+  {
+   "id": "r1e0",
+   "from": "r1n0",
+   "to": "r1n1",
+   "label": "讀取",
+   "variant": "emphasis",
+   "labelAt": [
+    222.5,
+    226
+   ]
+  },
+  {
+   "id": "r1e1",
+   "from": "r1n1",
+   "to": "r1n2",
+   "label": "帶入",
+   "variant": "emphasis",
+   "labelAt": [
+    439.0,
+    226
+   ]
+  },
+  {
+   "id": "r1e2",
+   "from": "r1n2",
+   "to": "r1n3",
+   "label": "寫出",
+   "variant": "emphasis",
+   "labelAt": [
+    655.5,
+    226
+   ]
+  }
+ ]
+}

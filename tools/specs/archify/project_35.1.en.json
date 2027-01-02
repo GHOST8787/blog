@@ -1,0 +1,174 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Kubernetes model service architecture",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   778,
+   436
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "People & UI"
+    },
+    "backend": {
+     "label": "Programs"
+    },
+    "database": {
+     "label": "Stored data"
+    },
+    "cloud": {
+     "label": "Runtime"
+    },
+    "messagebus": {
+     "label": "Routing & queues"
+    },
+    "security": {
+     "label": "Sign-in"
+    },
+    "external": {
+     "label": "External"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "kubectl",
+   "type": "frontend",
+   "label": "kubectl",
+   "sublabel": "Command tool",
+   "pos": [
+    24,
+    68
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "client",
+   "type": "frontend",
+   "label": "User",
+   "sublabel": "Sends questions",
+   "pos": [
+    24,
+    248
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "deploy",
+   "type": "backend",
+   "label": "Deployment",
+   "sublabel": "Copies, versions",
+   "pos": [
+    292,
+    68
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "svc",
+   "type": "messagebus",
+   "label": "Service",
+   "sublabel": "Fixed entrance",
+   "pos": [
+    292,
+    248
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "server",
+   "type": "backend",
+   "label": "Model service",
+   "sublabel": "Container",
+   "pos": [
+    566,
+    158
+   ],
+   "size": [
+    160,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "k3s",
+   "wraps": [
+    "deploy",
+    "svc",
+    "server"
+   ],
+   "pad": 28
+  },
+  {
+   "kind": "region",
+   "label": "Pod",
+   "wraps": [
+    "server"
+   ],
+   "pad": 20
+  }
+ ],
+ "connections": [
+  {
+   "id": "apply",
+   "from": "kubectl",
+   "to": "deploy",
+   "label": "Apply",
+   "labelAt": [
+    224,
+    92
+   ]
+  },
+  {
+   "id": "ask",
+   "from": "client",
+   "to": "svc",
+   "label": "Port 30800",
+   "variant": "emphasis",
+   "labelAt": [
+    224,
+    272
+   ]
+  },
+  {
+   "id": "keep",
+   "from": "deploy",
+   "to": "server",
+   "label": "Replace",
+   "labelAt": [
+    499,
+    137
+   ]
+  },
+  {
+   "id": "route",
+   "from": "svc",
+   "to": "server",
+   "label": "By label",
+   "variant": "emphasis",
+   "labelAt": [
+    499,
+    241
+   ]
+  }
+ ]
+}

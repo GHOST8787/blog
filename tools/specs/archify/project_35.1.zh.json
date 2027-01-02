@@ -1,0 +1,174 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Kubernetes 模型服務架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   778,
+   436
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "人與操作介面"
+    },
+    "backend": {
+     "label": "執行工作的程式"
+    },
+    "database": {
+     "label": "存放資料"
+    },
+    "cloud": {
+     "label": "執行環境"
+    },
+    "messagebus": {
+     "label": "轉送與排隊"
+    },
+    "security": {
+     "label": "登入與驗證"
+    },
+    "external": {
+     "label": "外部服務"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "kubectl",
+   "type": "frontend",
+   "label": "kubectl",
+   "sublabel": "下指令的工具",
+   "pos": [
+    24,
+    68
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "client",
+   "type": "frontend",
+   "label": "使用者",
+   "sublabel": "送出問題的程式",
+   "pos": [
+    24,
+    248
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "deploy",
+   "type": "backend",
+   "label": "Deployment",
+   "sublabel": "管理份數與設定版本",
+   "pos": [
+    292,
+    68
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "svc",
+   "type": "messagebus",
+   "label": "Service",
+   "sublabel": "固定的連線入口",
+   "pos": [
+    292,
+    248
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "server",
+   "type": "backend",
+   "label": "模型服務",
+   "sublabel": "容器",
+   "pos": [
+    566,
+    158
+   ],
+   "size": [
+    160,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "k3s",
+   "wraps": [
+    "deploy",
+    "svc",
+    "server"
+   ],
+   "pad": 28
+  },
+  {
+   "kind": "region",
+   "label": "Pod",
+   "wraps": [
+    "server"
+   ],
+   "pad": 20
+  }
+ ],
+ "connections": [
+  {
+   "id": "apply",
+   "from": "kubectl",
+   "to": "deploy",
+   "label": "套用設定",
+   "labelAt": [
+    224,
+    92
+   ]
+  },
+  {
+   "id": "ask",
+   "from": "client",
+   "to": "svc",
+   "label": "30800 埠",
+   "variant": "emphasis",
+   "labelAt": [
+    224,
+    272
+   ]
+  },
+  {
+   "id": "keep",
+   "from": "deploy",
+   "to": "server",
+   "label": "少了就補",
+   "labelAt": [
+    499,
+    137
+   ]
+  },
+  {
+   "id": "route",
+   "from": "svc",
+   "to": "server",
+   "label": "靠標籤轉送",
+   "variant": "emphasis",
+   "labelAt": [
+    499,
+    241
+   ]
+  }
+ ]
+}

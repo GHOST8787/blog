@@ -1,0 +1,344 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Three projects that run and manage AI",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   878,
+   532
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "People & UI"
+    },
+    "backend": {
+     "label": "Programs"
+    },
+    "database": {
+     "label": "Stored data"
+    },
+    "cloud": {
+     "label": "Runtime"
+    },
+    "messagebus": {
+     "label": "Routing & queues"
+    },
+    "security": {
+     "label": "Sign-in"
+    },
+    "external": {
+     "label": "External"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "r0n0",
+   "type": "database",
+   "label": "profile",
+   "sublabel": "Plugin setup",
+   "pos": [
+    44,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r0n1",
+   "type": "backend",
+   "label": "Cordis",
+   "sublabel": "Plugin framework",
+   "pos": [
+    261,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r0n2",
+   "type": "backend",
+   "label": "agent-loop",
+   "sublabel": "Main loop",
+   "pos": [
+    477,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r0n3",
+   "type": "database",
+   "label": "session log",
+   "sublabel": "Chat, tool log",
+   "pos": [
+    694,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n0",
+   "type": "frontend",
+   "label": "Interfaces",
+   "sublabel": "Desktop, phone, CLI",
+   "pos": [
+    44,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n1",
+   "type": "backend",
+   "label": "runtime",
+   "sublabel": "Runs workspaces",
+   "pos": [
+    261,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n2",
+   "type": "cloud",
+   "label": "worktree",
+   "sublabel": "Separate folder",
+   "pos": [
+    477,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n3",
+   "type": "external",
+   "label": "AI agent",
+   "sublabel": "Claude Code etc.",
+   "pos": [
+    694,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r2n0",
+   "type": "messagebus",
+   "label": "Wakeup queue",
+   "sublabel": "Schedule, task",
+   "pos": [
+    44,
+    348
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r2n1",
+   "type": "backend",
+   "label": "Server",
+   "sublabel": "Tasks, budgets",
+   "pos": [
+    261,
+    348
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r2n2",
+   "type": "messagebus",
+   "label": "adapter",
+   "sublabel": "AI adapters",
+   "pos": [
+    477,
+    348
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r2n3",
+   "type": "external",
+   "label": "AI agent",
+   "sublabel": "Claude Code etc.",
+   "pos": [
+    694,
+    348
+   ],
+   "size": [
+    140,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "DeepSeek Harness",
+   "wraps": [
+    "r0n0",
+    "r0n1",
+    "r0n2",
+    "r0n3"
+   ],
+   "pad": 24
+  },
+  {
+   "kind": "region",
+   "label": "Orca",
+   "wraps": [
+    "r1n0",
+    "r1n1",
+    "r1n2",
+    "r1n3"
+   ],
+   "pad": 24
+  },
+  {
+   "kind": "region",
+   "label": "Paperclip",
+   "wraps": [
+    "r2n0",
+    "r2n1",
+    "r2n2",
+    "r2n3"
+   ],
+   "pad": 24
+  }
+ ],
+ "connections": [
+  {
+   "id": "r0e0",
+   "from": "r0n0",
+   "to": "r0n1",
+   "label": "Assemble",
+   "variant": "emphasis",
+   "labelAt": [
+    222.5,
+    80
+   ]
+  },
+  {
+   "id": "r0e1",
+   "from": "r0n1",
+   "to": "r0n2",
+   "label": "Mount",
+   "variant": "emphasis",
+   "labelAt": [
+    439.0,
+    80
+   ]
+  },
+  {
+   "id": "r0e2",
+   "from": "r0n2",
+   "to": "r0n3",
+   "label": "Write",
+   "variant": "emphasis",
+   "labelAt": [
+    655.5,
+    80
+   ]
+  },
+  {
+   "id": "r1e0",
+   "from": "r1n0",
+   "to": "r1n1",
+   "label": "Command",
+   "variant": "emphasis",
+   "labelAt": [
+    222.5,
+    226
+   ]
+  },
+  {
+   "id": "r1e1",
+   "from": "r1n1",
+   "to": "r1n2",
+   "label": "Create",
+   "variant": "emphasis",
+   "labelAt": [
+    439.0,
+    226
+   ]
+  },
+  {
+   "id": "r1e2",
+   "from": "r1n2",
+   "to": "r1n3",
+   "label": "Run",
+   "variant": "emphasis",
+   "labelAt": [
+    655.5,
+    226
+   ]
+  },
+  {
+   "id": "r2e0",
+   "from": "r2n0",
+   "to": "r2n1",
+   "label": "Trigger",
+   "variant": "emphasis",
+   "labelAt": [
+    222.5,
+    372
+   ]
+  },
+  {
+   "id": "r2e1",
+   "from": "r2n1",
+   "to": "r2n2",
+   "label": "Call",
+   "variant": "emphasis",
+   "labelAt": [
+    439.0,
+    372
+   ]
+  },
+  {
+   "id": "r2e2",
+   "from": "r2n2",
+   "to": "r2n3",
+   "label": "Start",
+   "variant": "emphasis",
+   "labelAt": [
+    655.5,
+    372
+   ]
+  }
+ ]
+}

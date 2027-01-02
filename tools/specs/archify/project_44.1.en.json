@@ -1,0 +1,178 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Monitoring points architecture",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   700,
+   540
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "People & UI"
+    },
+    "backend": {
+     "label": "Programs"
+    },
+    "database": {
+     "label": "Stored data"
+    },
+    "cloud": {
+     "label": "Runtime"
+    },
+    "messagebus": {
+     "label": "Routing & queues"
+    },
+    "security": {
+     "label": "Sign-in"
+    },
+    "external": {
+     "label": "External"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "cli",
+   "type": "backend",
+   "label": "Load sender",
+   "sublabel": "User side",
+   "pos": [
+    24,
+    44
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "smp",
+   "type": "backend",
+   "label": "Sampler",
+   "sublabel": "Once a second",
+   "pos": [
+    24,
+    264
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "api",
+   "type": "backend",
+   "label": "Chat API",
+   "sublabel": "Answers",
+   "pos": [
+    476,
+    44
+   ],
+   "size": [
+    180,
+    72
+   ]
+  },
+  {
+   "id": "h",
+   "type": "backend",
+   "label": "/health",
+   "sublabel": "Health check",
+   "pos": [
+    476,
+    154
+   ],
+   "size": [
+    180,
+    72
+   ]
+  },
+  {
+   "id": "m",
+   "type": "backend",
+   "label": "/metrics",
+   "sublabel": "vLLM state",
+   "pos": [
+    476,
+    264
+   ],
+   "size": [
+    180,
+    72
+   ]
+  },
+  {
+   "id": "smi",
+   "type": "backend",
+   "label": "nvidia-smi",
+   "sublabel": "GPU tool",
+   "pos": [
+    476,
+    388
+   ],
+   "size": [
+    180,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "vLLM",
+   "wraps": [
+    "api",
+    "h",
+    "m"
+   ],
+   "pad": 20
+  }
+ ],
+ "connections": [
+  {
+   "id": "cli-api",
+   "from": "cli",
+   "to": "api",
+   "label": "First word, speed",
+   "variant": "emphasis"
+  },
+  {
+   "id": "smp-h",
+   "from": "smp",
+   "to": "h",
+   "label": "Responding?",
+   "variant": "default",
+   "labelAt": [
+    403,
+    190
+   ]
+  },
+  {
+   "id": "smp-m",
+   "from": "smp",
+   "to": "m",
+   "label": "Queue, KV cache",
+   "variant": "default",
+   "labelAt": [
+    403,
+    300
+   ]
+  },
+  {
+   "id": "smp-smi",
+   "from": "smp",
+   "to": "smi",
+   "label": "VRAM usage",
+   "variant": "default",
+   "labelAt": [
+    403,
+    424
+   ]
+  }
+ ]
+}

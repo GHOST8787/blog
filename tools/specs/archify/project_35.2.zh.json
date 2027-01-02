@@ -1,0 +1,132 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "執行環境層級架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   878,
+   240
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "人與操作介面"
+    },
+    "backend": {
+     "label": "執行工作的程式"
+    },
+    "database": {
+     "label": "存放資料"
+    },
+    "cloud": {
+     "label": "執行環境"
+    },
+    "messagebus": {
+     "label": "轉送與排隊"
+    },
+    "security": {
+     "label": "登入與驗證"
+    },
+    "external": {
+     "label": "外部服務"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "win",
+   "type": "cloud",
+   "label": "Windows",
+   "sublabel": "筆電的作業系統",
+   "pos": [
+    24,
+    84
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "wsl",
+   "type": "cloud",
+   "label": "WSL2",
+   "sublabel": "Windows 裡的 Linux",
+   "pos": [
+    254,
+    84
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "k3s",
+   "type": "cloud",
+   "label": "k3s",
+   "sublabel": "輕量版 Kubernetes",
+   "pos": [
+    484,
+    84
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "pod",
+   "type": "backend",
+   "label": "Pod",
+   "sublabel": "裝著模型服務的容器",
+   "pos": [
+    714,
+    84
+   ],
+   "size": [
+    140,
+    72
+   ]
+  }
+ ],
+ "boundaries": [],
+ "connections": [
+  {
+   "id": "win-wsl",
+   "from": "win",
+   "to": "wsl",
+   "label": "裡面跑",
+   "variant": "emphasis",
+   "labelAt": [
+    209,
+    108
+   ]
+  },
+  {
+   "id": "wsl-k3s",
+   "from": "wsl",
+   "to": "k3s",
+   "label": "裡面跑",
+   "variant": "emphasis",
+   "labelAt": [
+    439,
+    108
+   ]
+  },
+  {
+   "id": "k3s-pod",
+   "from": "k3s",
+   "to": "pod",
+   "label": "裡面跑",
+   "variant": "emphasis",
+   "labelAt": [
+    669,
+    108
+   ]
+  }
+ ]
+}

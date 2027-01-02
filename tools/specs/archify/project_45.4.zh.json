@@ -1,0 +1,344 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "拿 AI 完成一件事的三個專案",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   878,
+   532
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "人與操作介面"
+    },
+    "backend": {
+     "label": "執行工作的程式"
+    },
+    "database": {
+     "label": "存放資料"
+    },
+    "cloud": {
+     "label": "執行環境"
+    },
+    "messagebus": {
+     "label": "轉送與排隊"
+    },
+    "security": {
+     "label": "登入與驗證"
+    },
+    "external": {
+     "label": "外部服務"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "r0n0",
+   "type": "database",
+   "label": "program.md",
+   "sublabel": "人寫的指示",
+   "pos": [
+    44,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r0n1",
+   "type": "backend",
+   "label": "AI 代理程式",
+   "sublabel": "提出並修改實驗",
+   "pos": [
+    261,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r0n2",
+   "type": "backend",
+   "label": "train.py",
+   "sublabel": "模型與訓練程式",
+   "pos": [
+    477,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r0n3",
+   "type": "database",
+   "label": "val_bpb",
+   "sublabel": "這次實驗的分數",
+   "pos": [
+    694,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n0",
+   "type": "backend",
+   "label": "AI 代理程式",
+   "sublabel": "提出問題",
+   "pos": [
+    44,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n1",
+   "type": "backend",
+   "label": "REA",
+   "sublabel": "MCP 與命令列工具",
+   "pos": [
+    261,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n2",
+   "type": "external",
+   "label": "分析工具",
+   "sublabel": "Ghidra、IDA 等",
+   "pos": [
+    477,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n3",
+   "type": "database",
+   "label": "Evidence",
+   "sublabel": "附來源的觀察",
+   "pos": [
+    694,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r2n0",
+   "type": "external",
+   "label": "公開資料",
+   "sublabel": "航班、衛星、船隻",
+   "pos": [
+    44,
+    348
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r2n1",
+   "type": "backend",
+   "label": "本機伺服器",
+   "sublabel": "抓資料與保管金鑰",
+   "pos": [
+    261,
+    348
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r2n2",
+   "type": "backend",
+   "label": "圖層模組",
+   "sublabel": "一種資料一個模組",
+   "pos": [
+    477,
+    348
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r2n3",
+   "type": "frontend",
+   "label": "CesiumJS",
+   "sublabel": "瀏覽器裡的 3D 地球",
+   "pos": [
+    694,
+    348
+   ],
+   "size": [
+    140,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "AutoResearch",
+   "wraps": [
+    "r0n0",
+    "r0n1",
+    "r0n2",
+    "r0n3"
+   ],
+   "pad": 24
+  },
+  {
+   "kind": "region",
+   "label": "REA",
+   "wraps": [
+    "r1n0",
+    "r1n1",
+    "r1n2",
+    "r1n3"
+   ],
+   "pad": 24
+  },
+  {
+   "kind": "region",
+   "label": "God's Eye View",
+   "wraps": [
+    "r2n0",
+    "r2n1",
+    "r2n2",
+    "r2n3"
+   ],
+   "pad": 24
+  }
+ ],
+ "connections": [
+  {
+   "id": "r0e0",
+   "from": "r0n0",
+   "to": "r0n1",
+   "label": "讀取",
+   "variant": "emphasis",
+   "labelAt": [
+    222.5,
+    80
+   ]
+  },
+  {
+   "id": "r0e1",
+   "from": "r0n1",
+   "to": "r0n2",
+   "label": "修改",
+   "variant": "emphasis",
+   "labelAt": [
+    439.0,
+    80
+   ]
+  },
+  {
+   "id": "r0e2",
+   "from": "r0n2",
+   "to": "r0n3",
+   "label": "輸出",
+   "variant": "emphasis",
+   "labelAt": [
+    655.5,
+    80
+   ]
+  },
+  {
+   "id": "r1e0",
+   "from": "r1n0",
+   "to": "r1n1",
+   "label": "提問",
+   "variant": "emphasis",
+   "labelAt": [
+    222.5,
+    226
+   ]
+  },
+  {
+   "id": "r1e1",
+   "from": "r1n1",
+   "to": "r1n2",
+   "label": "呼叫",
+   "variant": "emphasis",
+   "labelAt": [
+    439.0,
+    226
+   ]
+  },
+  {
+   "id": "r1e2",
+   "from": "r1n2",
+   "to": "r1n3",
+   "label": "整理",
+   "variant": "emphasis",
+   "labelAt": [
+    655.5,
+    226
+   ]
+  },
+  {
+   "id": "r2e0",
+   "from": "r2n0",
+   "to": "r2n1",
+   "label": "抓取",
+   "variant": "emphasis",
+   "labelAt": [
+    222.5,
+    372
+   ]
+  },
+  {
+   "id": "r2e1",
+   "from": "r2n1",
+   "to": "r2n2",
+   "label": "轉交",
+   "variant": "emphasis",
+   "labelAt": [
+    439.0,
+    372
+   ]
+  },
+  {
+   "id": "r2e2",
+   "from": "r2n2",
+   "to": "r2n3",
+   "label": "畫出",
+   "variant": "emphasis",
+   "labelAt": [
+    655.5,
+    372
+   ]
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Two projects that change how AI works",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   878,
+   386
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "People & UI"
+    },
+    "backend": {
+     "label": "Programs"
+    },
+    "database": {
+     "label": "Stored data"
+    },
+    "cloud": {
+     "label": "Runtime"
+    },
+    "messagebus": {
+     "label": "Routing & queues"
+    },
+    "security": {
+     "label": "Sign-in"
+    },
+    "external": {
+     "label": "External"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "r0n0",
+   "type": "frontend",
+   "label": "User",
+   "sublabel": "Has a request",
+   "pos": [
+    44,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r0n1",
+   "type": "backend",
+   "label": "grill-with-docs",
+   "sublabel": "Asks back",
+   "pos": [
+    261,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r0n2",
+   "type": "database",
+   "label": "Spec, tickets",
+   "sublabel": "Confirmed docs",
+   "pos": [
+    477,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r0n3",
+   "type": "backend",
+   "label": "implement-spec",
+   "sublabel": "Assigns work",
+   "pos": [
+    694,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n0",
+   "type": "backend",
+   "label": "Startup hook",
+   "sublabel": "Runs at start",
+   "pos": [
+    44,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n1",
+   "type": "database",
+   "label": "SKILL.md",
+   "sublabel": "Coding rules",
+   "pos": [
+    261,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n2",
+   "type": "backend",
+   "label": "AI agent",
+   "sublabel": "Claude Code etc.",
+   "pos": [
+    477,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n3",
+   "type": "database",
+   "label": "Code",
+   "sublabel": "This change",
+   "pos": [
+    694,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Skills",
+   "wraps": [
+    "r0n0",
+    "r0n1",
+    "r0n2",
+    "r0n3"
+   ],
+   "pad": 24
+  },
+  {
+   "kind": "region",
+   "label": "Ponytail",
+   "wraps": [
+    "r1n0",
+    "r1n1",
+    "r1n2",
+    "r1n3"
+   ],
+   "pad": 24
+  }
+ ],
+ "connections": [
+  {
+   "id": "r0e0",
+   "from": "r0n0",
+   "to": "r0n1",
+   "label": "Request",
+   "variant": "emphasis",
+   "labelAt": [
+    222.5,
+    80
+   ]
+  },
+  {
+   "id": "r0e1",
+   "from": "r0n1",
+   "to": "r0n2",
+   "label": "Organise",
+   "variant": "emphasis",
+   "labelAt": [
+    439.0,
+    80
+   ]
+  },
+  {
+   "id": "r0e2",
+   "from": "r0n2",
+   "to": "r0n3",
+   "label": "Assign",
+   "variant": "emphasis",
+   "labelAt": [
+    655.5,
+    80
+   ]
+  },
+  {
+   "id": "r1e0",
+   "from": "r1n0",
+   "to": "r1n1",
+   "label": "Read",
+   "variant": "emphasis",
+   "labelAt": [
+    222.5,
+    226
+   ]
+  },
+  {
+   "id": "r1e1",
+   "from": "r1n1",
+   "to": "r1n2",
+   "label": "Load",
+   "variant": "emphasis",
+   "labelAt": [
+    439.0,
+    226
+   ]
+  },
+  {
+   "id": "r1e2",
+   "from": "r1n2",
+   "to": "r1n3",
+   "label": "Write",
+   "variant": "emphasis",
+   "labelAt": [
+    655.5,
+    226
+   ]
+  }
+ ]
+}

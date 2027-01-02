@@ -1,0 +1,344 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "執行與管理 AI 的三個專案",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   878,
+   532
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "人與操作介面"
+    },
+    "backend": {
+     "label": "執行工作的程式"
+    },
+    "database": {
+     "label": "存放資料"
+    },
+    "cloud": {
+     "label": "執行環境"
+    },
+    "messagebus": {
+     "label": "轉送與排隊"
+    },
+    "security": {
+     "label": "登入與驗證"
+    },
+    "external": {
+     "label": "外部服務"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "r0n0",
+   "type": "database",
+   "label": "profile",
+   "sublabel": "外掛組合設定",
+   "pos": [
+    44,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r0n1",
+   "type": "backend",
+   "label": "Cordis",
+   "sublabel": "外掛框架",
+   "pos": [
+    261,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r0n2",
+   "type": "backend",
+   "label": "agent-loop",
+   "sublabel": "反覆執行的主迴圈",
+   "pos": [
+    477,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r0n3",
+   "type": "database",
+   "label": "session log",
+   "sublabel": "對話與工具紀錄",
+   "pos": [
+    694,
+    56
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n0",
+   "type": "frontend",
+   "label": "操作介面",
+   "sublabel": "桌面、手機、CLI",
+   "pos": [
+    44,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n1",
+   "type": "backend",
+   "label": "runtime",
+   "sublabel": "管理工作區與終端機",
+   "pos": [
+    261,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n2",
+   "type": "cloud",
+   "label": "worktree",
+   "sublabel": "獨立的工作目錄",
+   "pos": [
+    477,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r1n3",
+   "type": "external",
+   "label": "AI 代理程式",
+   "sublabel": "Claude Code 等",
+   "pos": [
+    694,
+    202
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r2n0",
+   "type": "messagebus",
+   "label": "喚醒佇列",
+   "sublabel": "排程、指派、手動",
+   "pos": [
+    44,
+    348
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r2n1",
+   "type": "backend",
+   "label": "伺服器",
+   "sublabel": "任務與預算",
+   "pos": [
+    261,
+    348
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r2n2",
+   "type": "messagebus",
+   "label": "adapter",
+   "sublabel": "各家 AI 的轉接器",
+   "pos": [
+    477,
+    348
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "r2n3",
+   "type": "external",
+   "label": "AI 代理程式",
+   "sublabel": "Claude Code 等",
+   "pos": [
+    694,
+    348
+   ],
+   "size": [
+    140,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "DeepSeek Harness",
+   "wraps": [
+    "r0n0",
+    "r0n1",
+    "r0n2",
+    "r0n3"
+   ],
+   "pad": 24
+  },
+  {
+   "kind": "region",
+   "label": "Orca",
+   "wraps": [
+    "r1n0",
+    "r1n1",
+    "r1n2",
+    "r1n3"
+   ],
+   "pad": 24
+  },
+  {
+   "kind": "region",
+   "label": "Paperclip",
+   "wraps": [
+    "r2n0",
+    "r2n1",
+    "r2n2",
+    "r2n3"
+   ],
+   "pad": 24
+  }
+ ],
+ "connections": [
+  {
+   "id": "r0e0",
+   "from": "r0n0",
+   "to": "r0n1",
+   "label": "組裝",
+   "variant": "emphasis",
+   "labelAt": [
+    222.5,
+    80
+   ]
+  },
+  {
+   "id": "r0e1",
+   "from": "r0n1",
+   "to": "r0n2",
+   "label": "掛載",
+   "variant": "emphasis",
+   "labelAt": [
+    439.0,
+    80
+   ]
+  },
+  {
+   "id": "r0e2",
+   "from": "r0n2",
+   "to": "r0n3",
+   "label": "寫入",
+   "variant": "emphasis",
+   "labelAt": [
+    655.5,
+    80
+   ]
+  },
+  {
+   "id": "r1e0",
+   "from": "r1n0",
+   "to": "r1n1",
+   "label": "下指令",
+   "variant": "emphasis",
+   "labelAt": [
+    222.5,
+    226
+   ]
+  },
+  {
+   "id": "r1e1",
+   "from": "r1n1",
+   "to": "r1n2",
+   "label": "建立",
+   "variant": "emphasis",
+   "labelAt": [
+    439.0,
+    226
+   ]
+  },
+  {
+   "id": "r1e2",
+   "from": "r1n2",
+   "to": "r1n3",
+   "label": "執行",
+   "variant": "emphasis",
+   "labelAt": [
+    655.5,
+    226
+   ]
+  },
+  {
+   "id": "r2e0",
+   "from": "r2n0",
+   "to": "r2n1",
+   "label": "觸發",
+   "variant": "emphasis",
+   "labelAt": [
+    222.5,
+    372
+   ]
+  },
+  {
+   "id": "r2e1",
+   "from": "r2n1",
+   "to": "r2n2",
+   "label": "呼叫",
+   "variant": "emphasis",
+   "labelAt": [
+    439.0,
+    372
+   ]
+  },
+  {
+   "id": "r2e2",
+   "from": "r2n2",
+   "to": "r2n3",
+   "label": "啟動",
+   "variant": "emphasis",
+   "labelAt": [
+    655.5,
+    372
+   ]
+  }
+ ]
+}

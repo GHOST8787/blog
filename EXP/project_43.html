@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth ar-serif">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KV cache 放在哪裡：顯示記憶體與 DRAM 的實測差別 | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="KV cache 是模型讀過內容之後留下的計算結果。結果留在顯示記憶體裡，模型就不用重讀同一份文件。就算結果被擠掉，也可以從 DRAM 搬回來。我在學地端 AI 的時候，常常看到 KV cache 這個詞。很多人問同一份文件的時候…">
+    <link rel="canonical" href="https://ghost8787.github.io/blog/EXP/project_43.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_43.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_43.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_43.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="KV cache 放在哪裡：顯示記憶體與 DRAM 的實測差別 | GHOST.ouo">
+    <meta property="og:description" content="KV cache 是模型讀過內容之後留下的計算結果。結果留在顯示記憶體裡，模型就不用重讀同一份文件。就算結果被擠掉，也可以從 DRAM 搬回來。我在學地端 AI 的時候，常常看到 KV cache 這個詞。很多人問同一份文件的時候…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_43.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="KV cache 放在哪裡：顯示記憶體與 DRAM 的實測差別 | GHOST.ouo">
+    <meta name="twitter:description" content="KV cache 是模型讀過內容之後留下的計算結果。結果留在顯示記憶體裡，模型就不用重讀同一份文件。就算結果被擠掉，也可以從 DRAM 搬回來。我在學地端 AI 的時候，常常看到 KV cache 這個詞。很多人問同一份文件的時候…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"KV cache 放在哪裡","alternativeHeadline":"顯示記憶體與 DRAM 的實測差別","description":"KV cache 是模型讀過內容之後留下的計算結果。結果留在顯示記憶體裡，模型就不用重讀同一份文件。就算結果被擠掉，也可以從 DRAM 搬回來。我在學地端 AI 的時候，常常看到 KV cache 這個詞。很多人問同一份文件的時候…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_43.html"}</script>
+    <!-- seo:end -->
+    <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
+    <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
+
+    <script src="../theme.js"></script>
+    <link href="../fonts/fa.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="../fonts/fa.css" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <script> window.siteRoot = '../'; </script>
+    <script src="../i18n.js" defer></script>
+    <script type="module" src="../main.js" defer></script>
+    <link rel="stylesheet" href="../tw.css">
+</head>
+
+<body class="font-sans selection:bg-accent-purple/30 selection:text-white bg-bg">
+
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 dot-pattern opacity-50"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    </div>
+
+    <div id="navbar-placeholder"><!--nav--><nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl" aria-label="主要導覽"><div class="glass rounded-full px-6 py-3 flex items-center justify-between shadow-2xl"><div class="flex items-center gap-2"><span class="text-white font-bold tracking-tighter text-lg">GHOST<span class="text-accent-purple">.ouo</span></span></div><div class="hidden md:flex items-center gap-6 text-sm font-medium tracking-wide"><a href="../index.html#about" data-nav-key="about" class="hover:text-white transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-white transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-white transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-white transition-colors text-accent-purple">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-[11px]" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-2 py-0.5 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-2 py-0.5 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" title="切換深色／淡色" class="w-6 h-6 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-[11px] leading-none"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><button id="mobile-menu-btn" aria-label="開啟導覽選單" aria-expanded="false" class="md:hidden text-gray-400 p-1 hover:text-white transition-colors"><i class="fas fa-bars text-xl"></i></button></div></nav><div id="mobile-overlay" role="dialog" aria-hidden="true" aria-label="導覽選單" class="fixed inset-0 bg-black/95 z-[60] hidden flex flex-col items-center justify-center gap-10 text-2xl font-bold tracking-tighter text-white transition-opacity duration-300"><button id="close-menu" aria-label="關閉導覽選單" class="absolute top-8 right-8 text-gray-400 p-2 hover:text-white transition-colors"><i class="fas fa-times text-2xl"></i></button><a href="../index.html#about" data-nav-key="about" class="hover:text-accent-purple transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-accent-purple transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-accent-purple transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-accent-purple transition-colors">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-sm" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-3 py-1 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-3 py-1 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" class="w-10 h-10 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-base"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><!--/nav--></div>
+
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
+
+        <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
+            <a href="../projects.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                BACK TO PROJECTS
+            </a>
+            <span class="opacity-50">EXP / P43</span>
+        </div>
+
+        <header class="mb-12 border-b border-white/10 pb-12">
+
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                KV cache 放在哪裡<br>
+                <span class="text-gradient text-2xl md:text-4xl">顯示記憶體與 DRAM 的實測差別</span>
+            </h1>
+            <p class="ar-standfirst">KV cache 是模型讀過內容之後留下的計算結果。結果留在顯示記憶體裡，模型就不用重讀同一份文件。就算結果被擠掉，也可以從 DRAM 搬回來。</p>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
+                    Engineering
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    KV Cache
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Local LLM
+                </span>
+            </div>
+            <div class="flex items-center gap-4 text-gray-500 text-xs font-mono">
+                <span><i class="far fa-calendar mr-2"></i>2026.12.26</span>
+                <span><i class="far fa-user mr-2"></i>BY GHOST_1010</span>
+            </div>
+        </header>
+
+        <div class="ar-grid">
+        <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+
+            <p class="text-xl text-gray-400 font-light mb-6 leading-relaxed">
+                我在學地端 AI 的時候，常常看到 KV cache 這個詞。很多人問同一份文件的時候，模型每次都會從頭把文件讀一遍，使用者等待的時間大多花在這裡。如果把讀過的結果留下來，就可以省掉這段時間，差別在於要留在哪裡。這篇我先分清楚 KV cache、prefix cache、DRAM cache 三個名詞，再用我的 RTX 4060 實際量出各自省了多少時間。
+            </p>
+
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">前情提要</div>
+                <p class="m-0">我用的電腦、顯卡和模型，都跟<a href="project_42.html" class="text-accent-purple hover:underline">前一篇：一張顯卡能給幾個人用</a>相同，負責跑模型的程式也還是 vLLM，顯卡有 8 GB 的顯示記憶體。前一篇我讓每個人問不一樣的內容，所以模型沒有東西可以重複使用，這篇我改成讓很多人問同一份文件。</p>
+            </div>
+
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 三個容易混在一起的名詞
+            </h3>
+
+            <p>
+                模型會先把文字切成很多個 token，再開始讀。每讀一個 token，它都會算出一組中間結果，之後每產生一個字都要回頭用到這組結果，這就是 KV cache。以我用的 Qwen2.5-1.5B 來說，一份 3,000 token 的文件大約會佔 82 MiB。這三個名詞的差別，在於結果是給誰用的，以及放在哪裡：
+            </p>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">KV cache：</strong>放在顯示記憶體裡，也就是顯卡自己的記憶體，只給模型正在處理的那個問題使用。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Prefix cache：</strong>也放在顯示記憶體裡，模型處理完一個問題之後，會先把結果留著。下一個問題的開頭如果一樣，模型就可以直接拿來用。vLLM 預設會打開這個功能。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">DRAM cache：</strong>把結果另外存一份在 DRAM，也就是電腦的一般記憶體，vLLM 的文件把這個功能叫做 KV offloading。一般記憶體的空間比較大，但是速度比較慢，要用的時候還要搬回顯示記憶體。vLLM 預設沒有打開這個功能。</li>
+            </ul>
+
+            <figure class="mx-auto my-10">
+                <div class="overflow-hidden rounded-xl border border-white/10">
+                    <object data="../PNG/project_43.1.svg" type="image/svg+xml" role="img" aria-label="KV cache 存放位置架構圖：使用者送出文件，模型計算時邊讀邊把結果存進顯示記憶體的 KV cache；處理完留下來成為 Prefix cache，下一個請求開頭相同就直接沿用；另外存一份到主機一般記憶體的 DRAM cache，再問時搬回顯示記憶體。" class="block w-full mx-auto" style="max-width: 774px; aspect-ratio: 774 / 556;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">KV cache 存放位置架構圖</figcaption>
+            </figure>
+
+            <p>
+                圖上的綠線，就是可以省下時間的地方。同一份文件再被問到的時候，模型可以直接用 Prefix cache 裡的結果。如果結果已經被擠出顯示記憶體，vLLM 會從 DRAM 把它搬回來。這兩種情況，模型都不用重新讀文件。
+            </p>
+
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 留在顯示記憶體：同一份文件只讀一次
+            </h3>
+
+            <p>
+                第一個實驗要測試 prefix cache 可以省下多少時間。我讓所有人同時問同一份 3,000 token 的文件，每個人問的問題不一樣，再比較打開和關掉的差別。表格裡的「重用」指的就是 prefix cache，數字是等最久的那個人看到第一個字要等幾秒：
+            </p>
+
+            <div class="overflow-x-auto my-8">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden">
+                    <thead class="bg-white/5">
+                        <tr><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">同時人數</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">關閉重用</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">開啟，文件第一次出現</th><th class="text-left px-4 py-3 font-mono text-accent-purple text-xs uppercase tracking-wider">開啟，先前有人問過</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">8</td><td class="px-4 py-3">3.1 秒</td><td class="px-4 py-3">0.5 秒</td><td class="px-4 py-3">0.1 秒</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">16</td><td class="px-4 py-3">6.3 秒</td><td class="px-4 py-3">0.6 秒</td><td class="px-4 py-3">0.2 秒</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">32</td><td class="px-4 py-3">13.9 秒</td><td class="px-4 py-3">0.7 秒</td><td class="px-4 py-3">0.4 秒</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">64</td><td class="px-4 py-3">32.6 秒</td><td class="px-4 py-3">1.0 秒</td><td class="px-4 py-3">0.7 秒</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                我把重用關掉之後，64 個人問，模型就把同一份文件讀了 64 遍。打開之後，模型只要讀一遍就好，就算這份文件是第一次出現也有效，因為 vLLM 會把內容切成很多小塊，每算完一塊，同時在問的其他人就可以拿去用。
+            </p>
+
+            <p>
+                顯示記憶體也因此省了下來。64 個人共用同一份文件的結果，KV cache 只用掉 13%。如果關掉重用，KV cache 會整個用滿，最多只能同時處理 34 個人。
+            </p>
+
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 被擠掉之後：DRAM 接手
+            </h3>
+
+            <p>
+                顯示記憶體的空間有限，我這張顯卡大約只放得下 35 份這樣的文件。新的文件進來的時候，vLLM 會把最久沒有用到的那一份擠掉，下次有人再問到那一份，模型又要從頭讀。
+            </p>
+
+            <p>
+                第二個實驗要測試結果被擠掉之後，DRAM cache 能不能救回來。我先把 60 份不同的文件各問一次，讓顯示記憶體塞滿，再回頭問最早的那幾份。我用一個啟動參數打開 DRAM cache，給它 6 GiB 的空間，大約可以多放 22 萬個 token：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">vllm serve ... --kv-offloading-size 6</code></pre>
+</div>
+
+            <div class="overflow-x-auto my-8">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden">
+                    <thead class="bg-white/5">
+                        <tr><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">情況</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">只有顯示記憶體</th><th class="text-left px-4 py-3 font-mono text-accent-purple text-xs uppercase tracking-wider">加上 DRAM</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">1 人，被擠掉的文件</td><td class="px-4 py-3">0.47 秒</td><td class="px-4 py-3">0.11 秒</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">16 人，被擠掉的文件</td><td class="px-4 py-3">6.33 秒</td><td class="px-4 py-3">0.64 秒</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">16 人，全新的文件</td><td class="px-4 py-3">6.30 秒</td><td class="px-4 py-3">6.60 秒</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                如果只有顯示記憶體，被擠掉的文件就跟全新的文件一樣慢，模型之前算過的結果等於白算了。加上 DRAM 之後，16 個人各問一份被擠掉的舊文件，等最久的人只要等原本大約十分之一的時間。我也對過 vLLM 自己的統計，這些文件的內容全部是從 DRAM 拿回來的，模型沒有重新算。
+            </p>
+
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 內容沒有重複就沒有幫助
+            </h3>
+
+            <p>
+                為了確認省下的時間真的來自重複使用，我另外讓 16 個人各問一份全新的文件，結果在表格的最後一列。兩種設定都要等 6 秒多，加上 DRAM 也沒有變快。所以這兩個方法要省得到時間，同一份文件一定要再被問到，而且我要把文件放在最前面，把每個人不同的問題接在後面，這樣開頭才會一樣。
+            </p>
+
+            <p>
+                我這次只測了一張 8 GB 的顯卡和一個 1.5B 的模型，換了環境就要重新量。
+            </p>
+
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Links
+            </h3>
+
+            <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_42.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        前一篇：一張顯卡能給幾個人用
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        vLLM &mdash; Automatic Prefix Caching
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://docs.vllm.ai/en/latest/design/prefix_caching.html" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        vLLM &mdash; Prefix Caching 的設計
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://github.com/vllm-project/vllm/blob/v0.24.0/docs/features/kv_offloading_usage.md" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        vLLM &mdash; KV Offloading Usage Guide
+                    </a>
+                </li>
+            </ul>
+            <p class="text-sm text-gray-500 font-mono mt-4">
+                所有數字為 2026-12-26 本機實測，vLLM 0.24。重用實驗每格 5 到 8 次、DRAM 實驗每格 4 次，取中位數。
+            </p>
+
+        </article>
+
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">類型</span><span class="ar-v">實作紀錄</span></div>
+            <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">Engineering</span></div>
+            <div class="ar-meta"><span class="ar-k">閱讀時間</span><span class="ar-v">約 6 分鐘</span></div>
+            <div class="ar-meta"><span class="ar-k">分享</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="已複製">複製連結</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">三個容易混在一起的名詞</a></li><li><a href="#sec-2">留在顯示記憶體：同一份文件只讀一次</a></li><li><a href="#sec-3">被擠掉之後：DRAM 接手</a></li><li><a href="#sec-4">內容沒有重複就沒有幫助</a></li><li><a href="#sec-5">Links</a></li></ol></div>
+        </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_42.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; 上一篇
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                查看所有專案
+            </a>
+            <a href="project_44.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                下一篇 &rarr;
+            </a>
+        </div>
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 相關文章</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="project_42.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>一張顯卡能給幾個人用</h4>
+                    <p>RTX 4060 上的實測與估算方法。</p>
+                </a>
+                <a class="ar-card" href="project_38.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>模型服務在 Kubernetes 上壞掉時怎麼查</h4>
+                    <p>三種故障，三個找原因的地方。</p>
+                </a>
+                <a class="ar-card" href="project_29.html">
+                    <div class="ar-card-top"><span>AI &amp; Automation</span><span>2026.06 — 2026.07</span></div>
+                    <h4>一台 RTX 4060 筆電跑 LLM 部署</h4>
+                    <p>從 vLLM 推論到 K8s 編排的自學紀錄。</p>
+                </a>
+            </div>
+        </section>
+    </main>
+    <div id="footer-placeholder"></div>
+</body>
+</html>

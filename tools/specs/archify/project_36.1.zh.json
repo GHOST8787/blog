@@ -1,0 +1,251 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "地端模型服務整體架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   878,
+   476
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "人與操作介面"
+    },
+    "backend": {
+     "label": "執行工作的程式"
+    },
+    "database": {
+     "label": "存放資料"
+    },
+    "cloud": {
+     "label": "執行環境"
+    },
+    "messagebus": {
+     "label": "轉送與排隊"
+    },
+    "security": {
+     "label": "登入與驗證"
+    },
+    "external": {
+     "label": "外部服務"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "user",
+   "type": "frontend",
+   "label": "使用者",
+   "sublabel": "送出問題的程式",
+   "pos": [
+    24,
+    44
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "kubectl",
+   "type": "frontend",
+   "label": "kubectl",
+   "sublabel": "下指令的工具",
+   "pos": [
+    24,
+    174
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "mon",
+   "type": "backend",
+   "label": "取樣的程式",
+   "sublabel": "每秒讀一次",
+   "pos": [
+    24,
+    304
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "svc",
+   "type": "messagebus",
+   "label": "Service",
+   "sublabel": "固定的連線入口",
+   "pos": [
+    254,
+    44
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "dep",
+   "type": "backend",
+   "label": "Deployment",
+   "sublabel": "管理份數與版本",
+   "pos": [
+    254,
+    174
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "vllm",
+   "type": "backend",
+   "label": "vLLM",
+   "sublabel": "Pod 裡的容器",
+   "pos": [
+    484,
+    174
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "host",
+   "type": "database",
+   "label": "主機資料夾",
+   "sublabel": "模型權重",
+   "pos": [
+    714,
+    94
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "gpu",
+   "type": "cloud",
+   "label": "RTX 4060",
+   "sublabel": "計算與 KV cache",
+   "pos": [
+    714,
+    254
+   ],
+   "size": [
+    140,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "k3s",
+   "wraps": [
+    "svc",
+    "dep",
+    "vllm"
+   ],
+   "pad": 24
+  }
+ ],
+ "connections": [
+  {
+   "id": "user-svc",
+   "from": "user",
+   "to": "svc",
+   "label": "送問題",
+   "variant": "emphasis",
+   "labelAt": [
+    197,
+    68
+   ]
+  },
+  {
+   "id": "kubectl-dep",
+   "from": "kubectl",
+   "to": "dep",
+   "label": "套用設定",
+   "variant": "default",
+   "labelAt": [
+    197,
+    198
+   ]
+  },
+  {
+   "id": "svc-vllm",
+   "from": "svc",
+   "to": "vllm",
+   "label": "轉送",
+   "variant": "emphasis",
+   "labelAt": [
+    470,
+    68
+   ],
+   "fromSide": "right",
+   "toSide": "top",
+   "via": [
+    [
+     554,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "dep-vllm",
+   "from": "dep",
+   "to": "vllm",
+   "label": "只開一份",
+   "variant": "default",
+   "labelAt": [
+    439,
+    198
+   ]
+  },
+  {
+   "id": "mon-vllm",
+   "from": "mon",
+   "to": "vllm",
+   "label": "讀取狀態",
+   "variant": "default",
+   "labelAt": [
+    360,
+    328
+   ],
+   "fromSide": "right",
+   "toSide": "bottom",
+   "via": [
+    [
+     554,
+     340
+    ]
+   ]
+  },
+  {
+   "id": "host-vllm",
+   "from": "host",
+   "to": "vllm",
+   "label": "掛載",
+   "variant": "default"
+  },
+  {
+   "id": "vllm-gpu",
+   "from": "vllm",
+   "to": "gpu",
+   "label": "使用",
+   "variant": "emphasis"
+  }
+ ]
+}

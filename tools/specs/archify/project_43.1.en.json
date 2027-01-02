@@ -1,0 +1,196 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "KV cache locations architecture",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   774,
+   556
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "People & UI"
+    },
+    "backend": {
+     "label": "Programs"
+    },
+    "database": {
+     "label": "Stored data"
+    },
+    "cloud": {
+     "label": "Runtime"
+    },
+    "messagebus": {
+     "label": "Routing & queues"
+    },
+    "security": {
+     "label": "Sign-in"
+    },
+    "external": {
+     "label": "External"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "user",
+   "type": "frontend",
+   "label": "User",
+   "sublabel": "Asks about a file",
+   "pos": [
+    24,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "run",
+   "type": "backend",
+   "label": "Compute",
+   "sublabel": "vLLM",
+   "pos": [
+    292,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "kv",
+   "type": "database",
+   "label": "KV cache",
+   "sublabel": "In progress",
+   "pos": [
+    292,
+    200
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "pc",
+   "type": "database",
+   "label": "Prefix cache",
+   "sublabel": "Kept afterwards",
+   "pos": [
+    566,
+    200
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "dram",
+   "type": "database",
+   "label": "DRAM cache",
+   "sublabel": "Host memory",
+   "pos": [
+    566,
+    388
+   ],
+   "size": [
+    160,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "VRAM",
+   "wraps": [
+    "kv",
+    "pc"
+   ],
+   "pad": 24
+  }
+ ],
+ "connections": [
+  {
+   "id": "user-run",
+   "from": "user",
+   "to": "run",
+   "label": "Send file",
+   "variant": "emphasis"
+  },
+  {
+   "id": "run-kv",
+   "from": "run",
+   "to": "kv",
+   "label": "Store",
+   "variant": "default",
+   "labelAt": [
+    372,
+    144
+   ]
+  },
+  {
+   "id": "kv-pc",
+   "from": "kv",
+   "to": "pc",
+   "label": "Keep",
+   "variant": "default"
+  },
+  {
+   "id": "dram-pc",
+   "from": "dram",
+   "to": "pc",
+   "label": "Move back",
+   "variant": "emphasis",
+   "labelAt": [
+    646,
+    342
+   ]
+  },
+  {
+   "id": "pc-run",
+   "from": "pc",
+   "to": "run",
+   "label": "Reuse if same start",
+   "variant": "emphasis",
+   "fromSide": "top",
+   "toSide": "right",
+   "via": [
+    [
+     646,
+     76
+    ]
+   ],
+   "labelAt": [
+    560,
+    76
+   ]
+  },
+  {
+   "id": "kv-dram",
+   "from": "kv",
+   "to": "dram",
+   "label": "Copy",
+   "fromSide": "bottom",
+   "toSide": "left",
+   "via": [
+    [
+     372,
+     424
+    ]
+   ],
+   "labelAt": [
+    470,
+    424
+   ]
+  }
+ ]
+}

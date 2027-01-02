@@ -1,0 +1,179 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "顯卡版模型服務架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   750,
+   468
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "人與操作介面"
+    },
+    "backend": {
+     "label": "執行工作的程式"
+    },
+    "database": {
+     "label": "存放資料"
+    },
+    "cloud": {
+     "label": "執行環境"
+    },
+    "messagebus": {
+     "label": "轉送與排隊"
+    },
+    "security": {
+     "label": "登入與驗證"
+    },
+    "external": {
+     "label": "外部服務"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "user",
+   "type": "frontend",
+   "label": "使用者",
+   "sublabel": "送出問題的程式",
+   "pos": [
+    24,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "svc",
+   "type": "messagebus",
+   "label": "Service",
+   "sublabel": "固定的連線入口",
+   "pos": [
+    24,
+    190
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "img",
+   "type": "database",
+   "label": "映像檔",
+   "sublabel": "系統與編譯器",
+   "pos": [
+    292,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "vllm",
+   "type": "backend",
+   "label": "vLLM",
+   "sublabel": "容器",
+   "pos": [
+    292,
+    190
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "host",
+   "type": "database",
+   "label": "主機資料夾",
+   "sublabel": "模型權重與 Python",
+   "pos": [
+    566,
+    100
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "gpu",
+   "type": "cloud",
+   "label": "RTX 4060",
+   "sublabel": "顯卡",
+   "pos": [
+    566,
+    300
+   ],
+   "size": [
+    160,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Pod",
+   "wraps": [
+    "vllm"
+   ],
+   "pad": 20
+  }
+ ],
+ "connections": [
+  {
+   "id": "user-svc",
+   "from": "user",
+   "to": "svc",
+   "label": "30801 埠",
+   "variant": "emphasis",
+   "labelAt": [
+    104,
+    151
+   ]
+  },
+  {
+   "id": "svc-vllm",
+   "from": "svc",
+   "to": "vllm",
+   "label": "轉送",
+   "variant": "emphasis"
+  },
+  {
+   "id": "img-vllm",
+   "from": "img",
+   "to": "vllm",
+   "label": "啟動容器",
+   "variant": "default",
+   "labelAt": [
+    372,
+    146
+   ]
+  },
+  {
+   "id": "host-vllm",
+   "from": "host",
+   "to": "vllm",
+   "label": "掛載",
+   "variant": "default"
+  },
+  {
+   "id": "vllm-gpu",
+   "from": "vllm",
+   "to": "gpu",
+   "label": "/dev/dxg",
+   "variant": "emphasis"
+  }
+ ]
+}

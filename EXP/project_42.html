@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth ar-serif">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一張顯卡能給幾個人用：RTX 4060 上的實測與估算方法 | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="我用 8 GB 的 RTX 4060 測了 1 到 64 個人同時使用。大家都問短問題的時候，64 個人都撐得住，每個人送進 3,000 token 的時候，保守只能算 4 個人。我開始學地端 AI 之後，很快就碰到硬體的上限…">
+    <link rel="canonical" href="https://ghost8787.github.io/blog/EXP/project_42.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_42.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_42.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_42.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="一張顯卡能給幾個人用：RTX 4060 上的實測與估算方法 | GHOST.ouo">
+    <meta property="og:description" content="我用 8 GB 的 RTX 4060 測了 1 到 64 個人同時使用。大家都問短問題的時候，64 個人都撐得住，每個人送進 3,000 token 的時候，保守只能算 4 個人。我開始學地端 AI 之後，很快就碰到硬體的上限…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_42.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="一張顯卡能給幾個人用：RTX 4060 上的實測與估算方法 | GHOST.ouo">
+    <meta name="twitter:description" content="我用 8 GB 的 RTX 4060 測了 1 到 64 個人同時使用。大家都問短問題的時候，64 個人都撐得住，每個人送進 3,000 token 的時候，保守只能算 4 個人。我開始學地端 AI 之後，很快就碰到硬體的上限…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一張顯卡能給幾個人用","alternativeHeadline":"RTX 4060 上的實測與估算方法","description":"我用 8 GB 的 RTX 4060 測了 1 到 64 個人同時使用。大家都問短問題的時候，64 個人都撐得住，每個人送進 3,000 token 的時候，保守只能算 4 個人。我開始學地端 AI 之後，很快就碰到硬體的上限…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_42.html"}</script>
+    <!-- seo:end -->
+    <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
+    <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
+
+    <script src="../theme.js"></script>
+    <link href="../fonts/fa.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="../fonts/fa.css" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <script> window.siteRoot = '../'; </script>
+    <script src="../i18n.js" defer></script>
+    <script type="module" src="../main.js" defer></script>
+    <link rel="stylesheet" href="../tw.css">
+</head>
+
+<body class="font-sans selection:bg-accent-purple/30 selection:text-white bg-bg">
+
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 dot-pattern opacity-50"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    </div>
+
+    <div id="navbar-placeholder"><!--nav--><nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl" aria-label="主要導覽"><div class="glass rounded-full px-6 py-3 flex items-center justify-between shadow-2xl"><div class="flex items-center gap-2"><span class="text-white font-bold tracking-tighter text-lg">GHOST<span class="text-accent-purple">.ouo</span></span></div><div class="hidden md:flex items-center gap-6 text-sm font-medium tracking-wide"><a href="../index.html#about" data-nav-key="about" class="hover:text-white transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-white transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-white transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-white transition-colors text-accent-purple">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-[11px]" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-2 py-0.5 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-2 py-0.5 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" title="切換深色／淡色" class="w-6 h-6 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-[11px] leading-none"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><button id="mobile-menu-btn" aria-label="開啟導覽選單" aria-expanded="false" class="md:hidden text-gray-400 p-1 hover:text-white transition-colors"><i class="fas fa-bars text-xl"></i></button></div></nav><div id="mobile-overlay" role="dialog" aria-hidden="true" aria-label="導覽選單" class="fixed inset-0 bg-black/95 z-[60] hidden flex flex-col items-center justify-center gap-10 text-2xl font-bold tracking-tighter text-white transition-opacity duration-300"><button id="close-menu" aria-label="關閉導覽選單" class="absolute top-8 right-8 text-gray-400 p-2 hover:text-white transition-colors"><i class="fas fa-times text-2xl"></i></button><a href="../index.html#about" data-nav-key="about" class="hover:text-accent-purple transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-accent-purple transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-accent-purple transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-accent-purple transition-colors">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-sm" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-3 py-1 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-3 py-1 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" class="w-10 h-10 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-base"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><!--/nav--></div>
+
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
+
+        <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
+            <a href="../projects.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                BACK TO PROJECTS
+            </a>
+            <span class="opacity-50">EXP / P42</span>
+        </div>
+
+        <header class="mb-12 border-b border-white/10 pb-12">
+
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                一張顯卡能給幾個人用<br>
+                <span class="text-gradient text-2xl md:text-4xl">RTX 4060 上的實測與估算方法</span>
+            </h1>
+            <p class="ar-standfirst">我用 8 GB 的 RTX 4060 測了 1 到 64 個人同時使用。大家都問短問題的時候，64 個人都撐得住，每個人送進 3,000 token 的時候，保守只能算 4 個人。</p>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
+                    Engineering
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    GPU
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Local LLM
+                </span>
+            </div>
+            <div class="flex items-center gap-4 text-gray-500 text-xs font-mono">
+                <span><i class="far fa-calendar mr-2"></i>2026.12.26</span>
+                <span><i class="far fa-user mr-2"></i>BY GHOST_1010</span>
+            </div>
+        </header>
+
+        <div class="ar-grid">
+        <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+
+            <p class="text-xl text-gray-400 font-light mb-6 leading-relaxed">
+                我開始學地端 AI 之後，很快就碰到硬體的上限，也想知道我這張顯卡到底能給幾個人用。實際測過之後我發現，這個問題沒有單一的答案，要看每個人送進來的內容有多長。這篇我用一張 8 GB 的 RTX 4060，測了三種長度的內容，人數從 1 個人加到 64 個人，找出最先撐不住的是哪一段，再整理成估算的步驟。
+            </p>
+
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">前情提要</div>
+                <p class="m-0">我把服務架起來的過程寫在<a href="project_37.html" class="text-accent-purple hover:underline">把模型服務放上 Kubernetes</a>。模型用顯卡計算，負責跑模型的程式是 vLLM，它可以同時處理很多人的問題。我用的模型是 Qwen2.5-1.5B，在語言模型裡算是很小的。</p>
+            </div>
+
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 先決定什麼叫「能用」
+            </h3>
+
+            <p>
+                要算出能給幾個人用，我要先決定怎樣才叫「能用」。使用者感受得到的有兩件事，一個是送出問題之後，要等多久才看到第一個字，另一個是看到第一個字之後，後面的字出來得多快。我用當下等最久的那個人當標準：
+            </p>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">等待：</strong>他要在 3 秒內看到第一個字。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">速度：</strong>看到第一個字之後，每秒至少要出現 20 個 token。token 是模型處理文字的單位，模型會先把一段文字切成很多個 token，再開始讀。</li>
+            </ul>
+
+            <p>
+                為了測出最壞的情況，我讓所有人在同一瞬間送出問題，每個人送的內容都不一樣，模型要回答每個人 128 個 token。每一種組合我都測 6 次，再取中間的那個值。
+            </p>
+
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 結果：人數由輸入長度決定
+            </h3>
+
+            <p>
+                表格的每一格，寫的是等最久的那個人看到第一個字要等幾秒，以及他每秒看到幾個 token：
+            </p>
+
+            <div class="overflow-x-auto my-8">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden">
+                    <thead class="bg-white/5">
+                        <tr><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">同時人數</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">輸入 100 token</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">輸入 1,000 token</th><th class="text-left px-4 py-3 font-mono text-accent-purple text-xs uppercase tracking-wider">輸入 3,000 token</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">1</td><td class="px-4 py-3">0.1 秒／33</td><td class="px-4 py-3">0.1 秒／37</td><td class="px-4 py-3">0.4 秒／30</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">4</td><td class="px-4 py-3">0.1 秒／29</td><td class="px-4 py-3">0.5 秒／31</td><td class="px-4 py-3">1.4 秒／27</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">8</td><td class="px-4 py-3">0.1 秒／34</td><td class="px-4 py-3">0.9 秒／29</td><td class="px-4 py-3">2.9 秒／20</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">16</td><td class="px-4 py-3">0.2 秒／32</td><td class="px-4 py-3">1.9 秒／23</td><td class="px-4 py-3">6.1 秒／14</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">32</td><td class="px-4 py-3">0.4 秒／30</td><td class="px-4 py-3">3.8 秒／18</td><td class="px-4 py-3">12.8 秒／9</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">64</td><td class="px-4 py-3">0.8 秒／25</td><td class="px-4 py-3">8.0 秒／12</td><td class="px-4 py-3">32.2 秒／6</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                舉例來說，16 個人同時送出 3,000 token 的內容，那一格寫的是「6.1 秒／14」。意思是等最久的那個人，等了 6.1 秒才看到第一個字，之後每秒只出現 14 個 token，兩項都沒有達到我訂的標準。
+            </p>
+
+            <p>
+                照這個標準來看，大家都問 100 token 的短問題時，64 個人都還過關，我還沒有測到上限。內容變成 1,000 token，最多可以到 16 個人。內容變成 3,000 token，8 個人就剛好在標準邊緣，我測了 6 次，有 3 次每秒不到 20 個 token，所以保守一點只能算 4 個人。
+            </p>
+
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 先撐不住的是等待
+            </h3>
+
+            <p>
+                模型在回答之前，要先把送進來的內容整段讀完，這一步很花顯卡的計算能力。一份 3,000 token 的內容，模型單獨讀大約要 0.4 秒。16 個人同時送出 16 份，顯卡就要把 16 份全部讀完，等最久的那個人就等了 6 秒，差不多正好是 16 倍。
+            </p>
+
+            <p>
+                讀完之後，模型開始產生回答，這個階段就不太一樣了。vLLM 會把很多人的下一個字放在同一批一起算，所以大家都問短問題的時候，人數從 1 個人加到 32 個人，每個人看到的速度幾乎沒有變。內容越長，能用的人就越少，也是因為時間大多花在讀內容，而讀的部分很難讓大家一起分攤。
+            </p>
+
+            <p>
+                如果大家問的是同一份文件，模型就可以重複使用讀過的結果，等待的時間會縮短很多，這部分的測試我寫在<a href="project_43.html" class="text-accent-purple hover:underline">下一篇</a>。
+            </p>
+
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 硬上限看顯示記憶體
+            </h3>
+
+            <p>
+                模型讀完內容之後，會留下一份計算結果，之後每產生一個字都要用到它，這份結果叫做 KV cache。它放在顯示記憶體裡，也就是顯卡自己的記憶體，模型還在處理這個問題的時候，它會一直佔著空間。vLLM 啟動的時候，會告訴我總共可以放多少：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">GPU KV cache size: 106,448 tokens</code></pre>
+</div>
+
+            <p>
+                這個數字是扣掉其他用途之後剩下來的。我的顯卡有 8 GB，我設定讓 vLLM 用其中的 80%，也就是 6.4 GB。模型權重（模型學到的參數）先用掉大約 3 GB，計算的過程又用掉一些，最後剩下大約 2.8 GB 可以放 KV cache。
+            </p>
+
+            <figure class="mx-auto my-10">
+                <div class="overflow-hidden rounded-xl border border-white/10">
+                    <object data="../PNG/project_42.1.svg" type="image/svg+xml" role="img" aria-label="請求排隊與顯示記憶體架構圖：使用者送出的請求先進 vLLM 的等候佇列，顯示記憶體放得下才進入模型計算；計算時把讀過的內容存進顯示記憶體裡的 KV cache，同一塊顯示記憶體還放著約 3 GB 的模型權重。" class="block w-full mx-auto" style="max-width: 774px; aspect-ratio: 774 / 416;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">請求排隊與顯示記憶體架構圖</figcaption>
+            </figure>
+
+            <p>
+                一個問題送進來之後能不能開始處理，要看圖下方的 KV cache 還放不放得下。如果放不下，這個問題就會先留在等候佇列裡排隊。
+            </p>
+
+            <p>
+                我把 KV cache 可以放的總量，除以每個人的 token 數，就會得到同時可以處理的人數。嚴格來說，每個人的 token 數也要把回答算進去。106,448 除以 3,000 大約是 35，我實際送進 64 個人的問題，vLLM 同時在處理的最多也就是 35 個人，其他人都在外面排隊，等最久的等了 32 秒。
+            </p>
+
+            <p>
+                不過在記憶體用完之前，使用者早就等太久了。16 個人同時送出 3,000 token 的時候，KV cache 只用了 47%，等最久的人卻已經等了超過 6 秒。所以如果我只看顯示記憶體還有空間，就繼續讓更多人進來，使用者會先覺得卡。
+            </p>
+
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 再開一份服務沒有用
+            </h3>
+
+            <p>
+                為了測試多開一份能不能給更多人用，我在同一張顯卡上開了兩份 vLLM，兩份都啟動成功，Kubernetes 也顯示正常。可是我讓兩份同時回答問題，兩份加起來每秒只有 20 個 token 左右。如果只開一份，4 個人同時問，加起來每秒可以到 78 至 129 個 token。
+            </p>
+
+            <p>
+                兩份服務各自要放一套模型權重和 KV cache，加起來超過這張顯卡的容量。在我這台筆電上，第二份還是啟動起來了，結果是兩份一起變慢，確切的原因我還沒有查清楚。健康檢查只會確認程式有沒有回應，所以它看不出這種變慢。
+            </p>
+
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 估算的步驟
+            </h3>
+
+            <ol class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple font-mono mr-2">1.</span>我會先問清楚大家怎麼用，每次會送進多少 token，最多會有幾個人在同一時間送出。</li>
+                <li><span class="text-accent-purple font-mono mr-2">2.</span>我先量一個人要等多久，再用可以接受的秒數去除，就知道等待時間撐得住幾個人。我這張顯卡讀 3,000 token 要 0.38 秒，所以 3 秒大約是 8 個人。</li>
+                <li><span class="text-accent-purple font-mono mr-2">3.</span>我再用 vLLM 告訴我的 KV cache 總量，除以每個人的 token 數，就知道最多可以同時處理幾個人。</li>
+                <li><span class="text-accent-purple font-mono mr-2">4.</span>兩個人數取比較小的那個，再拿實際的內容同時送出試一次，確認每秒出現的 token 數也達到標準。</li>
+            </ol>
+
+            <p>
+                這些數字只適用於我這張顯卡和這個 1.5B 的小模型，而且我關掉了 vLLM 的一項加速功能，所以換了模型或換了顯卡都要重新量。另外，同樣的條件下，回答的速度每次會差到兩三成，原因我還沒有找到。等待的時間每次都差不多，所以我會用等待時間來規劃。
+            </p>
+
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Links
+            </h3>
+
+            <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_41.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        前一篇：推上 GitHub，筆電自己換新版
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_43.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        下一篇：KV cache 放在哪裡
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://docs.vllm.ai/en/latest/configuration/optimization/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        vLLM &mdash; Optimization and Tuning
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://docs.vllm.ai/en/latest/configuration/conserving_memory/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        vLLM &mdash; Conserving Memory
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Qwen2.5-1.5B-Instruct
+                    </a>
+                </li>
+            </ul>
+            <p class="text-sm text-gray-500 font-mono mt-4">
+                所有數字為 2026-12-26 本機實測，vLLM 0.24。
+            </p>
+
+        </article>
+
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">類型</span><span class="ar-v">實作紀錄</span></div>
+            <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">Engineering</span></div>
+            <div class="ar-meta"><span class="ar-k">閱讀時間</span><span class="ar-v">約 6 分鐘</span></div>
+            <div class="ar-meta"><span class="ar-k">分享</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="已複製">複製連結</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">先決定什麼叫「能用」</a></li><li><a href="#sec-2">結果：人數由輸入長度決定</a></li><li><a href="#sec-3">先撐不住的是等待</a></li><li><a href="#sec-4">硬上限看顯示記憶體</a></li><li><a href="#sec-5">再開一份服務沒有用</a></li><li><a href="#sec-6">估算的步驟</a></li><li><a href="#sec-7">Links</a></li></ol></div>
+        </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_41.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; 上一篇
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                查看所有專案
+            </a>
+            <a href="project_43.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                下一篇 &rarr;
+            </a>
+        </div>
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 相關文章</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="project_43.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>KV cache 放在哪裡</h4>
+                    <p>顯示記憶體與 DRAM 的實測差別。</p>
+                </a>
+                <a class="ar-card" href="project_38.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>模型服務在 Kubernetes 上壞掉時怎麼查</h4>
+                    <p>三種故障，三個找原因的地方。</p>
+                </a>
+                <a class="ar-card" href="project_29.html">
+                    <div class="ar-card-top"><span>AI &amp; Automation</span><span>2026.06 — 2026.07</span></div>
+                    <h4>一台 RTX 4060 筆電跑 LLM 部署</h4>
+                    <p>從 vLLM 推論到 K8s 編排的自學紀錄。</p>
+                </a>
+            </div>
+        </section>
+    </main>
+    <div id="footer-placeholder"></div>
+</body>
+</html>

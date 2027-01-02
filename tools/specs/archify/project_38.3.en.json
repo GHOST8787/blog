@@ -1,0 +1,174 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Three failure points architecture",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   750,
+   508
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "People & UI"
+    },
+    "backend": {
+     "label": "Programs"
+    },
+    "database": {
+     "label": "Stored data"
+    },
+    "cloud": {
+     "label": "Runtime"
+    },
+    "messagebus": {
+     "label": "Routing & queues"
+    },
+    "security": {
+     "label": "Sign-in"
+    },
+    "external": {
+     "label": "External"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "user",
+   "type": "frontend",
+   "label": "User",
+   "sublabel": "Sends questions",
+   "pos": [
+    24,
+    190
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "svc",
+   "type": "messagebus",
+   "label": "Service",
+   "sublabel": "Fixed entrance",
+   "pos": [
+    292,
+    190
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "pod",
+   "type": "backend",
+   "label": "Model service",
+   "sublabel": "Pod",
+   "pos": [
+    566,
+    190
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "rec",
+   "type": "database",
+   "label": "K8s records",
+   "sublabel": "Last exit reason",
+   "pos": [
+    566,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "log",
+   "type": "database",
+   "label": "Program log",
+   "sublabel": "Its own messages",
+   "pos": [
+    566,
+    340
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "eps",
+   "type": "database",
+   "label": "EndpointSlice",
+   "sublabel": "Pod address list",
+   "pos": [
+    292,
+    340
+   ],
+   "size": [
+    160,
+    72
+   ]
+  }
+ ],
+ "boundaries": [],
+ "connections": [
+  {
+   "id": "user-svc",
+   "from": "user",
+   "to": "svc",
+   "label": "Connect",
+   "variant": "emphasis"
+  },
+  {
+   "id": "svc-pod",
+   "from": "svc",
+   "to": "pod",
+   "label": "Forward",
+   "variant": "emphasis"
+  },
+  {
+   "id": "pod-rec",
+   "from": "pod",
+   "to": "rec",
+   "label": "Failure 2",
+   "variant": "dashed",
+   "labelAt": [
+    646,
+    151
+   ]
+  },
+  {
+   "id": "pod-log",
+   "from": "pod",
+   "to": "log",
+   "label": "Failure 1",
+   "variant": "dashed",
+   "labelAt": [
+    646,
+    301
+   ]
+  },
+  {
+   "id": "svc-eps",
+   "from": "svc",
+   "to": "eps",
+   "label": "Failure 3",
+   "variant": "dashed",
+   "labelAt": [
+    372,
+    301
+   ]
+  }
+ ]
+}

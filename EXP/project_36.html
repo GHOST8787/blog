@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth ar-serif">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一台筆電上的地端模型服務架構：每個選擇的理由和代價 | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="動手之前，我先用一張圖說明整套服務，包含為什麼要用 Kubernetes、模型檔為什麼放在容器外面、為什麼只開一份服務，以及我還沒做到的部分。上一篇認識了 Kubernetes 的基本名詞，在動手之前，我想先把整套架構說明一次…">
+    <link rel="canonical" href="https://ghost8787.github.io/blog/EXP/project_36.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_36.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_36.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_36.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="一台筆電上的地端模型服務架構：每個選擇的理由和代價 | GHOST.ouo">
+    <meta property="og:description" content="動手之前，我先用一張圖說明整套服務，包含為什麼要用 Kubernetes、模型檔為什麼放在容器外面、為什麼只開一份服務，以及我還沒做到的部分。上一篇認識了 Kubernetes 的基本名詞，在動手之前，我想先把整套架構說明一次…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_36.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="一台筆電上的地端模型服務架構：每個選擇的理由和代價 | GHOST.ouo">
+    <meta name="twitter:description" content="動手之前，我先用一張圖說明整套服務，包含為什麼要用 Kubernetes、模型檔為什麼放在容器外面、為什麼只開一份服務，以及我還沒做到的部分。上一篇認識了 Kubernetes 的基本名詞，在動手之前，我想先把整套架構說明一次…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一台筆電上的地端模型服務架構","alternativeHeadline":"每個選擇的理由和代價","description":"動手之前，我先用一張圖說明整套服務，包含為什麼要用 Kubernetes、模型檔為什麼放在容器外面、為什麼只開一份服務，以及我還沒做到的部分。上一篇認識了 Kubernetes 的基本名詞，在動手之前，我想先把整套架構說明一次…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_36.html"}</script>
+    <!-- seo:end -->
+    <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
+    <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
+
+    <script src="../theme.js"></script>
+    <link href="../fonts/fa.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="../fonts/fa.css" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <script> window.siteRoot = '../'; </script>
+    <script src="../i18n.js" defer></script>
+    <script type="module" src="../main.js" defer></script>
+    <link rel="stylesheet" href="../tw.css">
+</head>
+
+<body class="font-sans selection:bg-accent-purple/30 selection:text-white bg-bg">
+
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 dot-pattern opacity-50"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    </div>
+
+    <div id="navbar-placeholder"><!--nav--><nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl" aria-label="主要導覽"><div class="glass rounded-full px-6 py-3 flex items-center justify-between shadow-2xl"><div class="flex items-center gap-2"><span class="text-white font-bold tracking-tighter text-lg">GHOST<span class="text-accent-purple">.ouo</span></span></div><div class="hidden md:flex items-center gap-6 text-sm font-medium tracking-wide"><a href="../index.html#about" data-nav-key="about" class="hover:text-white transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-white transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-white transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-white transition-colors text-accent-purple">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-[11px]" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-2 py-0.5 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-2 py-0.5 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" title="切換深色／淡色" class="w-6 h-6 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-[11px] leading-none"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><button id="mobile-menu-btn" aria-label="開啟導覽選單" aria-expanded="false" class="md:hidden text-gray-400 p-1 hover:text-white transition-colors"><i class="fas fa-bars text-xl"></i></button></div></nav><div id="mobile-overlay" role="dialog" aria-hidden="true" aria-label="導覽選單" class="fixed inset-0 bg-black/95 z-[60] hidden flex flex-col items-center justify-center gap-10 text-2xl font-bold tracking-tighter text-white transition-opacity duration-300"><button id="close-menu" aria-label="關閉導覽選單" class="absolute top-8 right-8 text-gray-400 p-2 hover:text-white transition-colors"><i class="fas fa-times text-2xl"></i></button><a href="../index.html#about" data-nav-key="about" class="hover:text-accent-purple transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-accent-purple transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-accent-purple transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-accent-purple transition-colors">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-sm" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-3 py-1 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-3 py-1 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" class="w-10 h-10 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-base"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><!--/nav--></div>
+
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
+
+        <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
+            <a href="../projects.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                BACK TO PROJECTS
+            </a>
+            <span class="opacity-50">EXP / P36</span>
+        </div>
+
+        <header class="mb-12 border-b border-white/10 pb-12">
+
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                一台筆電上的地端模型服務架構<br>
+                <span class="text-gradient text-2xl md:text-4xl">每個選擇的理由和代價</span>
+            </h1>
+            <p class="ar-standfirst">動手之前，我先用一張圖說明整套服務，包含為什麼要用 Kubernetes、模型檔為什麼放在容器外面、為什麼只開一份服務，以及我還沒做到的部分。</p>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
+                    Engineering
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Architecture
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Local LLM
+                </span>
+            </div>
+            <div class="flex items-center gap-4 text-gray-500 text-xs font-mono">
+                <span><i class="far fa-calendar mr-2"></i>2026.12.26</span>
+                <span><i class="far fa-user mr-2"></i>BY GHOST_1010</span>
+            </div>
+        </header>
+
+        <div class="ar-grid">
+        <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+
+            <p class="text-xl text-gray-400 font-light mb-6 leading-relaxed">
+                上一篇認識了 Kubernetes 的基本名詞，在動手之前，我想先把整套架構說明一次。這篇用一張圖說明我的地端模型服務由哪些部分組成、我為什麼這樣選，以及每個選擇要付出什麼代價。每個部分怎麼做、測出來的結果如何，我分別寫在後面八篇。
+            </p>
+
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">前情提要</div>
+                <p class="m-0">我把整套服務跑在一台 Windows 筆電上，顯卡是 RTX 4060，有 8 GB 的顯示記憶體。我用的模型是小型的聊天模型 Qwen2.5-1.5B，負責跑這個模型的程式叫做 vLLM。圖上會出現 Pod、Deployment、Service 三個名詞，我在上一篇<a href="project_35.html" class="text-accent-purple hover:underline">Kubernetes 在做什麼</a>解釋過。</p>
+            </div>
+
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 整張圖
+            </h3>
+
+            <figure class="mx-auto my-10">
+                <div class="overflow-hidden rounded-xl border border-white/10">
+                    <object data="../PNG/project_36.1.svg" type="image/svg+xml" role="img" aria-label="地端模型服務整體架構圖：使用者把問題送到 k3s 裡的 Service，Service 轉送給 vLLM；kubectl 把設定套用到 Deployment，由它維持一份 vLLM；取樣的程式讀取 vLLM 的狀態；vLLM 從主機資料夾掛載模型權重，並使用 RTX 4060 計算和存放 KV cache。" class="block w-full mx-auto" style="max-width: 878px; aspect-ratio: 878 / 476;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">地端模型服務整體架構圖</figcaption>
+            </figure>
+
+            <p>
+                圖中間的框是 k3s，也就是輕量版的 Kubernetes，它負責讓服務一直在跑。左邊有三個角色會連進來，使用者會送問題進來，我會用 <code>kubectl</code> 改設定，還有一支取樣的程式每秒會來讀一次狀態。右邊是 vLLM 跟電腦借用的東西，模型權重（模型學到的參數）放在電腦的資料夾裡，計算則交給顯卡。模型讀過內容之後會留下一份計算結果，叫做 KV cache，這份結果也放在顯卡的記憶體裡。
+            </p>
+
+            <p>
+                接下來我會照著這張圖，說明我做的幾個選擇，包含原本會遇到什麼問題、我怎麼處理，以及要付出什麼代價。看到不懂的細節可以先跳過，後面讀到那一篇的時候，再回來對照它在圖上的位置。
+            </p>
+
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 為什麼多放一層 Kubernetes
+            </h3>
+
+            <p>
+                直接在終端機啟動 vLLM 是最快的方法，可是我把視窗關掉，服務就停了，程式當掉也沒有人幫我重開。我把服務放進 k3s 之後，服務停掉會由 Deployment 補回來，我把設定改壞了也可以退回上一版。使用者連的是 Service 這個固定的入口，所以後面的程式就算換了一份，他用的網址也不用改。
+            </p>
+
+            <p>
+                代價是出問題的時候，我要多查一層。以前我只要看程式自己的訊息，現在我還要先分清楚，出錯的是程式、Kubernetes，還是入口。我實際弄壞過三次，查的方法寫在<a href="project_38.html" class="text-accent-purple hover:underline">模型服務在 Kubernetes 上壞掉時怎麼查</a>。
+            </p>
+
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 為什麼模型檔放在容器外面
+            </h3>
+
+            <p>
+                我也可以把程式和模型全部包進容器裡，但是模型權重的檔案很大，而且我的電腦裡本來就有一份。所以我只在容器裡放系統工具，模型權重和 Python 環境都讓容器直接讀電腦裡的資料夾。
+            </p>
+
+            <p>
+                代價是這個服務只能在我這台電腦上跑，因為容器需要的東西有一半放在電腦裡。顯卡也有類似的問題，我為了讓容器用到顯卡，給了它接近電腦管理員的權限。這台是我自己練習用的電腦，所以我先這樣做，做法寫在<a href="project_37.html" class="text-accent-purple hover:underline">把模型服務放上 Kubernetes</a>。
+            </p>
+
+            <p>
+                模型本身的大小也會影響這張顯卡還剩多少空間。Qwen2.5-1.5B 的權重大約 3 GB，放進 8 GB 的顯示記憶體之後，還有大約 2.8 GB 可以放 KV cache。如果換成更大的模型，留給 KV cache 的空間就會更少，能同時處理的人也會變少。
+            </p>
+
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 為什麼只開一份服務
+            </h3>
+
+            <p>
+                使用的人變多的時候，一般會想到多開幾份服務來分擔。我實際在同一張顯卡上開了兩份，Kubernetes 顯示兩份都正常，可是兩份加起來的速度反而慢了很多。兩份服務各自要放一套模型和 KV cache，加起來超過這張顯卡的容量，不過變慢的確切原因我還沒有查清楚。所以我只開一份，讓 vLLM 自己把很多人的問題排在一起處理。
+            </p>
+
+            <p>
+                因為只有一份，我更新服務的時候要先停掉舊的，才能啟動新的，這段時間使用者會連不上。這張顯卡能同時給多少人用，我寫在<a href="project_42.html" class="text-accent-purple hover:underline">一張顯卡能給幾個人用</a>。
+            </p>
+
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 為什麼用 vLLM
+            </h3>
+
+            <p>
+                如果只比速度，vLLM 在我這台筆電上比 Ollama 慢，我在<a href="project_29.html" class="text-accent-purple hover:underline">先前的比較</a>裡量過。我在這個系列還是用 vLLM，是因為它會告訴我內部的狀況，例如 KV cache 用了多少、有幾個人在排隊、顯示記憶體還能放多少內容。如果沒有這些數字，我只會知道服務變慢了，找不到是哪一段先撐不住。
+            </p>
+
+            <p>
+                vLLM 也可以讓我決定，模型讀過的內容要留在哪裡。很多人問同一份文件的時候，模型可以直接沿用留在顯示記憶體裡的結果，如果顯示記憶體放不下，也可以多存一份到電腦的一般記憶體。但是大家問的內容如果都不一樣，多存的這一份就幫不上忙，所以我平常沒有打開，也沒有畫在圖上。兩者差多少，我寫在<a href="project_43.html" class="text-accent-purple hover:underline">KV cache 放在哪裡</a>。
+            </p>
+
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 為什麼要另外讀狀態
+            </h3>
+
+            <p>
+                Kubernetes 本來就會定時問 vLLM 有沒有正常運作，如果 vLLM 沒有回應，它就先不把問題送進去。可是我在測試大量問題的時候，已經有很多問題在排隊了，這個檢查還是顯示正常，因為它只確認程式還能回應。
+            </p>
+
+            <p>
+                所以我另外寫了一支取樣的程式，讓它去讀 vLLM 現在有多少人在排隊、KV cache 用了多少，再從使用者那一端量要等多久。目前我只在測試的時候執行這支程式，它會把數字存成檔案，還不會自動通知我。哪個數字最早變差，我寫在<a href="project_44.html" class="text-accent-purple hover:underline">模型服務上線後要看哪些數字</a>。
+            </p>
+
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 還沒有做到的部分
+            </h3>
+
+            <p>
+                我的這套架構只有一台筆電和一張顯卡，電腦關機，服務就停了。這個用顯卡跑的版本還沒有做登入驗證，只要連得到的人都可以使用，驗證的做法我先在 CPU 版上試過，寫在<a href="project_40.html" class="text-accent-purple hover:underline">在 Kubernetes 上管使用者的權限</a>。我用的模型很小，這次我量的都是速度，還沒有檢查它回答得對不對。
+            </p>
+
+            <p>
+                備份和自動更新，我也只先用小型的練習服務試過，還沒有接到這套模型服務上。做法分別寫在<a href="project_39.html" class="text-accent-purple hover:underline">整套 Kubernetes 不見了怎麼救</a>和<a href="project_41.html" class="text-accent-purple hover:underline">推上 GitHub，筆電自己換新版</a>。
+            </p>
+
+            <h3 id="sec-8" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Links
+            </h3>
+
+            <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_35.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        上一篇：Kubernetes 在做什麼
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_37.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        部署：把模型服務放上 Kubernetes
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_38.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        排查：模型服務在 Kubernetes 上壞掉時怎麼查
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_39.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        備份：整套 Kubernetes 不見了怎麼救
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_40.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        權限：在 Kubernetes 上管使用者的權限
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_41.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        更新：推上 GitHub，筆電自己換新版
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_42.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        容量：一張顯卡能給幾個人用
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_43.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        快取：KV cache 放在哪裡
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_44.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        監控：模型服務上線後要看哪些數字
+                    </a>
+                </li>
+            </ul>
+            <p class="text-sm text-gray-500 font-mono mt-4">
+                架構為 2026-12-26 的版本，各項實測數字在後面各篇。
+            </p>
+
+        </article>
+
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">類型</span><span class="ar-v">架構解析</span></div>
+            <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">Engineering</span></div>
+            <div class="ar-meta"><span class="ar-k">閱讀時間</span><span class="ar-v">約 4 分鐘</span></div>
+            <div class="ar-meta"><span class="ar-k">分享</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="已複製">複製連結</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">整張圖</a></li><li><a href="#sec-2">為什麼多放一層 Kubernetes</a></li><li><a href="#sec-3">為什麼模型檔放在容器外面</a></li><li><a href="#sec-4">為什麼只開一份服務</a></li><li><a href="#sec-5">為什麼用 vLLM</a></li><li><a href="#sec-6">為什麼要另外讀狀態</a></li><li><a href="#sec-7">還沒有做到的部分</a></li><li><a href="#sec-8">Links</a></li></ol></div>
+        </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_35.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; 上一篇
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                查看所有專案
+            </a>
+            <a href="project_37.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                下一篇 &rarr;
+            </a>
+        </div>
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 相關文章</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="project_37.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>把模型服務放上 Kubernetes</h4>
+                    <p>從啟動 vLLM 到對外提供 API。</p>
+                </a>
+                <a class="ar-card" href="project_42.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>一張顯卡能給幾個人用</h4>
+                    <p>RTX 4060 上的實測與估算方法。</p>
+                </a>
+                <a class="ar-card" href="project_38.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>模型服務在 Kubernetes 上壞掉時怎麼查</h4>
+                    <p>三種故障，三個找原因的地方。</p>
+                </a>
+            </div>
+        </section>
+    </main>
+    <div id="footer-placeholder"></div>
+</body>
+</html>

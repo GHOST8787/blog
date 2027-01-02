@@ -1,0 +1,179 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "GPU model service architecture",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   750,
+   468
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "People & UI"
+    },
+    "backend": {
+     "label": "Programs"
+    },
+    "database": {
+     "label": "Stored data"
+    },
+    "cloud": {
+     "label": "Runtime"
+    },
+    "messagebus": {
+     "label": "Routing & queues"
+    },
+    "security": {
+     "label": "Sign-in"
+    },
+    "external": {
+     "label": "External"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "user",
+   "type": "frontend",
+   "label": "User",
+   "sublabel": "Sends questions",
+   "pos": [
+    24,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "svc",
+   "type": "messagebus",
+   "label": "Service",
+   "sublabel": "Fixed entrance",
+   "pos": [
+    24,
+    190
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "img",
+   "type": "database",
+   "label": "Image",
+   "sublabel": "System, compiler",
+   "pos": [
+    292,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "vllm",
+   "type": "backend",
+   "label": "vLLM",
+   "sublabel": "Container",
+   "pos": [
+    292,
+    190
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "host",
+   "type": "database",
+   "label": "Host folder",
+   "sublabel": "Weights, Python",
+   "pos": [
+    566,
+    100
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "gpu",
+   "type": "cloud",
+   "label": "RTX 4060",
+   "sublabel": "GPU",
+   "pos": [
+    566,
+    300
+   ],
+   "size": [
+    160,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Pod",
+   "wraps": [
+    "vllm"
+   ],
+   "pad": 20
+  }
+ ],
+ "connections": [
+  {
+   "id": "user-svc",
+   "from": "user",
+   "to": "svc",
+   "label": "Port 30801",
+   "variant": "emphasis",
+   "labelAt": [
+    104,
+    151
+   ]
+  },
+  {
+   "id": "svc-vllm",
+   "from": "svc",
+   "to": "vllm",
+   "label": "Forward",
+   "variant": "emphasis"
+  },
+  {
+   "id": "img-vllm",
+   "from": "img",
+   "to": "vllm",
+   "label": "Start",
+   "variant": "default",
+   "labelAt": [
+    372,
+    146
+   ]
+  },
+  {
+   "id": "host-vllm",
+   "from": "host",
+   "to": "vllm",
+   "label": "Mount",
+   "variant": "default"
+  },
+  {
+   "id": "vllm-gpu",
+   "from": "vllm",
+   "to": "gpu",
+   "label": "/dev/dxg",
+   "variant": "emphasis"
+  }
+ ]
+}

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth ar-serif">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kubernetes 在做什麼：在筆電上從零開始學 K8s | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="我想在自己的筆電上跑模型，所以先認識負責管理服務的 Kubernetes。我實際刪掉服務、改壞設定，看它能幫我補救到哪裡。雲端 AI 按 token（模型處理文字的單位）計費，用得越多，費用越高。隨著這筆費用增加…">
+    <link rel="canonical" href="https://ghost8787.github.io/blog/EXP/project_35.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_35.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_35.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_35.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="Kubernetes 在做什麼：在筆電上從零開始學 K8s | GHOST.ouo">
+    <meta property="og:description" content="我想在自己的筆電上跑模型，所以先認識負責管理服務的 Kubernetes。我實際刪掉服務、改壞設定，看它能幫我補救到哪裡。雲端 AI 按 token（模型處理文字的單位）計費，用得越多，費用越高。隨著這筆費用增加…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_35.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kubernetes 在做什麼：在筆電上從零開始學 K8s | GHOST.ouo">
+    <meta name="twitter:description" content="我想在自己的筆電上跑模型，所以先認識負責管理服務的 Kubernetes。我實際刪掉服務、改壞設定，看它能幫我補救到哪裡。雲端 AI 按 token（模型處理文字的單位）計費，用得越多，費用越高。隨著這筆費用增加…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kubernetes 在做什麼","alternativeHeadline":"在筆電上從零開始學 K8s","description":"我想在自己的筆電上跑模型，所以先認識負責管理服務的 Kubernetes。我實際刪掉服務、改壞設定，看它能幫我補救到哪裡。雲端 AI 按 token（模型處理文字的單位）計費，用得越多，費用越高。隨著這筆費用增加…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_35.html"}</script>
+    <!-- seo:end -->
+    <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
+    <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
+
+    <script src="../theme.js"></script>
+    <link href="../fonts/fa.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="../fonts/fa.css" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <script> window.siteRoot = '../'; </script>
+    <script src="../i18n.js" defer></script>
+    <script type="module" src="../main.js" defer></script>
+    <link rel="stylesheet" href="../tw.css">
+</head>
+
+<body class="font-sans selection:bg-accent-purple/30 selection:text-white bg-bg">
+
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 dot-pattern opacity-50"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    </div>
+
+    <div id="navbar-placeholder"><!--nav--><nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl" aria-label="主要導覽"><div class="glass rounded-full px-6 py-3 flex items-center justify-between shadow-2xl"><div class="flex items-center gap-2"><span class="text-white font-bold tracking-tighter text-lg">GHOST<span class="text-accent-purple">.ouo</span></span></div><div class="hidden md:flex items-center gap-6 text-sm font-medium tracking-wide"><a href="../index.html#about" data-nav-key="about" class="hover:text-white transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-white transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-white transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-white transition-colors text-accent-purple">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-[11px]" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-2 py-0.5 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-2 py-0.5 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" title="切換深色／淡色" class="w-6 h-6 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-[11px] leading-none"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><button id="mobile-menu-btn" aria-label="開啟導覽選單" aria-expanded="false" class="md:hidden text-gray-400 p-1 hover:text-white transition-colors"><i class="fas fa-bars text-xl"></i></button></div></nav><div id="mobile-overlay" role="dialog" aria-hidden="true" aria-label="導覽選單" class="fixed inset-0 bg-black/95 z-[60] hidden flex flex-col items-center justify-center gap-10 text-2xl font-bold tracking-tighter text-white transition-opacity duration-300"><button id="close-menu" aria-label="關閉導覽選單" class="absolute top-8 right-8 text-gray-400 p-2 hover:text-white transition-colors"><i class="fas fa-times text-2xl"></i></button><a href="../index.html#about" data-nav-key="about" class="hover:text-accent-purple transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-accent-purple transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-accent-purple transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-accent-purple transition-colors">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-sm" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-3 py-1 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-3 py-1 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" class="w-10 h-10 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-base"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><!--/nav--></div>
+
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
+
+        <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
+            <a href="../projects.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                BACK TO PROJECTS
+            </a>
+            <span class="opacity-50">EXP / P35</span>
+        </div>
+
+        <header class="mb-12 border-b border-white/10 pb-12">
+
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                Kubernetes 在做什麼<br>
+                <span class="text-gradient text-2xl md:text-4xl">在筆電上從零開始學 K8s</span>
+            </h1>
+            <p class="ar-standfirst">我想在自己的筆電上跑模型，所以先認識負責管理服務的 Kubernetes。我實際刪掉服務、改壞設定，看它能幫我補救到哪裡。</p>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
+                    Engineering
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Kubernetes
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Local LLM
+                </span>
+            </div>
+            <div class="flex items-center gap-4 text-gray-500 text-xs font-mono">
+                <span><i class="far fa-calendar mr-2"></i>2026.12.26</span>
+                <span><i class="far fa-user mr-2"></i>BY GHOST_1010</span>
+            </div>
+        </header>
+
+        <div class="ar-grid">
+        <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+
+            <p class="text-xl text-gray-400 font-light mb-6 leading-relaxed">
+                雲端 AI 按 token（模型處理文字的單位）計費，用得越多，費用越高。隨著這筆費用增加，我認為需要地端 AI 來幫忙，也就是把模型跑在自己的電腦上，所以開始學習怎麼使用。我從最輕量的方法開始：一台筆電、一個小模型，再加上輕量版的 Kubernetes 來管理服務。這篇先整理 Kubernetes 在做什麼、三個基本名詞，以及在筆電上實際刪掉服務、改壞設定時的反應。
+            </p>
+
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">前情提要</div>
+                <p class="m-0">我在一台 Windows 筆電上做這些練習，放上去的服務是一個小型的聊天模型 Qwen2.5-1.5B。這篇先用 CPU 跑，還沒有用到顯卡。更早的練習寫在<a href="project_29.html" class="text-accent-purple hover:underline">一台 RTX 4060 筆電跑 LLM 部署</a>。</p>
+            </div>
+
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 先分清楚幾個名字
+            </h3>
+
+            <p>
+                這篇會一直出現容器、Docker、Kubernetes 和 k3s，我先說明它們各自負責什麼：
+            </p>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">容器：</strong>把程式和執行時需要的環境包成一包，再一起啟動。我的模型服務就跑在容器裡。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Docker：</strong>用來製作和執行容器的工具。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Kubernetes：</strong>管理容器的系統，負責讓容器一直在跑，大家常簡稱它 K8s。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">k3s：</strong>輕量版的 Kubernetes，也就是我實際裝在電腦上的那一個。</li>
+            </ul>
+
+            <p>
+                在我的筆電上，它們是一層包著一層。Kubernetes 要在 Linux 上才能跑，所以我先用 WSL2 在 Windows 裡開了一個 Linux，再把 k3s 裝進去。k3s 裡面跑的是 Pod，模型服務的容器就放在 Pod 裡：
+            </p>
+
+            <figure class="mx-auto my-10">
+                <div class="overflow-hidden rounded-xl border border-white/10">
+                    <object data="../PNG/project_35.2.svg" type="image/svg+xml" role="img" aria-label="執行環境層級架構圖：Windows 裡面跑 WSL2，WSL2 裡面跑 k3s，k3s 裡面跑 Pod，Pod 裝著模型服務的容器。" class="block w-full mx-auto" style="max-width: 878px; aspect-ratio: 878 / 240;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">執行環境層級架構圖</figcaption>
+            </figure>
+
+            <p>
+                圖上沒有 Docker，因為 k3s 自己就能執行容器。後面我講 Kubernetes 的時候，指的是這套系統的觀念和用法。講 k3s 的時候，指的是我電腦上裝的這一個。
+            </p>
+
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 視窗一關，服務就停了
+            </h3>
+
+            <p>
+                我一開始是在終端機打指令，把模型跑起來。模型可以正常回答，可是只要關掉那個視窗，服務就跟著停了。如果程式當掉，也要等我自己發現，再重新打一次指令。
+            </p>
+
+            <p>
+                所以我需要一個工具幫我顧著服務，停掉的時候自動重開，這就是 Kubernetes 在做的事。
+            </p>
+
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 核心想法：寫下想要的狀態
+            </h3>
+
+            <p>
+                我用終端機的時候，每一步都要自己下指令，要啟動就打啟動，要停止就打停止。Kubernetes 的用法不太一樣，我要先寫一份設定檔，告訴它「我要一份模型服務一直在跑」。之後它會自己拿目前的狀況跟這份設定檔比對，發現少了一份就補一份，發現設定不一樣就照著改。
+            </p>
+
+            <p>
+                下面是我這次用的設定檔，我只留最關鍵的幾行。其中 <code>replicas: 1</code> 的意思就是「我要有一份在跑」：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-yaml">kind: Deployment
+metadata:
+  name: llm
+spec:
+  replicas: 1
+  template:
+    metadata:
+      labels: {app: llm}
+    spec:
+      containers:
+        - name: server
+          image: python:3.12-slim</code></pre>
+</div>
+
+            <p>
+                設定檔寫好之後，我用 <code>kubectl apply</code> 這個指令把它交給 Kubernetes。<code>kubectl</code> 是我跟 Kubernetes 溝通的工具，後面我要查狀態或改設定，也都是用它。
+            </p>
+
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 三個一定會碰到的名詞
+            </h3>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Pod：</strong>Kubernetes 管理的最小單位，裡面可以放一個或多個容器。我這次的 Pod 裡只有一個容器，也就是模型服務。如果我把 Pod 刪掉，Kubernetes 重建出來的會是新的一份，名字和位址都會跟原本的不同。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Deployment：</strong>負責盯著 Pod 的份數，Pod 不見了就由它補上。我每次改過的設定，它也會記下來。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Service：</strong>固定的入口。因為 Pod 的位址會變，所以使用者連的是 Service，再由 Service 把問題轉給 Pod。</li>
+            </ul>
+
+            <figure class="mx-auto my-10">
+                <div class="overflow-hidden rounded-xl border border-white/10">
+                    <object data="../PNG/project_35.1.svg" type="image/svg+xml" role="img" aria-label="Kubernetes 模型服務架構圖：kubectl 把設定套用到 k3s 裡的 Deployment，Deployment 維持 Pod 的份數，少了就補；使用者從 30800 埠連到 Service，Service 靠標籤把請求轉送給 Pod 裡的模型服務容器。" class="block w-full mx-auto" style="max-width: 778px; aspect-ratio: 778 / 436;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">Kubernetes 模型服務架構圖</figcaption>
+            </figure>
+
+            <p>
+                這張圖可以分成上下兩條線來看。上面那條是我在管理服務，我用 <code>kubectl</code> 把設定交出去，Deployment 就照著設定維持 Pod。下面那條是使用者在使用服務，使用者連到 Service，Service 再把問題轉給 Pod。使用者從頭到尾連的都是 Service，所以就算 Pod 被換掉，他用的網址也不用改。
+            </p>
+
+            <p>
+                Service 是靠標籤找到 Pod 的。我在上面的設定檔裡幫 Pod 貼了 <code>app: llm</code> 這個標籤，再告訴 Service 去找有 <code>app: llm</code> 的 Pod，兩邊寫的一樣才接得起來。我可以用一行指令同時看到這三樣東西：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">$ kubectl get deploy,pods,svc
+NAME                  READY   UP-TO-DATE   AVAILABLE
+deployment.apps/llm   1/1     1            1
+
+NAME                       READY   STATUS    RESTARTS
+pod/llm-574c9d95c9-hvd7r   1/1     Running   0
+
+NAME          TYPE       CLUSTER-IP      PORT(S)
+service/llm   NodePort   10.43.148.250   8000:30800/TCP</code></pre>
+</div>
+
+            <p>
+                最後一行的 <code>8000:30800</code> 是兩個埠。Kubernetes 內部用 8000 這個埠，外面的人要連進來就用 30800。
+            </p>
+
+            <p>
+                服務變多之後，還會碰到 namespace，也就是分區。我可以把聊天服務放一區，其他服務放另一區，不同區裡的東西取一樣的名字也不會衝突。下指令的時候加上 <code>-n</code> 和分區的名字，就能指定要看哪一區。Kubernetes 自己也有幾個預設的分區，用來放它的管理元件。
+            </p>
+
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 為什麼選擇 k3s
+            </h3>
+
+            <p>
+                Kubernetes 原本是給很多台機器一起用的，我只有一台筆電，所以選擇輕量版的 k3s。<a href="https://docs.k3s.io/" target="_blank" rel="noopener noreferrer" class="text-accent-purple hover:underline">k3s 官方文件</a>提到，他們把 Kubernetes 的管理元件合成一個不到 100 MB 的檔案，網路這類必要的元件也先附好了，目標是讓記憶體用量減少一半。k3s 的指令和設定檔寫法都跟 Kubernetes 相同，所以上面的 Pod、Deployment、Service 都可以直接用。
+            </p>
+
+            <p>
+                在 k3s 之前，我先用過另一個工具 kind，它也能在一台電腦上跑 Kubernetes，但是要多經過一層 Docker。可是在我的筆電上，Docker 偶爾會自己重啟，裡面的 Kubernetes 就跟著壞掉，而且救不回來。k3s 可以直接跑在 Linux 上，不用經過 Docker，所以不會受到影響：
+            </p>
+
+            <figure class="mx-auto my-10">
+                <div class="overflow-hidden rounded-xl border border-white/10">
+                    <object data="../PNG/project_35.3.svg" type="image/svg+xml" role="img" aria-label="kind 與 k3s 層級架構圖：使用 kind 時，WSL2 裡面跑 Docker，Docker 裡面跑 kind，kind 裡面跑 Pod；使用 k3s 時，WSL2 裡面直接跑 k3s，k3s 裡面跑 Pod。" class="block w-full mx-auto" style="max-width: 878px; aspect-ratio: 878 / 356;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">kind 與 k3s 層級架構圖</figcaption>
+            </figure>
+
+            <p>
+                k3s 裝好之後，我要練習的時候就打開它，不練習的時候就整個停掉：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">systemctl start k3s
+systemctl stop k3s
+k3s-killall.sh</code></pre>
+</div>
+
+            <p>
+                關的時候要打兩行。<code>systemctl stop k3s</code> 只會停掉負責管理的那一層，已經在跑的容器還會繼續運作，再打 <code>k3s-killall.sh</code> 才會全部停下來。
+            </p>
+
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 實際試一次：把服務刪掉
+            </h3>
+
+            <p>
+                為了測試 Kubernetes 會不會自己把服務補回來，我直接把正在服務的 Pod 刪掉：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">$ kubectl delete pod -l app=llm
+pod "llm-574c9d95c9-hvd7r" deleted
+
+$ kubectl get pods
+NAME                   READY   STATUS    RESTARTS   AGE
+llm-574c9d95c9-n6jzz   1/1     Running   0          10s</code></pre>
+</div>
+
+            <p>
+                舊的 Pod 刪掉之後，大約過了 7 秒，新的 Pod 就把模型載入完成，服務也恢復了，這段時間我什麼都沒做。Pod 名字的最後一段從 <code>hvd7r</code> 變成 <code>n6jzz</code>，可以看出這是另外開的一份。我連線的網址沒有變，因為我連的是 Service。
+            </p>
+
+            <p>
+                不過這 7 秒裡面，使用者是連不上的。我在設定檔裡只要求一份，所以那一份被刪掉的時候，沒有別的 Pod 可以先頂著。
+            </p>
+
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 改壞了可以退回去
+            </h3>
+
+            <p>
+                接著我想測試設定寫錯的時候會怎麼樣，所以故意把模型的路徑指到一個不存在的資料夾。Kubernetes 照著新的設定重開服務，程式找不到模型就結束，Kubernetes 又再重開一次，就這樣一直重複。從這裡可以看出 Kubernetes 能幫到哪裡，它會照我寫的設定去做，但是設定本身寫錯，它不會知道。
+            </p>
+
+            <p>
+                要修好只需要一行指令。Deployment 還留著上一版的設定，我讓它退回去，大約 10 秒後服務就恢復了：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">$ kubectl rollout undo deploy/llm
+deployment.apps/llm rolled back</code></pre>
+</div>
+
+            <p>
+                至於怎麼從看到的現象一路找到原因，我另外寫在<a href="project_38.html" class="text-accent-purple hover:underline">模型服務在 Kubernetes 上壞掉時怎麼查</a>。
+            </p>
+
+            <h3 id="sec-8" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 還沒有碰到的部分
+            </h3>
+
+            <p>
+                我的練習都在一台筆電上，也就是只有一個節點（跑 Kubernetes 的機器），服務也只開一份。Kubernetes 還可以把工作分給很多台機器，其中一台壞掉就換到另一台，這個部分我還沒有用到，也沒有測過。
+            </p>
+
+            <p>
+                對我來說，用 Kubernetes 換到了三件事，服務當掉會自己回來，設定改壞可以退回上一版，使用者連的網址也不會變。相對的，我要多學一套工具，出問題的時候也要多查一層。下一篇我會先說明整套地端模型服務的架構，再開始動手做。
+            </p>
+
+            <h3 id="sec-9" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Links
+            </h3>
+
+            <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_36.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        下一篇：一台筆電上的地端模型服務架構
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_37.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">把模型服務放上 Kubernetes</a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://kubernetes.io/docs/concepts/overview/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">Kubernetes &mdash; Overview</a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">Kubernetes &mdash; Deployments</a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://kubernetes.io/docs/concepts/services-networking/service/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">Kubernetes &mdash; Service</a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://docs.k3s.io/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">k3s 文件</a>
+                </li>
+            </ul>
+            <p class="text-sm text-gray-500 font-mono mt-4">
+                2026-12-26 本機實測，k3s v1.36.2。
+            </p>
+
+        </article>
+
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">類型</span><span class="ar-v">實作紀錄</span></div>
+            <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">Engineering</span></div>
+            <div class="ar-meta"><span class="ar-k">閱讀時間</span><span class="ar-v">約 5 分鐘</span></div>
+            <div class="ar-meta"><span class="ar-k">分享</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="已複製">複製連結</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">先分清楚幾個名字</a></li><li><a href="#sec-2">視窗一關，服務就停了</a></li><li><a href="#sec-3">核心想法：寫下想要的狀態</a></li><li><a href="#sec-4">三個一定會碰到的名詞</a></li><li><a href="#sec-5">為什麼選擇 k3s</a></li><li><a href="#sec-6">實際試一次：把服務刪掉</a></li><li><a href="#sec-7">改壞了可以退回去</a></li><li><a href="#sec-8">還沒有碰到的部分</a></li><li><a href="#sec-9">Links</a></li></ol></div>
+        </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_34.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; 上一篇
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                查看所有專案
+            </a>
+            <a href="project_36.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                下一篇 &rarr;
+            </a>
+        </div>
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 相關文章</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="project_36.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>一台筆電上的地端模型服務架構</h4>
+                    <p>每個選擇的理由和代價。</p>
+                </a>
+                <a class="ar-card" href="project_37.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>把模型服務放上 Kubernetes</h4>
+                    <p>從啟動 vLLM 到對外提供 API。</p>
+                </a>
+                <a class="ar-card" href="project_38.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>模型服務在 Kubernetes 上壞掉時怎麼查</h4>
+                    <p>三種故障，三個找原因的地方。</p>
+                </a>
+            </div>
+        </section>
+    </main>
+    <div id="footer-placeholder"></div>
+</body>
+</html>

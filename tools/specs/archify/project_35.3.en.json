@@ -1,0 +1,196 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "kind and k3s layers architecture",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   878,
+   356
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "People & UI"
+    },
+    "backend": {
+     "label": "Programs"
+    },
+    "database": {
+     "label": "Stored data"
+    },
+    "cloud": {
+     "label": "Runtime"
+    },
+    "messagebus": {
+     "label": "Routing & queues"
+    },
+    "security": {
+     "label": "Sign-in"
+    },
+    "external": {
+     "label": "External"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "a1",
+   "type": "cloud",
+   "label": "WSL2",
+   "sublabel": "Linux in Windows",
+   "pos": [
+    24,
+    40
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "a2",
+   "type": "cloud",
+   "label": "Docker",
+   "sublabel": "Runs containers",
+   "pos": [
+    254,
+    40
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "a3",
+   "type": "cloud",
+   "label": "kind",
+   "sublabel": "K8s in Docker",
+   "pos": [
+    484,
+    40
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "a4",
+   "type": "backend",
+   "label": "Pod",
+   "sublabel": "Holds containers",
+   "pos": [
+    714,
+    40
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "b1",
+   "type": "cloud",
+   "label": "WSL2 ",
+   "sublabel": "Linux in Windows",
+   "pos": [
+    24,
+    188
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "b3",
+   "type": "cloud",
+   "label": "k3s",
+   "sublabel": "Light Kubernetes",
+   "pos": [
+    484,
+    188
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "b4",
+   "type": "backend",
+   "label": "Pod ",
+   "sublabel": "Holds containers",
+   "pos": [
+    714,
+    188
+   ],
+   "size": [
+    140,
+    72
+   ]
+  }
+ ],
+ "boundaries": [],
+ "connections": [
+  {
+   "id": "a1-a2",
+   "from": "a1",
+   "to": "a2",
+   "label": "Runs",
+   "variant": "default",
+   "labelAt": [
+    209,
+    64
+   ]
+  },
+  {
+   "id": "a2-a3",
+   "from": "a2",
+   "to": "a3",
+   "label": "Runs",
+   "variant": "default",
+   "labelAt": [
+    439,
+    64
+   ]
+  },
+  {
+   "id": "a3-a4",
+   "from": "a3",
+   "to": "a4",
+   "label": "Runs",
+   "variant": "default",
+   "labelAt": [
+    669,
+    64
+   ]
+  },
+  {
+   "id": "b1-b3",
+   "from": "b1",
+   "to": "b3",
+   "label": "Runs directly",
+   "variant": "emphasis",
+   "labelAt": [
+    324,
+    212
+   ]
+  },
+  {
+   "id": "b3-b4",
+   "from": "b3",
+   "to": "b4",
+   "label": "Runs",
+   "variant": "emphasis",
+   "labelAt": [
+    669,
+    212
+   ]
+  }
+ ]
+}

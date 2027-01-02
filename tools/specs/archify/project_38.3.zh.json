@@ -1,0 +1,174 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "三種故障位置架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   750,
+   508
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "人與操作介面"
+    },
+    "backend": {
+     "label": "執行工作的程式"
+    },
+    "database": {
+     "label": "存放資料"
+    },
+    "cloud": {
+     "label": "執行環境"
+    },
+    "messagebus": {
+     "label": "轉送與排隊"
+    },
+    "security": {
+     "label": "登入與驗證"
+    },
+    "external": {
+     "label": "外部服務"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "user",
+   "type": "frontend",
+   "label": "使用者",
+   "sublabel": "送出問題的程式",
+   "pos": [
+    24,
+    190
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "svc",
+   "type": "messagebus",
+   "label": "Service",
+   "sublabel": "固定的連線入口",
+   "pos": [
+    292,
+    190
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "pod",
+   "type": "backend",
+   "label": "模型服務",
+   "sublabel": "Pod",
+   "pos": [
+    566,
+    190
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "rec",
+   "type": "database",
+   "label": "Kubernetes 紀錄",
+   "sublabel": "上次結束的原因",
+   "pos": [
+    566,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "log",
+   "type": "database",
+   "label": "程式 log",
+   "sublabel": "程式自己印的訊息",
+   "pos": [
+    566,
+    340
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "eps",
+   "type": "database",
+   "label": "EndpointSlice",
+   "sublabel": "Pod 位址名單",
+   "pos": [
+    292,
+    340
+   ],
+   "size": [
+    160,
+    72
+   ]
+  }
+ ],
+ "boundaries": [],
+ "connections": [
+  {
+   "id": "user-svc",
+   "from": "user",
+   "to": "svc",
+   "label": "連線",
+   "variant": "emphasis"
+  },
+  {
+   "id": "svc-pod",
+   "from": "svc",
+   "to": "pod",
+   "label": "轉送",
+   "variant": "emphasis"
+  },
+  {
+   "id": "pod-rec",
+   "from": "pod",
+   "to": "rec",
+   "label": "故障二",
+   "variant": "dashed",
+   "labelAt": [
+    646,
+    151
+   ]
+  },
+  {
+   "id": "pod-log",
+   "from": "pod",
+   "to": "log",
+   "label": "故障一",
+   "variant": "dashed",
+   "labelAt": [
+    646,
+    301
+   ]
+  },
+  {
+   "id": "svc-eps",
+   "from": "svc",
+   "to": "eps",
+   "label": "故障三",
+   "variant": "dashed",
+   "labelAt": [
+    372,
+    301
+   ]
+  }
+ ]
+}
