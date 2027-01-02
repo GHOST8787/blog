@@ -15,13 +15,14 @@
     <meta property="og:title" content="Putting a model service on Kubernetes: From starting vLLM to serving an API | GHOST.ouo">
     <meta property="og:description" content="I put a GPU-backed vLLM service on k3s on my laptop. This post records how I gave the container access to the GPU, added a missing tool, and held questions back until the model was ready…">
     <meta property="og:url" content="https://ghost8787.github.io/blog/en/EXP/project_37.html">
-    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_37.4.webp">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Putting a model service on Kubernetes: From starting vLLM to serving an API | GHOST.ouo">
     <meta name="twitter:description" content="I put a GPU-backed vLLM service on k3s on my laptop. This post records how I gave the container access to the GPU, added a missing tool, and held questions back until the model was ready…">
-    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Putting a model service on Kubernetes","alternativeHeadline":"From starting vLLM to serving an API","description":"I put a GPU-backed vLLM service on k3s on my laptop. This post records how I gave the container access to the GPU, added a missing tool, and held questions back until the model was ready…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-26","inLanguage":"en","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/en/EXP/project_37.html"}</script>
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_37.4.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Putting a model service on Kubernetes","alternativeHeadline":"From starting vLLM to serving an API","description":"I put a GPU-backed vLLM service on k3s on my laptop. This post records how I gave the container access to the GPU, added a missing tool, and held questions back until the model was ready…","image":"https://ghost8787.github.io/blog/PNG/project_37.4.webp","datePublished":"2026-12-26","inLanguage":"en","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/en/EXP/project_37.html"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GHOST.ouo","item":"https://ghost8787.github.io/blog/en/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ghost8787.github.io/blog/en/projects.html"},{"@type":"ListItem","position":3,"name":"Putting a model service on Kubernetes"}]}</script>
     <!-- seo:end -->
     <link rel="icon" type="image/png" href="../../PNG/favicon-64.png">
     <link rel="apple-touch-icon" href="../../PNG/favicon-180.png">
@@ -211,6 +212,11 @@ curl http://&lt;node IP&gt;:30801/v1/chat/completions \
             <p>To change settings I can use <code>kubectl set env</code> or submit the configuration again, and <code>kubectl rollout undo</code> returns to the previous version if I break something. I have only one GPU, so an update has to stop the old copy before starting the new one, and the service is down for about a minute.</p>
 
             <p>To make Kubernetes stop the old copy first, I write <code>strategy: Recreate</code> in the Deployment. Without it, Kubernetes starts the new copy and stops the old one only after the new one is healthy, so for a while two copies would crowd onto the same GPU.</p>
+
+            <figure class="mx-auto my-10">
+                <img src="../../PNG/project_37.3.webp" alt="Rolling back to the previous version, then measuring the speed again" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">Rolling back to the previous version, then measuring the speed again</figcaption>
+            </figure>
 
             <p>WSL2 has one more catch. After I close every terminal window, WSL shuts itself down and Kubernetes stops with it, so I keep one window open while practising.</p>
 

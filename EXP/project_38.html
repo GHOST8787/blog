@@ -15,13 +15,14 @@
     <meta property="og:title" content="模型服務在 Kubernetes 上壞掉時怎麼查：三種故障，三個找原因的地方 | GHOST.ouo">
     <meta property="og:description" content="我在 k3s 上放了一個聊天服務，然後故意把它弄壞三次。路徑寫錯要看程式的 log，記憶體不夠要看 Kubernetes 的紀錄，連不上則要看 Service 有沒有接到 Pod。這是我學習地端 AI 的第四篇…">
     <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_38.html">
-    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_38.1.webp">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_38.7.webp">
     <meta property="og:locale" content="zh_TW">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="模型服務在 Kubernetes 上壞掉時怎麼查：三種故障，三個找原因的地方 | GHOST.ouo">
     <meta name="twitter:description" content="我在 k3s 上放了一個聊天服務，然後故意把它弄壞三次。路徑寫錯要看程式的 log，記憶體不夠要看 Kubernetes 的紀錄，連不上則要看 Service 有沒有接到 Pod。這是我學習地端 AI 的第四篇…">
-    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_38.1.webp">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"模型服務在 Kubernetes 上壞掉時怎麼查","alternativeHeadline":"三種故障，三個找原因的地方","description":"我在 k3s 上放了一個聊天服務，然後故意把它弄壞三次。路徑寫錯要看程式的 log，記憶體不夠要看 Kubernetes 的紀錄，連不上則要看 Service 有沒有接到 Pod。這是我學習地端 AI 的第四篇…","image":"https://ghost8787.github.io/blog/PNG/project_38.1.webp","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_38.html"}</script>
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_38.7.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"模型服務在 Kubernetes 上壞掉時怎麼查","alternativeHeadline":"三種故障，三個找原因的地方","description":"我在 k3s 上放了一個聊天服務，然後故意把它弄壞三次。路徑寫錯要看程式的 log，記憶體不夠要看 Kubernetes 的紀錄，連不上則要看 Service 有沒有接到 Pod。這是我學習地端 AI 的第四篇…","image":"https://ghost8787.github.io/blog/PNG/project_38.7.webp","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_38.html"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GHOST.ouo","item":"https://ghost8787.github.io/blog/"},{"@type":"ListItem","position":2,"name":"作品","item":"https://ghost8787.github.io/blog/projects.html"},{"@type":"ListItem","position":3,"name":"模型服務在 Kubernetes 上壞掉時怎麼查"}]}</script>
     <!-- seo:end -->
     <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
     <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
@@ -140,6 +141,11 @@ FATAL: no model at MODEL_PATH=/models/qwen-typo</code></pre>
                 我用 <code>kubectl rollout undo</code> 讓 Deployment 退回上一版的設定，服務就修好了。這一行 log 可以寫得這麼清楚，是因為我讓程式在載入模型之前，先檢查路徑存不存在。
             </p>
 
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_38.5.webp" alt="第一個故障從弄壞到找出原因的過程" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">第一個故障從弄壞到找出原因的過程</figcaption>
+            </figure>
+
             <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 故障二：記憶體給太少
             </h3>
@@ -246,6 +252,11 @@ FATAL: no model at MODEL_PATH=/models/qwen-typo</code></pre>
             <p>
                 這兩個 Pod 裡的程式都還沒有開始跑，所以沒有東西可以印。原因寫在 <code>kubectl describe pod</code> 最下面的 Events，也就是 Kubernetes 自己記下來的事件：
             </p>
+
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_38.6.webp" alt="兩個還沒啟動的 Pod，狀態分別是 ImagePullBackOff 和 Pending" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">兩個還沒啟動的 Pod，狀態分別是 ImagePullBackOff 和 Pending</figcaption>
+            </figure>
 
             <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
 <pre><code class="language-bash"># 記憶體要太多

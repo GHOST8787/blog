@@ -15,13 +15,14 @@
     <meta property="og:title" content="整套 Kubernetes 不見了怎麼救：要備份的三樣東西，少一樣會怎麼樣 | GHOST.ouo">
     <meta property="og:description" content="我另外開了一套 k3s，備份之後把它弄丟，再分三次救回來。只要少了金鑰檔或服務自己的資料，結果都不一樣。這是我學習地端 AI 的第五篇。前面遇到的故障，不管是設定寫錯還是記憶體不夠，Kubernetes 本身都還在，退回上一版就好…">
     <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_39.html">
-    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_39.4.webp">
     <meta property="og:locale" content="zh_TW">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="整套 Kubernetes 不見了怎麼救：要備份的三樣東西，少一樣會怎麼樣 | GHOST.ouo">
     <meta name="twitter:description" content="我另外開了一套 k3s，備份之後把它弄丟，再分三次救回來。只要少了金鑰檔或服務自己的資料，結果都不一樣。這是我學習地端 AI 的第五篇。前面遇到的故障，不管是設定寫錯還是記憶體不夠，Kubernetes 本身都還在，退回上一版就好…">
-    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"整套 Kubernetes 不見了怎麼救","alternativeHeadline":"要備份的三樣東西，少一樣會怎麼樣","description":"我另外開了一套 k3s，備份之後把它弄丟，再分三次救回來。只要少了金鑰檔或服務自己的資料，結果都不一樣。這是我學習地端 AI 的第五篇。前面遇到的故障，不管是設定寫錯還是記憶體不夠，Kubernetes 本身都還在，退回上一版就好…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-27","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_39.html"}</script>
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_39.4.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"整套 Kubernetes 不見了怎麼救","alternativeHeadline":"要備份的三樣東西，少一樣會怎麼樣","description":"我另外開了一套 k3s，備份之後把它弄丟，再分三次救回來。只要少了金鑰檔或服務自己的資料，結果都不一樣。這是我學習地端 AI 的第五篇。前面遇到的故障，不管是設定寫錯還是記憶體不夠，Kubernetes 本身都還在，退回上一版就好…","image":"https://ghost8787.github.io/blog/PNG/project_39.4.webp","datePublished":"2026-12-27","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_39.html"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GHOST.ouo","item":"https://ghost8787.github.io/blog/"},{"@type":"ListItem","position":2,"name":"作品","item":"https://ghost8787.github.io/blog/projects.html"},{"@type":"ListItem","position":3,"name":"整套 Kubernetes 不見了怎麼救"}]}</script>
     <!-- seo:end -->
     <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
     <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
@@ -149,6 +150,11 @@ cp -a server/db server/token storage &lt;備份資料夾&gt;/</code></pre>
                 備份好之後，我把整套關掉，再把 <code>server</code> 和 <code>storage</code> 這兩個資料夾整個移走，重新啟動 k3s。它順利啟動了，可是裡面只剩下 Kubernetes 自己預設的分區，我的服務、設定和密碼全部不見了。
             </p>
 
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_39.2.webp" alt="重新啟動之後只剩預設的分區，記事服務的東西都不見了" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">重新啟動之後只剩預設的分區，記事服務的東西都不見了</figcaption>
+            </figure>
+
             <p>
                 對 k3s 來說，找不到資料庫就代表這是一台新的電腦，所以它會直接建一套空的。如果我只看它有沒有正常啟動，會以為什麼事都沒有。
             </p>
@@ -197,6 +203,11 @@ cp -a server/db server/token storage &lt;備份資料夾&gt;/</code></pre>
             <p>
                 第三次我把三樣東西都放回去，再啟動 k3s。從啟動開始算，大約 11 秒後服務就有回應，讀出來的內容就是備份前存的那一句話。
             </p>
+
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_39.3.webp" alt="三樣都放回去之後，備份前存的那句話讀得出來" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">三樣都放回去之後，備份前存的那句話讀得出來</figcaption>
+            </figure>
 
             <p>
                 還原的指令如下。要先把 k3s 整套關掉，原本的資料夾先改名留著，確認救回來之後再處理：

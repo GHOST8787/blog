@@ -15,13 +15,14 @@
     <meta property="og:title" content="一台筆電上的地端模型服務架構：每個選擇的理由和代價 | GHOST.ouo">
     <meta property="og:description" content="動手之前，我先用一張圖說明整套服務，包含為什麼要用 Kubernetes、模型檔為什麼放在容器外面、為什麼只開一份服務，以及我還沒做到的部分。上一篇認識了 Kubernetes 的基本名詞，在動手之前，我想先把整套架構說明一次…">
     <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_36.html">
-    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_36.2.webp">
     <meta property="og:locale" content="zh_TW">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="一台筆電上的地端模型服務架構：每個選擇的理由和代價 | GHOST.ouo">
     <meta name="twitter:description" content="動手之前，我先用一張圖說明整套服務，包含為什麼要用 Kubernetes、模型檔為什麼放在容器外面、為什麼只開一份服務，以及我還沒做到的部分。上一篇認識了 Kubernetes 的基本名詞，在動手之前，我想先把整套架構說明一次…">
-    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一台筆電上的地端模型服務架構","alternativeHeadline":"每個選擇的理由和代價","description":"動手之前，我先用一張圖說明整套服務，包含為什麼要用 Kubernetes、模型檔為什麼放在容器外面、為什麼只開一份服務，以及我還沒做到的部分。上一篇認識了 Kubernetes 的基本名詞，在動手之前，我想先把整套架構說明一次…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_36.html"}</script>
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_36.2.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一台筆電上的地端模型服務架構","alternativeHeadline":"每個選擇的理由和代價","description":"動手之前，我先用一張圖說明整套服務，包含為什麼要用 Kubernetes、模型檔為什麼放在容器外面、為什麼只開一份服務，以及我還沒做到的部分。上一篇認識了 Kubernetes 的基本名詞，在動手之前，我想先把整套架構說明一次…","image":"https://ghost8787.github.io/blog/PNG/project_36.2.webp","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_36.html"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GHOST.ouo","item":"https://ghost8787.github.io/blog/"},{"@type":"ListItem","position":2,"name":"作品","item":"https://ghost8787.github.io/blog/projects.html"},{"@type":"ListItem","position":3,"name":"一台筆電上的地端模型服務架構"}]}</script>
     <!-- seo:end -->
     <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
     <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
@@ -142,6 +143,11 @@
             <p>
                 模型本身的大小也會影響這張顯卡還剩多少空間。Qwen2.5-1.5B 的權重大約 3 GB，放進 8 GB 的顯示記憶體之後，還有大約 2.8 GB 可以放 KV cache。如果換成更大的模型，留給 KV cache 的空間就會更少，能同時處理的人也會變少。
             </p>
+
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_36.3.webp" alt="服務跑起來之後，顯示記憶體用了 7,177 MiB，vLLM 算出 KV cache 可以放 106,448 個 token" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">服務跑起來之後，顯示記憶體用了 7,177 MiB，vLLM 算出 KV cache 可以放 106,448 個 token</figcaption>
+            </figure>
 
             <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 為什麼只開一份服務

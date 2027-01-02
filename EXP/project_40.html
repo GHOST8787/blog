@@ -15,13 +15,14 @@
     <meta property="og:title" content="在 Kubernetes 上管使用者的權限：誰可以動服務，誰可以跟模型聊天 | GHOST.ouo">
     <meta property="og:description" content="我在 k3s 上做了一個只能看 log 的帳號，再給聊天服務加上每人一把金鑰。這篇記錄兩種權限各要在哪裡設定，以及怎麼收回來。這是我學習地端 AI 的第六篇。前面我都是用管理員的身分在操作，看 log 和刪掉整個服務用的是同一個帳號…">
     <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_40.html">
-    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_40.4.webp">
     <meta property="og:locale" content="zh_TW">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="在 Kubernetes 上管使用者的權限：誰可以動服務，誰可以跟模型聊天 | GHOST.ouo">
     <meta name="twitter:description" content="我在 k3s 上做了一個只能看 log 的帳號，再給聊天服務加上每人一把金鑰。這篇記錄兩種權限各要在哪裡設定，以及怎麼收回來。這是我學習地端 AI 的第六篇。前面我都是用管理員的身分在操作，看 log 和刪掉整個服務用的是同一個帳號…">
-    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"在 Kubernetes 上管使用者的權限","alternativeHeadline":"誰可以動服務，誰可以跟模型聊天","description":"我在 k3s 上做了一個只能看 log 的帳號，再給聊天服務加上每人一把金鑰。這篇記錄兩種權限各要在哪裡設定，以及怎麼收回來。這是我學習地端 AI 的第六篇。前面我都是用管理員的身分在操作，看 log 和刪掉整個服務用的是同一個帳號…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-27","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_40.html"}</script>
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_40.4.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"在 Kubernetes 上管使用者的權限","alternativeHeadline":"誰可以動服務，誰可以跟模型聊天","description":"我在 k3s 上做了一個只能看 log 的帳號，再給聊天服務加上每人一把金鑰。這篇記錄兩種權限各要在哪裡設定，以及怎麼收回來。這是我學習地端 AI 的第六篇。前面我都是用管理員的身分在操作，看 log 和刪掉整個服務用的是同一個帳號…","image":"https://ghost8787.github.io/blog/PNG/project_40.4.webp","datePublished":"2026-12-27","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_40.html"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GHOST.ouo","item":"https://ghost8787.github.io/blog/"},{"@type":"ListItem","position":2,"name":"作品","item":"https://ghost8787.github.io/blog/projects.html"},{"@type":"ListItem","position":3,"name":"在 Kubernetes 上管使用者的權限"}]}</script>
     <!-- seo:end -->
     <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
     <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
@@ -196,6 +197,11 @@ subjects: [{kind: User, name: alice, apiGroup: rbac.authorization.k8s.io}]</code
                 Role 的第二行規則是我測過才確定要留的。我平常會打 <code>kubectl logs deploy/llm</code>，這個指令要先查 Deployment，才知道該看哪一個 Pod，所以少了這一行，就算有看 log 的權限也會被拒絕。
             </p>
 
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_40.2.webp" alt="用 alice 的身分刪 Pod、讀 Secret、看別的分區，全部被拒絕" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">用 alice 的身分刪 Pod、讀 Secret、看別的分區，全部被拒絕</figcaption>
+            </figure>
+
             <p>
                 除了真的用 alice 的身分去試，管理員也可以直接問 Kubernetes，某個人能不能做某件事：
             </p>
@@ -232,6 +238,11 @@ no</code></pre>
             <p>
                 <code>in</code> 和 <code>out</code> 是問題和回答的 token 數，最後面是模型產生回答花的時間。這裡的時間是 UTC，比台灣慢 8 個小時，拿 log 去對事情發生的時間，要記得先換算。
             </p>
+
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_40.3.webp" alt="兩次沒有通過驗證的請求，以及 alice 和 bob 各一次正常的提問" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">兩次沒有通過驗證的請求，以及 alice 和 bob 各一次正常的提問</figcaption>
+            </figure>
 
             <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
                 <span class="text-accent-purple">#</span> 停用一把金鑰
