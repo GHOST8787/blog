@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth ar-serif">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The architecture of a local model service on one laptop: The reason and the cost behind each choice | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="Before building anything, I explain the whole service with one diagram: why I use Kubernetes, why the model files live outside the container, why I run only one copy, and what I have not done yet…">
+    <link rel="canonical" href="https://ghost8787.github.io/blog/en/EXP/project_36.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_36.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_36.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_36.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="The architecture of a local model service on one laptop: The reason and the cost behind each choice | GHOST.ouo">
+    <meta property="og:description" content="Before building anything, I explain the whole service with one diagram: why I use Kubernetes, why the model files live outside the container, why I run only one copy, and what I have not done yet…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/en/EXP/project_36.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The architecture of a local model service on one laptop: The reason and the cost behind each choice | GHOST.ouo">
+    <meta name="twitter:description" content="Before building anything, I explain the whole service with one diagram: why I use Kubernetes, why the model files live outside the container, why I run only one copy, and what I have not done yet…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The architecture of a local model service on one laptop","alternativeHeadline":"The reason and the cost behind each choice","description":"Before building anything, I explain the whole service with one diagram: why I use Kubernetes, why the model files live outside the container, why I run only one copy, and what I have not done yet…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-26","inLanguage":"en","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/en/EXP/project_36.html"}</script>
+    <!-- seo:end -->
+    <link rel="icon" type="image/png" href="../../PNG/favicon-64.png">
+    <link rel="apple-touch-icon" href="../../PNG/favicon-180.png">
+
+    <script src="../../theme.js"></script>
+    <link href="../../fonts/fa.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="../../fonts/fa.css" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="stylesheet" href="../../style.css">
+
+    <script> window.siteRoot = '../'; </script>
+    <script src="../../i18n.js" defer></script>
+    <script type="module" src="../../main.js" defer></script>
+    <link rel="stylesheet" href="../../tw.css">
+</head>
+
+<body class="font-sans selection:bg-accent-purple/30 selection:text-white bg-bg">
+
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 dot-pattern opacity-50"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    </div>
+
+    <div id="navbar-placeholder"><!--nav--><nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl" aria-label="Primary navigation"><div class="glass rounded-full px-6 py-3 flex items-center justify-between shadow-2xl"><div class="flex items-center gap-2"><span class="text-white font-bold tracking-tighter text-lg">GHOST<span class="text-accent-purple">.ouo</span></span></div><div class="hidden md:flex items-center gap-6 text-sm font-medium tracking-wide"><a href="../index.html#about" data-nav-key="about" class="hover:text-white transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-white transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-white transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-white transition-colors text-accent-purple">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-[11px]" role="group" aria-label="Language"><button type="button" onclick="window.switchLang && window.switchLang('zh')" aria-label="切換到中文版" class="px-2 py-0.5 text-gray-400 hover:text-white transition-colors">中</button><button type="button" aria-current="page" aria-label="Current language: English" class="px-2 py-0.5 bg-accent-purple text-black font-bold cursor-default">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="Toggle light / dark" title="Toggle light / dark" class="w-6 h-6 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-[11px] leading-none"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><button id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="md:hidden text-gray-400 p-1 hover:text-white transition-colors"><i class="fas fa-bars text-xl"></i></button></div></nav><div id="mobile-overlay" role="dialog" aria-hidden="true" aria-label="Menu" class="fixed inset-0 bg-black/95 z-[60] hidden flex flex-col items-center justify-center gap-10 text-2xl font-bold tracking-tighter text-white transition-opacity duration-300"><button id="close-menu" aria-label="Close menu" class="absolute top-8 right-8 text-gray-400 p-2 hover:text-white transition-colors"><i class="fas fa-times text-2xl"></i></button><a href="../index.html#about" data-nav-key="about" class="hover:text-accent-purple transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-accent-purple transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-accent-purple transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-accent-purple transition-colors">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-sm" role="group" aria-label="Language"><button type="button" onclick="window.switchLang && window.switchLang('zh')" aria-label="切換到中文版" class="px-3 py-1 text-gray-400 hover:text-white transition-colors">中</button><button type="button" aria-current="page" aria-label="Current language: English" class="px-3 py-1 bg-accent-purple text-black font-bold cursor-default">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="Toggle light / dark" class="w-10 h-10 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-base"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><!--/nav--></div>
+
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
+
+        <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
+            <a href="../projects.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                Back to projects
+            </a>
+            <span class="opacity-50">EXP / P36</span>
+        </div>
+
+        <header class="mb-12 border-b border-white/10 pb-12">
+
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">The architecture of a local model service on one laptop<br> <span class="text-gradient text-2xl md:text-4xl">The reason and the cost behind each choice</span></h1>
+            <p class="ar-standfirst">Before building anything, I explain the whole service with one diagram: why I use Kubernetes, why the model files live outside the container, why I run only one copy, and what I have not done yet.</p>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
+                    Engineering
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Architecture
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Local LLM
+                </span>
+            </div>
+            <div class="flex items-center gap-4 text-gray-500 text-xs font-mono">
+                <span><i class="far fa-calendar mr-2"></i>2026.12.26</span>
+                <span><i class="far fa-user mr-2"></i>BY GHOST_1010</span>
+            </div>
+        </header>
+
+        <div class="ar-grid">
+        <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+
+            <p class="text-xl text-gray-400 font-light mb-6 leading-relaxed">The previous post covered the basic Kubernetes terms. Before I start building, I want to explain the whole architecture once. This post uses one diagram to show what my local model service is made of, why I chose each part, and what each choice costs. How to build each part, and what I measured, is in the eight posts that follow.</p>
+
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Context</div>
+                <p class="m-0">The whole service runs on a Windows laptop with an RTX 4060 and 8 GB of VRAM. The model is a small chat model, Qwen2.5-1.5B, and the program that runs it is vLLM. Three terms in the diagram, Pod, Deployment, and Service, are explained in the previous post, <a href="project_35.html" class="text-accent-purple hover:underline">What Kubernetes does</a>.</p>
+            </div>
+
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> The whole picture</h3>
+
+            <figure class="mx-auto my-10">
+                <div class="overflow-hidden rounded-xl border border-white/10">
+                    <object data="../../PNG/project_36.1.en.svg" type="image/svg+xml" role="img" aria-label="Overall architecture diagram of the local model service: users send questions to the Service in k3s, which forwards them to vLLM; kubectl applies settings to the Deployment, which keeps one copy of vLLM; a sampling program reads the state of vLLM; vLLM mounts the model weights from a host folder and uses the RTX 4060 for computation and the KV cache." class="block w-full mx-auto" style="max-width: 878px; aspect-ratio: 878 / 476;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">Overall architecture of the local model service</figcaption>
+            </figure>
+
+            <p>The box in the middle is k3s, the lightweight Kubernetes that keeps the service running. Three parties connect from the left: users send questions, I change settings with <code>kubectl</code>, and a sampling program reads the state once a second. On the right is what vLLM borrows from the computer. The model weights (the parameters the model learned) sit in a folder on the computer, and the computation goes to the GPU. After reading some content, the model leaves behind a computed result called the KV cache, which also lives in the GPU's memory.</p>
+
+            <p>Next I go through the choices I made on this diagram: the problem each one started from, how I handled it, and what it costs. If a detail is unclear, skip it for now and come back to the diagram when you reach the post that covers it.</p>
+
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Why add a layer of Kubernetes</h3>
+
+            <p>Starting vLLM from a terminal is the quickest way, but the service stops when I close the window, and nothing restarts it after a crash. Inside k3s, the Deployment replaces a stopped service, and I can roll back a bad setting to the previous version. Users connect to the Service, a fixed entrance, so their URL stays the same even when the program behind it is replaced.</p>
+
+            <p>The cost is one more layer to check when something breaks. I used to read only the program's own messages. Now I first have to work out whether the fault is in the program, in Kubernetes, or at the entrance. I broke it three times on purpose, and the method is in <a href="project_38.html" class="text-accent-purple hover:underline">How I debug a model service on Kubernetes</a>.</p>
+
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Why the model files live outside the container</h3>
+
+            <p>I could pack the program and the model into the container, but the weights are large and my computer already has a copy. So the container holds only system tools, and it reads the model weights and the Python environment straight from folders on the computer.</p>
+
+            <p>The cost is that this service only runs on my computer, because half of what the container needs is stored there. The GPU has a similar problem: to let the container use it, I gave the container privileges close to an administrator's. This is my own practice machine, so I accept that for now. The steps are in <a href="project_37.html" class="text-accent-purple hover:underline">Putting a model service on Kubernetes</a>.</p>
+
+            <p>The size of the model also decides how much room is left on the GPU. The Qwen2.5-1.5B weights take about 3 GB, and in 8 GB of VRAM that leaves about 2.8 GB for the KV cache. A larger model would leave less room for it, and fewer people could be served at once.</p>
+
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Why I run only one copy</h3>
+
+            <p>When more people use a service, the usual idea is to run more copies. I ran two on the same GPU. Kubernetes showed both as healthy, yet the two together were much slower than one. Each copy needs its own model and KV cache, and the total exceeds what this GPU can hold, though I have not pinned down the exact cause of the slowdown. So I run one copy and let vLLM batch many people's questions together.</p>
+
+            <p>With a single copy, an update has to stop the old one before starting the new one, and users cannot connect during that time. How many people this GPU can serve at once is in <a href="project_42.html" class="text-accent-purple hover:underline">How many people can one GPU serve</a>.</p>
+
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Why vLLM</h3>
+
+            <p>On speed alone, vLLM is slower than Ollama on my laptop, as I measured in <a href="project_29.html" class="text-accent-purple hover:underline">an earlier comparison</a>. I still use vLLM in this series because it reports its internal state: how much of the KV cache is used, how many people are queued, how much more the VRAM can hold. Without those numbers I would only know that the service had slowed down, with no way to find which part gave out first.</p>
+
+            <p>vLLM also lets me decide where to keep what the model has already read. When many people ask about the same document, the model can reuse the result kept in VRAM, and if VRAM is full, an extra copy can go into ordinary system memory. When everyone asks about different content, that extra copy does not help, so I normally leave it off, and it is not in the diagram. The measured difference is in <a href="project_43.html" class="text-accent-purple hover:underline">Where the KV cache lives</a>.</p>
+
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Why I read the state separately</h3>
+
+            <p>Kubernetes already asks vLLM at intervals whether it is working, and holds back questions if it gets no reply. But when I tested with heavy traffic, many questions were already queued while this check still reported healthy, because it only confirms that the program can respond.</p>
+
+            <p>So I wrote a sampling program that reads how many people are queued in vLLM and how much KV cache is used, and also measures the wait from the user's side. For now I run it only during tests. It saves the numbers to a file and does not alert me yet. Which number degrades first is in <a href="project_44.html" class="text-accent-purple hover:underline">Which numbers to watch after a model service goes live</a>.</p>
+
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> What I have not done yet</h3>
+
+            <p>This architecture is one laptop and one GPU, so the service stops when the computer is off. The GPU version has no login yet, and anyone who can reach it can use it. I tried authentication on the CPU version first, in <a href="project_40.html" class="text-accent-purple hover:underline">Managing user permissions on Kubernetes</a>. My model is small, and everything I measured this time is about speed; I have not checked whether its answers are correct.</p>
+
+            <p>Backups and automatic updates have also only been tried on small practice services, and are not connected to this model service yet. They are covered in <a href="project_39.html" class="text-accent-purple hover:underline">Recovering when all of Kubernetes is gone</a> and <a href="project_41.html" class="text-accent-purple hover:underline">Push to GitHub and the laptop updates itself</a>.</p>
+
+            <h3 id="sec-8" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Links
+            </h3>
+
+            <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_35.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> Previous: What Kubernetes does </a></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_37.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> Deploy: Putting a model service on Kubernetes </a></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_38.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> Debug: How I debug a model service on Kubernetes </a></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_39.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> Back up: Recovering when all of Kubernetes is gone </a></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_40.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> Permissions: Managing user permissions on Kubernetes </a></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_41.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> Update: Push to GitHub and the laptop updates itself </a></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_42.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> Capacity: How many people can one GPU serve </a></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_43.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> Cache: Where the KV cache lives </a></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_44.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> Monitor: Which numbers to watch after a model service goes live </a></li>
+            </ul>
+            <p class="text-sm text-gray-500 font-mono mt-4">Architecture as of 2026-12-26. Measurements are in the individual posts.</p>
+
+        </article>
+
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">Type</span><span class="ar-v">Architecture</span></div>
+            <div class="ar-meta"><span class="ar-k">Field</span><span class="ar-v">Engineering</span></div>
+            <div class="ar-meta"><span class="ar-k">Reading time</span><span class="ar-v">5 min</span></div>
+            <div class="ar-meta"><span class="ar-k">Share</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="Copied">Copy link</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">Contents</span><ol class="ar-toc"><li><a href="#sec-1">The whole picture</a></li><li><a href="#sec-2">Why add a layer of Kubernetes</a></li><li><a href="#sec-3">Why the model files live outside the container</a></li><li><a href="#sec-4">Why I run only one copy</a></li><li><a href="#sec-5">Why vLLM</a></li><li><a href="#sec-6">Why I read the state separately</a></li><li><a href="#sec-7">What I have not done yet</a></li><li><a href="#sec-8">Links</a></li></ol></div>
+        </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_35.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; Previous
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                View all projects
+            </a>
+            <a href="project_37.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                Next &rarr;
+            </a>
+        </div>
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Related</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="project_37.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>Putting a model service on Kubernetes</h4>
+                    <p>From starting vLLM to serving an API.</p>
+                </a>
+                <a class="ar-card" href="project_42.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>How many people can one GPU serve</h4>
+                    <p>Measurements and an estimate on an RTX 4060.</p>
+                </a>
+                <a class="ar-card" href="project_38.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>How I debug a model service on Kubernetes</h4>
+                    <p>Three failures, three places to look.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+    <div id="footer-placeholder"></div>
+</body>
+</html>

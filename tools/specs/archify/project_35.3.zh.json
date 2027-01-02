@@ -1,0 +1,196 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "kind 與 k3s 層級架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   878,
+   356
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "人與操作介面"
+    },
+    "backend": {
+     "label": "執行工作的程式"
+    },
+    "database": {
+     "label": "存放資料"
+    },
+    "cloud": {
+     "label": "執行環境"
+    },
+    "messagebus": {
+     "label": "轉送與排隊"
+    },
+    "security": {
+     "label": "登入與驗證"
+    },
+    "external": {
+     "label": "外部服務"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "a1",
+   "type": "cloud",
+   "label": "WSL2",
+   "sublabel": "Windows 裡的 Linux",
+   "pos": [
+    24,
+    40
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "a2",
+   "type": "cloud",
+   "label": "Docker",
+   "sublabel": "跑容器的工具",
+   "pos": [
+    254,
+    40
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "a3",
+   "type": "cloud",
+   "label": "kind",
+   "sublabel": "跑在容器裡的 K8s",
+   "pos": [
+    484,
+    40
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "a4",
+   "type": "backend",
+   "label": "Pod",
+   "sublabel": "裝著容器",
+   "pos": [
+    714,
+    40
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "b1",
+   "type": "cloud",
+   "label": "WSL2 ",
+   "sublabel": "Windows 裡的 Linux",
+   "pos": [
+    24,
+    188
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "b3",
+   "type": "cloud",
+   "label": "k3s",
+   "sublabel": "輕量版 Kubernetes",
+   "pos": [
+    484,
+    188
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "b4",
+   "type": "backend",
+   "label": "Pod ",
+   "sublabel": "裝著容器",
+   "pos": [
+    714,
+    188
+   ],
+   "size": [
+    140,
+    72
+   ]
+  }
+ ],
+ "boundaries": [],
+ "connections": [
+  {
+   "id": "a1-a2",
+   "from": "a1",
+   "to": "a2",
+   "label": "裡面跑",
+   "variant": "default",
+   "labelAt": [
+    209,
+    64
+   ]
+  },
+  {
+   "id": "a2-a3",
+   "from": "a2",
+   "to": "a3",
+   "label": "裡面跑",
+   "variant": "default",
+   "labelAt": [
+    439,
+    64
+   ]
+  },
+  {
+   "id": "a3-a4",
+   "from": "a3",
+   "to": "a4",
+   "label": "裡面跑",
+   "variant": "default",
+   "labelAt": [
+    669,
+    64
+   ]
+  },
+  {
+   "id": "b1-b3",
+   "from": "b1",
+   "to": "b3",
+   "label": "直接跑",
+   "variant": "emphasis",
+   "labelAt": [
+    324,
+    212
+   ]
+  },
+  {
+   "id": "b3-b4",
+   "from": "b3",
+   "to": "b4",
+   "label": "裡面跑",
+   "variant": "emphasis",
+   "labelAt": [
+    669,
+    212
+   ]
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "KV cache 存放位置架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   774,
+   556
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "人與操作介面"
+    },
+    "backend": {
+     "label": "執行工作的程式"
+    },
+    "database": {
+     "label": "存放資料"
+    },
+    "cloud": {
+     "label": "執行環境"
+    },
+    "messagebus": {
+     "label": "轉送與排隊"
+    },
+    "security": {
+     "label": "登入與驗證"
+    },
+    "external": {
+     "label": "外部服務"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "user",
+   "type": "frontend",
+   "label": "使用者",
+   "sublabel": "問文件的人",
+   "pos": [
+    24,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "run",
+   "type": "backend",
+   "label": "模型計算",
+   "sublabel": "vLLM",
+   "pos": [
+    292,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "kv",
+   "type": "database",
+   "label": "KV cache",
+   "sublabel": "正在處理的內容",
+   "pos": [
+    292,
+    200
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "pc",
+   "type": "database",
+   "label": "Prefix cache",
+   "sublabel": "處理完留下的內容",
+   "pos": [
+    566,
+    200
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "dram",
+   "type": "database",
+   "label": "DRAM cache",
+   "sublabel": "主機一般記憶體",
+   "pos": [
+    566,
+    388
+   ],
+   "size": [
+    160,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "顯示記憶體",
+   "wraps": [
+    "kv",
+    "pc"
+   ],
+   "pad": 24
+  }
+ ],
+ "connections": [
+  {
+   "id": "user-run",
+   "from": "user",
+   "to": "run",
+   "label": "送出文件",
+   "variant": "emphasis"
+  },
+  {
+   "id": "run-kv",
+   "from": "run",
+   "to": "kv",
+   "label": "邊讀邊存",
+   "variant": "default",
+   "labelAt": [
+    372,
+    144
+   ]
+  },
+  {
+   "id": "kv-pc",
+   "from": "kv",
+   "to": "pc",
+   "label": "留下",
+   "variant": "default"
+  },
+  {
+   "id": "dram-pc",
+   "from": "dram",
+   "to": "pc",
+   "label": "再問時搬回",
+   "variant": "emphasis",
+   "labelAt": [
+    646,
+    342
+   ]
+  },
+  {
+   "id": "pc-run",
+   "from": "pc",
+   "to": "run",
+   "label": "開頭相同就沿用",
+   "variant": "emphasis",
+   "fromSide": "top",
+   "toSide": "right",
+   "via": [
+    [
+     646,
+     76
+    ]
+   ],
+   "labelAt": [
+    560,
+    76
+   ]
+  },
+  {
+   "id": "kv-dram",
+   "from": "kv",
+   "to": "dram",
+   "label": "另存一份",
+   "fromSide": "bottom",
+   "toSide": "left",
+   "via": [
+    [
+     372,
+     424
+    ]
+   ],
+   "labelAt": [
+    470,
+    424
+   ]
+  }
+ ]
+}

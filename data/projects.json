@@ -627,5 +627,214 @@
       "summary": "筆電接手機熱點後，LINE 電腦版的文字訊息傳得出去，圖片和檔案一直轉圈送不出去。原因是熱點配發了 IPv6 位址，IPv6 卻完全連不到外面，LINE 新開的連線先在 IPv6 上等到逾時才改走 IPv4。關掉 Wi-Fi 的 IPv6 之後，連到 LINE 伺服器的時間從 106 秒降到 1.2 秒。",
       "img": null
     }
+  },
+  {
+    "url": "EXP/project_35.html",
+    "category": "dev",
+    "cover": "PNG/project_35.4.webp",
+    "kind": "實作紀錄",
+    "date": "2026.12.26",
+    "card": {
+      "date": "2026.12.26",
+      "title": "Kubernetes 在做什麼",
+      "sub": "在筆電上從零開始學 K8s",
+      "tags": [
+        "Engineering",
+        "Kubernetes",
+        "Local LLM"
+      ],
+      "summary": "雲端 AI 按 token（模型處理文字的單位）計費，用得越多，費用越高。隨著這筆費用增加，我認為需要地端 AI 來幫忙，也就是把模型跑在自己的電腦上，所以開始學習怎麼使用。我從最輕量的方法開始：一台筆電、一個小模型，再加上輕量版的 Kubernetes 來管理服務。這篇先整理 Kubernetes 在做什麼、三個基本名詞，以及在筆電上實際刪掉服務、改壞設定時的反應。",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_36.html",
+    "category": "dev",
+    "cover": "PNG/project_36.2.webp",
+    "kind": "整理筆記",
+    "date": "2026.12.26",
+    "card": {
+      "date": "2026.12.26",
+      "title": "一台筆電上的地端模型服務架構",
+      "sub": "每個選擇的理由和代價",
+      "tags": [
+        "Engineering",
+        "Architecture",
+        "Local LLM"
+      ],
+      "summary": "上一篇認識了 Kubernetes 的基本名詞，在動手之前，我想先把整套架構說明一次。這篇用一張圖說明我的地端模型服務由哪些部分組成、我為什麼這樣選，以及每個選擇要付出什麼代價。每個部分怎麼做、測出來的結果如何，我分別寫在後面八篇。",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_37.html",
+    "category": "dev",
+    "cover": "PNG/project_37.2.webp",
+    "kind": "實作紀錄",
+    "date": "2026.12.26",
+    "card": {
+      "date": "2026.12.26",
+      "title": "把模型服務放上 Kubernetes",
+      "sub": "從啟動 vLLM 到對外提供 API",
+      "tags": [
+        "Engineering",
+        "Kubernetes",
+        "Local LLM"
+      ],
+      "summary": "上一篇看過整套架構之後，我從第一步開始做，把模型服務放上 Kubernetes，並且用顯卡來跑。這篇記錄我怎麼把 vLLM 放上去，以及第一次啟動為什麼會失敗。",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_38.html",
+    "category": "dev",
+    "cover": "PNG/project_38.4.webp",
+    "kind": "實作紀錄",
+    "date": "2026.12.26",
+    "card": {
+      "date": "2026.12.26",
+      "title": "模型服務在 Kubernetes 上壞掉時怎麼查",
+      "sub": "三種故障，三個找原因的地方",
+      "tags": [
+        "Engineering",
+        "Kubernetes",
+        "Local LLM"
+      ],
+      "summary": "這是我學習地端 AI 的第四篇。我把模型服務放上 Kubernetes 之後發現，服務壞掉的時候，畫面上看到的狀態常常很像，原因卻在不同的地方。這篇我故意把服務弄壞三次，記下每一次看到什麼、原因藏在哪裡，最後整理成一個固定的查法。後半段再處理兩種 log 幫不上忙的狀況：Pod 根本還沒啟動，還有事情發生得太久，舊的 log 已經不見。",
+      "img": "PNG/project_38.1.webp"
+    }
+  },
+  {
+    "url": "EXP/project_39.html",
+    "category": "dev",
+    "cover": "PNG/project_39.1.webp",
+    "kind": "實作紀錄",
+    "date": "2026.12.27",
+    "card": {
+      "date": "2026.12.27",
+      "title": "整套 Kubernetes 不見了怎麼救",
+      "sub": "要備份的三樣東西，少一樣會怎麼樣",
+      "tags": [
+        "Engineering",
+        "Kubernetes",
+        "Local LLM"
+      ],
+      "summary": "這是我學習地端 AI 的第五篇。前面遇到的故障，不管是設定寫錯還是記憶體不夠，Kubernetes 本身都還在，退回上一版就好。這篇我想知道更糟的狀況：如果連 Kubernetes 自己的資料都不見了，要靠什麼才救得回來。",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_40.html",
+    "category": "dev",
+    "cover": "PNG/project_40.1.webp",
+    "kind": "實作紀錄",
+    "date": "2026.12.27",
+    "card": {
+      "date": "2026.12.27",
+      "title": "在 Kubernetes 上管使用者的權限",
+      "sub": "誰可以動服務，誰可以跟模型聊天",
+      "tags": [
+        "Engineering",
+        "Kubernetes",
+        "Local LLM"
+      ],
+      "summary": "這是我學習地端 AI 的第六篇。前面我都是用管理員的身分在操作，看 log 和刪掉整個服務用的是同一個帳號，聊天服務也是連得到的人就可以用。這篇我把這兩件事分開來管，並且實際試過哪些動作會被擋下來。",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_41.html",
+    "category": "dev",
+    "cover": "PNG/project_41.1.webp",
+    "kind": "實作紀錄",
+    "date": "2026.12.27",
+    "card": {
+      "date": "2026.12.27",
+      "title": "推上 GitHub，筆電自己換新版",
+      "sub": "測試沒過不放行，跑不起來就留在舊版",
+      "tags": [
+        "Engineering",
+        "Kubernetes",
+        "CI/CD"
+      ],
+      "summary": "這是我學習地端 AI 的第七篇。前面每次要更新服務，我都要自己打 kubectl apply，改壞了再自己退回去。這篇我把這件事交給程式來做，我只要把改好的程式推上 GitHub，剩下的測試和更新都會自動完成。",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_42.html",
+    "category": "dev",
+    "cover": "PNG/project_42.2.webp",
+    "kind": "實作紀錄",
+    "date": "2026.12.26",
+    "card": {
+      "date": "2026.12.26",
+      "title": "一張顯卡能給幾個人用",
+      "sub": "RTX 4060 上的實測與估算方法",
+      "tags": [
+        "Engineering",
+        "GPU",
+        "Local LLM"
+      ],
+      "summary": "我開始學地端 AI 之後，很快就碰到硬體的上限，也想知道我這張顯卡到底能給幾個人用。實際測過之後我發現，這個問題沒有單一的答案，要看每個人送進來的內容有多長。這篇我用一張 8 GB 的 RTX 4060，測了三種長度的內容，人數從 1 個人加到 64 個人，找出最先撐不住的是哪一段，再整理成估算的步驟。",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_43.html",
+    "category": "dev",
+    "cover": "PNG/project_43.2.webp",
+    "kind": "實作紀錄",
+    "date": "2026.12.26",
+    "card": {
+      "date": "2026.12.26",
+      "title": "KV cache 放在哪裡",
+      "sub": "顯示記憶體與 DRAM 的實測差別",
+      "tags": [
+        "Engineering",
+        "KV Cache",
+        "Local LLM"
+      ],
+      "summary": "我在學地端 AI 的時候，常常看到 KV cache 這個詞。很多人問同一份文件的時候，模型每次都會從頭把文件讀一遍，使用者等待的時間大多花在這裡。如果把讀過的結果留下來，就可以省掉這段時間，差別在於要留在哪裡。這篇我先分清楚 KV cache、prefix cache、DRAM cache 三個名詞，再用我的 RTX 4060 實際量出各自省了多少時間。",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_44.html",
+    "category": "dev",
+    "cover": "PNG/project_44.2.webp",
+    "kind": "實作紀錄",
+    "date": "2026.12.26",
+    "card": {
+      "date": "2026.12.26",
+      "title": "模型服務上線後要看哪些數字",
+      "sub": "流量變大時，哪個指標先示警",
+      "tags": [
+        "Engineering",
+        "Monitoring",
+        "Local LLM"
+      ],
+      "summary": "我把地端 AI 的服務架在自己的電腦上，服務的狀況也要自己看。最常見的做法是健康檢查，也就是定時去問程式有沒有正常運作，可是它不會告訴我使用者等了多久。所以這篇我讓每秒送進來的問題越來越多，再把各種數字放在一起看，找出哪個數字最早變差，哪個數字完全看不出來。",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_45.html",
+    "category": "dev",
+    "cover": "PNG/project_45.5.webp",
+    "kind": "整理筆記",
+    "date": "2027.01.02",
+    "card": {
+      "date": "2027.01.02",
+      "title": "十個熱門的 AI 開源專案",
+      "sub": "它們的架構，和各自解決問題的方法",
+      "tags": [
+        "AI & Automation",
+        "Open Source",
+        "AI Agents"
+      ],
+      "summary": "我整理了 GitHub 上十個熱門的 AI 開源專案，讀它們的說明文件、架構文件和部分核心檔案，記下每一個要解決什麼問題、程式怎麼組成、用什麼方法解決。",
+      "img": null
+    }
   }
 ]

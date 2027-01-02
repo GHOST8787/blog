@@ -1,0 +1,251 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Overall architecture of the local model service",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   878,
+   476
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "People & UI"
+    },
+    "backend": {
+     "label": "Programs"
+    },
+    "database": {
+     "label": "Stored data"
+    },
+    "cloud": {
+     "label": "Runtime"
+    },
+    "messagebus": {
+     "label": "Routing & queues"
+    },
+    "security": {
+     "label": "Sign-in"
+    },
+    "external": {
+     "label": "External"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "user",
+   "type": "frontend",
+   "label": "User",
+   "sublabel": "Sends questions",
+   "pos": [
+    24,
+    44
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "kubectl",
+   "type": "frontend",
+   "label": "kubectl",
+   "sublabel": "Command tool",
+   "pos": [
+    24,
+    174
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "mon",
+   "type": "backend",
+   "label": "Sampler",
+   "sublabel": "Once a second",
+   "pos": [
+    24,
+    304
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "svc",
+   "type": "messagebus",
+   "label": "Service",
+   "sublabel": "Fixed entrance",
+   "pos": [
+    254,
+    44
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "dep",
+   "type": "backend",
+   "label": "Deployment",
+   "sublabel": "Copies, versions",
+   "pos": [
+    254,
+    174
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "vllm",
+   "type": "backend",
+   "label": "vLLM",
+   "sublabel": "Inside a Pod",
+   "pos": [
+    484,
+    174
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "host",
+   "type": "database",
+   "label": "Host folder",
+   "sublabel": "Model weights",
+   "pos": [
+    714,
+    94
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "gpu",
+   "type": "cloud",
+   "label": "RTX 4060",
+   "sublabel": "Compute, KV cache",
+   "pos": [
+    714,
+    254
+   ],
+   "size": [
+    140,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "k3s",
+   "wraps": [
+    "svc",
+    "dep",
+    "vllm"
+   ],
+   "pad": 24
+  }
+ ],
+ "connections": [
+  {
+   "id": "user-svc",
+   "from": "user",
+   "to": "svc",
+   "label": "Ask",
+   "variant": "emphasis",
+   "labelAt": [
+    197,
+    68
+   ]
+  },
+  {
+   "id": "kubectl-dep",
+   "from": "kubectl",
+   "to": "dep",
+   "label": "Apply",
+   "variant": "default",
+   "labelAt": [
+    197,
+    198
+   ]
+  },
+  {
+   "id": "svc-vllm",
+   "from": "svc",
+   "to": "vllm",
+   "label": "Forward",
+   "variant": "emphasis",
+   "labelAt": [
+    470,
+    68
+   ],
+   "fromSide": "right",
+   "toSide": "top",
+   "via": [
+    [
+     554,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "dep-vllm",
+   "from": "dep",
+   "to": "vllm",
+   "label": "One copy",
+   "variant": "default",
+   "labelAt": [
+    439,
+    198
+   ]
+  },
+  {
+   "id": "mon-vllm",
+   "from": "mon",
+   "to": "vllm",
+   "label": "Read state",
+   "variant": "default",
+   "labelAt": [
+    360,
+    328
+   ],
+   "fromSide": "right",
+   "toSide": "bottom",
+   "via": [
+    [
+     554,
+     340
+    ]
+   ]
+  },
+  {
+   "id": "host-vllm",
+   "from": "host",
+   "to": "vllm",
+   "label": "Mount",
+   "variant": "default"
+  },
+  {
+   "id": "vllm-gpu",
+   "from": "vllm",
+   "to": "gpu",
+   "label": "Use",
+   "variant": "emphasis"
+  }
+ ]
+}

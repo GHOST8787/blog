@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth ar-serif">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模型服務在 Kubernetes 上壞掉時怎麼查：三種故障，三個找原因的地方 | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="我在 k3s 上放了一個聊天服務，然後故意把它弄壞三次。路徑寫錯要看程式的 log，記憶體不夠要看 Kubernetes 的紀錄，連不上則要看 Service 有沒有接到 Pod。這是我學習地端 AI 的第四篇…">
+    <link rel="canonical" href="https://ghost8787.github.io/blog/EXP/project_38.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_38.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_38.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_38.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="模型服務在 Kubernetes 上壞掉時怎麼查：三種故障，三個找原因的地方 | GHOST.ouo">
+    <meta property="og:description" content="我在 k3s 上放了一個聊天服務，然後故意把它弄壞三次。路徑寫錯要看程式的 log，記憶體不夠要看 Kubernetes 的紀錄，連不上則要看 Service 有沒有接到 Pod。這是我學習地端 AI 的第四篇…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_38.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/project_38.1.webp">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="模型服務在 Kubernetes 上壞掉時怎麼查：三種故障，三個找原因的地方 | GHOST.ouo">
+    <meta name="twitter:description" content="我在 k3s 上放了一個聊天服務，然後故意把它弄壞三次。路徑寫錯要看程式的 log，記憶體不夠要看 Kubernetes 的紀錄，連不上則要看 Service 有沒有接到 Pod。這是我學習地端 AI 的第四篇…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/project_38.1.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"模型服務在 Kubernetes 上壞掉時怎麼查","alternativeHeadline":"三種故障，三個找原因的地方","description":"我在 k3s 上放了一個聊天服務，然後故意把它弄壞三次。路徑寫錯要看程式的 log，記憶體不夠要看 Kubernetes 的紀錄，連不上則要看 Service 有沒有接到 Pod。這是我學習地端 AI 的第四篇…","image":"https://ghost8787.github.io/blog/PNG/project_38.1.webp","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_38.html"}</script>
+    <!-- seo:end -->
+    <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
+    <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
+
+    <script src="../theme.js"></script>
+    <link href="../fonts/fa.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="../fonts/fa.css" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <script> window.siteRoot = '../'; </script>
+    <script src="../i18n.js" defer></script>
+    <script type="module" src="../main.js" defer></script>
+    <link rel="stylesheet" href="../tw.css">
+</head>
+
+<body class="font-sans selection:bg-accent-purple/30 selection:text-white bg-bg">
+
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 dot-pattern opacity-50"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    </div>
+
+    <div id="navbar-placeholder"><!--nav--><nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl" aria-label="主要導覽"><div class="glass rounded-full px-6 py-3 flex items-center justify-between shadow-2xl"><div class="flex items-center gap-2"><span class="text-white font-bold tracking-tighter text-lg">GHOST<span class="text-accent-purple">.ouo</span></span></div><div class="hidden md:flex items-center gap-6 text-sm font-medium tracking-wide"><a href="../index.html#about" data-nav-key="about" class="hover:text-white transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-white transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-white transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-white transition-colors text-accent-purple">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-[11px]" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-2 py-0.5 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-2 py-0.5 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" title="切換深色／淡色" class="w-6 h-6 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-[11px] leading-none"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><button id="mobile-menu-btn" aria-label="開啟導覽選單" aria-expanded="false" class="md:hidden text-gray-400 p-1 hover:text-white transition-colors"><i class="fas fa-bars text-xl"></i></button></div></nav><div id="mobile-overlay" role="dialog" aria-hidden="true" aria-label="導覽選單" class="fixed inset-0 bg-black/95 z-[60] hidden flex flex-col items-center justify-center gap-10 text-2xl font-bold tracking-tighter text-white transition-opacity duration-300"><button id="close-menu" aria-label="關閉導覽選單" class="absolute top-8 right-8 text-gray-400 p-2 hover:text-white transition-colors"><i class="fas fa-times text-2xl"></i></button><a href="../index.html#about" data-nav-key="about" class="hover:text-accent-purple transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-accent-purple transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-accent-purple transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-accent-purple transition-colors">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-sm" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-3 py-1 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-3 py-1 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" class="w-10 h-10 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-base"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><!--/nav--></div>
+
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
+
+        <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
+            <a href="../projects.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                BACK TO PROJECTS
+            </a>
+            <span class="opacity-50">EXP / P38</span>
+        </div>
+
+        <header class="mb-12 border-b border-white/10 pb-12">
+
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                模型服務在 Kubernetes 上壞掉時怎麼查<br>
+                <span class="text-gradient text-2xl md:text-4xl">三種故障，三個找原因的地方</span>
+            </h1>
+            <p class="ar-standfirst">我在 k3s 上放了一個聊天服務，然後故意把它弄壞三次。路徑寫錯要看程式的 log，記憶體不夠要看 Kubernetes 的紀錄，連不上則要看 Service 有沒有接到 Pod。</p>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
+                    Engineering
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Kubernetes
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Local LLM
+                </span>
+            </div>
+            <div class="flex items-center gap-4 text-gray-500 text-xs font-mono">
+                <span><i class="far fa-calendar mr-2"></i>2026.12.26</span>
+                <span><i class="far fa-user mr-2"></i>BY GHOST_1010</span>
+            </div>
+        </header>
+
+        <div class="ar-grid">
+        <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+
+            <p class="text-xl text-gray-400 font-light mb-6 leading-relaxed">
+                這是我學習地端 AI 的第四篇。我把模型服務放上 Kubernetes 之後發現，服務壞掉的時候，畫面上看到的狀態常常很像，原因卻在不同的地方。這篇我故意把服務弄壞三次，記下每一次看到什麼、原因藏在哪裡，最後整理成一個固定的查法。後半段再處理兩種 log 幫不上忙的狀況：Pod 根本還沒啟動，還有事情發生得太久，舊的 log 已經不見。
+            </p>
+
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">前情提要</div>
+                <p class="m-0"><a href="project_37.html" class="text-accent-purple hover:underline">上一篇</a>我用 vLLM 和顯卡把模型服務架起來。這篇我要反覆把服務弄壞再修好，所以換成一支用 CPU 跑的小程式，這樣每次重開只要幾秒，找原因的方法是一樣的。</p>
+            </div>
+
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 服務怎麼搭
+            </h3>
+
+            <p>
+                我用的環境是 WSL2 裡的 k3s，也就是輕量版的 Kubernetes，只用一台電腦。Pod 裡面跑的是一支 Python 程式，Deployment 負責讓它維持一份，外面的人從 Service 這個固定的入口連進來。這三個名詞我在 <a href="project_35.html" class="text-accent-purple hover:underline">Kubernetes 在做什麼</a>解釋過。
+            </p>
+
+            <figure class="mx-auto my-10">
+                <div class="overflow-hidden rounded-xl border border-white/10">
+                    <object data="../PNG/project_38.3.svg" type="image/svg+xml" role="img" aria-label="三種故障位置架構圖：使用者連到 Service，Service 轉送給 Pod 裡的模型服務。故障一去看程式 log，故障二去看 Kubernetes 紀錄，故障三去看 Service 背後的 Pod 位址名單 EndpointSlice。" class="block w-full mx-auto" style="max-width: 750px; aspect-ratio: 750 / 508;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">三種故障位置架構圖</figcaption>
+            </figure>
+
+            <p>
+                圖上的綠線，是服務正常的時候問題會走的路。虛線是我接下來弄壞的三個地方，每一條都指向可以找到原因的位置。
+            </p>
+
+            <p>
+                我也在設定裡加上了 <code>readinessProbe</code>，程式要先載完模型、回應檢查，Service 才會把問題送進來，原因寫在<a href="project_37.html#sec-4" class="text-accent-purple hover:underline">上一篇</a>。如果 Pod 只是不見了，Deployment 會自己補一份回來，我不用處理。接下來的三種故障，Kubernetes 補再多份 Pod 也沒有用。
+            </p>
+
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 故障一：模型路徑寫錯
+            </h3>
+
+            <p>
+                第一個要測試的是設定寫錯，我把模型的路徑改成一個不存在的資料夾。程式啟動的時候找不到模型就結束了，Kubernetes 把它重開，它又再次結束。每失敗一次，Kubernetes 就會等更久才重開，在等待的這段時間，Pod 的狀態會顯示 <code>CrashLoopBackOff</code>。
+            </p>
+
+            <p>
+                <code>CrashLoopBackOff</code> 只告訴我程式一直啟動失敗，沒有告訴我為什麼。不過這支程式是自己結束的，它在結束之前會把原因印出來，所以我去看程式的 log，也就是程式執行時留下的訊息：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">$ kubectl logs deploy/llm --tail=3
+FATAL: no model at MODEL_PATH=/models/qwen-typo</code></pre>
+</div>
+
+            <p>
+                我用 <code>kubectl rollout undo</code> 讓 Deployment 退回上一版的設定，服務就修好了。這一行 log 可以寫得這麼清楚，是因為我讓程式在載入模型之前，先檢查路徑存不存在。
+            </p>
+
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 故障二：記憶體給太少
+            </h3>
+
+            <p>
+                為了測試記憶體不夠的時候會怎麼樣，我把 Pod 可以用的記憶體上限，從 6 GiB 降到 1 GiB。模型權重就有 3 GB，我以為一定放不下，結果第一次試的時候，Pod 還是好好地在跑，一次都沒有重開。
+            </p>
+
+            <p>
+                後來我發現，原因出在程式讀取模型權重的方式。套件預設會用 <code>mmap</code> 這種方式打開檔案，它會把檔案留在硬碟裡，程式用到哪一段才讀哪一段進記憶體，系統需要空間的時候，也可以隨時把這些內容丟掉，之後再重讀。我當時量到，程式自己佔用的記憶體只有大約 0.5 GB，所以沒有碰到上限。
+            </p>
+
+            <p>
+                接著我讓程式在啟動的時候，就把模型權重整份複製進記憶體，同樣是 1 GiB 的上限，這次馬上就出事了。Pod 一直重開，看起來跟第一個故障很像，可是 log 停在載入的進度條，沒有任何錯誤訊息。
+            </p>
+
+            <p>
+                這是因為程式用的記憶體超過上限時，Linux 系統會直接把它停掉，程式來不及印出任何東西。不過 Kubernetes 會留下紀錄，我用 <code>kubectl describe pod</code> 就可以看到它上一次為什麼結束：
+            </p>
+
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_38.1.webp" alt="kubectl describe pod 的輸出，Last State 為 Terminated，Reason 為 OOMKilled，Exit Code 137" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">上一次結束的原因是 OOMKilled，也就是超過記憶體上限被終止</figcaption>
+            </figure>
+
+            <p>
+                修復的方法跟第一個故障一樣，我退回上一版，把記憶體上限改回 6 GiB。
+            </p>
+
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 故障三：Pod 正常卻連不上
+            </h3>
+
+            <p>
+                最後我想測試入口出錯的狀況。Service 會用標籤來找 Pod，所以我把它要找的標籤從 <code>llm</code> 改成 <code>llm-typo</code>。改完之後，我從外面就連不進去了，可是 Pod 顯示 <code>READY 1/1</code>，沒有重開過，程式也沒有錯誤。
+            </p>
+
+            <p>
+                Pod 既然是正常的，問題就出在 Pod 前面的 Service。Service 會把它找到的 Pod 位址記在一份叫做 <code>EndpointSlice</code> 的名單裡，標籤對不起來的時候，這份名單就是空的：
+            </p>
+
+            <figure class="mx-auto my-10">
+                <img src="../PNG/project_38.2.webp" alt="kubectl get endpointslices 的輸出，ENDPOINTS 欄為 unset" loading="lazy" class="w-full rounded-2xl border border-white/10 shadow-2xl">
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">ENDPOINTS 是空的，Service 沒有接到任何 Pod</figcaption>
+            </figure>
+
+            <p>
+                接著我把兩邊的標籤拿來比對，Service 要找的是 <code>llm-typo</code>，Pod 身上貼的是 <code>llm</code>，兩邊果然不一樣。我把標籤改回來之後，服務立刻就恢復了，Pod 也不用重開。遇到這種錯誤，Kubernetes 不會提醒我，因為對 Service 來說，目前找不到符合的 Pod 也算是正常的狀態。
+            </p>
+
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 固定的查法
+            </h3>
+
+            <p>
+                這三次故障的原因，分別藏在三個不同的地方。所以我把查的順序固定下來，這樣每次遇到問題就不用重新猜。我會先看 Pod 有沒有起來，如果沒有起來，我先看程式的 log，log 裡找不到答案，再看 Kubernetes 的紀錄。如果 Pod 是正常的，我才往前查 Service。
+            </p>
+
+            <div class="overflow-x-auto my-8">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden">
+                    <thead class="bg-white/5">
+                        <tr><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">看到的現象</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">先查</th><th class="text-left px-4 py-3 font-mono text-accent-purple text-xs uppercase tracking-wider">這次的原因</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">Pod 一直重開，log 有錯誤</td><td class="px-4 py-3"><code>kubectl logs</code></td><td class="px-4 py-3">模型路徑不存在</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">Pod 一直重開，log 沒有錯誤</td><td class="px-4 py-3"><code>kubectl describe pod</code></td><td class="px-4 py-3">超過記憶體上限</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">Pod 正常，外面連不上</td><td class="px-4 py-3"><code>kubectl get endpointslices</code></td><td class="px-4 py-3">Service 標籤對不上</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                如果 Pod 已經重開過了，我要在 <code>kubectl logs</code> 後面加上 <code>--previous</code>，才看得到它上一次結束之前印出來的訊息。
+            </p>
+
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 換成顯卡，線索又換了地方
+            </h3>
+
+            <p>
+                前面三次我都是用 CPU 跑的。為了測試顯示記憶體不夠的時候，線索會不會一樣，我換回上一篇用顯卡的 vLLM，把它可以用的顯示記憶體從 80% 調到 30%，Pod 一樣會不斷重開。可是這次我用 <code>kubectl describe pod</code> 去看，結束的原因只寫著 <code>Error</code>，沒有出現 <code>OOMKilled</code>。
+            </p>
+
+            <p>
+                我在 Kubernetes 設定的記憶體上限，只管得到電腦的一般記憶體，顯示記憶體是 vLLM 自己在管的。vLLM 檢查之後發現空間不夠，就自己結束了，所以原因寫在程式的 log 裡。下面這行的意思是，顯示記憶體放完模型之後，已經沒有空間放計算時要用的資料：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">ValueError: No available memory for the cache blocks.</code></pre>
+</div>
+
+            <p>
+                所以同樣是記憶體不夠，如果是一般記憶體，我要看 Kubernetes 的紀錄，如果是顯示記憶體，我要看程式的 log。我前面整理的順序在這裡還是可以用，因為我本來就是先看 log，再看 Kubernetes 的紀錄。
+            </p>
+
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Pod 還沒啟動，log 是空的
+            </h3>
+
+            <p>
+                前面的查法都從 log 開始，可是有兩種狀況會連 log 都沒有。我把 Pod 需要的記憶體寫成 64 GiB，這台電腦沒有這麼多，Pod 就一直停在 <code>Pending</code>。接著我把映像檔的版本打錯，Kubernetes 抓不到檔案，Pod 停在 <code>ImagePullBackOff</code>。
+            </p>
+
+            <p>
+                這兩個 Pod 裡的程式都還沒有開始跑，所以沒有東西可以印。原因寫在 <code>kubectl describe pod</code> 最下面的 Events，也就是 Kubernetes 自己記下來的事件：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash"># 記憶體要太多
+FailedScheduling   0/1 nodes are available: 1 Insufficient memory.
+# 映像檔版本打錯
+Failed             Failed to pull image "docker.io/library/python:3.12-typo"</code></pre>
+</div>
+
+            <h3 id="sec-8" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 時間一久，舊的 log 就查不到
+            </h3>
+
+            <p>
+                前面三次故障，我都是弄壞之後馬上去看。如果服務已經跑了很久，我想找的是很早以前的一行錯誤，<code>kubectl logs</code> 還找得到嗎？我寫了一支一直印 log 的小程式來試，它第一行先印出一個錯誤，後面再印二十萬行普通的訊息。
+            </p>
+
+            <p>
+                結果 <code>kubectl logs</code> 只給我最後的 19,001 行，第一行的錯誤已經不在裡面。這是因為 Kubernetes 會限制 log 檔的大小，預設超過 10 MiB 就換一個新的檔案，每個容器最多留 5 個，而 <code>kubectl logs</code> 只會讀最新的那一個。舊的檔案還在電腦裡，我進到 <code>/var/log/pods</code> 才找到那行錯誤。後來我把 Pod 刪掉，<code>kubectl logs</code> 就連這個 Pod 都找不到了。
+            </p>
+
+            <p>
+                所以要查很久以前的 log，就要在它消失之前先存到別的地方。我多放了兩個工具：
+            </p>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Fluent Bit：</strong>負責搬運。它會讀電腦上的 log 檔，有新的內容就送出去。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Loki：</strong>負責保存和搜尋。它把 log 存在硬碟裡，我設定保留 30 天。</li>
+            </ul>
+
+            <p>
+                之後我就改成到 Loki 裡面找。下面這行的意思是，在標籤為 <code>talker</code> 的 log 裡，找出有 ERROR 這個字的內容：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">{app="talker"} |= "ERROR"
+ERROR first-problem: the one I need later</code></pre>
+</div>
+
+            <p>
+                二十萬行都在裡面。Pod 刪掉之後，這行錯誤還是找得到，把 Loki 自己的 Pod 也刪掉重開，結果也一樣。
+            </p>
+
+            <p>
+                查很久以前的 log，還要記得指定時間。我直接用 Loki 的網址查詢，如果沒有寫時間，它只會找最近一個小時。我另外放了一行三天前的錯誤進去試，沒有指定時間就查不到，加上 <code>since=7d</code>，也就是往前找七天，才找得到：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">curl -G http://&lt;節點 IP&gt;:30310/loki/api/v1/query_range \
+  --data-urlencode 'query={app="talker"} |= "ERROR"' \
+  --data-urlencode 'since=7d'</code></pre>
+</div>
+
+            <p>
+                如果我知道事情大概發生在哪一天，也可以把 <code>since</code> 換成 <code>start</code> 和 <code>end</code>，只找那一段時間。
+            </p>
+
+            <p>
+                不過第一次試的時候，存進 Loki 的 log 少了大約一萬行，我要找的那行錯誤剛好就在裡面。原因是 Fluent Bit 開始送的時候，Loki 還沒有準備好。它送不出去，而它預設只會再試一次，失敗了就把那一段丟掉。我把 <code>retry_limit</code> 改成 <code>no_limits</code>，讓它一直試到成功為止，再跑一次就一行都沒有少。這種遺漏 Loki 不會提醒，要拿印出來的行數去比對，才知道少了多少。
+            </p>
+
+            <h3 id="sec-9" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Links
+            </h3>
+
+            <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_29.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        在終端機啟動模型：一台 RTX 4060 筆電跑 LLM 部署
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Kubernetes &mdash; Debug Pods
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Kubernetes &mdash; Debug Services
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Kubernetes &mdash; Liveness, Readiness, and Startup Probes
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://kubernetes.io/docs/concepts/cluster-administration/logging/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Kubernetes &mdash; Logging Architecture
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://docs.fluentbit.io/manual/administration/scheduling-and-retries" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Fluent Bit &mdash; Scheduling and Retries
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://grafana.com/docs/loki/latest/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Grafana Loki 文件
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://docs.k3s.io/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        k3s 文件
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Qwen2.5-1.5B-Instruct
+                    </a>
+                </li>
+            </ul>
+            <p class="text-sm text-gray-500 font-mono mt-4">
+                故障與顯卡的輸出為 2026-12-26 本機實測，Pod 還沒啟動與 log 保存的部分為 2026-12-27 本機實測。
+            </p>
+
+        </article>
+
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">類型</span><span class="ar-v">實作紀錄</span></div>
+            <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">Engineering</span></div>
+            <div class="ar-meta"><span class="ar-k">閱讀時間</span><span class="ar-v">約 5 分鐘</span></div>
+            <div class="ar-meta"><span class="ar-k">分享</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="已複製">複製連結</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">服務怎麼搭</a></li><li><a href="#sec-2">故障一：模型路徑寫錯</a></li><li><a href="#sec-3">故障二：記憶體給太少</a></li><li><a href="#sec-4">故障三：Pod 正常卻連不上</a></li><li><a href="#sec-5">固定的查法</a></li><li><a href="#sec-6">換成顯卡，線索又換了地方</a></li><li><a href="#sec-7">Pod 還沒啟動，log 是空的</a></li><li><a href="#sec-8">時間一久，舊的 log 就查不到</a></li><li><a href="#sec-9">Links</a></li></ol></div>
+        </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_37.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; 上一篇
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                查看所有專案
+            </a>
+            <a href="project_39.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                下一篇 &rarr;
+            </a>
+        </div>
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 相關文章</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="project_29.html">
+                    <div class="ar-card-top"><span>AI &amp; Automation</span><span>2026.06 — 2026.07</span></div>
+                    <h4>一台 RTX 4060 筆電跑 LLM 部署</h4>
+                    <p>從 vLLM 推論到 K8s 編排的自學紀錄。</p>
+                </a>
+                <a class="ar-card" href="project_34.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.11.17</span></div>
+                    <h4>LINE 電腦版圖片與檔案傳不出去</h4>
+                    <p>IPv4、IPv6 與熱點的 IPv6 斷路，一次網路除錯紀錄。</p>
+                </a>
+                <a class="ar-card" href="project_42.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>一張顯卡能給幾個人用</h4>
+                    <p>RTX 4060 上的實測與估算方法。</p>
+                </a>
+            </div>
+        </section>
+    </main>
+    <div id="footer-placeholder"></div>
+</body>
+</html>

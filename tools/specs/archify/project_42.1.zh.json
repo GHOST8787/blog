@@ -1,0 +1,148 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "請求排隊與顯示記憶體架構",
+  "locale": "zh-CN",
+  "quality_profile": "showcase",
+  "viewBox": [
+   774,
+   416
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "人與操作介面"
+    },
+    "backend": {
+     "label": "執行工作的程式"
+    },
+    "database": {
+     "label": "存放資料"
+    },
+    "cloud": {
+     "label": "執行環境"
+    },
+    "messagebus": {
+     "label": "轉送與排隊"
+    },
+    "security": {
+     "label": "登入與驗證"
+    },
+    "external": {
+     "label": "外部服務"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "user",
+   "type": "frontend",
+   "label": "使用者",
+   "sublabel": "同時送出請求",
+   "pos": [
+    24,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "q",
+   "type": "messagebus",
+   "label": "等候佇列",
+   "sublabel": "vLLM 內部",
+   "pos": [
+    292,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "run",
+   "type": "backend",
+   "label": "模型計算",
+   "sublabel": "vLLM 內部",
+   "pos": [
+    566,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "w",
+   "type": "database",
+   "label": "模型權重",
+   "sublabel": "約 3 GB",
+   "pos": [
+    292,
+    236
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "kv",
+   "type": "database",
+   "label": "KV cache",
+   "sublabel": "約 2.8 GB",
+   "pos": [
+    566,
+    236
+   ],
+   "size": [
+    160,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "顯示記憶體",
+   "wraps": [
+    "w",
+    "kv"
+   ],
+   "pad": 24
+  }
+ ],
+ "connections": [
+  {
+   "id": "user-q",
+   "from": "user",
+   "to": "q",
+   "label": "送出",
+   "variant": "emphasis"
+  },
+  {
+   "id": "q-run",
+   "from": "q",
+   "to": "run",
+   "label": "放得下才進",
+   "variant": "emphasis"
+  },
+  {
+   "id": "run-kv",
+   "from": "run",
+   "to": "kv",
+   "label": "存讀過的內容",
+   "variant": "default",
+   "labelAt": [
+    646,
+    162
+   ]
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth ar-serif">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Which numbers to watch after a model service goes live: Which metric warns first as traffic grows | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="I sent more and more questions per second while recording six numbers. The health check and VRAM never changed from start to finish. The first to degrade was how fast each person saw their answer…">
+    <link rel="canonical" href="https://ghost8787.github.io/blog/en/EXP/project_44.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_44.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_44.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_44.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="Which numbers to watch after a model service goes live: Which metric warns first as traffic grows | GHOST.ouo">
+    <meta property="og:description" content="I sent more and more questions per second while recording six numbers. The health check and VRAM never changed from start to finish. The first to degrade was how fast each person saw their answer…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/en/EXP/project_44.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Which numbers to watch after a model service goes live: Which metric warns first as traffic grows | GHOST.ouo">
+    <meta name="twitter:description" content="I sent more and more questions per second while recording six numbers. The health check and VRAM never changed from start to finish. The first to degrade was how fast each person saw their answer…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Which numbers to watch after a model service goes live","alternativeHeadline":"Which metric warns first as traffic grows","description":"I sent more and more questions per second while recording six numbers. The health check and VRAM never changed from start to finish. The first to degrade was how fast each person saw their answer…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-26","inLanguage":"en","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/en/EXP/project_44.html"}</script>
+    <!-- seo:end -->
+    <link rel="icon" type="image/png" href="../../PNG/favicon-64.png">
+    <link rel="apple-touch-icon" href="../../PNG/favicon-180.png">
+
+    <script src="../../theme.js"></script>
+    <link href="../../fonts/fa.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="../../fonts/fa.css" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="stylesheet" href="../../style.css">
+
+    <script> window.siteRoot = '../'; </script>
+    <script src="../../i18n.js" defer></script>
+    <script type="module" src="../../main.js" defer></script>
+    <link rel="stylesheet" href="../../tw.css">
+</head>
+
+<body class="font-sans selection:bg-accent-purple/30 selection:text-white bg-bg">
+
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 dot-pattern opacity-50"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    </div>
+
+    <div id="navbar-placeholder"><!--nav--><nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl" aria-label="Primary navigation"><div class="glass rounded-full px-6 py-3 flex items-center justify-between shadow-2xl"><div class="flex items-center gap-2"><span class="text-white font-bold tracking-tighter text-lg">GHOST<span class="text-accent-purple">.ouo</span></span></div><div class="hidden md:flex items-center gap-6 text-sm font-medium tracking-wide"><a href="../index.html#about" data-nav-key="about" class="hover:text-white transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-white transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-white transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-white transition-colors text-accent-purple">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-[11px]" role="group" aria-label="Language"><button type="button" onclick="window.switchLang && window.switchLang('zh')" aria-label="切換到中文版" class="px-2 py-0.5 text-gray-400 hover:text-white transition-colors">中</button><button type="button" aria-current="page" aria-label="Current language: English" class="px-2 py-0.5 bg-accent-purple text-black font-bold cursor-default">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="Toggle light / dark" title="Toggle light / dark" class="w-6 h-6 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-[11px] leading-none"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><button id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="md:hidden text-gray-400 p-1 hover:text-white transition-colors"><i class="fas fa-bars text-xl"></i></button></div></nav><div id="mobile-overlay" role="dialog" aria-hidden="true" aria-label="Menu" class="fixed inset-0 bg-black/95 z-[60] hidden flex flex-col items-center justify-center gap-10 text-2xl font-bold tracking-tighter text-white transition-opacity duration-300"><button id="close-menu" aria-label="Close menu" class="absolute top-8 right-8 text-gray-400 p-2 hover:text-white transition-colors"><i class="fas fa-times text-2xl"></i></button><a href="../index.html#about" data-nav-key="about" class="hover:text-accent-purple transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-accent-purple transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-accent-purple transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-accent-purple transition-colors">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-sm" role="group" aria-label="Language"><button type="button" onclick="window.switchLang && window.switchLang('zh')" aria-label="切換到中文版" class="px-3 py-1 text-gray-400 hover:text-white transition-colors">中</button><button type="button" aria-current="page" aria-label="Current language: English" class="px-3 py-1 bg-accent-purple text-black font-bold cursor-default">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="Toggle light / dark" class="w-10 h-10 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-base"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><!--/nav--></div>
+
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
+
+        <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
+            <a href="../projects.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                Back to projects
+            </a>
+            <span class="opacity-50">EXP / P44</span>
+        </div>
+
+        <header class="mb-12 border-b border-white/10 pb-12">
+
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">Which numbers to watch after a model service goes live<br> <span class="text-gradient text-2xl md:text-4xl">Which metric warns first as traffic grows</span></h1>
+            <p class="ar-standfirst">I sent more and more questions per second while recording six numbers. The health check and VRAM never changed from start to finish. The first to degrade was how fast each person saw their answer.</p>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
+                    Engineering
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Monitoring
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Local LLM
+                </span>
+            </div>
+            <div class="flex items-center gap-4 text-gray-500 text-xs font-mono">
+                <span><i class="far fa-calendar mr-2"></i>2026.12.26</span>
+                <span><i class="far fa-user mr-2"></i>BY GHOST_1010</span>
+            </div>
+        </header>
+
+        <div class="ar-grid">
+        <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+
+            <p class="text-xl text-gray-400 font-light mb-6 leading-relaxed">My local AI service runs on my own computer, so watching its condition is also up to me. The most common way is a health check, which asks the program at intervals whether it is working, but it does not tell me how long users waited. So in this post I send more and more questions per second and compare all the numbers side by side, to find which one degrades first and which shows nothing at all.</p>
+
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Context</div>
+                <p class="m-0">The computer, GPU, and model are the same as in <a href="project_42.html" class="text-accent-purple hover:underline">How many people can one GPU serve</a>, still running on vLLM. In that post everyone sent questions at the same instant, because I wanted to know the limit. Here questions arrive one after another at random, which is closer to everyday use.</p>
+            </div>
+
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> How the experiment works</h3>
+
+            <p>Each question carries 3,000 tokens of different content, and the model answers with 128 tokens. A token is the unit a model uses to process text. To see which number degrades first, I split the test into five stages, from 0.5 questions per second up to 2.5. Each stage sends for 45 seconds, then waits until the model has answered everything before the next one begins.</p>
+
+            <p>I record from both sides. On the user's side, I measure how long each question waits for its first word and how many tokens appear per second after that. On the server's side, once a second I record the health check result, how much VRAM is used, and the numbers vLLM reports itself.</p>
+
+            <figure class="mx-auto my-10">
+                <div class="overflow-hidden rounded-xl border border-white/10">
+                    <object data="../../PNG/project_44.1.en.svg" type="image/svg+xml" role="img" aria-label="Monitoring points architecture diagram: the request program calls the vLLM chat API and measures the wait for the first word and the generation speed; the sampling program reads vLLM's /health and /metrics and the GPU tool nvidia-smi once a second, for whether the program responds, the queue and KV cache, and VRAM usage." class="block w-full mx-auto" style="max-width: 700px; aspect-ratio: 700 / 540;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">Monitoring points architecture</figcaption>
+            </figure>
+
+            <p>The top of the diagram is the speed users feel, and the three lines below are the state the server reports. The KV cache is the computed result kept in VRAM after the model reads something, and every question being processed takes up a share.</p>
+
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> The vLLM metrics I used</h3>
+
+            <p>vLLM reports its state at the URL <code>/metrics</code>. I read it once a second and use three values:</p>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">KV cache usage: </strong><code>vllm:kv_cache_usage_perc</code>, where 1 means full.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Queued: </strong><code>vllm:num_requests_waiting</code>, the number of questions still waiting their turn.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Processing: </strong><code>vllm:num_requests_running</code>, the number of questions the model is answering. With 3,000 tokens per question, my GPU can process at most 35 at once.</li>
+            </ul>
+
+            <p>The wait for the first word and the speed of the answer are measured by the program that sends the questions, so they reflect what users actually feel.</p>
+
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Result: two metrics never moved</h3>
+
+            <div class="overflow-x-auto my-8">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden">
+                    <thead class="bg-white/5">
+                        <tr><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">Requests per second</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">Health check</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">VRAM</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">Tokens per second per person</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">Peak KV cache</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">Longest queue</th><th class="text-left px-4 py-3 font-mono text-accent-purple text-xs uppercase tracking-wider">First-word wait for 95% of people</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">0.5</td><td class="px-4 py-3">Healthy</td><td class="px-4 py-3">7,020 MiB</td><td class="px-4 py-3">39</td><td class="px-4 py-3">14%</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0.6 s</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">1.0</td><td class="px-4 py-3">Healthy</td><td class="px-4 py-3">7,021 MiB</td><td class="px-4 py-3">28</td><td class="px-4 py-3">28%</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0.8 s</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">1.5</td><td class="px-4 py-3">Healthy</td><td class="px-4 py-3">7,021 MiB</td><td class="px-4 py-3">14</td><td class="px-4 py-3">92%</td><td class="px-4 py-3">1</td><td class="px-4 py-3">1.4 s</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">2.0</td><td class="px-4 py-3">Healthy</td><td class="px-4 py-3">7,021 MiB</td><td class="px-4 py-3">10</td><td class="px-4 py-3">98%</td><td class="px-4 py-3">8</td><td class="px-4 py-3">3.7 s</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">2.5</td><td class="px-4 py-3">Healthy</td><td class="px-4 py-3">7,021 MiB</td><td class="px-4 py-3">8</td><td class="px-4 py-3">100%</td><td class="px-4 py-3">40</td><td class="px-4 py-3">20.1 s</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>The last column means that 95 out of every 100 people see their first word within that time. At 2.0 questions per second, for example, it is 3.7 seconds, and the other 5 wait longer.</p>
+
+            <p>By the last stage, 40 questions were queued, and 1 in 20 users waited more than 20 seconds for the first word. Yet the health check still answered "healthy" within a few milliseconds every time, because it only confirms that the program can respond. It has no idea how busy the model is.</p>
+
+            <p>VRAM usage does not help here either. At startup vLLM claims its whole block of space and divides it up internally, so from outside it always looks full, even when nobody is using it. I have to look at the KV cache usage vLLM reports to know how much is really in use.</p>
+
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> The order of the warnings</h3>
+
+            <p>The first to degrade was how fast each person saw their answer. Going from 0.5 to 1.5 questions per second cut the speed to less than 40% of what it was. At that point almost nobody was queued, and the first word still arrived within 3 seconds. vLLM lets new questions join immediately, so everyone shares the same GPU, and individual speed drops first.</p>
+
+            <p>Next, the KV cache came close to running out. At 1.5 questions per second it was already more than 90% used, and much more would leave no room for new questions.</p>
+
+            <p>The queue appeared last, and it got worse quickly once it did. At 2 questions per second, at most 8 were queued; at 2.5, it was 40. Only a quarter more questions, yet the wait for 95% of people went from under 4 seconds to 20. By the time I see the queue growing, someone has already been waiting a long time.</p>
+
+            <p>If each person needs at least 20 tokens per second, the table shows that 1 question per second is fine and 1.5 is too many. So on my computer, I first check whether anyone's speed is below 20, then whether the KV cache is above 90%, since both move before the queue does. These two thresholds come from this test, and a different GPU or model needs new ones. For now I record these numbers only during tests, with no automatic alert when they are exceeded.</p>
+
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Another failure: requests that hang</h3>
+
+            <p>During testing I hit a GPU driver error twice. I sent a question and got neither an answer nor an error message. It ended only when my program passed its time limit and gave up.</p>
+
+            <p>My limit was 5 minutes at first, so the first error cost me 5 minutes of waiting. I then cut it to 90 seconds, and the second one stopped quickly. I have not found the cause.</p>
+
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> What this test covers</h3>
+
+            <p>I measured only speed and did not check whether the model's answers were correct. I used one GPU, one small model, and content that never repeated, so the numbers will differ elsewhere. What I take from this test is the order in which things degrade: answering speed drops first, then the KV cache fills up, and the queue comes last, while the health check reports healthy throughout.</p>
+
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Links
+            </h3>
+
+            <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_36.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> Back to the overview: The architecture of a local model service on one laptop </a></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_42.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> How to measure the limit: How many people can one GPU serve </a></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_43.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> What the KV cache is: Where the KV cache lives </a></li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://docs.vllm.ai/en/latest/usage/metrics.html" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        vLLM &mdash; Production Metrics
+                    </a>
+                </li>
+            </ul>
+            <p class="text-sm text-gray-500 font-mono mt-4">All numbers measured locally on 2026-12-26 with vLLM 0.24, 369 requests in total.</p>
+
+        </article>
+
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">Type</span><span class="ar-v">Build Log</span></div>
+            <div class="ar-meta"><span class="ar-k">Field</span><span class="ar-v">Engineering</span></div>
+            <div class="ar-meta"><span class="ar-k">Reading time</span><span class="ar-v">5 min</span></div>
+            <div class="ar-meta"><span class="ar-k">Share</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="Copied">Copy link</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">Contents</span><ol class="ar-toc"><li><a href="#sec-1">How the experiment works</a></li><li><a href="#sec-2">The vLLM metrics I used</a></li><li><a href="#sec-3">Result: two metrics never moved</a></li><li><a href="#sec-4">The order of the warnings</a></li><li><a href="#sec-5">Another failure: requests that hang</a></li><li><a href="#sec-6">What this test covers</a></li><li><a href="#sec-7">Links</a></li></ol></div>
+        </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_43.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; Previous
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                View all projects
+            </a>
+            <a href="project_45.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                Next &rarr;
+            </a>
+        </div>
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Related</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="project_42.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>How many people can one GPU serve</h4>
+                    <p>Measurements and an estimate on an RTX 4060.</p>
+                </a>
+                <a class="ar-card" href="project_43.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>Where the KV cache lives</h4>
+                    <p>Measured differences between VRAM and DRAM.</p>
+                </a>
+                <a class="ar-card" href="project_38.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>How I debug a model service on Kubernetes</h4>
+                    <p>Three failures, three places to look.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+    <div id="footer-placeholder"></div>
+</body>
+</html>

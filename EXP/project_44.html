@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth ar-serif">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模型服務上線後要看哪些數字：流量變大時，哪個指標先示警 | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="我讓每秒送進來的問題越來越多，同時記錄六種數字。健康檢查和顯示記憶體從頭到尾都沒有變化，最早變差的是每個人看到回答的速度。我把地端 AI 的服務架在自己的電腦上，服務的狀況也要自己看。最常見的做法是健康檢查…">
+    <link rel="canonical" href="https://ghost8787.github.io/blog/EXP/project_44.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_44.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_44.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_44.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="模型服務上線後要看哪些數字：流量變大時，哪個指標先示警 | GHOST.ouo">
+    <meta property="og:description" content="我讓每秒送進來的問題越來越多，同時記錄六種數字。健康檢查和顯示記憶體從頭到尾都沒有變化，最早變差的是每個人看到回答的速度。我把地端 AI 的服務架在自己的電腦上，服務的狀況也要自己看。最常見的做法是健康檢查…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_44.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="模型服務上線後要看哪些數字：流量變大時，哪個指標先示警 | GHOST.ouo">
+    <meta name="twitter:description" content="我讓每秒送進來的問題越來越多，同時記錄六種數字。健康檢查和顯示記憶體從頭到尾都沒有變化，最早變差的是每個人看到回答的速度。我把地端 AI 的服務架在自己的電腦上，服務的狀況也要自己看。最常見的做法是健康檢查…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"模型服務上線後要看哪些數字","alternativeHeadline":"流量變大時，哪個指標先示警","description":"我讓每秒送進來的問題越來越多，同時記錄六種數字。健康檢查和顯示記憶體從頭到尾都沒有變化，最早變差的是每個人看到回答的速度。我把地端 AI 的服務架在自己的電腦上，服務的狀況也要自己看。最常見的做法是健康檢查…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_44.html"}</script>
+    <!-- seo:end -->
+    <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
+    <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
+
+    <script src="../theme.js"></script>
+    <link href="../fonts/fa.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="../fonts/fa.css" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <script> window.siteRoot = '../'; </script>
+    <script src="../i18n.js" defer></script>
+    <script type="module" src="../main.js" defer></script>
+    <link rel="stylesheet" href="../tw.css">
+</head>
+
+<body class="font-sans selection:bg-accent-purple/30 selection:text-white bg-bg">
+
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 dot-pattern opacity-50"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    </div>
+
+    <div id="navbar-placeholder"><!--nav--><nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl" aria-label="主要導覽"><div class="glass rounded-full px-6 py-3 flex items-center justify-between shadow-2xl"><div class="flex items-center gap-2"><span class="text-white font-bold tracking-tighter text-lg">GHOST<span class="text-accent-purple">.ouo</span></span></div><div class="hidden md:flex items-center gap-6 text-sm font-medium tracking-wide"><a href="../index.html#about" data-nav-key="about" class="hover:text-white transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-white transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-white transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-white transition-colors text-accent-purple">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-[11px]" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-2 py-0.5 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-2 py-0.5 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" title="切換深色／淡色" class="w-6 h-6 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-[11px] leading-none"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><button id="mobile-menu-btn" aria-label="開啟導覽選單" aria-expanded="false" class="md:hidden text-gray-400 p-1 hover:text-white transition-colors"><i class="fas fa-bars text-xl"></i></button></div></nav><div id="mobile-overlay" role="dialog" aria-hidden="true" aria-label="導覽選單" class="fixed inset-0 bg-black/95 z-[60] hidden flex flex-col items-center justify-center gap-10 text-2xl font-bold tracking-tighter text-white transition-opacity duration-300"><button id="close-menu" aria-label="關閉導覽選單" class="absolute top-8 right-8 text-gray-400 p-2 hover:text-white transition-colors"><i class="fas fa-times text-2xl"></i></button><a href="../index.html#about" data-nav-key="about" class="hover:text-accent-purple transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-accent-purple transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-accent-purple transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-accent-purple transition-colors">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-sm" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-3 py-1 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-3 py-1 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" class="w-10 h-10 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-base"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><!--/nav--></div>
+
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
+
+        <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
+            <a href="../projects.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                BACK TO PROJECTS
+            </a>
+            <span class="opacity-50">EXP / P44</span>
+        </div>
+
+        <header class="mb-12 border-b border-white/10 pb-12">
+
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                模型服務上線後要看哪些數字<br>
+                <span class="text-gradient text-2xl md:text-4xl">流量變大時，哪個指標先示警</span>
+            </h1>
+            <p class="ar-standfirst">我讓每秒送進來的問題越來越多，同時記錄六種數字。健康檢查和顯示記憶體從頭到尾都沒有變化，最早變差的是每個人看到回答的速度。</p>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
+                    Engineering
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Monitoring
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Local LLM
+                </span>
+            </div>
+            <div class="flex items-center gap-4 text-gray-500 text-xs font-mono">
+                <span><i class="far fa-calendar mr-2"></i>2026.12.26</span>
+                <span><i class="far fa-user mr-2"></i>BY GHOST_1010</span>
+            </div>
+        </header>
+
+        <div class="ar-grid">
+        <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+
+            <p class="text-xl text-gray-400 font-light mb-6 leading-relaxed">
+                我把地端 AI 的服務架在自己的電腦上，服務的狀況也要自己看。最常見的做法是健康檢查，也就是定時去問程式有沒有正常運作，可是它不會告訴我使用者等了多久。所以這篇我讓每秒送進來的問題越來越多，再把各種數字放在一起看，找出哪個數字最早變差，哪個數字完全看不出來。
+            </p>
+
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">前情提要</div>
+                <p class="m-0">我用的電腦、顯卡和模型，都跟<a href="project_42.html" class="text-accent-purple hover:underline">一張顯卡能給幾個人用</a>相同，負責跑模型的程式也還是 vLLM。那一篇我讓所有人在同一瞬間送出問題，想知道的是極限在哪裡。這篇我讓問題陸續、隨機地送進來，比較接近平常使用的情形。</p>
+            </div>
+
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 實驗怎麼做
+            </h3>
+
+            <p>
+                我送進去的每個問題都帶著 3,000 token 的內容，內容都不一樣，模型要回答 128 個 token。token 是模型處理文字的單位。為了看出哪個數字最早變差，我把測試分成五段，從每秒送 0.5 個問題，一路加到每秒 2.5 個，每一段送 45 秒，等模型全部回答完，再進到下一段。
+            </p>
+
+            <p>
+                我從兩邊記錄數字。在使用者這邊，我量每個問題要等多久才看到第一個字，以及之後每秒出現幾個 token。在伺服器這邊，我每秒去問一次健康檢查的結果、顯示記憶體用了多少，以及 vLLM 自己提供的數字。
+            </p>
+
+            <figure class="mx-auto my-10">
+                <div class="overflow-hidden rounded-xl border border-white/10">
+                    <object data="../PNG/project_44.1.svg" type="image/svg+xml" role="img" aria-label="監控量測位置架構圖：送請求的程式呼叫 vLLM 的聊天 API，量第一個字的等待時間與生成速度；取樣的程式每秒讀一次 vLLM 的 /health、/metrics，以及顯卡工具 nvidia-smi，分別取得程式有沒有回應、排隊與 KV cache、顯示記憶體用量。" class="block w-full mx-auto" style="max-width: 700px; aspect-ratio: 700 / 540;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">監控量測位置架構圖</figcaption>
+            </figure>
+
+            <p>
+                圖的上方是使用者感受到的快慢，下方三條是伺服器告訴我的狀態。KV cache 是模型讀過內容之後，留在顯示記憶體裡的計算結果，每個正在處理的問題都會佔用一份。
+            </p>
+
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 用到的 vLLM 指標
+            </h3>
+
+            <p>
+                vLLM 會在 <code>/metrics</code> 這個網址提供自己的狀態，我每秒去讀一次，用到其中三個：
+            </p>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">KV cache 用量：</strong><code>vllm:kv_cache_usage_perc</code>，1 代表已經用滿。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">排隊數量：</strong><code>vllm:num_requests_waiting</code>，也就是還沒輪到的問題有幾個。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">處理中的數量：</strong><code>vllm:num_requests_running</code>，也就是模型正在回答的問題有幾個。每個問題都是 3,000 token 的時候，我這張顯卡最多可以同時處理 35 個。</li>
+            </ul>
+
+            <p>
+                至於看到第一個字要等多久、回答出來得多快，是我用送出問題的那支程式自己量的，所以量到的就是使用者實際感受到的快慢。
+            </p>
+
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 結果：兩個指標從頭到尾沒有動
+            </h3>
+
+            <div class="overflow-x-auto my-8">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden">
+                    <thead class="bg-white/5">
+                        <tr><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">每秒請求</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">健康檢查</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">顯示記憶體</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">每人每秒 token</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">KV cache 最高</th><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">排隊最多</th><th class="text-left px-4 py-3 font-mono text-accent-purple text-xs uppercase tracking-wider">95% 的人等第一個字</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">0.5</td><td class="px-4 py-3">正常</td><td class="px-4 py-3">7,020 MiB</td><td class="px-4 py-3">39</td><td class="px-4 py-3">14%</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0.6 秒</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">1.0</td><td class="px-4 py-3">正常</td><td class="px-4 py-3">7,021 MiB</td><td class="px-4 py-3">28</td><td class="px-4 py-3">28%</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0.8 秒</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">1.5</td><td class="px-4 py-3">正常</td><td class="px-4 py-3">7,021 MiB</td><td class="px-4 py-3">14</td><td class="px-4 py-3">92%</td><td class="px-4 py-3">1</td><td class="px-4 py-3">1.4 秒</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">2.0</td><td class="px-4 py-3">正常</td><td class="px-4 py-3">7,021 MiB</td><td class="px-4 py-3">10</td><td class="px-4 py-3">98%</td><td class="px-4 py-3">8</td><td class="px-4 py-3">3.7 秒</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">2.5</td><td class="px-4 py-3">正常</td><td class="px-4 py-3">7,021 MiB</td><td class="px-4 py-3">8</td><td class="px-4 py-3">100%</td><td class="px-4 py-3">40</td><td class="px-4 py-3">20.1 秒</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                表格最後一欄的意思是，每 100 個人裡面，有 95 個人會在這個時間之內看到第一個字。舉例來說，每秒送 2.0 個問題的時候是 3.7 秒，剩下的 5 個人就會等得更久。
+            </p>
+
+            <p>
+                到了最後一段，已經有 40 個問題在排隊，每 20 個使用者就有 1 個要等 20 秒以上，才看到第一個字。可是健康檢查每次都還是在幾毫秒內回答正常，因為它只確認程式能不能回應，模型忙不忙它不會知道。
+            </p>
+
+            <p>
+                顯示記憶體用了多少，在這裡也幫不上忙。vLLM 啟動的時候，就會先把整塊空間佔下來，再自己分配，所以我從外面看，它永遠都是滿的，沒有人在用的時候也一樣。我要看 vLLM 自己提供的 KV cache 用量，才知道裡面實際用了多少。
+            </p>
+
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 示警的先後順序
+            </h3>
+
+            <p>
+                最早變差的是每個人看到回答的速度。問題從每秒 0.5 個加到 1.5 個，速度就掉到原本的四成以下。這時候幾乎還沒有人在排隊，看到第一個字的時間也還在 3 秒以內。這是因為 vLLM 會讓新來的問題立刻加入，大家一起分同一張顯卡，所以先變慢的是每個人的速度。
+            </p>
+
+            <p>
+                接著是 KV cache 快要用完。每秒送 1.5 個問題的時候，KV cache 已經用掉九成多，再多就放不下新的問題了。
+            </p>
+
+            <p>
+                排隊是最晚出現的，而且一出現就惡化得很快。每秒送 2 個問題的時候，最多有 8 個在排隊，加到每秒 2.5 個，就變成 40 個。問題只多了四分之一，95% 的人要等的時間，卻從不到 4 秒變成 20 秒。所以等我看到排隊的數字開始增加，已經有人等很久了。
+            </p>
+
+            <p>
+                如果要求每個人每秒至少看到 20 個 token，照表格來看，每秒 1 個問題還可以，到了 1.5 個就不行了。所以在我這台電腦上，我會先看每個人的速度有沒有低於 20，再看 KV cache 有沒有超過九成，這兩個都比排隊更早出現變化。這兩個數字是從這次的結果推出來的，換了顯卡或模型就要重新訂。目前我只有在測試的時候記錄這些數字，還沒有做到超過就自動通知我。
+            </p>
+
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 還有一種故障：請求卡住不動
+            </h3>
+
+            <p>
+                測試的時候，我碰到過兩次顯卡驅動的錯誤。我把問題送進去之後，一直沒有收到回答，也沒有看到錯誤訊息，要等到我的程式超過時限、自己放棄，才會結束。
+            </p>
+
+            <p>
+                我一開始把時限設成 5 分鐘，所以第一次出錯的時候，就白白等了 5 分鐘。後來我把時限縮短成 90 秒，第二次出錯很快就停下來了。為什麼會出錯，我還沒有查到原因。
+            </p>
+
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 這次的範圍
+            </h3>
+
+            <p>
+                這次我只量快慢，沒有檢查模型回答得對不對。我只用了一張顯卡和一個小模型，送進去的內容也都沒有重複，換了環境，數字就會不一樣。我從這次測試得到的是變差的先後順序，回答的速度最先掉下來，接著 KV cache 用滿，最後才開始排隊，而健康檢查從頭到尾都顯示正常。
+            </p>
+
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Links
+            </h3>
+
+            <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_36.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        回到全貌：一台筆電上的地端模型服務架構
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_42.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        極限怎麼量：一張顯卡能給幾個人用
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_43.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        KV cache 是什麼：KV cache 放在哪裡
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://docs.vllm.ai/en/latest/usage/metrics.html" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        vLLM &mdash; Production Metrics
+                    </a>
+                </li>
+            </ul>
+            <p class="text-sm text-gray-500 font-mono mt-4">
+                所有數字為 2026-12-26 本機實測，vLLM 0.24，共 369 個請求。
+            </p>
+
+        </article>
+
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">類型</span><span class="ar-v">實作紀錄</span></div>
+            <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">Engineering</span></div>
+            <div class="ar-meta"><span class="ar-k">閱讀時間</span><span class="ar-v">約 3 分鐘</span></div>
+            <div class="ar-meta"><span class="ar-k">分享</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="已複製">複製連結</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">實驗怎麼做</a></li><li><a href="#sec-2">用到的 vLLM 指標</a></li><li><a href="#sec-3">結果：兩個指標從頭到尾沒有動</a></li><li><a href="#sec-4">示警的先後順序</a></li><li><a href="#sec-5">還有一種故障：請求卡住不動</a></li><li><a href="#sec-6">這次的範圍</a></li><li><a href="#sec-7">Links</a></li></ol></div>
+        </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_43.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; 上一篇
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                查看所有專案
+            </a>
+            <a href="project_45.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                下一篇 &rarr;
+            </a>
+        </div>
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 相關文章</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="project_42.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>一張顯卡能給幾個人用</h4>
+                    <p>RTX 4060 上的實測與估算方法。</p>
+                </a>
+                <a class="ar-card" href="project_43.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>KV cache 放在哪裡</h4>
+                    <p>顯示記憶體與 DRAM 的實測差別。</p>
+                </a>
+                <a class="ar-card" href="project_38.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>模型服務在 Kubernetes 上壞掉時怎麼查</h4>
+                    <p>三種故障，三個找原因的地方。</p>
+                </a>
+            </div>
+        </section>
+    </main>
+    <div id="footer-placeholder"></div>
+</body>
+</html>

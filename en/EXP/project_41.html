@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth ar-serif">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Push to GitHub and the laptop updates itself: Failed tests stop the release, a broken start keeps the old version | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="After I push code to GitHub, k3s on my laptop switches to the new version by itself. I pushed two faulty versions on purpose and then broke a setting by hand to see how it would react…">
+    <link rel="canonical" href="https://ghost8787.github.io/blog/en/EXP/project_41.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_41.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_41.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_41.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="Push to GitHub and the laptop updates itself: Failed tests stop the release, a broken start keeps the old version | GHOST.ouo">
+    <meta property="og:description" content="After I push code to GitHub, k3s on my laptop switches to the new version by itself. I pushed two faulty versions on purpose and then broke a setting by hand to see how it would react…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/en/EXP/project_41.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Push to GitHub and the laptop updates itself: Failed tests stop the release, a broken start keeps the old version | GHOST.ouo">
+    <meta name="twitter:description" content="After I push code to GitHub, k3s on my laptop switches to the new version by itself. I pushed two faulty versions on purpose and then broke a setting by hand to see how it would react…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Push to GitHub and the laptop updates itself","alternativeHeadline":"Failed tests stop the release, a broken start keeps the old version","description":"After I push code to GitHub, k3s on my laptop switches to the new version by itself. I pushed two faulty versions on purpose and then broke a setting by hand to see how it would react…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-27","inLanguage":"en","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/en/EXP/project_41.html"}</script>
+    <!-- seo:end -->
+    <link rel="icon" type="image/png" href="../../PNG/favicon-64.png">
+    <link rel="apple-touch-icon" href="../../PNG/favicon-180.png">
+
+    <script src="../../theme.js"></script>
+    <link href="../../fonts/fa.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="../../fonts/fa.css" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="stylesheet" href="../../style.css">
+
+    <script> window.siteRoot = '../'; </script>
+    <script src="../../i18n.js" defer></script>
+    <script type="module" src="../../main.js" defer></script>
+    <link rel="stylesheet" href="../../tw.css">
+</head>
+
+<body class="font-sans selection:bg-accent-purple/30 selection:text-white bg-bg">
+
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 dot-pattern opacity-50"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    </div>
+
+    <div id="navbar-placeholder"><!--nav--><nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl" aria-label="Primary navigation"><div class="glass rounded-full px-6 py-3 flex items-center justify-between shadow-2xl"><div class="flex items-center gap-2"><span class="text-white font-bold tracking-tighter text-lg">GHOST<span class="text-accent-purple">.ouo</span></span></div><div class="hidden md:flex items-center gap-6 text-sm font-medium tracking-wide"><a href="../index.html#about" data-nav-key="about" class="hover:text-white transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-white transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-white transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-white transition-colors text-accent-purple">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-[11px]" role="group" aria-label="Language"><button type="button" onclick="window.switchLang && window.switchLang('zh')" aria-label="切換到中文版" class="px-2 py-0.5 text-gray-400 hover:text-white transition-colors">中</button><button type="button" aria-current="page" aria-label="Current language: English" class="px-2 py-0.5 bg-accent-purple text-black font-bold cursor-default">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="Toggle light / dark" title="Toggle light / dark" class="w-6 h-6 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-[11px] leading-none"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><button id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="md:hidden text-gray-400 p-1 hover:text-white transition-colors"><i class="fas fa-bars text-xl"></i></button></div></nav><div id="mobile-overlay" role="dialog" aria-hidden="true" aria-label="Menu" class="fixed inset-0 bg-black/95 z-[60] hidden flex flex-col items-center justify-center gap-10 text-2xl font-bold tracking-tighter text-white transition-opacity duration-300"><button id="close-menu" aria-label="Close menu" class="absolute top-8 right-8 text-gray-400 p-2 hover:text-white transition-colors"><i class="fas fa-times text-2xl"></i></button><a href="../index.html#about" data-nav-key="about" class="hover:text-accent-purple transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-accent-purple transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-accent-purple transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-accent-purple transition-colors">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-sm" role="group" aria-label="Language"><button type="button" onclick="window.switchLang && window.switchLang('zh')" aria-label="切換到中文版" class="px-3 py-1 text-gray-400 hover:text-white transition-colors">中</button><button type="button" aria-current="page" aria-label="Current language: English" class="px-3 py-1 bg-accent-purple text-black font-bold cursor-default">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="Toggle light / dark" class="w-10 h-10 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-base"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><!--/nav--></div>
+
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
+
+        <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
+            <a href="../projects.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                Back to projects
+            </a>
+            <span class="opacity-50">EXP / P41</span>
+        </div>
+
+        <header class="mb-12 border-b border-white/10 pb-12">
+
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">Push to GitHub and the laptop updates itself<br> <span class="text-gradient text-2xl md:text-4xl">Failed tests stop the release, a broken start keeps the old version</span></h1>
+            <p class="ar-standfirst">After I push code to GitHub, k3s on my laptop switches to the new version by itself. I pushed two faulty versions on purpose and then broke a setting by hand to see how it would react.</p>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
+                    Engineering
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Kubernetes
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    CI/CD
+                </span>
+            </div>
+            <div class="flex items-center gap-4 text-gray-500 text-xs font-mono">
+                <span><i class="far fa-calendar mr-2"></i>2026.12.27</span>
+                <span><i class="far fa-user mr-2"></i>BY GHOST_1010</span>
+            </div>
+        </header>
+
+        <div class="ar-grid">
+        <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+
+            <p class="text-xl text-gray-400 font-light mb-6 leading-relaxed">This is the seventh post in my local AI notes. Until now, every update meant typing <code>kubectl apply</code> myself and rolling back by hand when I broke something. Here I hand that over to software: I push the changed code to GitHub, and the testing and updating happen automatically.</p>
+
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Context</div>
+                <p class="m-0">The environment is still k3s on the same laptop. The model service has large files and only one GPU, so every update interrupts it. I therefore wrote a tiny practice service that answers its URL with one sentence. Terms such as Pod and Deployment are explained in <a href="project_35.html" class="text-accent-purple hover:underline">What Kubernetes does</a>.</p>
+            </div>
+
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Letting the laptop fetch new versions</h3>
+
+            <p>Automatic updates can go in two directions: GitHub pushes the new version into my computer, or my computer fetches it from GitHub. The first requires opening the laptop to outside connections and the second does not, so I chose the second.</p>
+
+            <p>I installed a tool called Flux in k3s. It checks GitHub every 30 seconds, and when it finds a new version, it fetches and applies it. The key I gave it can only read this one project, so even if the key leaked, nobody could use it to change my code.</p>
+
+            <p>The Flux configuration has two parts. The first says where to fetch from, and the second says how to apply what it gets:</p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-yaml">apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata: {name: hello, namespace: flux-system}
+spec:
+  interval: 30s                     # check every 30 seconds
+  url: ssh://git@github.com/&lt;account&gt;/&lt;project&gt;
+  ref: {branch: live}
+  secretRef: {name: hello-git}      # read-only key
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata: {name: hello, namespace: flux-system}
+spec:
+  interval: 1m                      # compare once a minute
+  retryInterval: 30s                # retry 30 seconds after a failure
+  timeout: 40s                      # wait at most 40 seconds
+  path: ./deploy
+  prune: true                       # delete here what was deleted on GitHub
+  wait: true                        # succeed only once the new version works
+  sourceRef: {kind: GitRepository, name: hello}</code></pre>
+</div>
+
+            <p>I generated the key pair myself. The public half is registered under Deploy keys in the GitHub project with read access only, and the private half is in a Secret in k3s. Private keys and other passwords must never go into the GitHub project. This practice service uses no password. A service that needs one would require extra handling.</p>
+
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> From push to new version</h3>
+
+            <p>My project has two branches, two lines of versions that move forward separately. I push to <code>main</code>, the laptop only watches <code>live</code>, and tests have to pass in between:</p>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Push to main: </strong>I change the code and push it to GitHub.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Run the tests: </strong>GitHub Actions, GitHub's built-in automation, runs the tests I wrote on GitHub's machines.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Release to live: </strong>only when every test passes does it move <code>live</code> to this version.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">The laptop updates: </strong>Flux sees that <code>live</code> has changed and hands the new settings to Kubernetes.</li>
+            </ul>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-yaml"># GitHub Actions: if any earlier step fails, the last line never runs
+- run: pip install -q pytest &amp;&amp; pytest -q
+- run: kubectl kustomize deploy &gt; /dev/null
+- run: git push origin HEAD:live</code></pre>
+</div>
+
+            <p>This practice program is a single file, so I did not build an image for it and put it directly in the Kubernetes configuration. Whenever the code changes, the name of that configuration changes too. The Deployment sees a different name and replaces the Pod.</p>
+
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> A normal update: 40 seconds</h3>
+
+            <p>I changed the service's answer from <code>hello v1</code> to <code>hello v2</code> and pushed. Meanwhile another program asked the service every half second and noted when the answer changed:</p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">12:33:19  pushed to main
+12:33:45  tests passed
+12:33:59  service starts answering hello v2</code></pre>
+</div>
+
+            <p>From push to new version took 40 seconds. I measured no interruption, because Kubernetes starts the new Pod first and stops the old one only once the new one can answer.</p>
+
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Tests fail: no release</h3>
+
+            <p>Next I pushed a faulty version on purpose. My test requires the answer to start with <code>hello</code>, and I changed it to <code>hi v3</code>. The test failed on GitHub, <code>live</code> stayed where it was, the laptop never learned of the change, and the service kept answering <code>hello v2</code>.</p>
+
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Tests pass, but it will not run</h3>
+
+            <p>The tests check only the program, not whether the Kubernetes settings are valid. So I changed the answer to <code>hello v4</code>, which passes, and at the same time changed the port in the settings from <code>8000</code> to <code>8000x</code>. The tests passed and the new version reached the laptop. The new Pod crashed as soon as it started:</p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">NAME                    READY   STATUS             RESTARTS
+hello-66b5dbdff5-vc9zg  1/1     Running            0
+hello-cf776b476-7ffm2   0/1     CrashLoopBackOff   3</code></pre>
+</div>
+
+            <p>The upper one is the old Pod and the lower one is the new. Since the new one was never ready, Kubernetes did not stop the old one, and users still saw <code>hello v2</code>. I set Flux to wait at most 40 seconds, after which it marked the update as failed.</p>
+
+            <p>It does not roll back by itself. It only retries the same version at intervals until I push a fixed one. I corrected the port and pushed again, and about a minute later the service switched to <code>hello v4</code>.</p>
+
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Going back to an old version: 34 seconds</h3>
+
+            <p>Sometimes the new version runs, but I want the earlier content back. I used to type <code>kubectl rollout undo</code>. Now Flux would change that back to whatever is on GitHub, so rollbacks have to go through GitHub too. I first pushed a <code>hello v5</code>, confirmed the switch, and then reverted the change with git:</p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">git revert HEAD
+git push</code></pre>
+</div>
+
+            <p><code>git revert</code> adds a new version whose content removes the last change. It follows the same path as any update and has to pass the tests. 34 seconds after the push, the service was back to <code>hello v4</code>. Every update and rollback stays in the GitHub history, so I can look up later which change did what.</p>
+
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Someone changes a setting by hand</h3>
+
+            <p>Finally, I skipped GitHub and typed a command on the laptop that set the number of copies to 0. The service stopped at once, and a minute later it came back by itself. Every minute Flux compares the actual state with the settings on GitHub, and when they differ, it changes things back to match GitHub.</p>
+
+            <p>So with this method, every setting for this service has to be changed on GitHub, because changes made directly on the computer are undone. It also means human error is not prevented: during the minute between breaking and recovering, users cannot connect.</p>
+
+            <div class="overflow-x-auto my-8">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden">
+                    <thead class="bg-white/5">
+                        <tr><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">What I did</th><th class="text-left px-4 py-3 font-mono text-accent-purple text-xs uppercase tracking-wider">How the service reacted</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">Pushed a good new version</td><td class="px-4 py-3">Switched after 40 seconds, no interruption measured</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">Pushed a version that fails the tests</td><td class="px-4 py-3">Stayed on the old version</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">Pushed a version that passes the tests but does not run</td><td class="px-4 py-3">Stayed on the old version until I fixed it</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">Went back one version with git revert</td><td class="px-4 py-3">Back on the old version after 34 seconds</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">Set the number of copies to 0 by hand</td><td class="px-4 py-3">Down for about a minute, then recovered by itself</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>So far this process is used only on the small practice service. When the laptop is off, nothing updates; it fetches the latest version from GitHub once I start k3s again.</p>
+
+            <h3 id="sec-8" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Links
+            </h3>
+
+            <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_40.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> Previous: Managing user permissions on Kubernetes </a></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_42.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> Next: How many people can one GPU serve </a></li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://fluxcd.io/flux/concepts/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Flux &mdash; Core Concepts
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://fluxcd.io/flux/components/kustomize/kustomizations/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Flux &mdash; Kustomization
+                    </a>
+                </li>
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="https://docs.github.com/en/actions" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> GitHub Actions documentation </a></li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Kubernetes &mdash; Kustomize
+                    </a>
+                </li>
+            </ul>
+            <p class="text-sm text-gray-500 font-mono mt-4">All output measured locally on 2026-12-27.</p>
+
+        </article>
+
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">Type</span><span class="ar-v">Build Log</span></div>
+            <div class="ar-meta"><span class="ar-k">Field</span><span class="ar-v">Engineering</span></div>
+            <div class="ar-meta"><span class="ar-k">Reading time</span><span class="ar-v">5 min</span></div>
+            <div class="ar-meta"><span class="ar-k">Share</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="Copied">Copy link</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">Contents</span><ol class="ar-toc"><li><a href="#sec-1">Letting the laptop fetch new versions</a></li><li><a href="#sec-2">From push to new version</a></li><li><a href="#sec-3">A normal update: 40 seconds</a></li><li><a href="#sec-4">Tests fail: no release</a></li><li><a href="#sec-5">Tests pass, but it will not run</a></li><li><a href="#sec-6">Going back to an old version: 34 seconds</a></li><li><a href="#sec-7">Someone changes a setting by hand</a></li><li><a href="#sec-8">Links</a></li></ol></div>
+        </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_40.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; Previous
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                View all projects
+            </a>
+            <a href="project_42.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                Next &rarr;
+            </a>
+        </div>
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Related</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="project_37.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>Putting a model service on Kubernetes</h4>
+                    <p>From starting vLLM to serving an API.</p>
+                </a>
+                <a class="ar-card" href="project_38.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>How I debug a model service on Kubernetes</h4>
+                    <p>Three failures, three places to look.</p>
+                </a>
+                <a class="ar-card" href="project_39.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.27</span></div>
+                    <h4>Recovering when all of Kubernetes is gone</h4>
+                    <p>Three things to back up, and what happens when one is missing.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+    <div id="footer-placeholder"></div>
+</body>
+</html>

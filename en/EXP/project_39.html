@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth ar-serif">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recovering when all of Kubernetes is gone: Three things to back up, and what happens when one is missing | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="I set up a separate k3s, backed it up, lost it on purpose, and restored it in three attempts. Leaving out the key file or the service's own data gave a different result each time…">
+    <link rel="canonical" href="https://ghost8787.github.io/blog/en/EXP/project_39.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_39.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_39.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_39.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="Recovering when all of Kubernetes is gone: Three things to back up, and what happens when one is missing | GHOST.ouo">
+    <meta property="og:description" content="I set up a separate k3s, backed it up, lost it on purpose, and restored it in three attempts. Leaving out the key file or the service's own data gave a different result each time…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/en/EXP/project_39.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Recovering when all of Kubernetes is gone: Three things to back up, and what happens when one is missing | GHOST.ouo">
+    <meta name="twitter:description" content="I set up a separate k3s, backed it up, lost it on purpose, and restored it in three attempts. Leaving out the key file or the service's own data gave a different result each time…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Recovering when all of Kubernetes is gone","alternativeHeadline":"Three things to back up, and what happens when one is missing","description":"I set up a separate k3s, backed it up, lost it on purpose, and restored it in three attempts. Leaving out the key file or the service's own data gave a different result each time…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-27","inLanguage":"en","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/en/EXP/project_39.html"}</script>
+    <!-- seo:end -->
+    <link rel="icon" type="image/png" href="../../PNG/favicon-64.png">
+    <link rel="apple-touch-icon" href="../../PNG/favicon-180.png">
+
+    <script src="../../theme.js"></script>
+    <link href="../../fonts/fa.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="../../fonts/fa.css" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="stylesheet" href="../../style.css">
+
+    <script> window.siteRoot = '../'; </script>
+    <script src="../../i18n.js" defer></script>
+    <script type="module" src="../../main.js" defer></script>
+    <link rel="stylesheet" href="../../tw.css">
+</head>
+
+<body class="font-sans selection:bg-accent-purple/30 selection:text-white bg-bg">
+
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 dot-pattern opacity-50"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    </div>
+
+    <div id="navbar-placeholder"><!--nav--><nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl" aria-label="Primary navigation"><div class="glass rounded-full px-6 py-3 flex items-center justify-between shadow-2xl"><div class="flex items-center gap-2"><span class="text-white font-bold tracking-tighter text-lg">GHOST<span class="text-accent-purple">.ouo</span></span></div><div class="hidden md:flex items-center gap-6 text-sm font-medium tracking-wide"><a href="../index.html#about" data-nav-key="about" class="hover:text-white transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-white transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-white transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-white transition-colors text-accent-purple">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-[11px]" role="group" aria-label="Language"><button type="button" onclick="window.switchLang && window.switchLang('zh')" aria-label="切換到中文版" class="px-2 py-0.5 text-gray-400 hover:text-white transition-colors">中</button><button type="button" aria-current="page" aria-label="Current language: English" class="px-2 py-0.5 bg-accent-purple text-black font-bold cursor-default">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="Toggle light / dark" title="Toggle light / dark" class="w-6 h-6 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-[11px] leading-none"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><button id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="md:hidden text-gray-400 p-1 hover:text-white transition-colors"><i class="fas fa-bars text-xl"></i></button></div></nav><div id="mobile-overlay" role="dialog" aria-hidden="true" aria-label="Menu" class="fixed inset-0 bg-black/95 z-[60] hidden flex flex-col items-center justify-center gap-10 text-2xl font-bold tracking-tighter text-white transition-opacity duration-300"><button id="close-menu" aria-label="Close menu" class="absolute top-8 right-8 text-gray-400 p-2 hover:text-white transition-colors"><i class="fas fa-times text-2xl"></i></button><a href="../index.html#about" data-nav-key="about" class="hover:text-accent-purple transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-accent-purple transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-accent-purple transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-accent-purple transition-colors">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-sm" role="group" aria-label="Language"><button type="button" onclick="window.switchLang && window.switchLang('zh')" aria-label="切換到中文版" class="px-3 py-1 text-gray-400 hover:text-white transition-colors">中</button><button type="button" aria-current="page" aria-label="Current language: English" class="px-3 py-1 bg-accent-purple text-black font-bold cursor-default">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="Toggle light / dark" class="w-10 h-10 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-base"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><!--/nav--></div>
+
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
+
+        <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
+            <a href="../projects.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                Back to projects
+            </a>
+            <span class="opacity-50">EXP / P39</span>
+        </div>
+
+        <header class="mb-12 border-b border-white/10 pb-12">
+
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">Recovering when all of Kubernetes is gone<br> <span class="text-gradient text-2xl md:text-4xl">Three things to back up, and what happens when one is missing</span></h1>
+            <p class="ar-standfirst">I set up a separate k3s, backed it up, lost it on purpose, and restored it in three attempts. Leaving out the key file or the service's own data gave a different result each time.</p>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
+                    Engineering
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Kubernetes
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Local LLM
+                </span>
+            </div>
+            <div class="flex items-center gap-4 text-gray-500 text-xs font-mono">
+                <span><i class="far fa-calendar mr-2"></i>2026.12.27</span>
+                <span><i class="far fa-user mr-2"></i>BY GHOST_1010</span>
+            </div>
+        </header>
+
+        <div class="ar-grid">
+        <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+
+            <p class="text-xl text-gray-400 font-light mb-6 leading-relaxed">This is the fifth post in my local AI notes. In the earlier failures, whether a wrong setting or too little memory, Kubernetes itself was still there and a rollback was enough. Here I want to know about something worse: if Kubernetes loses its own data, what does it take to get it back?</p>
+
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">Context</div>
+                <p class="m-0">In the <a href="project_38.html" class="text-accent-purple hover:underline">previous post</a> I broke the service three times to practise finding causes. To keep my original environment safe, this time I started a brand-new k3s in a different folder on the same laptop and did all the damage there.</p>
+            </div>
+
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> First, a service that remembers something</h3>
+
+            <p>To tell whether data came back, the service has to store something real. So I wrote a tiny note-taking program: I send it a sentence, it saves it to a file, and I can read it back later. In Kubernetes it uses two things:</p>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">PVC: </strong>a request to Kubernetes for storage space. Files in it survive when the Pod is replaced, and the notes are kept here.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Secret: </strong>a place for passwords. I put a test password in it.</li>
+            </ul>
+
+            <p>With that in place, I saved the first sentence, <code>first note before backup</code>, to see later whether it would come back.</p>
+
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Three things to back up</h3>
+
+            <p>On a single-machine k3s like mine, everything to back up is a file, so copying is enough:</p>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Configuration database: </strong>the folder <code>server/db</code>. Every setting I have given Kubernetes is in it, including Deployments, Services, and Secrets.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Key file: </strong>the file <code>server/token</code>. k3s uses it to encrypt part of the database.</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">The service's own data: </strong>the <code>storage</code> folder. The space a PVC asks for is actually here, and so are the note files.</li>
+            </ul>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">systemctl stop k3s
+cd /var/lib/rancher/k3s
+cp -a server/db server/token storage &lt;backup folder&gt;/</code></pre>
+</div>
+
+            <p>The first line stops k3s so the database is not rewritten halfway through the copy. It stops only the management layer, and running containers keep going. I read the notes while it was stopped and still got an answer, so the service does not have to go down for a backup.</p>
+
+            <p>The k3s documentation lists the first two as things to back up. The third is not mentioned alongside them, and I only learned what happens without it by doing a restore myself.</p>
+
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> After losing everything</h3>
+
+            <p>With the backup done, I shut everything down, moved the <code>server</code> and <code>storage</code> folders away, and started k3s again. It started without trouble, but only the default Kubernetes namespaces were left. My service, settings, and password were all gone.</p>
+
+            <p>To k3s, a missing database means a new computer, so it simply creates an empty one. If I had only checked whether it started, I would have thought nothing was wrong.</p>
+
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Without the key file: it will not start</h3>
+
+            <p>For the first restore, I put back only the configuration database, without the key file. k3s exited partway through startup, and the log said:</p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">bootstrap data already found and encrypted with different token</code></pre>
+</div>
+
+            <p>It means the data in the database was encrypted with a different key. k3s could not find the old key file, so it generated a new one, and the new key cannot open the old database. However complete the database backup is, it is useless without this one small file.</p>
+
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Without the service data: looks fine, never comes up</h3>
+
+            <p>For the second restore, I put back the database and key file but left out <code>storage</code>. k3s started, and the Deployment, PVC, and Secret all came back, with the password unchanged. Right after startup the Deployment even showed 1/1, meaning healthy.</p>
+
+            <p>I waited a minute, and the note service never responded. The 1/1 at the start was an old state recorded in the database, and after a while it became 0/1. The real cause was in the events:</p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">FailedMount   MountVolume.NewMounter initialization failed for volume "pvc-df21b172-..." :
+              path ".../storage/pvc-df21b172-..._notes_notes-data" does not exist</code></pre>
+</div>
+
+            <p>The database only remembers that this space exists and which folder it is in. It does not store the files inside. So the PVC showed <code>Bound</code>, meaning connected, while the folder itself did not exist.</p>
+
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Putting all three back</h3>
+
+            <p>The third time, I put all three back and started k3s. About 11 seconds after startup the service responded, and it returned the same sentence I had saved before the backup.</p>
+
+            <p>These are the restore commands. Shut k3s down completely first, and rename the original folders so they are still there until the recovery is confirmed:</p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">systemctl stop k3s
+k3s-killall.sh
+cd /var/lib/rancher/k3s
+mv server server.old
+mv storage storage.old
+mkdir server
+cp -a &lt;backup folder&gt;/db &lt;backup folder&gt;/token server/
+cp -a &lt;backup folder&gt;/storage .
+systemctl start k3s</code></pre>
+</div>
+
+            <p>The three results together:</p>
+
+            <div class="overflow-x-auto my-8">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden">
+                    <thead class="bg-white/5">
+                        <tr><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">What I put back</th><th class="text-left px-4 py-3 font-mono text-accent-purple text-xs uppercase tracking-wider">Result</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">Configuration database</td><td class="px-4 py-3">k3s does not start</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">Configuration database, key file</td><td class="px-4 py-3">k3s is fine, the service does not come up</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">Configuration database, key file, service data</td><td class="px-4 py-3">Recovered in about 11 seconds, contents intact</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>The password in the Secret came back too, which means the backup contains it. A backup therefore has to be guarded like a password and cannot be left lying around.</p>
+
+            <p>This restore still relied on one condition. I moved away <code>server</code> and <code>storage</code>, while the images the containers need stayed on the computer. On a new computer the images would have to be prepared again, which I have not tried. The chat service's model files are similar: they sit in another folder and are not in this backup.</p>
+
+            <p>Two more things are still undone. First, I run the backup by hand, with no daily schedule, so anything added since the last backup cannot be recovered. Second, the backup is on the same computer as the original, so if the whole drive fails, both are lost together. Another copy needs to go somewhere else.</p>
+
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Links
+            </h3>
+
+            <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_38.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> Previous: How I debug a model service on Kubernetes </a></li>
+                <li><span class="text-accent-purple mr-2">&bull;</span> <a href="project_40.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4"> Next: Managing user permissions on Kubernetes </a></li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://docs.k3s.io/datastore/backup-restore" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        k3s &mdash; Backup and Restore
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://docs.k3s.io/upgrades/killall" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        k3s &mdash; Stopping K3s
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://kubernetes.io/docs/concepts/storage/persistent-volumes/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Kubernetes &mdash; Persistent Volumes
+                    </a>
+                </li>
+            </ul>
+            <p class="text-sm text-gray-500 font-mono mt-4">All output measured locally on 2026-12-27.</p>
+
+        </article>
+
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">Type</span><span class="ar-v">Build Log</span></div>
+            <div class="ar-meta"><span class="ar-k">Field</span><span class="ar-v">Engineering</span></div>
+            <div class="ar-meta"><span class="ar-k">Reading time</span><span class="ar-v">4 min</span></div>
+            <div class="ar-meta"><span class="ar-k">Share</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="Copied">Copy link</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">Contents</span><ol class="ar-toc"><li><a href="#sec-1">First, a service that remembers something</a></li><li><a href="#sec-2">Three things to back up</a></li><li><a href="#sec-3">After losing everything</a></li><li><a href="#sec-4">Without the key file: it will not start</a></li><li><a href="#sec-5">Without the service data: looks fine, never comes up</a></li><li><a href="#sec-6">Putting all three back</a></li><li><a href="#sec-7">Links</a></li></ol></div>
+        </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_38.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; Previous
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                View all projects
+            </a>
+            <a href="project_40.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                Next &rarr;
+            </a>
+        </div>
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Related</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="project_38.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>How I debug a model service on Kubernetes</h4>
+                    <p>Three failures, three places to look.</p>
+                </a>
+                <a class="ar-card" href="project_40.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.27</span></div>
+                    <h4>Managing user permissions on Kubernetes</h4>
+                    <p>Who can touch the service, who can chat with the model.</p>
+                </a>
+                <a class="ar-card" href="project_41.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.27</span></div>
+                    <h4>Push to GitHub and the laptop updates itself</h4>
+                    <p>Failed tests stop the release, a broken start keeps the old version.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+    <div id="footer-placeholder"></div>
+</body>
+</html>

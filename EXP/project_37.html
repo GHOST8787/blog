@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth ar-serif">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>把模型服務放上 Kubernetes：從啟動 vLLM 到對外提供 API | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="我在筆電的 k3s 上放了一個用顯卡跑的 vLLM 服務。這篇記錄我怎麼讓容器用到顯卡、補上缺少的工具，以及讓問題等到模型準備好再送進來。上一篇看過整套架構之後，我從第一步開始做，把模型服務放上 Kubernetes，並且用顯卡來跑…">
+    <link rel="canonical" href="https://ghost8787.github.io/blog/EXP/project_37.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_37.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_37.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_37.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="把模型服務放上 Kubernetes：從啟動 vLLM 到對外提供 API | GHOST.ouo">
+    <meta property="og:description" content="我在筆電的 k3s 上放了一個用顯卡跑的 vLLM 服務。這篇記錄我怎麼讓容器用到顯卡、補上缺少的工具，以及讓問題等到模型準備好再送進來。上一篇看過整套架構之後，我從第一步開始做，把模型服務放上 Kubernetes，並且用顯卡來跑…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_37.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="把模型服務放上 Kubernetes：從啟動 vLLM 到對外提供 API | GHOST.ouo">
+    <meta name="twitter:description" content="我在筆電的 k3s 上放了一個用顯卡跑的 vLLM 服務。這篇記錄我怎麼讓容器用到顯卡、補上缺少的工具，以及讓問題等到模型準備好再送進來。上一篇看過整套架構之後，我從第一步開始做，把模型服務放上 Kubernetes，並且用顯卡來跑…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"把模型服務放上 Kubernetes","alternativeHeadline":"從啟動 vLLM 到對外提供 API","description":"我在筆電的 k3s 上放了一個用顯卡跑的 vLLM 服務。這篇記錄我怎麼讓容器用到顯卡、補上缺少的工具，以及讓問題等到模型準備好再送進來。上一篇看過整套架構之後，我從第一步開始做，把模型服務放上 Kubernetes，並且用顯卡來跑…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-26","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_37.html"}</script>
+    <!-- seo:end -->
+    <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
+    <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
+
+    <script src="../theme.js"></script>
+    <link href="../fonts/fa.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="../fonts/fa.css" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <script> window.siteRoot = '../'; </script>
+    <script src="../i18n.js" defer></script>
+    <script type="module" src="../main.js" defer></script>
+    <link rel="stylesheet" href="../tw.css">
+</head>
+
+<body class="font-sans selection:bg-accent-purple/30 selection:text-white bg-bg">
+
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 dot-pattern opacity-50"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    </div>
+
+    <div id="navbar-placeholder"><!--nav--><nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl" aria-label="主要導覽"><div class="glass rounded-full px-6 py-3 flex items-center justify-between shadow-2xl"><div class="flex items-center gap-2"><span class="text-white font-bold tracking-tighter text-lg">GHOST<span class="text-accent-purple">.ouo</span></span></div><div class="hidden md:flex items-center gap-6 text-sm font-medium tracking-wide"><a href="../index.html#about" data-nav-key="about" class="hover:text-white transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-white transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-white transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-white transition-colors text-accent-purple">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-[11px]" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-2 py-0.5 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-2 py-0.5 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" title="切換深色／淡色" class="w-6 h-6 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-[11px] leading-none"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><button id="mobile-menu-btn" aria-label="開啟導覽選單" aria-expanded="false" class="md:hidden text-gray-400 p-1 hover:text-white transition-colors"><i class="fas fa-bars text-xl"></i></button></div></nav><div id="mobile-overlay" role="dialog" aria-hidden="true" aria-label="導覽選單" class="fixed inset-0 bg-black/95 z-[60] hidden flex flex-col items-center justify-center gap-10 text-2xl font-bold tracking-tighter text-white transition-opacity duration-300"><button id="close-menu" aria-label="關閉導覽選單" class="absolute top-8 right-8 text-gray-400 p-2 hover:text-white transition-colors"><i class="fas fa-times text-2xl"></i></button><a href="../index.html#about" data-nav-key="about" class="hover:text-accent-purple transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-accent-purple transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-accent-purple transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-accent-purple transition-colors">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-sm" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-3 py-1 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-3 py-1 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" class="w-10 h-10 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-base"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><!--/nav--></div>
+
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
+
+        <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
+            <a href="../projects.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                BACK TO PROJECTS
+            </a>
+            <span class="opacity-50">EXP / P37</span>
+        </div>
+
+        <header class="mb-12 border-b border-white/10 pb-12">
+
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                把模型服務放上 Kubernetes<br>
+                <span class="text-gradient text-2xl md:text-4xl">從啟動 vLLM 到對外提供 API</span>
+            </h1>
+            <p class="ar-standfirst">我在筆電的 k3s 上放了一個用顯卡跑的 vLLM 服務。這篇記錄我怎麼讓容器用到顯卡、補上缺少的工具，以及讓問題等到模型準備好再送進來。</p>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
+                    Engineering
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Kubernetes
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Local LLM
+                </span>
+            </div>
+            <div class="flex items-center gap-4 text-gray-500 text-xs font-mono">
+                <span><i class="far fa-calendar mr-2"></i>2026.12.26</span>
+                <span><i class="far fa-user mr-2"></i>BY GHOST_1010</span>
+            </div>
+        </header>
+
+        <div class="ar-grid">
+        <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+
+            <p class="text-xl text-gray-400 font-light mb-6 leading-relaxed">
+                上一篇看過整套架構之後，我從第一步開始做，把模型服務放上 Kubernetes，並且用顯卡來跑。這篇記錄我怎麼把 vLLM 放上去，以及第一次啟動為什麼會失敗。
+            </p>
+
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">前情提要</div>
+                <p class="m-0">這篇做的是<a href="project_36.html" class="text-accent-purple hover:underline">架構圖</a>中間到右邊的那一塊，包含 k3s、vLLM、顯卡和模型檔。我在<a href="project_35.html" class="text-accent-purple hover:underline">認識 Kubernetes</a> 的時候，跑的是一支用 CPU 的簡單程式，這篇我改用顯卡，並且換成 vLLM，它是專門用來跑語言模型的伺服器程式。電腦和模型都沒有換，還是同一台 Windows 筆電，顯卡是 RTX 4060，模型是 Qwen2.5-1.5B。如果想看不用 Kubernetes、直接在終端機啟動 vLLM 的步驟，我寫在<a href="project_29.html" class="text-accent-purple hover:underline">一台 RTX 4060 筆電跑 LLM 部署</a>。</p>
+            </div>
+
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 要準備的三樣東西
+            </h3>
+
+            <p>
+                Kubernetes 會照著我寫的設定檔做事，我在設定檔裡寫想要什麼狀態，它就一直維持那個狀態。要把模型服務放上去，我需要準備三樣東西：
+            </p>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">映像檔：</strong>把執行環境打包起來的檔案，裡面有作業系統、Python 和必要的工具。Kubernetes 會用它來啟動容器。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Deployment：</strong>我在這裡寫明要用哪個映像檔、用什麼指令啟動、要用到哪些資料夾和硬體，以及要維持幾份。每一份正在跑的程式叫做 Pod。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">Service：</strong>固定的入口。Pod 重建之後位址會變，但是 Service 的位址不會變。</li>
+            </ul>
+
+            <p>
+                模型權重是模型學到的參數，檔案大約 3 GB。我把它留在電腦的資料夾裡，沒有放進映像檔，再讓容器去讀這個資料夾，這個動作叫做掛載。
+            </p>
+
+            <figure class="mx-auto my-10">
+                <div class="overflow-hidden rounded-xl border border-white/10">
+                    <object data="../PNG/project_37.1.svg" type="image/svg+xml" role="img" aria-label="顯卡版模型服務架構圖：使用者從 30801 埠連到 Service，Service 轉送給 Pod 裡的 vLLM 容器；容器由映像檔啟動，從主機資料夾掛載模型權重與 Python 環境，並透過 /dev/dxg 使用 RTX 4060 顯卡。" class="block w-full mx-auto" style="max-width: 750px; aspect-ratio: 750 / 468;"></object>
+                </div>
+                <figcaption class="text-center text-xs text-gray-600 mt-3 font-mono">顯卡版模型服務架構圖</figcaption>
+            </figure>
+
+            <p>
+                圖的左邊是使用者連進來的路，右邊是容器跟電腦借用的東西，上面借的是檔案，下面借的是顯卡。我後面遇到的問題，大多出在容器和電腦之間的這幾條線。
+            </p>
+
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 讓容器看得到顯卡
+            </h3>
+
+            <p>
+                容器一開始是跟電腦的硬體隔開的，所以我要另外把顯卡接進去。我用的是 WSL2，在 WSL2 裡，程式要透過 <code>/dev/dxg</code> 這個入口，加上 Windows 提供的驅動檔，才用得到顯卡，所以我把這兩樣都掛進容器：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-yaml">securityContext: {privileged: true}
+env:
+  - {name: LD_LIBRARY_PATH, value: /usr/lib/wsl/lib}
+volumeMounts:
+  - {name: dxg, mountPath: /dev/dxg}
+  - {name: wsl, mountPath: /usr/lib/wsl, readOnly: true}</code></pre>
+</div>
+
+            <p>
+                這段設定裡的 <code>/dev/dxg</code> 是 WSL2 提供的顯卡入口，<code>/usr/lib/wsl</code> 這個資料夾裡放的是驅動檔，<code>LD_LIBRARY_PATH</code> 則是告訴程式要去哪裡找驅動。
+            </p>
+
+            <p>
+                這樣做有兩個代價。第一，我開了 <code>privileged</code>，容器會拿到接近電腦管理員的權限。第二，Kubernetes 不知道這張顯卡已經有人在用，如果我再開一份服務，它會讓兩份擠在同一張顯卡上。這台是我自己練習用的電腦，所以我先這樣做。
+            </p>
+
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 第一次啟動失敗：少了編譯器
+            </h3>
+
+            <p>
+                我一開始用的映像檔是 <code>python:3.12-slim</code>，它的檔案很小，裡面只有 Python。Pod 啟動之後順利讀完模型權重，可是程式接著就結束，然後不斷重開。錯誤訊息的最後一行只說引擎初始化失敗，我往上找才看到真正的原因：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">RuntimeError: Failed to find C compiler.</code></pre>
+</div>
+
+            <p>
+                vLLM 會用到一個叫做 Triton 的工具，Triton 在啟動的時候會現場產生一段給顯卡執行的程式，這一步需要 C 編譯器，也就是把程式碼轉成可執行檔的軟體。我平常直接在電腦上跑 vLLM，電腦裡早就裝好編譯器了，所以一直沒有發現這件事。這個精簡過的映像檔裡沒有編譯器，我把它補上之後就能啟動了：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-dockerfile">FROM python:3.12-slim
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends gcc libc6-dev</code></pre>
+</div>
+
+            <p>
+                程式直接在我的電腦上跑得起來，只能代表我的電腦什麼都有。我這次讓容器沿用電腦裡裝好的 Python 環境，映像檔只負責補上系統工具，至於還缺什麼，要實際啟動過才知道。
+            </p>
+
+            <p>
+                我用 Docker 來製作映像檔，但是實際執行容器的是 k3s，所以映像檔做好之後，還要再多做一步。k3s 有自己存放映像檔的地方，它看不到 Docker 裡的映像檔，所以我要把映像檔匯入 k3s：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">docker build -t vllm-base:v1 .
+docker save vllm-base:v1 | k3s ctr images import -</code></pre>
+</div>
+
+            <p>
+                第一行指令會做出映像檔，第二行指令會把映像檔從 Docker 匯出，再交給 k3s。
+            </p>
+
+            <p>
+                我在設定檔裡還要寫上 <code>imagePullPolicy: Never</code>，告訴 Kubernetes 直接用電腦裡的這一份，不要去網路上找。
+            </p>
+
+            <p>
+                映像檔準備好之後，還要告訴容器用什麼指令啟動 vLLM。這一段寫在 Deployment 裡，下面我只留跟 vLLM 有關的部分：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">vllm serve /models/qwen2.5-1.5b \
+  --served-model-name qwen2.5-1.5b \
+  --max-model-len 4096 \
+  --gpu-memory-utilization 0.80 \
+  --enforce-eager</code></pre>
+</div>
+
+            <p>
+                <code>--served-model-name</code> 是使用者送問題時要填的模型名字。<code>--max-model-len</code> 是一次對話最多可以有幾個 token，問題和回答都算在裡面。<code>--gpu-memory-utilization</code> 是 vLLM 可以用掉多少比例的顯示記憶體，我設成 80%。<code>--enforce-eager</code> 會關掉一項加速功能，所以我在這個系列量到的速度，都是沒有這項加速的結果。
+            </p>
+
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 讓流量等模型準備好
+            </h3>
+
+            <p>
+                在我這台筆電上，Pod 從啟動到可以回答問題，大約要一分鐘。其中讀模型權重只花兩秒左右，其他時間都花在載入套件、準備引擎，以及分配顯示記憶體。可是 Kubernetes 預設程式一啟動就算準備好了，所以這一分鐘內送進來的問題都會失敗。
+            </p>
+
+            <p>
+                我的做法是在設定檔裡加上兩個檢查。這兩個檢查都會去問 vLLM 的 <code>/health</code> 這個網址，vLLM 會在這裡回答自己有沒有正常運作：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-yaml">startupProbe:            # 啟動期：每 3 秒問一次，最多等 5 分鐘
+  httpGet: {path: /health, port: 8000}
+  periodSeconds: 3
+  failureThreshold: 100
+readinessProbe:          # 之後：有回應才把流量送進來
+  httpGet: {path: /health, port: 8000}
+  periodSeconds: 3</code></pre>
+</div>
+
+            <p>
+                我把 <code>startupProbe</code> 最多等待的時間設成 5 分鐘，比實際需要的一分鐘多很多。這樣 Kubernetes 就不會把還在啟動的 Pod 當成故障，砍掉重來。
+            </p>
+
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 名字會撞在一起
+            </h3>
+
+            <p>
+                Kubernetes 會幫每個 Service 產生一組環境變數，自動塞給 Pod。環境變數是程式啟動時會讀的設定值，這一組的名稱是照 Service 的名字取的。如果我把 Service 取名叫 <code>vllm</code>，Pod 裡就會多出一個 <code>VLLM_PORT</code>，內容是一串網址。剛好 vLLM 自己也有一個同名的設定，它預期裡面是一個數字，兩個就撞在一起了。vLLM 的原始碼裡還有專門針對這個狀況的錯誤訊息。我這次事先避開了，所以沒有實際碰到。
+            </p>
+
+            <p>
+                避開的方法是在 Pod 的設定裡加上 <code>enableServiceLinks: false</code>，Kubernetes 就不會再把這些變數塞進來。
+            </p>
+
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 從外面連進來
+            </h3>
+
+            <p>
+                我讓 Service 用 NodePort 這種方式，在電腦上開一個固定的埠給外面連。部署完成之後就可以送問題進去，送的格式跟 OpenAI 的 API 相同：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">kubectl apply -f llm-gpu.yaml
+kubectl -n llm-gpu rollout status deploy/vllm
+
+curl http://&lt;節點 IP&gt;:30801/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "qwen2.5-1.5b", "messages": [{"role": "user", "content": "你好"}]}'</code></pre>
+</div>
+
+            <p>
+                第一個指令會把設定檔交給 Kubernetes，第二個指令會等到服務啟動完成，第三個指令會送出一句「你好」。<code>-n llm-gpu</code> 是我幫這個服務在 Kubernetes 裡取的分區名稱。節點是指跑 Kubernetes 的機器，在我這裡就是 WSL2 裡的那個 Linux。
+            </p>
+
+            <p>
+                我要換設定的時候，可以用 <code>kubectl set env</code>，或是重新交一次設定檔，改壞了就用 <code>kubectl rollout undo</code> 退回上一版。因為我只有一張顯卡，更新的時候要先停掉舊的那一份，才能啟動新的，中間服務會中斷大約一分鐘。
+            </p>
+
+            <p>
+                要讓 Kubernetes 先停舊的再開新的，我要在 Deployment 裡寫上 <code>strategy: Recreate</code>。如果沒有寫，Kubernetes 會先開新的，確認新的正常之後才停掉舊的，這樣會有一段時間，兩份服務一起擠在同一張顯卡上。
+            </p>
+
+            <p>
+                用 WSL2 還要注意一件事。我把所有終端機視窗都關掉之後，WSL 會自動關機，Kubernetes 也會跟著停掉，所以我練習的時候會留著一個視窗。
+            </p>
+
+            <p>
+                這個版本我還沒有做登入驗證，也只能在我這台電腦上跑，因為模型和 Python 環境都放在電腦的資料夾裡。服務架起來之後，我故意把它弄壞，再練習找出原因，過程寫在<a href="project_38.html" class="text-accent-purple hover:underline">下一篇</a>。
+            </p>
+
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Links
+            </h3>
+
+            <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_29.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        直接在終端機啟動 vLLM：一台 RTX 4060 筆電跑 LLM 部署
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_38.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        下一篇：模型服務在 Kubernetes 上壞掉時怎麼查
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://docs.vllm.ai/en/latest/deployment/k8s.html" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        vLLM &mdash; Using Kubernetes
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Kubernetes &mdash; Liveness, Readiness, and Startup Probes
+                    </a>
+                </li>
+            </ul>
+            <p class="text-sm text-gray-500 font-mono mt-4">
+                2026-12-26 本機實測，vLLM 0.24、k3s v1.36.2。
+            </p>
+
+        </article>
+
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">類型</span><span class="ar-v">實作紀錄</span></div>
+            <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">Engineering</span></div>
+            <div class="ar-meta"><span class="ar-k">閱讀時間</span><span class="ar-v">約 4 分鐘</span></div>
+            <div class="ar-meta"><span class="ar-k">分享</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="已複製">複製連結</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">要準備的三樣東西</a></li><li><a href="#sec-2">讓容器看得到顯卡</a></li><li><a href="#sec-3">第一次啟動失敗：少了編譯器</a></li><li><a href="#sec-4">讓流量等模型準備好</a></li><li><a href="#sec-5">名字會撞在一起</a></li><li><a href="#sec-6">從外面連進來</a></li><li><a href="#sec-7">Links</a></li></ol></div>
+        </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_36.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; 上一篇
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                查看所有專案
+            </a>
+            <a href="project_38.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                下一篇 &rarr;
+            </a>
+        </div>
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 相關文章</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="project_38.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>模型服務在 Kubernetes 上壞掉時怎麼查</h4>
+                    <p>三種故障，三個找原因的地方。</p>
+                </a>
+                <a class="ar-card" href="project_42.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>一張顯卡能給幾個人用</h4>
+                    <p>RTX 4060 上的實測與估算方法。</p>
+                </a>
+                <a class="ar-card" href="project_43.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>KV cache 放在哪裡</h4>
+                    <p>顯示記憶體與 DRAM 的實測差別。</p>
+                </a>
+            </div>
+        </section>
+    </main>
+    <div id="footer-placeholder"></div>
+</body>
+</html>

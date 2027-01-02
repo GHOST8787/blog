@@ -1,0 +1,132 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Runtime layers architecture",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   878,
+   240
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "People & UI"
+    },
+    "backend": {
+     "label": "Programs"
+    },
+    "database": {
+     "label": "Stored data"
+    },
+    "cloud": {
+     "label": "Runtime"
+    },
+    "messagebus": {
+     "label": "Routing & queues"
+    },
+    "security": {
+     "label": "Sign-in"
+    },
+    "external": {
+     "label": "External"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "win",
+   "type": "cloud",
+   "label": "Windows",
+   "sublabel": "Laptop OS",
+   "pos": [
+    24,
+    84
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "wsl",
+   "type": "cloud",
+   "label": "WSL2",
+   "sublabel": "Linux in Windows",
+   "pos": [
+    254,
+    84
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "k3s",
+   "type": "cloud",
+   "label": "k3s",
+   "sublabel": "Light Kubernetes",
+   "pos": [
+    484,
+    84
+   ],
+   "size": [
+    140,
+    72
+   ]
+  },
+  {
+   "id": "pod",
+   "type": "backend",
+   "label": "Pod",
+   "sublabel": "Model container",
+   "pos": [
+    714,
+    84
+   ],
+   "size": [
+    140,
+    72
+   ]
+  }
+ ],
+ "boundaries": [],
+ "connections": [
+  {
+   "id": "win-wsl",
+   "from": "win",
+   "to": "wsl",
+   "label": "Runs",
+   "variant": "emphasis",
+   "labelAt": [
+    209,
+    108
+   ]
+  },
+  {
+   "id": "wsl-k3s",
+   "from": "wsl",
+   "to": "k3s",
+   "label": "Runs",
+   "variant": "emphasis",
+   "labelAt": [
+    439,
+    108
+   ]
+  },
+  {
+   "id": "k3s-pod",
+   "from": "k3s",
+   "to": "pod",
+   "label": "Runs",
+   "variant": "emphasis",
+   "labelAt": [
+    669,
+    108
+   ]
+  }
+ ]
+}

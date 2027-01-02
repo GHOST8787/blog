@@ -1,0 +1,148 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Request queue and VRAM architecture",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "viewBox": [
+   774,
+   416
+  ],
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "People & UI"
+    },
+    "backend": {
+     "label": "Programs"
+    },
+    "database": {
+     "label": "Stored data"
+    },
+    "cloud": {
+     "label": "Runtime"
+    },
+    "messagebus": {
+     "label": "Routing & queues"
+    },
+    "security": {
+     "label": "Sign-in"
+    },
+    "external": {
+     "label": "External"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "user",
+   "type": "frontend",
+   "label": "User",
+   "sublabel": "Send at once",
+   "pos": [
+    24,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "q",
+   "type": "messagebus",
+   "label": "Waiting queue",
+   "sublabel": "Inside vLLM",
+   "pos": [
+    292,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "run",
+   "type": "backend",
+   "label": "Compute",
+   "sublabel": "Inside vLLM",
+   "pos": [
+    566,
+    40
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "w",
+   "type": "database",
+   "label": "Model weights",
+   "sublabel": "About 3 GB",
+   "pos": [
+    292,
+    236
+   ],
+   "size": [
+    160,
+    72
+   ]
+  },
+  {
+   "id": "kv",
+   "type": "database",
+   "label": "KV cache",
+   "sublabel": "About 2.8 GB",
+   "pos": [
+    566,
+    236
+   ],
+   "size": [
+    160,
+    72
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "VRAM",
+   "wraps": [
+    "w",
+    "kv"
+   ],
+   "pad": 24
+  }
+ ],
+ "connections": [
+  {
+   "id": "user-q",
+   "from": "user",
+   "to": "q",
+   "label": "Send",
+   "variant": "emphasis"
+  },
+  {
+   "id": "q-run",
+   "from": "q",
+   "to": "run",
+   "label": "If it fits",
+   "variant": "emphasis"
+  },
+  {
+   "id": "run-kv",
+   "from": "run",
+   "to": "kv",
+   "label": "Store what was read",
+   "variant": "default",
+   "labelAt": [
+    646,
+    162
+   ]
+  }
+ ]
+}

@@ -633,5 +633,214 @@
       "summary": "With the laptop on a phone hotspot, LINE Desktop sent text messages fine, while images and files spun forever. The hotspot handed out IPv6 addresses, but IPv6 could not reach anything outside, so every new LINE connection waited on IPv6 until it timed out before falling back to IPv4. After turning off IPv6 on the Wi-Fi adapter, connecting to the LINE server went from 106 seconds to 1.2.",
       "img": null
     }
+  },
+  {
+    "url": "EXP/project_35.html",
+    "category": "dev",
+    "cover": "../PNG/project_35.4.en.webp",
+    "kind": "Build Log",
+    "date": "2026.12.26",
+    "card": {
+      "date": "2026.12.26",
+      "title": "What Kubernetes does",
+      "sub": "Learning K8s from scratch on a laptop",
+      "tags": [
+        "Engineering",
+        "Kubernetes",
+        "Local LLM"
+      ],
+      "summary": "Cloud AI is billed by token, the unit a model uses to process text, so the more I use it, the more it costs. As that bill grew, I decided I needed help from local AI, meaning models that run on my own computer, and began learning how to use it. I started with the lightest setup: one laptop, one small model, and a lightweight Kubernetes to manage the service. This post covers what Kubernetes does, three basic terms, and how it reacted on my laptop when I deleted the service and broke its settings.",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_36.html",
+    "category": "dev",
+    "cover": "../PNG/project_36.2.en.webp",
+    "kind": "Notes",
+    "date": "2026.12.26",
+    "card": {
+      "date": "2026.12.26",
+      "title": "The architecture of a local model service on one laptop",
+      "sub": "The reason and the cost behind each choice",
+      "tags": [
+        "Engineering",
+        "Architecture",
+        "Local LLM"
+      ],
+      "summary": "The previous post covered the basic Kubernetes terms. Before I start building, I want to explain the whole architecture once. This post uses one diagram to show what my local model service is made of, why I chose each part, and what each choice costs. How to build each part, and what I measured, is in the eight posts that follow.",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_37.html",
+    "category": "dev",
+    "cover": "../PNG/project_37.2.en.webp",
+    "kind": "Build Log",
+    "date": "2026.12.26",
+    "card": {
+      "date": "2026.12.26",
+      "title": "Putting a model service on Kubernetes",
+      "sub": "From starting vLLM to serving an API",
+      "tags": [
+        "Engineering",
+        "Kubernetes",
+        "Local LLM"
+      ],
+      "summary": "With the whole architecture covered in the previous post, I start from the first step: putting the model service on Kubernetes and running it on the GPU. This post records how I got vLLM up there and why the first start failed.",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_38.html",
+    "category": "dev",
+    "cover": "../PNG/project_38.4.en.webp",
+    "kind": "Build Log",
+    "date": "2026.12.26",
+    "card": {
+      "date": "2026.12.26",
+      "title": "How I debug a model service on Kubernetes",
+      "sub": "Three failures, three places to look",
+      "tags": [
+        "Engineering",
+        "Kubernetes",
+        "Local LLM"
+      ],
+      "summary": "This is the fourth post in my local AI notes. After putting the model service on Kubernetes, I found that broken services often look alike on screen while the causes sit in different places. Here I break the service three times, record what I saw and where the cause was, and turn that into a fixed routine. The second half covers two situations where the log cannot help: the Pod never started, or the event was so long ago that the old log is gone.",
+      "img": "../PNG/project_38.1.en.webp"
+    }
+  },
+  {
+    "url": "EXP/project_39.html",
+    "category": "dev",
+    "cover": "../PNG/project_39.1.en.webp",
+    "kind": "Build Log",
+    "date": "2026.12.27",
+    "card": {
+      "date": "2026.12.27",
+      "title": "Recovering when all of Kubernetes is gone",
+      "sub": "Three things to back up, and what happens when one is missing",
+      "tags": [
+        "Engineering",
+        "Kubernetes",
+        "Local LLM"
+      ],
+      "summary": "This is the fifth post in my local AI notes. In the earlier failures, whether a wrong setting or too little memory, Kubernetes itself was still there and a rollback was enough. Here I want to know about something worse: if Kubernetes loses its own data, what does it take to get it back?",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_40.html",
+    "category": "dev",
+    "cover": "../PNG/project_40.1.en.webp",
+    "kind": "Build Log",
+    "date": "2026.12.27",
+    "card": {
+      "date": "2026.12.27",
+      "title": "Managing user permissions on Kubernetes",
+      "sub": "Who can touch the service, who can chat with the model",
+      "tags": [
+        "Engineering",
+        "Kubernetes",
+        "Local LLM"
+      ],
+      "summary": "This is the sixth post in my local AI notes. Until now I did everything as the administrator: the same account read logs and deleted whole services, and anyone who could reach the chat service could use it. Here I manage the two separately and test which actions get blocked.",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_41.html",
+    "category": "dev",
+    "cover": "../PNG/project_41.1.en.webp",
+    "kind": "Build Log",
+    "date": "2026.12.27",
+    "card": {
+      "date": "2026.12.27",
+      "title": "Push to GitHub and the laptop updates itself",
+      "sub": "Failed tests stop the release, a broken start keeps the old version",
+      "tags": [
+        "Engineering",
+        "Kubernetes",
+        "CI/CD"
+      ],
+      "summary": "This is the seventh post in my local AI notes. Until now, every update meant typing kubectl apply myself and rolling back by hand when I broke something. Here I hand that over to software: I push the changed code to GitHub, and the testing and updating happen automatically.",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_42.html",
+    "category": "dev",
+    "cover": "../PNG/project_42.2.en.webp",
+    "kind": "Build Log",
+    "date": "2026.12.26",
+    "card": {
+      "date": "2026.12.26",
+      "title": "How many people can one GPU serve",
+      "sub": "Measurements and an estimate on an RTX 4060",
+      "tags": [
+        "Engineering",
+        "GPU",
+        "Local LLM"
+      ],
+      "summary": "Soon after I started learning local AI, I ran into hardware limits and wanted to know how many people my GPU could really serve. Measuring it showed me there is no single answer: it depends on how much text each person sends. In this post I use one 8 GB RTX 4060, test three input lengths with 1 to 64 people, find which part gives out first, and turn that into steps for an estimate.",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_43.html",
+    "category": "dev",
+    "cover": "../PNG/project_43.2.en.webp",
+    "kind": "Build Log",
+    "date": "2026.12.26",
+    "card": {
+      "date": "2026.12.26",
+      "title": "Where the KV cache lives",
+      "sub": "Measured differences between VRAM and DRAM",
+      "tags": [
+        "Engineering",
+        "KV Cache",
+        "Local LLM"
+      ],
+      "summary": "While learning local AI, I kept running into the term KV cache. When many people ask about the same document, the model reads it from the start every time, and most of the wait goes there. Keeping the result saves that time, and the question is where to keep it. In this post I first separate three terms, KV cache, prefix cache, and DRAM cache, then measure on my RTX 4060 how much time each one saves.",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_44.html",
+    "category": "dev",
+    "cover": "../PNG/project_44.2.en.webp",
+    "kind": "Build Log",
+    "date": "2026.12.26",
+    "card": {
+      "date": "2026.12.26",
+      "title": "Which numbers to watch after a model service goes live",
+      "sub": "Which metric warns first as traffic grows",
+      "tags": [
+        "Engineering",
+        "Monitoring",
+        "Local LLM"
+      ],
+      "summary": "My local AI service runs on my own computer, so watching its condition is also up to me. The most common way is a health check, which asks the program at intervals whether it is working, but it does not tell me how long users waited. So in this post I send more and more questions per second and compare all the numbers side by side, to find which one degrades first and which shows nothing at all.",
+      "img": null
+    }
+  },
+  {
+    "url": "EXP/project_45.html",
+    "category": "dev",
+    "cover": "../PNG/project_45.5.en.webp",
+    "kind": "Notes",
+    "date": "2027.01.02",
+    "card": {
+      "date": "2027.01.02",
+      "title": "Ten popular open-source AI projects",
+      "sub": "Their architecture, and how each one solves its problem",
+      "tags": [
+        "AI & Automation",
+        "Open Source",
+        "AI Agents"
+      ],
+      "summary": "I went through ten popular open-source AI projects on GitHub, read their documentation, architecture notes, and some core files, and wrote down what problem each one tackles, how it is built, and how it solves the problem.",
+      "img": null
+    }
   }
 ]

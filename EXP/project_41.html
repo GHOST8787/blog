@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth ar-serif">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>推上 GitHub，筆電自己換新版：測試沒過不放行，跑不起來就留在舊版 | GHOST.ouo</title>
+    <!-- seo:start（tools/build-seo.mjs 產生，勿手改） -->
+    <meta name="description" content="我把程式推上 GitHub 之後，筆電上的 k3s 會自己換成新版。我故意推了兩次有問題的版本，再手動改壞設定，看它會怎麼處理。這是我學習地端 AI 的第七篇。前面每次要更新服務，我都要自己打 kubectl apply…">
+    <link rel="canonical" href="https://ghost8787.github.io/blog/EXP/project_41.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://ghost8787.github.io/blog/EXP/project_41.html">
+    <link rel="alternate" hreflang="en" href="https://ghost8787.github.io/blog/en/EXP/project_41.html">
+    <link rel="alternate" hreflang="x-default" href="https://ghost8787.github.io/blog/EXP/project_41.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GHOST.ouo">
+    <meta property="og:title" content="推上 GitHub，筆電自己換新版：測試沒過不放行，跑不起來就留在舊版 | GHOST.ouo">
+    <meta property="og:description" content="我把程式推上 GitHub 之後，筆電上的 k3s 會自己換成新版。我故意推了兩次有問題的版本，再手動改壞設定，看它會怎麼處理。這是我學習地端 AI 的第七篇。前面每次要更新服務，我都要自己打 kubectl apply…">
+    <meta property="og:url" content="https://ghost8787.github.io/blog/EXP/project_41.html">
+    <meta property="og:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="推上 GitHub，筆電自己換新版：測試沒過不放行，跑不起來就留在舊版 | GHOST.ouo">
+    <meta name="twitter:description" content="我把程式推上 GitHub 之後，筆電上的 k3s 會自己換成新版。我故意推了兩次有問題的版本，再手動改壞設定，看它會怎麼處理。這是我學習地端 AI 的第七篇。前面每次要更新服務，我都要自己打 kubectl apply…">
+    <meta name="twitter:image" content="https://ghost8787.github.io/blog/PNG/pixelS2.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"推上 GitHub，筆電自己換新版","alternativeHeadline":"測試沒過不放行，跑不起來就留在舊版","description":"我把程式推上 GitHub 之後，筆電上的 k3s 會自己換成新版。我故意推了兩次有問題的版本，再手動改壞設定，看它會怎麼處理。這是我學習地端 AI 的第七篇。前面每次要更新服務，我都要自己打 kubectl apply…","image":"https://ghost8787.github.io/blog/PNG/pixelS2.png","datePublished":"2026-12-27","inLanguage":"zh-Hant","author":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"publisher":{"@type":"Person","name":"GHOST.ouo","url":"https://ghost8787.github.io/blog/"},"mainEntityOfPage":"https://ghost8787.github.io/blog/EXP/project_41.html"}</script>
+    <!-- seo:end -->
+    <link rel="icon" type="image/png" href="../PNG/favicon-64.png">
+    <link rel="apple-touch-icon" href="../PNG/favicon-180.png">
+
+    <script src="../theme.js"></script>
+    <link href="../fonts/fa.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="../fonts/fa.css" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <script> window.siteRoot = '../'; </script>
+    <script src="../i18n.js" defer></script>
+    <script type="module" src="../main.js" defer></script>
+    <link rel="stylesheet" href="../tw.css">
+</head>
+
+<body class="font-sans selection:bg-accent-purple/30 selection:text-white bg-bg">
+
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 dot-pattern opacity-50"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    </div>
+
+    <div id="navbar-placeholder"><!--nav--><nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl" aria-label="主要導覽"><div class="glass rounded-full px-6 py-3 flex items-center justify-between shadow-2xl"><div class="flex items-center gap-2"><span class="text-white font-bold tracking-tighter text-lg">GHOST<span class="text-accent-purple">.ouo</span></span></div><div class="hidden md:flex items-center gap-6 text-sm font-medium tracking-wide"><a href="../index.html#about" data-nav-key="about" class="hover:text-white transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-white transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-white transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-white transition-colors text-accent-purple">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-[11px]" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-2 py-0.5 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-2 py-0.5 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" title="切換深色／淡色" class="w-6 h-6 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-[11px] leading-none"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><button id="mobile-menu-btn" aria-label="開啟導覽選單" aria-expanded="false" class="md:hidden text-gray-400 p-1 hover:text-white transition-colors"><i class="fas fa-bars text-xl"></i></button></div></nav><div id="mobile-overlay" role="dialog" aria-hidden="true" aria-label="導覽選單" class="fixed inset-0 bg-black/95 z-[60] hidden flex flex-col items-center justify-center gap-10 text-2xl font-bold tracking-tighter text-white transition-opacity duration-300"><button id="close-menu" aria-label="關閉導覽選單" class="absolute top-8 right-8 text-gray-400 p-2 hover:text-white transition-colors"><i class="fas fa-times text-2xl"></i></button><a href="../index.html#about" data-nav-key="about" class="hover:text-accent-purple transition-colors">About</a><a href="../projects.html" data-nav-key="projects" class="hover:text-accent-purple transition-colors">Projects</a><a href="../articles.html" data-nav-key="articles" class="hover:text-accent-purple transition-colors">Articles</a><a href="../index.html#contact" data-nav-key="contact" class="hover:text-accent-purple transition-colors">Contact</a><div class="inline-flex items-center rounded-full border border-white/10 overflow-hidden font-mono text-sm" role="group" aria-label="Language"><button type="button" aria-current="page" aria-label="Current language: 中文" class="px-3 py-1 bg-accent-purple text-black font-bold cursor-default">中</button><button type="button" onclick="window.switchLang && window.switchLang('en')" aria-label="Switch to English" class="px-3 py-1 text-gray-400 hover:text-white transition-colors">EN</button></div><button type="button" onclick="window.toggleTheme()" aria-label="切換深色／淡色" class="w-10 h-10 rounded-full border border-white/10 text-gray-400 hover:text-accent-purple transition-colors text-base"><i class="fa-regular fa-sun theme-i-sun"></i><i class="fa-regular fa-moon theme-i-moon"></i></button></div><!--/nav--></div>
+
+    <main class="relative z-10 ar-main mx-auto px-6 pt-32 pb-24">
+
+        <div class="flex items-center justify-between mb-8 text-sm font-mono text-gray-500">
+            <a href="../projects.html" class="hover:text-accent-purple transition-colors flex items-center gap-2 group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                BACK TO PROJECTS
+            </a>
+            <span class="opacity-50">EXP / P41</span>
+        </div>
+
+        <header class="mb-12 border-b border-white/10 pb-12">
+
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                推上 GitHub，筆電自己換新版<br>
+                <span class="text-gradient text-2xl md:text-4xl">測試沒過不放行，跑不起來就留在舊版</span>
+            </h1>
+            <p class="ar-standfirst">我把程式推上 GitHub 之後，筆電上的 k3s 會自己換成新版。我故意推了兩次有問題的版本，再手動改壞設定，看它會怎麼處理。</p>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="text-[10px] px-3 py-1 bg-accent-purple/10 border border-accent-purple/20 text-accent-purple rounded font-bold uppercase tracking-wider">
+                    Engineering
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    Kubernetes
+                </span>
+                <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 text-gray-400 rounded font-bold uppercase tracking-wider">
+                    CI/CD
+                </span>
+            </div>
+            <div class="flex items-center gap-4 text-gray-500 text-xs font-mono">
+                <span><i class="far fa-calendar mr-2"></i>2026.12.27</span>
+                <span><i class="far fa-user mr-2"></i>BY GHOST_1010</span>
+            </div>
+        </header>
+
+        <div class="ar-grid">
+        <article class="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+
+            <p class="text-xl text-gray-400 font-light mb-6 leading-relaxed">
+                這是我學習地端 AI 的第七篇。前面每次要更新服務，我都要自己打 <code>kubectl apply</code>，改壞了再自己退回去。這篇我把這件事交給程式來做，我只要把改好的程式推上 GitHub，剩下的測試和更新都會自動完成。
+            </p>
+
+            <div class="my-8 p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-gray-400 font-light leading-relaxed">
+                <div class="text-[10px] font-mono text-accent-purple uppercase tracking-wider mb-3">前情提要</div>
+                <p class="m-0">這篇的環境還是同一台筆電上的 k3s。模型服務的檔案很大，又只有一張顯卡，每次更新都會中斷，所以我另外寫了一支很小的練習服務，打開網址只會回一句話。Pod、Deployment 這些名詞，我在 <a href="project_35.html" class="text-accent-purple hover:underline">Kubernetes 在做什麼</a>解釋過。</p>
+            </div>
+
+            <h3 id="sec-1" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 讓筆電自己去拿新版
+            </h3>
+
+            <p>
+                自動更新有兩種方向，一種是 GitHub 主動把新版送進我的電腦，另一種是我的電腦自己去 GitHub 拿。第一種要把筆電開放給外面連進來，第二種不用，所以我選了第二種。
+            </p>
+
+            <p>
+                我在 k3s 裡裝了一個叫 Flux 的工具，它每 30 秒會去 GitHub 看一次，發現有新版就拿回來套用。我給它的金鑰只能讀這一個專案，就算金鑰外流，別人也不能用它改我的程式。
+            </p>
+
+            <p>
+                Flux 的設定分成兩段，第一段寫去哪裡拿，第二段寫拿到之後怎麼套用：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-yaml">apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata: {name: hello, namespace: flux-system}
+spec:
+  interval: 30s                     # 每 30 秒看一次
+  url: ssh://git@github.com/&lt;帳號&gt;/&lt;專案&gt;
+  ref: {branch: live}
+  secretRef: {name: hello-git}      # 只能讀的金鑰
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata: {name: hello, namespace: flux-system}
+spec:
+  interval: 1m                      # 每分鐘比對一次
+  retryInterval: 30s                # 失敗後隔 30 秒再試
+  timeout: 40s                      # 最多等 40 秒
+  path: ./deploy
+  prune: true                       # GitHub 上刪掉的，這裡也跟著刪
+  wait: true                        # 等新版真的可以用才算成功
+  sourceRef: {kind: GitRepository, name: hello}</code></pre>
+</div>
+
+            <p>
+                金鑰是我自己產生的一對。公開的那一把登記在 GitHub 專案的 Deploy keys，並且只給讀取的權限，私密的那一把放在 k3s 的 Secret 裡。私密金鑰和其他密碼都不能放進 GitHub 的專案。這支練習服務沒有用到密碼，如果換成需要密碼的服務，還要另外處理。
+            </p>
+
+            <h3 id="sec-2" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 從推上去到換新版
+            </h3>
+
+            <p>
+                我的專案裡有兩個分支，也就是兩條各自前進的版本線。我平常把程式推到 <code>main</code>，筆電只看 <code>live</code>，中間要先通過測試才會放行：
+            </p>
+
+            <ul class="list-none pl-0 my-6 space-y-3">
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">推到 main：</strong>我改好程式之後推上 GitHub。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">跑測試：</strong>GitHub Actions 是 GitHub 內建的自動執行功能，它會在 GitHub 的機器上跑我寫好的測試。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">放行到 live：</strong>測試都通過，它才會把 <code>live</code> 更新到這一版。</li>
+                <li><span class="text-accent-purple mr-2">&bull;</span><strong class="text-white">筆電換新版：</strong>Flux 看到 <code>live</code> 有變化，就把新的設定交給 Kubernetes。</li>
+            </ul>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-yaml"># GitHub Actions：前面任何一步失敗，就不會執行最後一行
+- run: pip install -q pytest &amp;&amp; pytest -q
+- run: kubectl kustomize deploy &gt; /dev/null
+- run: git push origin HEAD:live</code></pre>
+</div>
+
+            <p>
+                這支練習程式只有一個檔案，所以我沒有另外做映像檔，直接把它放在 Kubernetes 的設定裡交過去。每次程式的內容改變，這份設定的名字也會跟著變，Deployment 看到名字不一樣，就會換一份新的 Pod。
+            </p>
+
+            <h3 id="sec-3" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 正常更新：40 秒
+            </h3>
+
+            <p>
+                我把服務回答的內容從 <code>hello v1</code> 改成 <code>hello v2</code>，然後推上去。同時我讓另一支程式每半秒問一次服務，記下它什麼時候改口：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">12:33:19  推到 main
+12:33:45  測試通過
+12:33:59  服務開始回答 hello v2</code></pre>
+</div>
+
+            <p>
+                從推上去到換成新版，一共 40 秒。中間沒有量到斷線，因為 Kubernetes 會先開新的 Pod，等新的可以回答了，才停掉舊的。
+            </p>
+
+            <h3 id="sec-4" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 測試沒過：不會放行
+            </h3>
+
+            <p>
+                接著我故意推一個有問題的版本。我的測試規定回答一定要用 <code>hello</code> 開頭，我把它改成 <code>hi v3</code>。GitHub 上的測試失敗，<code>live</code> 就停在原本的版本，筆電完全不知道有這次修改，服務還是回答 <code>hello v2</code>。
+            </p>
+
+            <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 測試過了，可是跑不起來
+            </h3>
+
+            <p>
+                測試只檢查程式的內容，沒有檢查 Kubernetes 的設定值對不對。所以我把回答改成測試會通過的 <code>hello v4</code>，同時把設定裡的埠從 <code>8000</code> 改成 <code>8000x</code>，再推一次，這次測試通過了，新版也送進了筆電。新的 Pod 一啟動就當掉：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">NAME                    READY   STATUS             RESTARTS
+hello-66b5dbdff5-vc9zg  1/1     Running            0
+hello-cf776b476-7ffm2   0/1     CrashLoopBackOff   3</code></pre>
+</div>
+
+            <p>
+                上面那一份是舊的，下面那一份是新的。因為新的一直沒有準備好，Kubernetes 就不會停掉舊的，使用者看到的還是 <code>hello v2</code>。我設定 Flux 最多等 40 秒，時間一到，它就把這次更新標成失敗。
+            </p>
+
+            <p>
+                它不會自己退回上一版，只會隔一段時間再試一次同樣的版本，要等我推出修好的版本。我把埠改回來再推一次，大約一分鐘後服務就換成了 <code>hello v4</code>。
+            </p>
+
+            <h3 id="sec-6" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 退回舊版：34 秒
+            </h3>
+
+            <p>
+                有時候新版跑得起來，但是我想換回原本的內容。以前我會打 <code>kubectl rollout undo</code>，現在這樣做，Flux 會再把它改成 GitHub 上的版本，所以退版也要從 GitHub 做。我先推一個 <code>hello v5</code>，確認換過去之後，再用 git 把這次修改還原：
+            </p>
+
+            <div class="my-6 p-6 bg-[var(--c-e3)] rounded-xl border border-white/10 font-mono text-sm text-gray-400 overflow-x-auto">
+<pre><code class="language-bash">git revert HEAD
+git push</code></pre>
+</div>
+
+            <p>
+                <code>git revert</code> 會多加一個新的版本，內容就是把上一次的修改拿掉。它跟平常的更新走同一條路，一樣要先通過測試，推上去 34 秒之後，服務就回到 <code>hello v4</code>。每一次更新和退版都會留在 GitHub 的紀錄裡，之後可以查到是哪一次改的。
+            </p>
+
+            <h3 id="sec-7" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> 有人手動改設定
+            </h3>
+
+            <p>
+                最後我不經過 GitHub，直接在筆電上打指令，把服務的份數改成 0。服務馬上就停了，過了一分鐘，它又自己恢復。這是因為 Flux 每分鐘會拿實際的狀況跟 GitHub 上的設定比對，發現不一樣，就改回 GitHub 上的樣子。
+            </p>
+
+            <p>
+                所以用了這個方法之後，這個服務的設定都要從 GitHub 改，直接在電腦上改會被改回去。這也代表它擋不住人為的錯誤，從改壞到恢復的那一分鐘，使用者是連不上的。
+            </p>
+
+            <div class="overflow-x-auto my-8">
+                <table class="w-full text-sm border border-white/10 rounded-lg overflow-hidden">
+                    <thead class="bg-white/5">
+                        <tr><th class="text-left px-4 py-3 font-mono text-gray-400 text-xs uppercase tracking-wider">我做的事</th><th class="text-left px-4 py-3 font-mono text-accent-purple text-xs uppercase tracking-wider">服務的反應</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">推一個正常的新版</td><td class="px-4 py-3">40 秒後換成新版，沒有量到斷線</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">推一個測試不會過的版本</td><td class="px-4 py-3">留在舊版</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">推一個測試會過、但跑不起來的版本</td><td class="px-4 py-3">留在舊版，等我修好</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">用 git revert 退回上一版</td><td class="px-4 py-3">34 秒後回到舊版</td></tr>
+                        <tr class="border-t border-white/10"><td class="px-4 py-3">手動把份數改成 0</td><td class="px-4 py-3">中斷大約一分鐘，自動恢復</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                這套流程目前只用在練習的小服務上。筆電沒有開的時候當然不會更新，要等我打開 k3s，它才會去 GitHub 拿最新的版本。
+            </p>
+
+            <h3 id="sec-8" class="text-2xl font-bold text-white mt-12 mb-6 flex items-center gap-2">
+                <span class="text-accent-purple">#</span> Links
+            </h3>
+
+            <ul class="space-y-2 text-sm text-gray-400 list-none pl-0">
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_40.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        前一篇：在 Kubernetes 上管使用者的權限
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="project_42.html" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        下一篇：一張顯卡能給幾個人用
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://fluxcd.io/flux/concepts/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Flux &mdash; Core Concepts
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://fluxcd.io/flux/components/kustomize/kustomizations/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Flux &mdash; Kustomization
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://docs.github.com/en/actions" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        GitHub Actions 文件
+                    </a>
+                </li>
+                <li>
+                    <span class="text-accent-purple mr-2">&bull;</span>
+                    <a href="https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors underline decoration-gray-600 underline-offset-4">
+                        Kubernetes &mdash; Kustomize
+                    </a>
+                </li>
+            </ul>
+            <p class="text-sm text-gray-500 font-mono mt-4">
+                所有輸出為 2026-12-27 本機實測。
+            </p>
+
+        </article>
+
+        <aside class="ar-aside">
+            <div class="ar-meta"><span class="ar-k">類型</span><span class="ar-v">實作紀錄</span></div>
+            <div class="ar-meta"><span class="ar-k">領域</span><span class="ar-v">Engineering</span></div>
+            <div class="ar-meta"><span class="ar-k">閱讀時間</span><span class="ar-v">約 3 分鐘</span></div>
+            <div class="ar-meta"><span class="ar-k">分享</span><button type="button" class="ar-copy" data-ar-copy data-ar-copied="已複製">複製連結</button></div>
+            <div class="ar-meta ar-toc-wrap"><span class="ar-k">目錄</span><ol class="ar-toc"><li><a href="#sec-1">讓筆電自己去拿新版</a></li><li><a href="#sec-2">從推上去到換新版</a></li><li><a href="#sec-3">正常更新：40 秒</a></li><li><a href="#sec-4">測試沒過：不會放行</a></li><li><a href="#sec-5">測試過了，可是跑不起來</a></li><li><a href="#sec-6">退回舊版：34 秒</a></li><li><a href="#sec-7">有人手動改設定</a></li><li><a href="#sec-8">Links</a></li></ol></div>
+        </aside>
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-white/10 flex justify-between items-center">
+            <a href="project_40.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                &larr; 上一篇
+            </a>
+            <a href="../projects.html" class="px-6 py-3 bg-white/5 hover:bg-accent-purple/20 border border-white/10 hover:border-accent-purple text-white rounded-full transition-all text-sm font-bold tracking-wide">
+                查看所有專案
+            </a>
+            <a href="project_42.html" class="text-gray-500 hover:text-white transition-colors text-sm font-mono">
+                下一篇 &rarr;
+            </a>
+        </div>
+
+        <section class="ar-related">
+            <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> 相關文章</h3>
+            <div class="ar-cards">
+                <a class="ar-card" href="project_37.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>把模型服務放上 Kubernetes</h4>
+                    <p>從啟動 vLLM 到對外提供 API。</p>
+                </a>
+                <a class="ar-card" href="project_38.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.26</span></div>
+                    <h4>模型服務在 Kubernetes 上壞掉時怎麼查</h4>
+                    <p>三種故障，三個找原因的地方。</p>
+                </a>
+                <a class="ar-card" href="project_39.html">
+                    <div class="ar-card-top"><span>Engineering</span><span>2026.12.27</span></div>
+                    <h4>整套 Kubernetes 不見了怎麼救</h4>
+                    <p>要備份的三樣東西，少一樣會怎麼樣。</p>
+                </a>
+            </div>
+        </section>
+    </main>
+    <div id="footer-placeholder"></div>
+</body>
+</html>
