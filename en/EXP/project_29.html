@@ -204,7 +204,10 @@
             </div>
 
             <p>
-                On this 8GB laptop Ollama wins both. The reason is that vLLM is forced into enforce-eager mode, part of the VRAM is taken by WSL2 and other processes, and PagedAttention never gets to show its concurrency advantage. vLLM's strengths suit server-class GPUs (24GB and up), larger models and high-concurrency workloads.
+                On this 8GB laptop Ollama wins both. One reason is that vLLM is forced into enforce-eager mode, part of the VRAM is taken by WSL2 and other processes, and PagedAttention never gets to show its concurrency advantage. vLLM's strengths suit server-class GPUs (24GB and up), larger models and high-concurrency workloads.
+            </p>
+            <p>
+                One condition differed in this comparison: Ollama ran a compressed model (986MB), while vLLM ran the original size (about 3GB). A smaller file means less data to read for every token generated, so part of Ollama's lead may come from the compression. I have not yet measured the gap with both sides running a model of the same size.
             </p>
 
             <div class="pl-6 border-l-2 border-accent-purple my-8">

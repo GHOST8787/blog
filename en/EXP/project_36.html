@@ -132,7 +132,7 @@
 
             <h3 id="sec-5" class="text-2xl font-bold text-white mt-16 mb-6 flex items-center gap-2"><span class="text-accent-purple">#</span> Why vLLM</h3>
 
-            <p>I first ran both Ollama and vLLM on the same laptop, and <a href="project_29.html" class="text-accent-purple hover:underline">on speed alone Ollama was faster</a>. The later experiments needed to see how many people were queued and how much of the KV cache was used. vLLM reports those numbers directly, so this series uses vLLM.</p>
+            <p>I first ran both Ollama and vLLM on the same laptop, and <a href="project_29.html" class="text-accent-purple hover:underline">with the settings I used, Ollama was faster on speed alone</a>. The later experiments needed to see how many people were queued and how much of the KV cache was used. vLLM reports those numbers directly, so this series uses vLLM.</p>
 
             <p>vLLM also lets me decide where to keep what the model has already read. When many people ask about the same document, the model can reuse the result kept in VRAM, and if VRAM is full, an extra copy can go into ordinary system memory. When everyone asks about different content, that extra copy does not help, so I normally leave it off, and it is not in the diagram. The measured difference is in <a href="project_43.html" class="text-accent-purple hover:underline">Where the KV cache lives</a>.</p>
 
