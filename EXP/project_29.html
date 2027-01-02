@@ -202,7 +202,10 @@
             </div>
 
             <p>
-                在這台 8GB 筆電上，Ollama 兩項都贏。原因是 vLLM 被迫用 enforce-eager 模式跑，顯存又被 WSL2 和其他程式分走一部分，PagedAttention 的並發優勢發揮不出來。vLLM 的長處適合伺服器級 GPU（24GB 以上）、跑大模型、高並發場景。
+                在這台 8GB 筆電上，Ollama 兩項都贏。一個原因是 vLLM 被迫用 enforce-eager 模式跑，顯存又被 WSL2 和其他程式分走一部分，PagedAttention 的並發優勢發揮不出來。vLLM 的長處適合伺服器級 GPU（24GB 以上）、跑大模型、高並發場景。
+            </p>
+            <p>
+                這個比較有一個條件不一樣：Ollama 跑的是壓縮過的模型（986MB），vLLM 跑的是原始大小（約 3GB）。檔案比較小，產生每個字要讀的資料就比較少，所以 Ollama 比較快，有一部分可能來自模型壓縮。兩邊用同樣大小的模型會差多少，我還沒有測。
             </p>
 
             <div class="pl-6 border-l-2 border-accent-purple my-8">
