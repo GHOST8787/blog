@@ -15,7 +15,7 @@ function walk(dir) {
         const p = join(dir, name);
         if (statSync(p).isDirectory()) {
             if (!SKIP_DIRS.has(name)) out.push(...walk(p));
-        } else if (name.endsWith('.html') && !SKIP_FILES.has(name)) {
+        } else if (name.endsWith('.html') && !SKIP_FILES.has(name) && !/^google[0-9a-f]+\.html$/.test(name)) {
             out.push(p);
         }
     }

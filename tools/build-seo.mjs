@@ -229,7 +229,7 @@ const sitemapPaths = [
 ];
 const sitemap = buildSitemap(sitemapPaths);
 const sitemapFile = join(ROOT, 'sitemap.xml');
-const sitemapStale = !existsSync(sitemapFile) || readFileSync(sitemapFile, 'utf8') !== sitemap;
+const sitemapStale = !existsSync(sitemapFile) || readFileSync(sitemapFile, 'utf8').replace(/\r\n/g, '\n') !== sitemap;
 if (sitemapStale && !CHECK) writeFileSync(sitemapFile, sitemap, 'utf8');
 
 // 列表頁的卡片是 JavaScript 畫的，不執行 JavaScript 的爬蟲（多數 AI 爬蟲）看不到任何文章，
